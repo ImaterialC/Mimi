@@ -66,6 +66,17 @@ def select_complete(conn, sid, *, actor, reason, counts):
                 "WHERE entry_id=? AND source_version_id=?",
                 (ctx, now, eid, sv),
             )
+            record_state_event(
+                conn,
+                entity_type="entry_work",
+                entity_id=f"{eid}:{sv}",
+                from_state=state,
+                to_state=state,
+                actor=actor,
+                reason="CONTEXT_CHANGED",
+                detail={"snapshot_id": sid, "context_sha256": ctx},
+                created_at=now,
+            )
     details = dict(
         counts,
         previous_snapshot_id=old,

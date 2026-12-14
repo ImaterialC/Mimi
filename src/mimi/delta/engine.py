@@ -332,6 +332,17 @@ def _handle_context_change_on_existing_work(
             ") VALUES (?, ?, 'UNTRANSLATED', NULL, ?, ?);",
             (entry_id, source_version_id, new_context_sha256, now_utc),
         )
+        record_state_event(
+            conn,
+            entity_type="entry_work",
+            entity_id=f"{entry_id}:{source_version_id}",
+            from_state=None,
+            to_state="UNTRANSLATED",
+            actor="delta",
+            reason="WORK_INITIALIZED",
+            detail={"snapshot_id": snapshot_id, "context_sha256": new_context_sha256},
+            created_at=now_utc,
+        )
         return
 
     state = str(work_row[0])
@@ -779,6 +790,21 @@ def _publish_extraction_bundle_tx2(
                 )
                 record_state_event(
                     conn,
+                    entity_type="entry_work",
+                    entity_id=f"{entry.entry_id}:{sv_id}",
+                    from_state=None,
+                    to_state="UNTRANSLATED",
+                    actor="delta",
+                    reason="NEW_ENTRY",
+                    detail={
+                        "snapshot_id": snapshot_id,
+                        "source_version_id": sv_id,
+                        "context_sha256": entry.context.context_sha256,
+                    },
+                    created_at=now_tx2,
+                )
+                record_state_event(
+                    conn,
                     entity_type="entry",
                     entity_id=entry.entry_id,
                     from_state=None,
@@ -806,6 +832,21 @@ def _publish_extraction_bundle_tx2(
                         ") VALUES (?, ?, 'UNTRANSLATED', NULL, ?, ?);",
                         (entry.entry_id, sv_id, entry.context.context_sha256, now_tx2),
                     )
+                    record_state_event(
+                        conn,
+                        entity_type="entry_work",
+                        entity_id=f"{entry.entry_id}:{sv_id}",
+                        from_state=None,
+                        to_state="UNTRANSLATED",
+                        actor="delta",
+                        reason="ARCHIVED_WORK_INITIALIZED",
+                        detail={
+                            "snapshot_id": snapshot_id,
+                            "source_version_id": sv_id,
+                            "context_sha256": entry.context.context_sha256,
+                        },
+                        created_at=now_tx2,
+                    )
                 archived_preserved_count += 1
                 continue
 
@@ -832,6 +873,21 @@ def _publish_extraction_bundle_tx2(
                         "context_sha256, updated_at"
                         ") VALUES (?, ?, 'NEEDS_RETRANSLATION', NULL, ?, ?);",
                         (entry.entry_id, sv_id, entry.context.context_sha256, now_tx2),
+                    )
+                    record_state_event(
+                        conn,
+                        entity_type="entry_work",
+                        entity_id=f"{entry.entry_id}:{sv_id}",
+                        from_state=None,
+                        to_state="NEEDS_RETRANSLATION",
+                        actor="delta",
+                        reason="RESTORED",
+                        detail={
+                            "snapshot_id": snapshot_id,
+                            "source_version_id": sv_id,
+                            "context_sha256": entry.context.context_sha256,
+                        },
+                        created_at=now_tx2,
                     )
                 elif str(existing_work[1]) != entry.context.context_sha256:
                     _handle_context_change_on_existing_work(

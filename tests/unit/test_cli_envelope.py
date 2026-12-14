@@ -71,7 +71,7 @@ def test_cli_json_init_and_db_inspect_success(tmp_path: Path) -> None:
     assert rc == ExitCode.OK
     assert init_env["command"] == "init"
     assert init_env["summary"]["journal_mode"] == "wal"
-    assert init_env["summary"]["schema_version"] == "0006"
+    assert init_env["summary"]["schema_version"] == "0007"
     assert Path(init_env["artifacts"]["state_db"]).is_file()
 
     master_db = build_synthetic_derived_db(tmp_path / "master_cdb_derived.db")
@@ -491,6 +491,104 @@ def test_cli_json_corrupt_profile_config_exit_6(tmp_path: Path) -> None:
     assert env["errors"][0]["code"] == "CORRUPT_CONFIG_JSON"
 
 
+def test_m2_docs_and_ledger_commands_emit_json_contract_envelopes(tmp_path: Path) -> None:
+    tl = tmp_path / "tl"
+    tl.mkdir()
+    (tl / "items.txt").write_text("item=Item\n", encoding="ascii")
+    release = tmp_path / "release.yml"
+    release.write_text("7z a game.7z . -xr!*.md\n", encoding="ascii")
+
+    rc, verify = _run_mimi(
+        "--json", "docs", "verify-release", "--tl-root", str(tl),
+        "--release-workflow", str(release),
+    )
+    assert rc == ExitCode.OK and verify["command"] == "docs verify-release"
+    rc, generate = _run_mimi(
+        "--json", "--workspace", str(tmp_path / "docs_ws"), "docs", "generate",
+        "--tl-root", str(tl),
+        "--output-dir", str(tmp_path / "docs"),
+    )
+    assert rc == ExitCode.OK and generate["command"] == "docs generate"
+
+    ws = tmp_path / "ws"
+    rc, initialized = _run_mimi("--json", "--workspace", str(ws), "init")
+    assert rc == ExitCode.OK
+    master = build_stage2_derived_db(tmp_path / "master.db", item_count=1)
+    rc, ingested = _run_mimi(
+        "--json", "--workspace", str(ws), "ingest", "--master-db", str(master),
+    )
+    assert rc == ExitCode.OK and ingested["command"] == "ingest"
+    rc, recorded = _run_mimi(
+        "--json", "--workspace", str(ws), "ledger", "record", "--tl-root", str(tl), "--no-git",
+    )
+    assert rc == ExitCode.OK and recorded["command"] == "ledger record"
+
+    texture_input = tmp_path / "textures.json"
+    texture_input.write_text(
+        json.dumps([{
+            "asset_id": "texture:test",
+            "file_path": "Texture/test.png",
+            "status_axes": {
+                "mapping_status": "EXACT_UNIQUE", "migration_status": "LEGACY_ANCHORED",
+                "quality_status": "PASS", "runtime_status": "NOT_TESTED",
+                "provenance_status": "UNVERIFIED_LEGACY",
+            },
+            "kind_payload": {
+                "file_sha256": "a" * 64, "png_profile": "original",
+                "texture_hash_strategy": "source-sha256", "original_hash": "original",
+            },
+        }]), encoding="ascii"
+    )
+    rc, imported = _run_mimi(
+        "--json", "--workspace", str(ws), "ledger", "import-textures",
+        "--input", str(texture_input),
+    )
+    assert rc == ExitCode.OK and imported["command"] == "ledger import-textures"
+    ledger_path = tmp_path / "ledger.json"
+    rc, exported = _run_mimi(
+        "--json", "--workspace", str(ws), "ledger", "export", "--output", str(ledger_path),
+    )
+    assert rc == ExitCode.OK and exported["command"] == "ledger export"
+    assert exported["summary"]["asset_count"] >= 1
+    assert ledger_path.is_file()
+
+
+def test_m2_cli_error_envelopes_cover_usage_master_config_and_validation_exits(
+    tmp_path: Path,
+) -> None:
+    rc, usage = _run_mimi("--json", "docs", "verify-release")
+    assert rc == ExitCode.CLI_USAGE_ERROR
+    assert usage["exit_code"] == 2 and usage["errors"]
+
+    missing_master = tmp_path / "missing.db"
+    rc, master_error = _run_mimi(
+        "--json", "--workspace", str(tmp_path / "ws"), "db", "inspect",
+        "--master-db", str(missing_master),
+    )
+    assert rc == ExitCode.MASTER_DB_ERROR
+    assert master_error["exit_code"] == 3
+
+    corrupt_db = tmp_path / "corrupt.sqlite3"
+    corrupt_db.write_bytes(b"not sqlite")
+    rc, config_error = _run_mimi(
+        "--json", "--state-db", str(corrupt_db), "init",
+    )
+    assert rc == ExitCode.CORRUPT_STATE_OR_CONFIG
+    assert config_error["exit_code"] == 6
+
+    ws = tmp_path / "validation_ws"
+    rc, _ = _run_mimi("--json", "--workspace", str(ws), "init")
+    assert rc == ExitCode.OK
+    invalid = tmp_path / "invalid-textures.json"
+    invalid.write_text("{bad", encoding="ascii")
+    rc, validation = _run_mimi(
+        "--json", "--workspace", str(ws), "ledger", "import-textures", "--input", str(invalid),
+    )
+    assert rc == ExitCode.VALIDATION_OR_CODEC_BLOCKED
+    assert validation["exit_code"] == 7
+    assert validation["errors"][0]["code"] == "TEXTURE_RECORD_INVALID"
+
+
 def test_cli_json_state_db_corrupt_exit_6_and_busy_exit_8_subprocess(tmp_path: Path) -> None:
     ws = tmp_path / "ws"
     corrupt_db = tmp_path / "corrupt_state.sqlite3"
@@ -577,7 +675,7 @@ def test_stage4_status_counts_and_nested_usage_labels_are_additive(tmp_path: Pat
     workspace = tmp_path / "stage4_status"
     rc, initialized = _run_mimi("--json", "--workspace", str(workspace), "init")
     assert rc == ExitCode.OK
-    assert initialized["summary"]["schema_version"] == "0006"
+    assert initialized["summary"]["schema_version"] == "0007"
 
     rc, status = _run_mimi("--json", "--workspace", str(workspace), "status")
     assert rc == ExitCode.OK

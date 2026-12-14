@@ -40,8 +40,69 @@ def require_positive_int(value: Any, *, field_name: str) -> int:
     return value
 
 
+UI_CONTEXT_FIELDS = (
+    "build",
+    "component",
+    "font",
+    "scale",
+    "resolution",
+    "resizer_state",
+    "effective_version",
+)
+UI_EVIDENCE_FIELDS = (
+    *UI_CONTEXT_FIELDS,
+    "evidence_ref",
+    "reviewer",
+    "verified",
+    "limit",
+)
+_UI_EVIDENCE_ALLOWED_KEYS = frozenset(UI_EVIDENCE_FIELDS)
+_UI_EVIDENCE_STRING_FIELDS = frozenset(
+    key for key in UI_EVIDENCE_FIELDS if key not in ("verified", "limit")
+)
+
+
+def _validate_ui_evidence(evidence: Any, *, field_prefix: str) -> None:
+    """Fail closed on malformed `ui_evidence` objects, unknown keys, or wrong field types."""
+    if not isinstance(evidence, dict):
+        raise CorruptConfigError(
+            f"Workflow config field `{field_prefix}` must be an object.",
+            error_code="WORKFLOW_CONFIG_SCHEMA_INVALID",
+            detail={"field": field_prefix, "value_type": type(evidence).__name__},
+        )
+    unknown_keys = sorted(set(evidence) - _UI_EVIDENCE_ALLOWED_KEYS)
+    if unknown_keys:
+        raise CorruptConfigError(
+            f"Workflow config field `{field_prefix}` contains unknown key(s): "
+            f"{', '.join(unknown_keys)}.",
+            error_code="WORKFLOW_CONFIG_SCHEMA_INVALID",
+            detail={"field": field_prefix, "unknown_keys": unknown_keys},
+        )
+    if "limit" in evidence:
+        require_positive_int(evidence["limit"], field_name=f"{field_prefix}.limit")
+    if "verified" in evidence and type(evidence["verified"]) is not bool:
+        raise CorruptConfigError(
+            f"Workflow config field `{field_prefix}.verified` must be a boolean.",
+            error_code="WORKFLOW_CONFIG_SCHEMA_INVALID",
+            detail={
+                "field": f"{field_prefix}.verified",
+                "value_type": type(evidence["verified"]).__name__,
+            },
+        )
+    for key in sorted(_UI_EVIDENCE_STRING_FIELDS):
+        if key in evidence and not isinstance(evidence[key], str):
+            raise CorruptConfigError(
+                f"Workflow config field `{field_prefix}.{key}` must be a string.",
+                error_code="WORKFLOW_CONFIG_SCHEMA_INVALID",
+                detail={
+                    "field": f"{field_prefix}.{key}",
+                    "value_type": type(evidence[key]).__name__,
+                },
+            )
+
+
 def validate_routing_budgets(rules: dict[str, Any]) -> None:
-    """Validate default, table-level, and rule-level `min_ui_char_budget` fields."""
+    """Validate default, table-level, and rule-level budgets and `ui_evidence` schemas."""
     if "default_min_ui_char_budget" in rules:
         require_positive_int(
             rules["default_min_ui_char_budget"],
@@ -66,6 +127,11 @@ def validate_routing_budgets(rules: dict[str, Any]) -> None:
                 table_cfg["min_ui_char_budget"],
                 field_name=f"tables.{table_name}.min_ui_char_budget",
             )
+        if "ui_evidence" in table_cfg:
+            _validate_ui_evidence(
+                table_cfg["ui_evidence"],
+                field_prefix=f"tables.{table_name}.ui_evidence",
+            )
     rule_list = rules.get("rules", [])
     if not isinstance(rule_list, list):
         raise CorruptConfigError(
@@ -84,6 +150,11 @@ def validate_routing_budgets(rules: dict[str, Any]) -> None:
             require_positive_int(
                 rule["min_ui_char_budget"],
                 field_name=f"rules[{idx}].min_ui_char_budget",
+            )
+        if "ui_evidence" in rule:
+            _validate_ui_evidence(
+                rule["ui_evidence"],
+                field_prefix=f"rules[{idx}].ui_evidence",
             )
 
 
@@ -161,24 +232,6 @@ def load_workflow_configs(
             validate_routing_budgets(value)
         configs[filename.removesuffix(".json")] = value
     return configs
-
-
-UI_CONTEXT_FIELDS = (
-    "build",
-    "component",
-    "font",
-    "scale",
-    "resolution",
-    "resizer_state",
-    "effective_version",
-)
-UI_EVIDENCE_FIELDS = (
-    *UI_CONTEXT_FIELDS,
-    "evidence_ref",
-    "reviewer",
-    "verified",
-    "limit",
-)
 
 
 def validator_policy_sha256(configs: dict[str, dict[str, Any]]) -> str:
