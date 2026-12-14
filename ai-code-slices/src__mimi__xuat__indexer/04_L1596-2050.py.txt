@@ -1,0 +1,455 @@
+            warnings.append(
+                {
+                    "code": "SEED_SKIPPED_TAG_MISMATCH",
+                    "message": f"Skipped seeding {eid}: {', '.join(tag_check.errors)}",
+                    "detail": {
+                        "entry_id": eid,
+                        "source_file": chosen.rel_path,
+                        "line_no": chosen.line_no,
+                        "tag_errors": list(tag_check.errors),
+                    },
+                }
+            )
+            continue
+
+        forms = compute_whitespace_forms(ktext)
+
+        # Preflight 1: Class B exact-key conflict against already translated Mimi entries
+        conflicting_mimi_exact = [
+            m
+            for m in mimi_by_exact.get(ktext, [])
+            if (m.entry_id != eid or eid not in recheck_targets)
+            and m.target_text != effective_target
+        ]
+        if conflicting_mimi_exact:
+            skipped_collision += 1
+            warnings.append(
+                {
+                    "code": "SEED_SKIPPED_COLLISION_PREFLIGHT",
+                    "message": f"Skipped seeding {eid}: Class B conflict with active Mimi entry.",
+                    "detail": {
+                        "entry_id": eid,
+                        "collision_class": "B",
+                        "conflicting_entry_ids": [m.entry_id for m in conflicting_mimi_exact[:10]],
+                    },
+                }
+            )
+            continue
+
+        # Preflight 2: Class C 4-form whitespace collision against unmanaged external or active Mimi
+        conflicting_ext_ws = [
+            e
+            for e in ext_all_by_norm.get(forms.trimmed_ws_collapsed, [])
+            if e.forms.exact != forms.exact and e.decoded_value != effective_target
+        ]
+        conflicting_mimi_ws = [
+            m
+            for m in mimi_by_norm.get(forms.trimmed_ws_collapsed, [])
+            if (m.entry_id != eid or eid not in recheck_targets)
+            and m.forms.exact != forms.exact
+            and m.target_text != effective_target
+        ]
+        if conflicting_ext_ws or conflicting_mimi_ws:
+            skipped_collision += 1
+            warnings.append(
+                {
+                    "code": "SEED_SKIPPED_COLLISION_PREFLIGHT",
+                    "message": (
+                        f"Skipped seeding {eid}: Class C 4-form whitespace collision detected."
+                    ),
+                    "detail": {
+                        "entry_id": eid,
+                        "collision_class": "C",
+                        "conflicting_mimi_ids": [m.entry_id for m in conflicting_mimi_ws[:10]],
+                        "conflicting_external_refs": [
+                            {"rel_path": e.rel_path, "line_no": e.line_no}
+                            for e in conflicting_ext_ws[:10]
+                        ],
+                    },
+                }
+            )
+            continue
+
+        # Preflight 3: Class D unmanaged r:/sr: override (fail-closed if unverifiable)
+        if unverifiable_regexes:
+            first_bad = unverifiable_regexes[0]
+            skipped_collision += 1
+            warnings.append(
+                {
+                    "code": "SEED_SKIPPED_COLLISION_PREFLIGHT",
+                    "message": (
+                        f"Skipped seeding {eid}: unverifiable unmanaged external "
+                        f"{first_bad.rule_kind} rule blocks safe seeding."
+                    ),
+                    "detail": {
+                        "entry_id": eid,
+                        "collision_class": "D",
+                        "conflict_kind": "UNVERIFIABLE_EXTERNAL_REGEX",
+                        "source_file": first_bad.rel_path,
+                        "line_no": first_bad.line_no,
+                        "compile_error": first_bad.compile_error,
+                    },
+                }
+            )
+            continue
+
+        matched_regex: tuple[CompiledExternalRegex, list[str]] | None = None
+        for rule in verifiable_regexes:
+            candidate_index = regex_candidate_indexes.get(ktext)
+            hit_forms = (
+                regex_matches.get(rule.rule_id, {}).get(candidate_index, [])
+                if candidate_index is not None
+                else []
+            )
+            if hit_forms:
+                matched_regex = (rule, hit_forms)
+                break
+        if matched_regex is not None:
+            hit_rule, hit_forms = matched_regex
+            skipped_collision += 1
+            warnings.append(
+                {
+                    "code": "SEED_SKIPPED_COLLISION_PREFLIGHT",
+                    "message": (
+                        f"Skipped seeding {eid}: matched by unmanaged external "
+                        f"{hit_rule.rule_kind} rule."
+                    ),
+                    "detail": {
+                        "entry_id": eid,
+                        "collision_class": "D",
+                        "conflict_kind": (
+                            "SPLITTER_REGEX_OVERRIDE"
+                            if hit_rule.rule_kind == "SPLITTER_REGEX"
+                            else "REGEX_OVERRIDE"
+                        ),
+                        "source_file": hit_rule.rel_path,
+                        "line_no": hit_rule.line_no,
+                        "matched_forms": hit_forms,
+                    },
+                }
+            )
+            continue
+
+        candidate_plan.append(
+            _PlannedSeed(
+                entry_id=eid,
+                source_version_id=sv,
+                key_text=ktext,
+                target_text=effective_target,
+                source_rel=chosen.rel_path,
+                source_line=chosen.line_no,
+                forms=forms,
+            )
+        )
+
+    # Preflight 4: Intra-batch Class B / Class C self-consistency check
+    by_norm_plan: dict[str, list[_PlannedSeed]] = defaultdict(list)
+    for item in candidate_plan:
+        by_norm_plan[item.forms.trimmed_ws_collapsed].append(item)
+
+    blocked_batch_eids: set[str] = set()
+    for _norm_key, group in sorted(by_norm_plan.items()):
+        distinct_targets = {item.target_text for item in group}
+        if len(distinct_targets) > 1:
+            distinct_exact = {item.forms.exact for item in group}
+            c_class = "C" if len(distinct_exact) > 1 else "B"
+            for item in group:
+                blocked_batch_eids.add(item.entry_id)
+                skipped_collision += 1
+                warnings.append(
+                    {
+                        "code": "SEED_SKIPPED_COLLISION_PREFLIGHT",
+                        "message": (
+                            f"Skipped seeding {item.entry_id}: intra-batch Class {c_class} "
+                            "collision across candidate seeds."
+                        ),
+                        "detail": {
+                            "entry_id": item.entry_id,
+                            "collision_class": c_class,
+                            "cluster_entry_ids": [g.entry_id for g in group[:10]],
+                        },
+                    }
+                )
+
+    seed_plan = [item for item in candidate_plan if item.entry_id not in blocked_batch_eids]
+
+    seed_run_id: int | None = None
+    reviewed_count = 0
+    flagged_count = 0
+    if dry_run and stage4:
+        from mimi.workflow.validator import validate_candidate
+
+        for item in seed_plan:
+            source = conn.execute(
+                """SELECT se.routing_scope,e.source_table,e.field_path FROM snapshot_entries se
+                   JOIN entries e ON e.entry_id=se.entry_id
+                   WHERE se.snapshot_id=? AND se.entry_id=? AND se.source_version_id=?
+                     AND e.presence='ACTIVE' AND e.compile_policy!='EXCLUDE'""",
+                (target_sid, item.entry_id, item.source_version_id),
+            ).fetchone()
+            if source is None:
+                continue
+            result = validate_candidate(
+                entry_id=item.entry_id,
+                source_key_text=item.key_text,
+                translation=item.target_text,
+                source_table=str(source[1]),
+                field_path=str(source[2]),
+                routing_scope=str(source[0]),
+                configs=workflow_configs or {},
+            )
+            if result.ok:
+                reviewed_count += 1
+            else:
+                flagged_count += 1
+                warnings.append(
+                    {
+                        "code": "SEED_GATES_FAILED",
+                        "message": "Matched seed would fail deterministic gates.",
+                        "detail": {"entry_id": item.entry_id, "gate_errors": result.errors},
+                    }
+                )
+    if not dry_run and (seed_plan or stage4):
+        now_utc = utc_now_iso()
+        try:
+            conn.execute("BEGIN IMMEDIATE;")
+            if stage4:
+                latest_inside = conn.execute(
+                    "SELECT MAX(snapshot_id) FROM master_snapshots WHERE status='COMPLETE'"
+                ).fetchone()[0]
+                if int(latest_inside or 0) != target_sid:
+                    raise CliUsageError(
+                        "Snapshot changed during seed preflight.", error_code="SNAPSHOT_NOT_CURRENT"
+                    )
+                inside_fingerprint = conn.execute(
+                    "SELECT rel_path,file_sha256 FROM external_files "
+                    "WHERE root_kind=? ORDER BY rel_path,file_sha256",
+                    (root_kind,),
+                ).fetchall()
+                if any(
+                    "\t" in str(row[0]) or "\n" in str(row[0])
+                    for row in inside_fingerprint
+                ):
+                    raise CliUsageError(
+                        "Indexed external file paths cannot contain tabs or newlines.",
+                        error_code="INVALID_EXTERNAL_REL_PATH",
+                    )
+                digest_inside = hashlib.sha256(
+                    b"".join(
+                        str(row[0]).encode("utf-8") + b"\t" + str(row[1]).encode("ascii") + b"\n"
+                        for row in inside_fingerprint
+                    )
+                ).hexdigest()
+                if digest_inside != fingerprint_sha256:
+                    raise CliUsageError(
+                        "External index changed during seed preflight.", error_code="TL_INDEX_STALE"
+                    )
+                cur = conn.execute(
+                    (
+                        "INSERT INTO seed_runs(snapshot_id,tl_fingerprint_sha256,mode"
+                        ",created_at,summary_json) VALUES(?,?,?,?,?)"
+                    ),
+                    (
+                        target_sid,
+                        fingerprint_sha256,
+                        "RECHECK_APPLY" if recheck_drafted_seeds else "APPLY",
+                        now_utc,
+                        json.dumps(
+                            {"candidate_count": len(seed_plan)},
+                            sort_keys=True,
+                            separators=(",", ":"),
+                        ),
+                    ),
+                )
+                seed_run_id = int(cur.lastrowid)
+            for item in seed_plan:
+                if stage4:
+                    from mimi.workflow.glossary_matcher import validator_policy_sha256
+                    from mimi.workflow.validator import validate_candidate
+
+                    source = conn.execute(
+                        (
+                            "SELECT se.context_sha256,se.routing_scope,e.source_table,e.f"
+                            "ield_path,\n                                  ew.workflow_sta"
+                            "te,ew.selected_revision_id,e.presence,e.compile_policy,r.tar"
+                            "get_text\n                           FROM snapshot_entries se"
+                            " JOIN entries e ON e.entry_id=se.entry_id\n                  "
+                            "         JOIN entry_work ew ON ew.entry_id=se.entry_id AND e"
+                            "w.source_version_id=se.source_version_id\n                   "
+                            "        LEFT JOIN revisions r ON r.revision_id=ew.selected_r"
+                            "evision_id\n                            AND r.entry_id=ew.ent"
+                            "ry_id AND r.source_version_id=ew.source_version_id\n         "
+                            "                  WHERE se.snapshot_id=? AND se.entry_id=? A"
+                            "ND se.source_version_id=?\n                             AND e"
+                            ".presence='ACTIVE' AND e.compile_policy!='EXCLUDE'"
+                        ),
+                        (target_sid, item.entry_id, item.source_version_id),
+                    ).fetchone()
+                    expected_state = preflight_states.get(item.entry_id)
+                    actual_state = (
+                        (source[6], source[7], source[4], source[5], source[8])
+                        if source is not None
+                        else None
+                    )
+                    if (
+                        actual_state is None
+                        or expected_state is None
+                        or actual_state != tuple(expected_state)
+                    ):
+                        raise CliUsageError(
+                            "Candidate changed during seed preflight.",
+                            error_code="TL_INDEX_STALE",
+                            detail={"entry_id": item.entry_id},
+                        )
+                    if item.entry_id in recheck_targets:
+                        selected = conn.execute(
+                            "SELECT origin,validator_verdict,seed_run_id FROM revisions "
+                            "WHERE revision_id=?",
+                            (source[5],),
+                        ).fetchone()
+                        if source[4] != "DRAFTED" or selected != ("PRICONNERE_SEED", None, None):
+                            continue
+                    elif source[4] not in ("UNTRANSLATED", "NEEDS_RETRANSLATION"):
+                        raise CliUsageError(
+                            "Candidate state changed during seed preflight.",
+                            error_code="TL_INDEX_STALE",
+                            detail={"entry_id": item.entry_id},
+                        )
+                    result = validate_candidate(
+                        entry_id=item.entry_id,
+                        source_key_text=item.key_text,
+                        translation=item.target_text,
+                        source_table=str(source[2]),
+                        field_path=str(source[3]),
+                        routing_scope=str(source[1]),
+                        configs=workflow_configs or {},
+                    )
+                    policy_hash = validator_policy_sha256(workflow_configs or {})
+                    verdict = "PASS" if result.ok else "FAIL"
+                    report_json = json.dumps(
+                        result.report,
+                        sort_keys=True,
+                        separators=(",", ":"),
+                        ensure_ascii=True,
+                        allow_nan=False,
+                    )
+                    rev_id = create_revision(
+                        conn,
+                        entry_id=item.entry_id,
+                        source_version_id=item.source_version_id,
+                        target_text=item.target_text,
+                        origin="PRICONNERE_SEED",
+                        notes=f"seeded from {item.source_rel}:{item.source_line}",
+                        validator_verdict=verdict,
+                        validator_report_json=report_json,
+                        validator_policy_sha256=policy_hash,
+                        agent_role="SEEDER",
+                        seed_run_id=seed_run_id,
+                        created_at=now_utc,
+                    )
+                    next_state = "REVIEWED" if result.ok else "FLAGGED"
+                    transition_work_state(
+                        conn,
+                        entry_id=item.entry_id,
+                        source_version_id=item.source_version_id,
+                        to_state=next_state,
+                        actor="priconnere_seeder",
+                        reason="STAGE4_TL_SEED_PASS"
+                        if result.ok
+                        else "STAGE4_TL_SEED_VALIDATION_FAIL",
+                        selected_revision_id=rev_id,
+                        context_sha256=str(source[0]),
+                        detail={
+                            "source_file": item.source_rel,
+                            "line_no": item.source_line,
+                            "gate_errors": result.errors,
+                        },
+                        now_utc=now_utc,
+                    )
+                    if result.ok:
+                        reviewed_count += 1
+                    else:
+                        flagged_count += 1
+                        warnings.append(
+                            {
+                                "code": "SEED_GATES_FAILED",
+                                "message": "Matched seed failed deterministic gates.",
+                                "detail": {
+                                    "entry_id": item.entry_id,
+                                    "revision_id": rev_id,
+                                    "gate_errors": result.errors,
+                                },
+                            }
+                        )
+                    continue
+                rev_id = create_revision(
+                    conn,
+                    entry_id=item.entry_id,
+                    source_version_id=item.source_version_id,
+                    target_text=item.target_text,
+                    origin="PRICONNERE_SEED",
+                    notes=f"seeded from {item.source_rel}:{item.source_line}",
+                    created_at=now_utc,
+                )
+                transition_work_state(
+                    conn,
+                    entry_id=item.entry_id,
+                    source_version_id=item.source_version_id,
+                    to_state="DRAFTED",
+                    actor="priconnere_seeder",
+                    reason="PRICONNERE_SEED_IMPORT",
+                    selected_revision_id=rev_id,
+                    detail={"source_file": item.source_rel, "line_no": item.source_line},
+                    now_utc=now_utc,
+                )
+                seeded_drafted += 1
+            if stage4 and seed_run_id is not None:
+                conn.execute(
+                    "UPDATE seed_runs SET summary_json=? WHERE seed_run_id=?",
+                    (
+                        json.dumps(
+                            {
+                                "candidate_count": len(seed_plan),
+                                "reviewed_count": reviewed_count,
+                                "flagged_count": flagged_count,
+                                "warning_count": len(warnings),
+                            },
+                            sort_keys=True,
+                            separators=(",", ":"),
+                            ensure_ascii=True,
+                        ),
+                        seed_run_id,
+                    ),
+                )
+            conn.execute("COMMIT;")
+        except sqlite3.OperationalError as exc:
+            if conn.in_transaction:
+                conn.execute("ROLLBACK;")
+            if is_busy_error(exc):
+                raise StateDBBusyError(f"State DB locked during seed-tl: {exc}") from exc
+            raise
+        except Exception:
+            if conn.in_transaction:
+                conn.execute("ROLLBACK;")
+            raise
+    else:
+        seeded_drafted = 0 if stage4 else len(seed_plan)
+
+    return SeedSummary(
+        snapshot_id=target_sid,
+        dry_run=dry_run,
+        eligible_entries=len(snap_rows),
+        matched_exact=matched_exact,
+        seeded_drafted=seeded_drafted,
+        skipped_already_translated=skipped_already_translated,
+        skipped_ambiguous=skipped_ambiguous,
+        skipped_codec_hazard=skipped_codec_hazard,
+        skipped_tag_mismatch=skipped_tag_mismatch,
+        skipped_collision=skipped_collision,
+        warnings=warnings,
+        regex_unverifiable_count=len(unverifiable_regexes),
+        regex_timeout_count=regex_timeout_count,
+        seed_run_id=seed_run_id,
+        reviewed_count=reviewed_count,
+        flagged_count=flagged_count,
+    )

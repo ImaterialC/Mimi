@@ -1,0 +1,587 @@
+"""Read-only PriconneRe-TL indexer, auditor, and conservative seeder (ADR-0006, ADR-0008)."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import sqlite3
+import stat
+import zipfile
+import zlib
+from bisect import bisect_right
+from collections import defaultdict
+from dataclasses import dataclass, replace
+from pathlib import Path
+from typing import IO, Any
+
+from mimi.config import ensure_within_root, is_reparse_or_symlink, reject_link_components
+from mimi.exit_codes import (
+    CliUsageError,
+    MimiError,
+    PathSafetyError,
+    StateDBBusyError,
+    XuatCodecError,
+)
+from mimi.state.db import is_busy_error
+from mimi.state.transitions import (
+    create_revision,
+    record_state_event,
+    transition_work_state,
+    utc_now_iso,
+)
+from mimi.xuat.codec import (
+    encode_xuat_segment,
+    parse_xuat_line,
+    split_xuat_lines,
+    validate_xuat_literal_pair,
+)
+from mimi.xuat.lookup_forms import WhitespaceForms, compute_whitespace_forms
+from mimi.xuat.regex_rules import (
+    CompiledExternalRegex,
+    ScopeTracker,
+    compile_external_regex_rule,
+    evaluate_external_regexes_detailed,
+    parse_scope_json,
+)
+from mimi.xuat.tags import validate_tags_and_placeholders
+
+MANAGED_HEADER_MARKERS = ("// mimi:managed", "# mimi:managed")
+MAX_TEXT_FILE_BYTES = 32 * 1024 * 1024  # 32 MiB defensive cap per regular .txt file
+MAX_ZIP_ENTRY_BYTES = 32 * 1024 * 1024  # 32 MiB defensive cap per zip member (streamed)
+MAX_ZIP_TOTAL_BYTES = 128 * 1024 * 1024  # 128 MiB aggregate decompressed cap per zip archive
+MAX_ZIP_MEMBERS = 4_096  # Defensive member-count cap per zip archive
+MAX_TOTAL_INDEX_BYTES = 256 * 1024 * 1024  # 256 MiB aggregate cap per index-tl run
+_READ_CHUNK_BYTES = 64 * 1024
+_INDEX_WRITE_CACHE_KIB = 128 * 1024
+
+
+@dataclass(frozen=True)
+class IndexSummary:
+    """Structured result from indexing a PriconneRe-TL translation tree."""
+
+    root_path: str
+    root_kind: str
+    files_indexed: int
+    zip_members_indexed: int
+    files_ignored: int
+    keys_indexed: int
+    managed_keys: int
+    unmanaged_keys: int
+    regex_lines: int
+    directive_lines: int
+    anomalies: list[dict[str, Any]]
+    encoding_hazard_count: int
+    encoding_hazard_files_count: int
+
+    def to_summary_dict(self) -> dict[str, Any]:
+        return {
+            "root_path": self.root_path,
+            "root_kind": self.root_kind,
+            "files_indexed": self.files_indexed,
+            "zip_members_indexed": self.zip_members_indexed,
+            "files_ignored": self.files_ignored,
+            "keys_indexed": self.keys_indexed,
+            "managed_keys": self.managed_keys,
+            "unmanaged_keys": self.unmanaged_keys,
+            "regex_lines": self.regex_lines,
+            "directive_lines": self.directive_lines,
+            "anomaly_count": len(self.anomalies),
+            "encoding_hazard_count": self.encoding_hazard_count,
+            "encoding_hazard_files_count": self.encoding_hazard_files_count,
+        }
+
+
+@dataclass(frozen=True)
+class SeedSummary:
+    """Structured result from conservative Stage 3 PRICONNERE_SEED seeding."""
+
+    snapshot_id: int
+    dry_run: bool
+    eligible_entries: int
+    matched_exact: int
+    seeded_drafted: int
+    skipped_already_translated: int
+    skipped_ambiguous: int
+    skipped_codec_hazard: int
+    skipped_tag_mismatch: int
+    skipped_collision: int
+    warnings: list[dict[str, Any]]
+    regex_unverifiable_count: int = 0
+    regex_timeout_count: int = 0
+    seed_run_id: int | None = None
+    reviewed_count: int = 0
+    flagged_count: int = 0
+
+    def to_summary_dict(self) -> dict[str, Any]:
+        return {
+            "snapshot_id": self.snapshot_id,
+            "dry_run": self.dry_run,
+            "eligible_entries": self.eligible_entries,
+            "matched_exact": self.matched_exact,
+            "seeded_drafted": self.seeded_drafted,
+            "skipped_already_translated": self.skipped_already_translated,
+            "skipped_ambiguous": self.skipped_ambiguous,
+            "skipped_codec_hazard": self.skipped_codec_hazard,
+            "skipped_tag_mismatch": self.skipped_tag_mismatch,
+            "skipped_collision": self.skipped_collision,
+            "regex_unverifiable_count": self.regex_unverifiable_count,
+            "regex_timeout_count": self.regex_timeout_count,
+            "warning_count": len(self.warnings),
+            "seed_run_id": self.seed_run_id,
+            "reviewed_count": self.reviewed_count,
+            "flagged_count": self.flagged_count,
+        }
+
+
+@dataclass(frozen=True)
+class _UnmanagedExternalKey:
+    rel_path: str
+    line_no: int
+    decoded_key: str
+    decoded_value: str
+    has_percent3d_hazard: bool
+    has_encoding_hazard: bool
+    scope_json: str | None
+    forms: WhitespaceForms
+
+
+@dataclass(frozen=True)
+class _ActiveMimiEntry:
+    entry_id: str
+    key_text: str
+    target_text: str
+    forms: WhitespaceForms
+
+
+@dataclass(frozen=True)
+class _PlannedSeed:
+    entry_id: str
+    source_version_id: int
+    key_text: str
+    target_text: str
+    source_rel: str
+    source_line: int
+    forms: WhitespaceForms
+
+
+def resolve_complete_snapshot(
+    conn: sqlite3.Connection,
+    snapshot_id: int | None,
+    *,
+    action_label: str = "supported",
+) -> int:
+    """Resolve explicit or latest COMPLETE snapshot_id, failing closed otherwise."""
+    if snapshot_id is not None:
+        row = conn.execute(
+            "SELECT snapshot_id, status FROM master_snapshots WHERE snapshot_id = ?;",
+            (snapshot_id,),
+        ).fetchone()
+        if row is None:
+            raise CliUsageError(
+                f"Snapshot {snapshot_id} does not exist.",
+                error_code="SNAPSHOT_NOT_FOUND",
+                detail={"snapshot_id": snapshot_id},
+            )
+        if str(row[1]) != "COMPLETE":
+            raise CliUsageError(
+                f"Snapshot {snapshot_id} has status `{row[1]}`; only COMPLETE snapshots "
+                f"are {action_label}.",
+                error_code="SNAPSHOT_NOT_COMPLETE",
+                detail={"snapshot_id": snapshot_id, "status": str(row[1])},
+            )
+        return int(row[0])
+
+    row = conn.execute(
+        "SELECT snapshot_id FROM master_snapshots "
+        "WHERE status = 'COMPLETE' ORDER BY snapshot_id DESC LIMIT 1;"
+    ).fetchone()
+    if row is None:
+        raise CliUsageError(
+            "No COMPLETE snapshot exists in State DB (run `mimi ingest` first).",
+            error_code="NO_COMPLETE_SNAPSHOT",
+        )
+    return int(row[0])
+
+
+def _should_ignore_filename(filename: str) -> bool:
+    """Mirror XUAT TextTranslationCache.GetTranslationFiles exclusions (ADR-0008)."""
+    lower = filename.lower()
+    if lower.startswith("."):
+        return True
+    if lower.endswith("resizer.txt"):
+        return True
+    if ".txt.bak" in lower or lower.endswith((".bak", ".bak2", ".tmp", ".orig")):
+        return True
+    return not lower.endswith((".txt", ".zip"))
+
+
+def _should_ignore_zip_member(norm_member: str) -> bool:
+    """Skip dotfiles/hidden directories, resizers, backups, and non-`.txt` inside `.zip`."""
+    parts = norm_member.split("/")
+    if any(part.startswith(".") for part in parts):
+        return True
+    leaf = parts[-1].lower()
+    if leaf.endswith("resizer.txt"):
+        return True
+    if ".txt.bak" in leaf or leaf.endswith((".bak", ".bak2", ".tmp", ".orig")):
+        return True
+    return not leaf.endswith(".txt")
+
+
+def _detect_managed_status(lines: list[str], rel_path: str) -> tuple[str, str | None]:
+    """Identify Mimi-managed `.txt` files vs unmanaged upstream PriconneRe-TL files."""
+    for raw in lines[:10]:
+        norm = raw.strip().lower()
+        for marker in MANAGED_HEADER_MARKERS:
+            if norm.startswith(marker):
+                rest = raw.strip()[len(marker) :].strip()
+                return "MANAGED", rest or "mimi"
+    lower_rel = rel_path.replace("\\", "/").lower()
+    if lower_rel.startswith("mimi/") or "/mimi/" in lower_rel:
+        return "MANAGED", "mimi"
+    return "UNMANAGED", None
+
+
+def _resolve_tl_scan_root(tl_root: Path) -> Path:
+    """Validate *tl_root* (no links) and safely resolve Translation/en/Text if present."""
+    safe_root = reject_link_components(tl_root)
+    try:
+        st = os.lstat(safe_root)
+    except FileNotFoundError as exc:
+        raise CliUsageError(
+            f"PriconneRe-TL root directory does not exist: {safe_root}",
+            error_code="TL_ROOT_NOT_FOUND",
+            detail={"tl_root": str(safe_root)},
+        ) from exc
+    except OSError as exc:
+        raise CliUsageError(
+            f"Failed to inspect PriconneRe-TL root `{safe_root}`: {exc}",
+            error_code="TL_SCAN_IO_ERROR",
+            detail={"tl_root": str(safe_root), "os_error": str(exc)},
+        ) from exc
+
+    if not stat.S_ISDIR(st.st_mode):
+        raise CliUsageError(
+            f"PriconneRe-TL root path is not a directory: {safe_root}",
+            error_code="TL_ROOT_NOT_DIRECTORY",
+            detail={"tl_root": str(safe_root)},
+        )
+
+    # Validate every component of canonical subpath without following symlinks/junctions
+    cur = safe_root
+    canonical_present = True
+    for seg in ("src", "BepInEx", "Translation", "en", "Text"):
+        cur = cur / seg
+        if is_reparse_or_symlink(cur):
+            raise PathSafetyError(
+                f"Symlink or reparse point forbidden along canonical TL subpath: {cur}",
+                error_code="REPARSE_OR_SYMLINK_FORBIDDEN",
+                detail={"path": str(cur)},
+            )
+        try:
+            seg_st = os.lstat(cur)
+        except FileNotFoundError:
+            canonical_present = False
+            break
+        except OSError as exc:
+            raise CliUsageError(
+                f"Failed to inspect canonical TL subpath `{cur}`: {exc}",
+                error_code="TL_SCAN_IO_ERROR",
+                detail={"path": str(cur), "os_error": str(exc)},
+            ) from exc
+
+        if not stat.S_ISDIR(seg_st.st_mode):
+            if seg == "Text":
+                raise CliUsageError(
+                    f"Canonical TL subpath is not a directory: {cur}",
+                    error_code="TL_ROOT_NOT_DIRECTORY",
+                    detail={"path": str(cur)},
+                )
+            canonical_present = False
+            break
+
+    if canonical_present:
+        return ensure_within_root(cur, safe_root)
+    return safe_root.resolve(strict=True)
+
+
+def _discover_tl_sources(scan_root: Path) -> tuple[list[Path], int]:
+    """Recursively discover `.txt` and `.zip` files under *scan_root*, fail-closed on I/O/links."""
+    discovered: list[Path] = []
+    ignored_count = 0
+
+    def _on_walk_error(exc: OSError) -> None:
+        bad_path = str(exc.filename) if exc.filename else str(scan_root)
+        raise CliUsageError(
+            f"Failed to traverse TL directory `{bad_path}`: {exc}",
+            error_code="TL_SCAN_IO_ERROR",
+            detail={"path": bad_path, "os_error": str(exc)},
+        ) from exc
+
+    for dirpath, dirnames, filenames in os.walk(
+        scan_root,
+        followlinks=False,
+        onerror=_on_walk_error,
+    ):
+        base = Path(dirpath)
+        ensure_within_root(base, scan_root)
+
+        safe_dirs: list[str] = []
+        for dname in sorted(dirnames):
+            child_dir = base / dname
+            try:
+                is_link = is_reparse_or_symlink(child_dir)
+            except OSError as exc:
+                raise CliUsageError(
+                    f"Failed to stat directory `{child_dir}`: {exc}",
+                    error_code="TL_SCAN_IO_ERROR",
+                    detail={"path": str(child_dir), "os_error": str(exc)},
+                ) from exc
+            if is_link:
+                raise PathSafetyError(
+                    f"Symlink or reparse point directory forbidden inside TL root: {child_dir}",
+                    error_code="REPARSE_OR_SYMLINK_FORBIDDEN",
+                    detail={"path": str(child_dir)},
+                )
+            if dname.startswith("."):
+                continue
+            safe_dirs.append(dname)
+        dirnames[:] = safe_dirs
+
+        for fname in sorted(filenames):
+            candidate = base / fname
+            try:
+                is_link = is_reparse_or_symlink(candidate)
+            except OSError as exc:
+                raise CliUsageError(
+                    f"Failed to stat file `{candidate}`: {exc}",
+                    error_code="TL_SCAN_IO_ERROR",
+                    detail={"path": str(candidate), "os_error": str(exc)},
+                ) from exc
+            if is_link:
+                raise PathSafetyError(
+                    f"Symlink or reparse point file forbidden inside TL root: {candidate}",
+                    error_code="REPARSE_OR_SYMLINK_FORBIDDEN",
+                    detail={"path": str(candidate)},
+                )
+            ensure_within_root(candidate, scan_root)
+            if _should_ignore_filename(fname):
+                ignored_count += 1
+                continue
+            discovered.append(candidate)
+
+    return discovered, ignored_count
+
+
+def _normalize_zip_member_path(raw_name: str, rel_zip_posix: str) -> str:
+    """Normalize a zip member path and reject traversal, drive letters, and NUL bytes."""
+    if "\x00" in raw_name:
+        raise PathSafetyError(
+            f"NUL byte forbidden in zip member path in {rel_zip_posix}: {raw_name!r}",
+            error_code="ZIP_SLIP_BLOCKED",
+            detail={"zip": rel_zip_posix, "member": raw_name},
+        )
+    slash_norm = raw_name.replace("\\", "/")
+    if slash_norm.startswith("/") or (len(slash_norm) >= 2 and slash_norm[1] == ":"):
+        raise PathSafetyError(
+            f"Unsafe absolute zip member path in {rel_zip_posix}: {raw_name!r}",
+            error_code="ZIP_SLIP_BLOCKED",
+            detail={"zip": rel_zip_posix, "member": raw_name},
+        )
+    clean_parts: list[str] = []
+    for seg in slash_norm.split("/"):
+        if seg in ("", "."):
+            continue
+        if seg == "..":
+            raise PathSafetyError(
+                f"Unsafe zip member path in {rel_zip_posix}: {raw_name!r}",
+                error_code="ZIP_SLIP_BLOCKED",
+                detail={"zip": rel_zip_posix, "member": raw_name},
+            )
+        clean_parts.append(seg)
+    if not clean_parts:
+        raise PathSafetyError(
+            f"Empty normalized zip member path in {rel_zip_posix}: {raw_name!r}",
+            error_code="ZIP_SLIP_BLOCKED",
+            detail={"zip": rel_zip_posix, "member": raw_name},
+        )
+    return "/".join(clean_parts)
+
+
+def _read_bounded_stream(
+    stream: IO[bytes],
+    *,
+    per_item_cap: int,
+    item_error_code: str,
+    item_label: str,
+    aggregate_remaining: int | None = None,
+    aggregate_error_code: str = "TL_INDEX_SIZE_LIMIT_EXCEEDED",
+    aggregate_label: str = "",
+    run_remaining: int | None = None,
+) -> bytes:
+    """Stream-read bytes from *stream* enforcing per-item, archive, and run byte caps."""
+    chunks: list[bytes] = []
+    total = 0
+    while True:
+        caps = [per_item_cap - total]
+        if aggregate_remaining is not None:
+            caps.append(aggregate_remaining - total)
+        if run_remaining is not None:
+            caps.append(run_remaining - total)
+        read_limit = min(_READ_CHUNK_BYTES, max(0, min(caps)) + 1)
+        chunk = stream.read(read_limit)
+        if not chunk:
+            break
+        total += len(chunk)
+        if total > per_item_cap:
+            raise CliUsageError(
+                f"Source exceeds size cap ({per_item_cap} bytes): {item_label}",
+                error_code=item_error_code,
+                detail={"path": item_label, "max_bytes": per_item_cap},
+            )
+        if aggregate_remaining is not None and total > aggregate_remaining:
+            raise CliUsageError(
+                f"Archive exceeds aggregate decompressed size cap: {aggregate_label or item_label}",
+                error_code=aggregate_error_code,
+                detail={"path": aggregate_label or item_label},
+            )
+        if run_remaining is not None and total > run_remaining:
+            raise CliUsageError(
+                f"TL index run exceeds aggregate byte cap ({MAX_TOTAL_INDEX_BYTES} bytes) "
+                f"at {item_label}",
+                error_code="TL_INDEX_SIZE_LIMIT_EXCEEDED",
+                detail={"path": item_label, "max_total_bytes": MAX_TOTAL_INDEX_BYTES},
+            )
+        chunks.append(chunk)
+    return b"".join(chunks)
+
+
+def _read_bounded_text_file(
+    src_path: Path,
+    rel_posix: str,
+    *,
+    run_bytes_remaining: int,
+) -> bytes:
+    """Read a regular `.txt` file with strict pre-check and streaming byte caps."""
+    try:
+        st = os.lstat(src_path)
+    except OSError as exc:
+        raise CliUsageError(
+            f"Failed to stat translation file `{rel_posix}`: {exc}",
+            error_code="TL_SCAN_IO_ERROR",
+            detail={"path": rel_posix, "os_error": str(exc)},
+        ) from exc
+
+    if st.st_size > MAX_TEXT_FILE_BYTES:
+        raise CliUsageError(
+            f"Translation file exceeds size cap ({MAX_TEXT_FILE_BYTES} bytes): {rel_posix}",
+            error_code="TL_FILE_TOO_LARGE",
+            detail={"path": rel_posix, "size_bytes": st.st_size, "max_bytes": MAX_TEXT_FILE_BYTES},
+        )
+    if st.st_size > run_bytes_remaining:
+        raise CliUsageError(
+            f"TL index run exceeds aggregate byte cap ({MAX_TOTAL_INDEX_BYTES} bytes) "
+            f"at {rel_posix}",
+            error_code="TL_INDEX_SIZE_LIMIT_EXCEEDED",
+            detail={"path": rel_posix, "max_total_bytes": MAX_TOTAL_INDEX_BYTES},
+        )
+
+    try:
+        with src_path.open("rb") as handle:
+            return _read_bounded_stream(
+                handle,
+                per_item_cap=MAX_TEXT_FILE_BYTES,
+                item_error_code="TL_FILE_TOO_LARGE",
+                item_label=rel_posix,
+                run_remaining=run_bytes_remaining,
+            )
+    except MimiError:
+        raise
+    except OSError as exc:
+        raise CliUsageError(
+            f"Failed to read translation file `{rel_posix}`: {exc}",
+            error_code="TL_SCAN_IO_ERROR",
+            detail={"path": rel_posix, "os_error": str(exc)},
+        ) from exc
+
+
+def _extract_zip_txt_members(
+    zip_path: Path,
+    rel_zip_posix: str,
+    *,
+    run_bytes_remaining: int,
+) -> tuple[list[tuple[str, bytes]], int, int]:
+    """Read `.txt` members from a `.zip` translation archive fail-closed with streaming caps."""
+    members: list[tuple[str, bytes]] = []
+    archive_bytes_read = 0
+    ignored_members = 0
+    seen_members: set[str] = set()
+
+    try:
+        with zipfile.ZipFile(zip_path, mode="r") as archive:
+            infos = archive.infolist()
+            if len(infos) > MAX_ZIP_MEMBERS:
+                raise CliUsageError(
+                    f"Zip archive `{rel_zip_posix}` exceeds member cap ({MAX_ZIP_MEMBERS} entries, "
+                    f"found {len(infos)}).",
+                    error_code="ZIP_TOO_MANY_MEMBERS",
+                    detail={
+                        "zip": rel_zip_posix,
+                        "member_count": len(infos),
+                        "max_members": MAX_ZIP_MEMBERS,
+                    },
+                )
+
+            ordered = sorted(infos, key=lambda item: (item.filename, item.header_offset))
+            for info in ordered:
+                if info.is_dir():
+                    continue
+                norm_member = _normalize_zip_member_path(info.filename, rel_zip_posix)
+                if _should_ignore_zip_member(norm_member):
+                    ignored_members += 1
+                    continue
+                if norm_member in seen_members:
+                    raise CliUsageError(
+                        f"Duplicate normalized zip member path in `{rel_zip_posix}`: "
+                        f"{norm_member!r}",
+                        error_code="DUPLICATE_ZIP_MEMBER_PATH",
+                        detail={"zip": rel_zip_posix, "member": norm_member},
+                    )
+                seen_members.add(norm_member)
+
+                member_label = f"{rel_zip_posix}!/{norm_member}"
+                if info.file_size > MAX_ZIP_ENTRY_BYTES:
+                    raise CliUsageError(
+                        f"Zip member exceeds size cap ({MAX_ZIP_ENTRY_BYTES} bytes): "
+                        f"{member_label}",
+                        error_code="ZIP_MEMBER_TOO_LARGE",
+                        detail={"path": member_label, "max_bytes": MAX_ZIP_ENTRY_BYTES},
+                    )
+                archive_rem = MAX_ZIP_TOTAL_BYTES - archive_bytes_read
+                run_rem = run_bytes_remaining - archive_bytes_read
+                with archive.open(info, "r") as stream:
+                    raw_bytes = _read_bounded_stream(
+                        stream,
+                        per_item_cap=MAX_ZIP_ENTRY_BYTES,
+                        item_error_code="ZIP_MEMBER_TOO_LARGE",
+                        item_label=member_label,
+                        aggregate_remaining=archive_rem,
+                        aggregate_error_code="ZIP_ARCHIVE_TOO_LARGE",
+                        aggregate_label=rel_zip_posix,
+                        run_remaining=run_rem,
+                    )
+                archive_bytes_read += len(raw_bytes)
+                members.append((member_label, raw_bytes))
+    except MimiError:
+        raise
+    except (zipfile.BadZipFile, zipfile.LargeZipFile, zlib.error, RuntimeError, OSError) as exc:
+        raise CliUsageError(
+            f"Unreadable or corrupt XUAT translation archive `{rel_zip_posix}`: {exc}",
+            error_code="CORRUPT_TL_ZIP_ARCHIVE",
+            detail={"path": rel_zip_posix, "error": str(exc)},
+        ) from exc
+
+    return members, archive_bytes_read, ignored_members
+
+

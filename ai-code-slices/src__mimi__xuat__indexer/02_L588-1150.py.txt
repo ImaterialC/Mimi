@@ -1,0 +1,563 @@
+def _parse_text_source(
+    rel_path: str,
+    raw_bytes: bytes,
+) -> tuple[
+    str,
+    int,
+    str,
+    str | None,
+    list[dict[str, Any]],
+    list[dict[str, Any]],
+    int,
+    list[dict[str, Any]],
+    list[dict[str, Any]],
+]:
+    """Decode like .NET StreamReader and parse XUAT lines, retaining byte hazards."""
+    file_sha256 = hashlib.sha256(raw_bytes).hexdigest()
+    text, encoding, encoding_hazards = _decode_streamreader_text(raw_bytes)
+    hazard_lines = {int(item["line_no"]) for item in encoding_hazards}
+
+    lines = split_xuat_lines(text)
+    managed_status, owner_tag = _detect_managed_status(lines, rel_path)
+    scope_tracker = ScopeTracker()
+    entries: list[dict[str, Any]] = []
+    regex_rules: list[dict[str, Any]] = []
+    anomalies: list[dict[str, Any]] = []
+    directive_count = 0
+    scope_encoding_hazard = False
+
+    grouped: dict[int, list[dict[str, Any]]] = defaultdict(list)
+    for hazard in encoding_hazards:
+        grouped[int(hazard["line_no"])].append(hazard)
+    for line_no, line_hazards in sorted(grouped.items()):
+        anomalies.append(
+            {
+                "code": (
+                    "TL_INVALID_UTF16_REPLACED"
+                    if encoding.startswith("UTF-16")
+                    else "TL_INVALID_UTF8_REPLACED"
+                ),
+                "rel_path": rel_path,
+                "line_no": line_no,
+                "detail": {
+                    "encoding": encoding,
+                    "replacement_count": len(line_hazards),
+                    "byte_offsets": [item["byte_offset"] for item in line_hazards],
+                    "bad_bytes_hex": [item["bad_bytes_hex"] for item in line_hazards],
+                },
+            }
+        )
+
+    for line_no, raw_line in enumerate(lines, start=1):
+        parsed = parse_xuat_line(raw_line, line_no=line_no)
+        if parsed.kind in ("BLANK", "COMMENT"):
+            continue
+        if parsed.kind == "DIRECTIVE":
+            directive_count += 1
+            if line_no in hazard_lines:
+                scope_encoding_hazard = True
+            scope_tracker.apply_directive(parsed.raw_line)
+            continue
+        if parsed.kind == "REGEX":
+            assert parsed.raw_key is not None
+            assert parsed.decoded_key is not None
+            assert parsed.decoded_value is not None
+            rule_kind = "SPLITTER_REGEX" if parsed.decoded_key.startswith("sr:") else "REGEX"
+            scope_json = scope_tracker.to_scope_json()
+            regex_rules.append(
+                {
+                    "line_no": line_no,
+                    "rule_kind": rule_kind,
+                    "raw_key": parsed.raw_key,
+                    "decoded_key": parsed.decoded_key,
+                    "decoded_value": parsed.decoded_value,
+                    "managed_status": managed_status,
+                    "owner_tag": owner_tag,
+                    "scope_json": scope_json,
+                    "has_encoding_hazard": int(line_no in hazard_lines or scope_encoding_hazard),
+                }
+            )
+            anomalies.append(
+                {
+                    "code": "REGEX_DIRECTIVE",
+                    "rel_path": rel_path,
+                    "line_no": line_no,
+                    "rule_kind": rule_kind,
+                    "scope": parse_scope_json(scope_json),
+                    "detail": (
+                        f"{rule_kind} rule indexed into external_regex_rules "
+                        "(not seeded; enforced by collision gate)."
+                    ),
+                }
+            )
+            continue
+        if parsed.kind == "ANOMALY":
+            anomalies.append(
+                {
+                    "code": parsed.anomaly_code or "MALFORMED_LINE",
+                    "rel_path": rel_path,
+                    "line_no": line_no,
+                    "detail": parsed.anomaly_detail or "",
+                }
+            )
+            continue
+
+        assert parsed.raw_key is not None
+        assert parsed.decoded_key is not None
+        assert parsed.decoded_value is not None
+
+        if parsed.has_percent3d_hazard:
+            anomalies.append(
+                {
+                    "code": "PERCENT3D_HAZARD",
+                    "rel_path": rel_path,
+                    "line_no": line_no,
+                    "detail": "Legacy %3D sequence decoded as '='.",
+                }
+            )
+
+        forms = compute_whitespace_forms(parsed.decoded_key)
+        key_sha256 = hashlib.sha256(parsed.decoded_key.encode("utf-8")).hexdigest()
+        entries.append(
+            {
+                "line_no": line_no,
+                "raw_key": parsed.raw_key,
+                "decoded_key": parsed.decoded_key,
+                "decoded_value": parsed.decoded_value,
+                "key_sha256": key_sha256,
+                "form_exact": forms.exact,
+                "form_trimmed": forms.trimmed,
+                "form_ws_collapsed": forms.ws_collapsed,
+                "form_trimmed_ws_collapsed": forms.trimmed_ws_collapsed,
+                "managed_status": managed_status,
+                "owner_tag": owner_tag,
+                "has_percent3d_hazard": 1 if parsed.has_percent3d_hazard else 0,
+                "scope_json": scope_tracker.to_scope_json(),
+                "has_encoding_hazard": int(line_no in hazard_lines or scope_encoding_hazard),
+            }
+        )
+
+    return (
+        file_sha256,
+        len(lines),
+        managed_status,
+        owner_tag,
+        entries,
+        regex_rules,
+        directive_count,
+        anomalies,
+        encoding_hazards,
+    )
+
+
+def _invalid_utf8_spans(data: bytes) -> list[tuple[int, int]]:
+    """Find malformed UTF-8 spans without repeatedly decoding a corrupted suffix."""
+    spans: list[tuple[int, int]] = []
+    try:
+        data.decode("utf-8", errors="strict")
+        return spans
+    except UnicodeDecodeError:
+        offset = 0
+    while offset < len(data):
+        try:
+            data[offset:].decode("utf-8", errors="strict")
+            break
+        except UnicodeDecodeError as exc:
+            start = offset + exc.start
+            end = offset + max(exc.end, exc.start + 1)
+            spans.append((start, end))
+            offset = end
+    return spans
+
+
+def _invalid_utf16_spans(data: bytes, *, little_endian: bool) -> list[tuple[int, int]]:
+    """Find unpaired UTF-16 surrogates and a trailing byte after a recognized BOM."""
+    spans: list[tuple[int, int]] = []
+    codec = "utf-16-le" if little_endian else "utf-16-be"
+    try:
+        data.decode(codec, errors="strict")
+        return spans
+    except UnicodeDecodeError:
+        offset = 0
+    while offset < len(data):
+        try:
+            data[offset:].decode(codec, errors="strict")
+            break
+        except UnicodeDecodeError as exc:
+            start = offset + exc.start
+            end = offset + max(exc.end, exc.start + 1)
+            spans.append((start, end))
+            offset = end
+    return spans
+
+
+def _decode_streamreader_text(raw_bytes: bytes) -> tuple[str, str, list[dict[str, Any]]]:
+    """Match UTF-8 StreamReader BOM detection and replacement fallback, with byte provenance."""
+    bom_size = 0
+    if raw_bytes.startswith(b"\xff\xfe"):
+        encoding, codec, little_endian = "UTF-16LE", "utf-16-le", True
+        bom_size = 2
+        spans = _invalid_utf16_spans(raw_bytes[bom_size:], little_endian=little_endian)
+    elif raw_bytes.startswith(b"\xfe\xff"):
+        encoding, codec, little_endian = "UTF-16BE", "utf-16-be", False
+        bom_size = 2
+        spans = _invalid_utf16_spans(raw_bytes[bom_size:], little_endian=little_endian)
+    else:
+        encoding, codec = "UTF-8", "utf-8"
+        if raw_bytes.startswith(b"\xef\xbb\xbf"):
+            bom_size = 3
+        spans = _invalid_utf8_spans(raw_bytes[bom_size:])
+
+    payload = raw_bytes[bom_size:]
+    text = payload.decode(codec, errors="replace")
+    if not spans:
+        return text, encoding, []
+
+    line_break_ends: list[int] = []
+    if codec == "utf-8":
+        offset = 0
+        while offset < len(payload):
+            byte = payload[offset]
+            if byte == 0x0D:
+                if offset + 1 < len(payload) and payload[offset + 1] == 0x0A:
+                    offset += 2
+                else:
+                    offset += 1
+                line_break_ends.append(offset)
+            elif byte == 0x0A:
+                offset += 1
+                line_break_ends.append(offset)
+            else:
+                offset += 1
+    else:
+        byteorder = "little" if codec == "utf-16-le" else "big"
+        offset = 0
+        while offset + 1 < len(payload):
+            unit = int.from_bytes(payload[offset : offset + 2], byteorder)
+            if unit == 0x000D:
+                next_unit = (
+                    int.from_bytes(payload[offset + 2 : offset + 4], byteorder)
+                    if offset + 3 < len(payload)
+                    else -1
+                )
+                offset += 4 if next_unit == 0x000A else 2
+                line_break_ends.append(offset)
+            elif unit == 0x000A:
+                offset += 2
+                line_break_ends.append(offset)
+            else:
+                offset += 2
+        if offset < len(payload):
+            offset += 1
+    hazards: list[dict[str, Any]] = []
+    for start, end in spans:
+        absolute_start = bom_size + start
+        absolute_end = bom_size + end
+        line_no = bisect_right(line_break_ends, start) + 1
+        hazards.append(
+            {
+                "encoding": encoding,
+                "byte_offset": absolute_start,
+                "byte_end_offset": absolute_end,
+                "bad_bytes_hex": raw_bytes[absolute_start:absolute_end].hex(" "),
+                "line_no": line_no,
+            }
+        )
+    return text, encoding, hazards
+
+
+def fingerprint_tl_root(tl_root: str | Path) -> str:
+    """Hash indexed TL source members without writing to the State DB."""
+    scan_root = _resolve_tl_scan_root(Path(tl_root))
+    sources, _ignored = _discover_tl_sources(scan_root)
+    files: list[tuple[str, str]] = []
+    total_bytes = 0
+    for source in sources:
+        rel = source.relative_to(scan_root).as_posix()
+        remaining = MAX_TOTAL_INDEX_BYTES - total_bytes
+        if source.suffix.lower() == ".zip":
+            members, read_bytes, _ignored_members = _extract_zip_txt_members(
+                source, rel, run_bytes_remaining=remaining
+            )
+            total_bytes += read_bytes
+            for member_rel, member_bytes in members:
+                if "\t" in member_rel or "\n" in member_rel:
+                    raise CliUsageError(
+                        "TL relative path contains a forbidden delimiter.",
+                        error_code="TL_INDEX_STALE",
+                    )
+                parsed = _parse_text_source(member_rel, member_bytes)
+                files.append((member_rel, str(parsed[0])))
+        else:
+            raw = _read_bounded_text_file(source, rel, run_bytes_remaining=remaining)
+            total_bytes += len(raw)
+            if "\t" in rel or "\n" in rel:
+                raise CliUsageError(
+                    "TL relative path contains a forbidden delimiter.", error_code="TL_INDEX_STALE"
+                )
+            parsed = _parse_text_source(rel, raw)
+            files.append((rel, str(parsed[0])))
+    files.sort(key=lambda item: (item[0], item[1]))
+    framed = b"".join(
+        rel.encode("utf-8") + b"\t" + digest.encode("ascii") + b"\n" for rel, digest in files
+    )
+    return hashlib.sha256(framed).hexdigest()
+
+
+def index_tl_root(
+    conn: sqlite3.Connection,
+    tl_root: str | Path,
+    *,
+    root_kind: str = "priconnere_tl",
+    allow_empty: bool = False,
+) -> IndexSummary:
+    """Scan *tl_root* read-only and atomically index all XUAT keys & regex rules into State DB."""
+    scan_root = _resolve_tl_scan_root(Path(tl_root))
+    sources, ignored_count = _discover_tl_sources(scan_root)
+
+    parsed_files: list[dict[str, Any]] = []
+    anomalies: list[dict[str, Any]] = []
+    total_regex = 0
+    total_directives = 0
+    zip_members_count = 0
+    total_bytes_read = 0
+
+    for src_path in sources:
+        rel_posix = src_path.relative_to(scan_root).as_posix()
+        run_remaining = MAX_TOTAL_INDEX_BYTES - total_bytes_read
+        if src_path.suffix.lower() == ".zip":
+            members, z_bytes, z_ignored = _extract_zip_txt_members(
+                src_path,
+                rel_posix,
+                run_bytes_remaining=run_remaining,
+            )
+            total_bytes_read += z_bytes
+            ignored_count += z_ignored
+            zip_members_count += len(members)
+            for member_rel, member_bytes in members:
+                (
+                    sha256,
+                    line_count,
+                    _mstatus,
+                    _owner,
+                    entries,
+                    regex_rules,
+                    dir_cnt,
+                    file_anoms,
+                    encoding_hazards,
+                ) = _parse_text_source(member_rel, member_bytes)
+                parsed_files.append(
+                    {
+                        "rel_path": member_rel,
+                        "file_sha256": sha256,
+                        "line_count": line_count,
+                        "entries": entries,
+                        "regex_rules": regex_rules,
+                        "encoding_hazards": encoding_hazards,
+                    }
+                )
+                total_regex += len(regex_rules)
+                total_directives += dir_cnt
+                anomalies.extend(file_anoms)
+        else:
+            raw_bytes = _read_bounded_text_file(
+                src_path,
+                rel_posix,
+                run_bytes_remaining=run_remaining,
+            )
+            total_bytes_read += len(raw_bytes)
+            (
+                sha256,
+                line_count,
+                _mstatus,
+                _owner,
+                entries,
+                regex_rules,
+                dir_cnt,
+                file_anoms,
+                encoding_hazards,
+            ) = _parse_text_source(rel_posix, raw_bytes)
+            parsed_files.append(
+                {
+                    "rel_path": rel_posix,
+                    "file_sha256": sha256,
+                    "line_count": line_count,
+                    "entries": entries,
+                    "regex_rules": regex_rules,
+                    "encoding_hazards": encoding_hazards,
+                }
+            )
+            total_regex += len(regex_rules)
+            total_directives += dir_cnt
+            anomalies.extend(file_anoms)
+
+    # Detect duplicate exact keys across indexed files for audit visibility
+    seen_key_values: dict[str, list[tuple[str, int, str]]] = defaultdict(list)
+    managed_keys = 0
+    unmanaged_keys = 0
+    total_keys = 0
+
+    for pf in parsed_files:
+        for item in pf["entries"]:
+            total_keys += 1
+            if item["managed_status"] == "MANAGED":
+                managed_keys += 1
+            else:
+                unmanaged_keys += 1
+            seen_key_values[item["decoded_key"]].append(
+                (pf["rel_path"], item["line_no"], item["decoded_value"])
+            )
+
+    # Fail closed if root yielded no valid XUAT keys or regex rules (protects prior index)
+    if not allow_empty and (not parsed_files or (total_keys == 0 and total_regex == 0)):
+        raise CliUsageError(
+            f"TL root `{scan_root}` yielded no XUAT translation entries or regex rules "
+            "(refusing to overwrite existing external index; pass --allow-empty to clear).",
+            error_code="TL_ROOT_EMPTY",
+            detail={
+                "root_path": str(scan_root),
+                "root_kind": root_kind,
+                "files_scanned": len(parsed_files),
+                "keys_indexed": total_keys,
+                "regex_lines": total_regex,
+            },
+        )
+
+    for key_text, occurrences in sorted(seen_key_values.items()):
+        if len(occurrences) < 2:
+            continue
+        distinct_vals = {val for _, _, val in occurrences}
+        code = "DUPLICATE_IDENTICAL" if len(distinct_vals) == 1 else "DUPLICATE_CONFLICT"
+        anomalies.append(
+            {
+                "code": code,
+                "key_sha256": hashlib.sha256(key_text.encode("utf-8")).hexdigest(),
+                "occurrences": [{"rel_path": rp, "line_no": ln} for rp, ln, _ in occurrences[:10]],
+                "distinct_values": len(distinct_vals),
+            }
+        )
+
+    now_utc = utc_now_iso()
+    prior_cache_size = int(conn.execute("PRAGMA cache_size;").fetchone()[0])
+    conn.execute(f"PRAGMA cache_size = -{_INDEX_WRITE_CACHE_KIB};")
+    try:
+        conn.execute("BEGIN IMMEDIATE;")
+        conn.execute("DELETE FROM external_files WHERE root_kind = ?;", (root_kind,))
+        for pf in parsed_files:
+            cur = conn.execute(
+                "INSERT INTO external_files("
+                "root_kind, rel_path, file_sha256, line_count, indexed_at, "
+                "encoding_hazards_json"
+                ") VALUES (?, ?, ?, ?, ?, ?);",
+                (
+                    root_kind,
+                    pf["rel_path"],
+                    pf["file_sha256"],
+                    pf["line_count"],
+                    now_utc,
+                    json.dumps(pf["encoding_hazards"], ensure_ascii=True, separators=(",", ":")),
+                ),
+            )
+            if cur.lastrowid is None:
+                raise RuntimeError("Failed to insert external_files row.")
+            file_id = int(cur.lastrowid)
+            if pf["entries"]:
+                conn.executemany(
+                    "INSERT INTO external_keys("
+                    "file_id, line_no, raw_key, decoded_key, decoded_value, key_sha256, "
+                    "form_exact, form_trimmed, form_ws_collapsed, form_trimmed_ws_collapsed, "
+                    "managed_status, owner_tag, has_percent3d_hazard, scope_json, "
+                    "has_encoding_hazard"
+                    ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);",
+                    [
+                        (
+                            file_id,
+                            e["line_no"],
+                            e["raw_key"],
+                            e["decoded_key"],
+                            e["decoded_value"],
+                            e["key_sha256"],
+                            e["form_exact"],
+                            e["form_trimmed"],
+                            e["form_ws_collapsed"],
+                            e["form_trimmed_ws_collapsed"],
+                            e["managed_status"],
+                            e["owner_tag"],
+                            e["has_percent3d_hazard"],
+                            e["scope_json"],
+                            e["has_encoding_hazard"],
+                        )
+                        for e in pf["entries"]
+                    ],
+                )
+            if pf["regex_rules"]:
+                conn.executemany(
+                    "INSERT INTO external_regex_rules("
+                    "file_id, line_no, rule_kind, raw_key, decoded_key, decoded_value, "
+                    "managed_status, owner_tag, scope_json, has_encoding_hazard"
+                    ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);",
+                    [
+                        (
+                            file_id,
+                            r["line_no"],
+                            r["rule_kind"],
+                            r["raw_key"],
+                            r["decoded_key"],
+                            r["decoded_value"],
+                            r["managed_status"],
+                            r["owner_tag"],
+                            r["scope_json"],
+                            r["has_encoding_hazard"],
+                        )
+                        for r in pf["regex_rules"]
+                    ],
+                )
+
+        record_state_event(
+            conn,
+            entity_type="external_index",
+            entity_id=root_kind,
+            from_state=None,
+            to_state="INDEXED",
+            actor="xuat_indexer",
+            reason="TL_ROOT_INDEXED",
+            detail={
+                "files_indexed": len(parsed_files),
+                "keys_indexed": total_keys,
+                "regex_lines": total_regex,
+                "anomaly_count": len(anomalies),
+                "encoding_hazard_count": sum(len(pf["encoding_hazards"]) for pf in parsed_files),
+            },
+            created_at=now_utc,
+        )
+        conn.execute("COMMIT;")
+    except sqlite3.OperationalError as exc:
+        if conn.in_transaction:
+            conn.execute("ROLLBACK;")
+        if is_busy_error(exc):
+            raise StateDBBusyError(f"State DB locked during index-tl: {exc}") from exc
+        raise
+    except Exception:
+        if conn.in_transaction:
+            conn.execute("ROLLBACK;")
+        raise
+    finally:
+        conn.execute(f"PRAGMA cache_size = {prior_cache_size};")
+
+    return IndexSummary(
+        root_path=str(scan_root),
+        root_kind=root_kind,
+        files_indexed=len(parsed_files),
+        zip_members_indexed=zip_members_count,
+        files_ignored=ignored_count,
+        keys_indexed=total_keys,
+        managed_keys=managed_keys,
+        unmanaged_keys=unmanaged_keys,
+        regex_lines=total_regex,
+        directive_lines=total_directives,
+        anomalies=anomalies,
+        encoding_hazard_count=sum(len(pf["encoding_hazards"]) for pf in parsed_files),
+        encoding_hazard_files_count=sum(bool(pf["encoding_hazards"]) for pf in parsed_files),
+    )
+
+

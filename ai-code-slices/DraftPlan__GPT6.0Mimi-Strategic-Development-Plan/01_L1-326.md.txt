@@ -1,0 +1,326 @@
+# Mimi Translation Toolkit — Strategic Development Plan
+
+**Repository:** `ImaterialC/Mimi-Translation-Kit`  
+**Target workspace:** `D:\Mimi-Translation-Kit`  
+**Runtime baseline:** Python 3.12, Windows 64-bit; CI on Windows and Ubuntu  
+**Operating model:** CLI-first, local-first, human-approved, zero paid LLM API spend  
+**Document status:** Architecture proposal for pre-implementation review
+
+---
+
+## 1. Executive Summary & Architectural Philosophy
+
+### 1.1 Core thesis
+
+Mimi should be a **small, deterministic localization build system backed by one durable local SQLite state database**. It should not become a second game dataminer, a translation editor, a story-bundle patcher, a web automation framework, or a GitHub-based task tracker.
+
+The architecture should have four sharply separated responsibilities:
+
+1. **Master DB adapter and extraction:** read-only, schema-aware extraction from verified SQLite relations.
+2. **State and change management:** immutable snapshots, stable source identities, translation history, review events, and JP-update deltas.
+3. **Localization operations:** community XUAT ingestion, codec verification, context-rich AI handoff, deterministic validation, and audit reporting.
+4. **Release compilation:** global-key conflict analysis followed by deterministic emission of approved XUAT files.
+
+The system of record is Mimi's local State DB. The `PriconneRe-TL` repository is a publication target, not a queue, tracker, or database. AI agents are external language workers; they do not own status, identity, provenance, or release decisions.
+
+### 1.2 Non-negotiable invariants
+
+| Invariant | Enforcement point |
+|---|---|
+| Master DB is never modified | Dedicated read-only connection factory; immutable URI; `query_only`; file/sidecar checks; before/after hashes |
+| Extraction is relation-driven | Explicit adapter SQL and relation profiles; no numeric-prefix grouping or inferred ownership |
+| An entry has a stable source identity | Deterministic ID from `(source_table, record_key, field_path)` |
+| A translation applies to an exact JP version and reviewed context | Translation revisions bind to `source_version_id`; review binds to context hash |
+| State loss is never silent | SQLite integrity checks, versioned schema, backup/quarantine behavior, explicit recovery |
+| AI output is untrusted input | Strict JSON parser, exact batch membership, deterministic text/tag/codec validation |
+| XUAT keys are globally unique at runtime | Recursive global key-space audit across all `.txt` files before compilation |
+| Only approved, current-source entries compile | Compiler eligibility query and final revalidation |
+| No game binaries or copyrighted JP dialogue enter the public Mimi repo | Repository hygiene checks and synthetic CI fixtures |
+| No paid API or ToS-violating automation | Manual app/web copy-paste workflow only; no cookies, browser scraping, or unofficial wrappers |
+
+### 1.3 Architectural principles
+
+- **Reuse proven code, but not runtime coupling.** Port small, understood modules from Kyouka and Misora into Mimi-owned packages. Mimi must not import source files by reaching into sibling repositories or require those repositories to be installed.
+- **Prefer explicit adapters over heuristics.** A schema profile states which tables, keys, relations, and fields are supported. Unknown schema shape is a hard compatibility failure, not an invitation to guess.
+- **Separate stable identity from current source text.** `entry_id` identifies a source location. A separate `source_version_id` identifies the exact JP value and therefore the translation's applicability.
+- **Keep source facts immutable.** Snapshots, revisions, imported community lines, review events, and compile manifests are append-only or versioned. Corrections create new records rather than erasing history.
+- **Make failures inspectable.** Commands produce machine-readable outcomes, deterministic reports, and actionable error codes. No silent fallback, automatic translation, forced conflict resolution, or destructive cleanup.
+- **CLI first; GUI only after the CLI contract is stable.** A future GUI should call the same application services and never become a second implementation of state transitions.
+
+### 1.4 Scope boundaries
+
+**In scope:** character/profile and related metadata, homescreen and guildhouse text, skills, skill effects, RF skill variants and level replacements, story *metadata only*, and approved non-Story Phase C3 text domains such as items, equipment, EX equipment, furniture, caravan, emblems, quests, and missions.
+
+**Out of scope:** Story dialogue/script extraction, `.unity3d` editing, asset patching, repacking, modifying `master.db`, modifying `.cdb` files, and replacing any responsibility of Kyouka or Misora. Mimi consumes a Master DB snapshot produced by the existing dataminer and publishes XUAT text files only.
+
+The implementation should begin from the inventory in this request. Before porting any module, the implementation owner must inspect its actual source, tests, license, and call dependencies. The inventory is not a substitute for a code-level compatibility review.
+
+---
+
+## 2. Proposed Repository Structure, Module Reuse Map & CLI Contract
+
+### 2.1 Proposed repository layout
+
+```text
+Mimi-Translation-Kit/
+├─ pyproject.toml
+├─ README.md
+├─ LICENSE
+├─ .gitignore
+├─ .gitattributes
+├─ config/
+│  ├─ masterdb_profiles.json       # Verified schema/profile declarations
+│  ├─ extraction_fields.json      # Allowlisted translatable fields by category
+│  ├─ aliases.json                # Curated Kana/Romaji and costume aliases
+│  ├─ glossary.json               # Cygames terms and approved terminology
+│  ├─ xuat_policy.json            # Encoding, newline and parser policy
+│  └─ review_policy.json          # Reviewer requirements and promotion rules
+├─ src/
+│  └─ mimi/
+│     ├─ __init__.py
+│     ├─ __main__.py
+│     ├─ cli.py                    # Thin argparse entry point
+│     ├─ exit_codes.py
+│     ├─ application/
+│     │  ├─ commands.py            # Orchestration; no SQL or codec logic
+│     │  └─ results.py             # Stable result/error envelope
+│     ├─ masterdb/
+│     │  ├─ readonly.py            # Sole Master DB connection factory
+│     │  ├─ fingerprint.py         # Tables, columns, PKs, schema fingerprint
+│     │  ├─ profiles.py             # Explicit schema compatibility profiles
+│     │  ├─ adapters/
+│     │  │  ├─ base.py
+│     │  │  ├─ derived_v1.py
+│     │  │  └─ masterdb_v1.py       # Added only after separately verified
+│     │  └─ relations/
+│     │     ├─ units.py
+│     │     ├─ skills.py
+│     │     ├─ metadata.py
+│     │     └─ phase_c3.py
+│     ├─ extraction/
+│     │  ├─ registry.py
+│     │  ├─ fields.py              # Allowlist and field-path mapping
+│     │  ├─ identities.py          # Deterministic entry_id
+│     │  ├─ context.py             # Relational context assembly
+│     │  └─ corpus.py
+│     ├─ state/
+│     │  ├─ database.py
+│     │  ├─ schema.sql
+│     │  ├─ migrations/
+│     │  ├─ repositories.py
+│     │  ├─ transitions.py
+│     │  ├─ integrity.py
+│     │  └─ backup.py
+│     ├─ delta/
+│     │  ├─ snapshots.py
+│     │  ├─ compare.py
+│     │  └─ reports.py
+│     ├─ community/
+│     │  ├─ index.py               # Recursive XUAT tree index
+│     │  ├─ parser.py
+│     │  ├─ importer.py
+│     │  ├─ matcher.py
+│     │  └─ audit.py
+│     ├─ xuat/
+│     │  ├─ codec.py               # TextHelper-compatible codec boundary
+│     │  ├─ parser.py
+│     │  ├─ writer.py
+│     │  ├─ tags.py                # NGUI and Unity rich-text parser
+│     │  └─ directives.py          # Reject unsupported r:/sr: directives
+│     ├─ batches/
+│     │  ├─ planner.py
+│     │  ├─ pack.py
+│     │  ├─ prompt_templates.py
+│     │  └─ ingest.py
+│     ├─ validation/
+│     │  ├─ json_contract.py
+│     │  ├─ placeholders.py
+│     │  ├─ tags.py
+│     │  ├─ xuat_text.py
+│     │  ├─ paths.py
+│     │  └─ eligibility.py
+│     ├─ compiler/
+│     │  ├─ candidates.py
+│     │  ├─ global_keys.py
+│     │  ├─ layout.py
+│     │  ├─ compile.py
+│     │  └─ manifest.py
+│     └─ reports/
+│        ├─ coverage.py
+│        ├─ audit.py
+│        └─ conflicts.py
+├─ docs/
+│  ├─ architecture.md
+│  ├─ cli-contract.md
+│  ├─ data-model.md
+│  ├─ xuat-codec.md
+│  ├─ adr/
+│  └─ operations/
+├─ tests/
+│  ├─ unit/
+│  ├─ integration/
+│  ├─ fixtures/
+│  │  ├─ synthetic_masterdb.py
+│  │  ├─ synthetic_xuat/
+│  │  └─ expected_reports/
+│  └─ hygiene/
+├─ scripts/
+│  ├─ check_repo_hygiene.py
+│  └─ verify_private_fixture.py   # Local-only helper; no fixtures included
+└─ .github/
+   └─ workflows/
+      └─ ci.yml
+```
+
+Runtime files should live outside the repository by default:
+
+```text
+%LOCALAPPDATA%/Mimi/                    # Windows default
+  state/mimi-state.sqlite3
+  backups/
+  cache/
+  batches/<batch_id>/
+  reports/<run_id>/
+  builds/<compile_id>/
+```
+
+Allow `--state-db` and `--work-dir` overrides. Do not put the live State DB, imported copyrighted source strings, downloaded Master DBs, or generated operational batches in Git. Add `.db`, `.sqlite*`, `.cdb`, `.unity3d`, `.sig`, and known private-reference paths to ignore rules; CI must independently scan changed files because `.gitignore` is not a security boundary.
+
+### 2.2 Reuse map: adapt, isolate, and test
+
+| Source | Reuse in Mimi | Adaptation boundary | Do not do |
+|---|---|---|---|
+| Kyouka `cdb_master_adapter.py` and `cdb_anchor_map.py` | Anchor/hash checks for verified non-Story tables and `unit_data` | Port the verified table/PK anchors into `masterdb/profiles.py`; keep schema version and expected anchors explicit | Do not treat the anchor list as proof that every future game build is compatible |
+| Kyouka `translation_export.py` | `entry_id` and provenance conventions | Freeze the exact canonical tuple encoding and hash algorithm; add compatibility tests | Do not casually change the ID algorithm after State DB data exists |
+| Kyouka `master_db_translation.py` | Full-category corpus extraction patterns | Replace broad extraction with a field allowlist and explicit extraction registry | Do not export every string column without review |
+| Kyouka `metadata_catalog.py` | `Unit -> Skill -> Action -> RF`, `unit_comments`, `room_unit_comments` traversal | Port relation queries as tested adapter functions with many-to-many results | Do not collapse shared records to a single guessed owner |
+| Kyouka `delta_update.py` | Deterministic per-table/per-PK snapshot concepts | Reuse snapshot construction patterns; persist source versions and relation fingerprints in Mimi's state model | Do not equate record snapshots with translation approval state |
+| Kyouka `alias_catalog.py`, `aliases.json`, `glossary.py` | Aliases, codenames, glossary seeds | Copy/curate into versioned Mimi JSON config; record provenance and update process | Do not let an alias decide DB ownership or rewrite source strings |
+| Kyouka `docs/ledger/MASTER_DB.md` | Schema and provenance reference | Treat as a source document for adapter design; cite its revision in adapter docs | Do not infer unlisted schema behavior |
+| Misora `xuat_cleanup.py`, `xuat_index.py` | Recursive index, deduplication, anomaly concepts | Port behind `community/` interfaces and retain path provenance | Do not silently delete duplicate or malformed entries |
+| Misora `xunity_sync.py` | Conflict and source-to-XUAT comparison patterns | Port only the conflict-detection behavior needed for audit | Do not let sync logic overwrite production translation files |
+| Misora `ngui_tags.py` | NGUI parsing and pair/balance checks | Extend with verified Unity rich-text parsing and strict token preservation | Do not use regex-only tag stripping as a validator |
+| Misora `text_encoding.py` | Safe text handling | Port/verify against XUAT `TextHelper.cs` and repository golden files | Do not invent a parallel escape convention |
+| Misora `raw_text_snapshot.py` | Change-detection ideas | Align it with immutable `source_versions` and snapshot manifests | Do not maintain a second competing change database |
+| Misora `security.py` | Path-safety patterns | Port path containment and safe output rules | Do not trust user-provided output paths or symlinks |
+
+**Porting rule:** copy the smallest useful unit, preserve attribution/license notices, document the upstream path and commit/revision in `docs/adr/` or module headers, remove unnecessary dependencies, and add Mimi-owned tests before integrating it. The target architecture should depend only on Mimi interfaces, not on Kyouka/Misora's package layout.
+
+### 2.3 Extraction and grouping rules
+
+1. `entry_id` is created from the exact stable source locator `(source_table, canonical_record_key, field_path)`. It must not include current JP text, translated text, costume display name, unit grouping, or current table row order.
+2. `unit_data` records are treated as distinct unit/form records. Costume variants and special forms must not be collapsed into a single playable-character identity merely because they share a broader character alias.
+3. Relational ownership is represented as many-to-many links. A `skill_data`, `skill_action`, or RF-derived record referenced by multiple units is one source entry with multiple `entry_unit_links`, not one duplicate entry per unit.
+4. `unit_skill_data_rf` replacement/level relationships are represented explicitly. The adapter must record which level or replacement row supplied the effective text and the relation path used to reach it.
+5. An entry linked to exactly one unit can be assigned to `UNIT:<unit_id>`. A shared or unowned entry is assigned once to `SHARED:<category>` for translation batching. Its prompt context lists all related units. Do not duplicate the same `entry_id` into several unit batches.
+6. Story extraction is limited to allowlisted metadata fields. Dialogue, scenario scripts, voice text dumps, and Story Editor content are not extracted.
+7. Table/field support is explicit. Any missing required table, missing PK, unexpected PK shape, missing relation anchor, or changed required column fails the adapter check before a snapshot can be finalized.
+
+### 2.4 Data flow
+
+```mermaid
+flowchart TD
+    A[Downloaded Master DB snapshot] --> B[Read-only DB guard]
+    B --> C[Schema fingerprint and profile check]
+    C --> D[Relation-driven extraction]
+    D --> E[Stable entry IDs + context + source hashes]
+    E --> F[Snapshot and Delta engine]
+    F --> G[(Local State DB)]
+    H[PriconneRe-TL XUAT tree] --> I[Recursive index + codec parser]
+    I --> J[Community audit and exact-key matching]
+    J --> G
+    G --> K[Batch planner]
+    K --> L[Prompt pack JSON/Markdown]
+    L --> M[Gemini translation via official app]
+    M --> N[Strict import + deterministic validator]
+    N --> O[ChatGPT and Qwen QA via official apps]
+    O --> P[Review import + human adjudication]
+    P --> G
+    G --> Q[Approved candidate selection]
+    Q --> R[Global XUAT key-space scan]
+    R --> S{No conflicting global keys?}
+    S -- No --> T[Conflict report; compilation blocked]
+    S -- Yes --> U[Deterministic XUAT compiler]
+    U --> V[Staged .txt build + manifest]
+    V --> W[Maintainer review and GitHub PR]
+```
+
+### 2.5 CLI contract
+
+Expose one stable entry point:
+
+```powershell
+py -3.12 -m mimi --help
+py -3.12 -m mimi --json <command> ...
+```
+
+`mimi.exe`/console-script packaging can be added later; the Python module invocation is sufficient for Kyouka subprocess integration and avoids requiring a machine-wide install in early development.
+
+Recommended command surface:
+
+| Command | Purpose | Important arguments |
+|---|---|---|
+| `db inspect` | Read-only schema and input-safety check | `--master-db PATH`, `--profile auto\|derived-v1\|master-v1` |
+| `extract` | Create a complete source snapshot | `--master-db PATH`, `--state-db PATH`, `--profile ID`, `--snapshot-label LABEL` |
+| `delta compare` | Compare two complete snapshots | `--state-db PATH`, `--from SNAPSHOT_ID`, `--to SNAPSHOT_ID` |
+| `community import` | Index and seed from existing XUAT tree | `--root PATH`, `--state-db PATH`, `--encoding auto\|utf-8` |
+| `community audit` | Audit duplicate keys, malformed lines, tags, and collisions | `--root PATH`, optional `--report-dir PATH` |
+| `batch build` | Create immutable translation batches | `--category CATEGORY`, optional `--unit-id ID`, `--max-entries 80` |
+| `batch export` | Write prompt pack | `--batch-id ID`, `--out PATH`, `--format json+md` |
+| `batch import` | Validate and ingest a returned JSON array | `--batch-id ID`, `--input PATH`, `--agent gemini\|chatgpt\|qwen`, `--role translate\|review` |
+| `review status` | Show outstanding reviewer findings | `--batch-id ID` or filters |
+| `entry approve` | Human approval of a selected revision | `--entry-id ID`, `--revision-id ID`, explicit `--confirm` |
+| `audit` | Run source, state, translation, and global-key checks | `--state-db PATH`, optional `--baseline-root PATH` |
+| `compile` | Build approved entries into a staging output tree | `--state-db PATH`, `--out PATH`, `--baseline-root PATH`, `--dry-run` |
+| `status` | Summary of snapshots, coverage, review queue, and compile blockers | `--state-db PATH`, optional `--json` |
+
+**Stable subprocess response:** when `--json` is provided, stdout contains exactly one JSON object and no progress text:
+
+```json
+{
+  "contract_version": 1,
+  "ok": true,
+  "command": "extract",
+  "run_id": "run_...",
+  "snapshot_id": "snap_...",
+  "counts": {"entries": 0, "new": 0, "changed": 0},
+  "warnings": [],
+  "errors": []
+}
+```
+
+Human-readable logs and progress go to stderr. JSON property names and `contract_version` are stable across minor releases. Kyouka should invoke the CLI as a child process, pass explicit input and State DB paths, capture stdout/stderr, enforce a timeout, and consume the result envelope. It must not import Mimi's internal modules or write directly to Mimi's State DB.
+
+**Exit codes:** `0` success; `2` CLI usage/contract error; `3` invalid input or path; `4` unsupported/changed Master DB schema; `5` read-only/sidecar integrity failure; `6` State DB/config corruption or migration failure; `7` global XUAT collision; `8` batch/translation validation failure; `9` incomplete or failed extraction/audit/compile operation. A nonzero exit must never be paired with `ok: true`.
+
+**Kyouka integration example:**
+
+```powershell
+py -3.12 -m mimi --json extract `
+  --master-db "D:\CDN\master_cdb_derived.db" `
+  --state-db "$env:LOCALAPPDATA\Mimi\state\mimi-state.sqlite3" `
+  --profile derived-v1
+```
+
+The CLI should return a snapshot ID and counts. Kyouka remains responsible for downloading/decrypting/deriving the Master DB; Mimi only reads the resulting SQLite snapshot.
+
+---
+
+## 3. Data Model, State Machine & Delta Engine Design
+
+### 3.1 State storage decision: SQLite canonical, JSON interchange only
+
+Use **one local SQLite database as the only durable source of truth**. Do not use a JSONL/SQLite hybrid as a shared state system.
+
+Reasons:
+
+- Entries, source versions, revisions, batch membership, review events, and snapshots have relational constraints and need atomic transitions.
+- Unique constraints prevent duplicate IDs, duplicate review votes, and inconsistent current revision pointers.
+- Transactions make extraction finalization, batch import, approval, and compile-state updates all-or-nothing.
+- Indexed exact-key queries are required for real coverage and global-key collision analysis.
+- SQLite is in Python's standard library and is adequate for a single-maintainer local workflow.
+
+JSON is still useful for **portable, disposable artifacts**: batch prompt packs, returned AI responses, config files, audit reports, compile manifests, and CLI envelopes. Those artifacts are imported into or generated from SQLite; they are not a second authoritative ledger.
+
+Suggested State DB settings: `foreign_keys=ON`, `journal_mode=WAL`, `synchronous=FULL`, a bounded busy timeout, and explicit transactions. WAL is acceptable for Mimi's own State DB; the zero-sidecar rule applies to Master DB inputs. Checkpoint/backup policy must be documented and tested before copying a live State DB.
+
