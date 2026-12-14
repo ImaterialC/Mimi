@@ -507,3 +507,23 @@ def test_batch_cancel_cli_audits_and_skips_remaining_items(tmp_path: Path, capsy
     finally:
         if conn:
             conn.close()
+
+
+@pytest.mark.parametrize("bad_budget", [True, 120.5, 120.0, "120", 0, -1])
+@pytest.mark.parametrize("level", ["default", "table", "rule"])
+def test_f02b_create_batches_rejects_invalid_route_budget(tmp_path: Path, bad_budget, level):
+    from mimi.exit_codes import CorruptConfigError
+
+    conn = make_workflow_db(tmp_path, [{"entry_id": "e1", "key": "plain", "source_table": "tips"}])
+    try:
+        cfg = load_workflow_configs()
+        if level == "default":
+            cfg["routing_rules"]["default_min_ui_char_budget"] = bad_budget
+        elif level == "table":
+            cfg["routing_rules"]["tables"]["tips"]["min_ui_char_budget"] = bad_budget
+        else:
+            cfg["routing_rules"]["rules"][0]["min_ui_char_budget"] = bad_budget
+        with pytest.raises(CorruptConfigError):
+            create_batches(conn, workspace=tmp_path / "ws", snapshot_id=None, config=cfg)
+    finally:
+        conn.close()

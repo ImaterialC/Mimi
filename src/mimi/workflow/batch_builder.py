@@ -16,7 +16,11 @@ from mimi.config import reject_link_components
 from mimi.exit_codes import CliUsageError, WorkflowValidationError, XuatCodecError
 from mimi.state.db import begin_immediate
 from mimi.state.transitions import create_revision, transition_work_state
-from mimi.workflow.glossary_matcher import filtered_glossary, routing_for
+from mimi.workflow.glossary_matcher import (
+    filtered_glossary,
+    require_positive_int,
+    routing_for,
+)
 from mimi.workflow.validator import parse_json_payload, validate_candidate
 from mimi.xuat.codec import encode_xuat_segment
 
@@ -114,11 +118,18 @@ def render_batch_artifacts(
             str(item.get("field_path", "")),
             str(item.get("routing_scope", "GLOBAL")),
         )
+        raw_budget = (
+            route["min_ui_char_budget"]
+            if "min_ui_char_budget" in route
+            else rules.get("default_min_ui_char_budget", 120)
+        )
         normalized_items.append(
             {
                 **item,
                 "key_text": key_text,
-                "min_ui_char_budget": int(route.get("min_ui_char_budget", 120)),
+                "min_ui_char_budget": require_positive_int(
+                    raw_budget, field_name="min_ui_char_budget"
+                ),
             }
         )
     manifest = {
@@ -316,6 +327,11 @@ def create_batches(
         if unit_id_filter is not None and uid != unit_id_filter:
             continue
         prior = _prior_translation(conn, eid, sv, current)
+        raw_budget = (
+            route["min_ui_char_budget"]
+            if "min_ui_char_budget" in route
+            else rules.get("default_min_ui_char_budget", 120)
+        )
         groups[(scope_key, uid, category)].append(
             {
                 "entry_id": eid,
@@ -326,7 +342,9 @@ def create_batches(
                 "field_path": str(field),
                 "routing_scope": routing_scope,
                 "category": category,
-                "min_ui_char_budget": int(route.get("min_ui_char_budget", 120)),
+                "min_ui_char_budget": require_positive_int(
+                    raw_budget, field_name="min_ui_char_budget"
+                ),
                 "prior": prior,
             }
         )

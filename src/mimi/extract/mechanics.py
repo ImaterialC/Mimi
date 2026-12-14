@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import math
 import re
 from collections import defaultdict
 
@@ -15,6 +16,14 @@ from mimi.extract.relations import (
 
 def canonical(obj):
     return json.dumps(obj, sort_keys=True, separators=(",", ":"), allow_nan=False)
+
+
+def _json_safe(value):
+    if isinstance(value, float) and not math.isfinite(value):
+        return {"__non_finite_float__": str(value)}
+    if isinstance(value, (bytes, bytearray, memoryview)):
+        return {"__blob_hex__": bytes(value).hex()}
+    return value
 
 
 def digest(obj):
@@ -85,7 +94,7 @@ class Mechanics:
         self.actions = {}
         if "action_id" in names("skill_action"):
             for row in _rows(conn, "skill_action", ["action_id", *values]):
-                self.actions[row["action_id"]] = row
+                self.actions[row["action_id"]] = {k: _json_safe(v) for k, v in row.items()}
         owners = defaultdict(list)
         if slots:
             for row in _rows(conn, "unit_skill_data", ["unit_id", *slots]):
@@ -98,17 +107,19 @@ class Mechanics:
                         owners[skill_id].append((uid, slot))
         rf = defaultdict(list)
         for row in _rows(conn, "unit_skill_data_rf", windows):
-            for key in {"skill_id", "rf_skill_id"} & row.keys():
-                rf[row[key]].append(row)
+            safe_row = {k: _json_safe(v) for k, v in row.items()}
+            for key in {"skill_id", "rf_skill_id"} & safe_row.keys():
+                rf[row[key]].append(safe_row)
         self.skills = {}
         self.incomplete_skills = set()
         self.parents = defaultdict(list)
         if "skill_id" in names("skill_data"):
             for row in _rows(conn, "skill_data", ["skill_id", *actions]):
                 sid = row.pop("skill_id")
-                refs = sorted({v for v in row.values() if isinstance(v, int) and v > 0})
+                refs = sorted({v for v in row.values() if type(v) is int and v > 0})
+                malformed_slots = any(type(v) is not int for v in row.values())
                 evidence = {
-                    "slots": row,
+                    "slots": {k: _json_safe(v) for k, v in row.items()},
                     "owners": owners[sid],
                     "rf": sorted(rf[sid], key=canonical),
                     "missing_refs": [v for v in refs if v not in self.actions],
@@ -116,8 +127,8 @@ class Mechanics:
                 }
                 self.skills[sid] = evidence
                 if (
-                    evidence["missing_refs"]
-                    or None in row.values()
+                    malformed_slots
+                    or evidence["missing_refs"]
                     or any(None in window.values() for window in evidence["rf"])
                     or any(None in self.actions[aid].values() for aid in evidence["actions"])
                 ):
@@ -134,7 +145,7 @@ class Mechanics:
             )
             data = {
                 "action": self.actions[aid],
-                "parents": self.parents[aid],
+                "parents": [(_json_safe(sid), d) for sid, d in self.parents[aid]],
                 "missing_refs": sorted(
                     {
                         ref

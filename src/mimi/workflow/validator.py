@@ -15,6 +15,7 @@ from mimi.extract.db_text import _PLACEHOLDER_PATTERN, extract_placeholder_token
 from mimi.workflow.glossary_matcher import (
     UI_CONTEXT_FIELDS,
     UI_EVIDENCE_FIELDS,
+    require_positive_int,
     routing_for,
     terms_present,
     validator_policy_sha256,
@@ -651,7 +652,12 @@ def validate_candidate(
         else:
             warnings.append("G5_MAGNITUDE_TIER_MISMATCH")
 
-    budget = int(route.get("min_ui_char_budget", rules.get("default_min_ui_char_budget", 120)))
+    raw_budget = (
+        route["min_ui_char_budget"]
+        if "min_ui_char_budget" in route
+        else rules.get("default_min_ui_char_budget", 120)
+    )
+    budget = require_positive_int(raw_budget, field_name="min_ui_char_budget")
     has_field_route = source_table in rules.get("tables", {}) or any(
         rule.get("source_table") == source_table and rule.get("field_path") in {field_path, "*"}
         for rule in rules.get("rules", [])

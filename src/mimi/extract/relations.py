@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import re
 import sqlite3
 from collections import defaultdict, deque
@@ -82,14 +83,27 @@ def _table_exists(conn: sqlite3.Connection, table_name: str) -> bool:
     return row is not None
 
 
+_EXACT_INT_TEXT_RE = re.compile(r"[+-]?[0-9]+")
+
+
 def _to_positive_int(value: object) -> int | None:
+    """Return exact positive int, rejecting bool, bad floats, BLOBs, and nonnumeric text."""
     if value is None or isinstance(value, bool):
         return None
-    try:
+    if isinstance(value, int):
+        return value if value > 0 else None
+    if isinstance(value, float):
+        if not math.isfinite(value) or not value.is_integer():
+            return None
         parsed = int(value)
-    except (TypeError, ValueError):
-        return None
-    return parsed if parsed > 0 else None
+        return parsed if parsed > 0 else None
+    if isinstance(value, str):
+        text = value.strip()
+        if not _EXACT_INT_TEXT_RE.fullmatch(text):
+            return None
+        parsed = int(text, 10)
+        return parsed if parsed > 0 else None
+    return None
 
 
 class RelationGraph:

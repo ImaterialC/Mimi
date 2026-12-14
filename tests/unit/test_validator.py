@@ -7,7 +7,7 @@ from decimal import Decimal
 
 import pytest
 
-from mimi.exit_codes import WorkflowValidationError
+from mimi.exit_codes import CorruptConfigError, WorkflowValidationError
 from mimi.workflow.glossary_matcher import load_workflow_configs, routing_for
 from mimi.workflow.validator import (
     _compare_counters,
@@ -457,3 +457,69 @@ def test_skill_display_composed_numeric_exceptions(configs):
     assert (
         "G5_NUMERIC_OR_UNIT_MISMATCH" in validate_candidate(**kwargs, translation="hit 36%").errors
     )
+
+
+@pytest.mark.parametrize("bad_limit", [True, False, 180.0, 180.5, "180"])
+def test_f02b_ui_evidence_limit_rejects_bool_float_and_str(configs, bad_limit):
+    rule = configs["routing_rules"]["rules"][0]
+    if isinstance(bad_limit, bool):
+        rule["min_ui_char_budget"] = 1
+    rule["ui_evidence"] = {
+        "build": "123",
+        "component": "skill",
+        "font": "narrow",
+        "scale": "1",
+        "resolution": "1920x1080",
+        "resizer_state": "off",
+        "verified": True,
+        "limit": bad_limit,
+        "reviewer": "qa",
+        "effective_version": "1",
+        "evidence_ref": "proof",
+    }
+    context = {
+        key: rule["ui_evidence"][key]
+        for key in (
+            "build",
+            "component",
+            "font",
+            "scale",
+            "resolution",
+            "resizer_state",
+            "effective_version",
+        )
+    }
+    result = validate_candidate(
+        entry_id="skill",
+        source_key_text="plain",
+        translation="X" * 181,
+        source_table="skill_action",
+        field_path="description",
+        routing_scope="SINGLE_UNIT",
+        configs=configs,
+        ui_context=context,
+    )
+    assert result.ok
+    assert not any(err.startswith("G6_UI_BUDGET_EXCEEDED") for err in result.errors)
+    assert {"BUDGET_NOT_TESTED", "LEGACY_HEURISTIC"} <= set(result.warnings)
+
+
+@pytest.mark.parametrize("bad_budget", [True, 180.0, 180.5, "180", 0, -1])
+@pytest.mark.parametrize("level", ["default", "table", "rule"])
+def test_f02b_validate_candidate_rejects_invalid_route_budget(configs, bad_budget, level):
+    if level == "default":
+        configs["routing_rules"]["default_min_ui_char_budget"] = bad_budget
+    elif level == "table":
+        configs["routing_rules"]["tables"]["tips"]["min_ui_char_budget"] = bad_budget
+    else:
+        configs["routing_rules"]["rules"][0]["min_ui_char_budget"] = bad_budget
+    with pytest.raises(CorruptConfigError):
+        validate_candidate(
+            entry_id="e",
+            source_key_text="plain",
+            translation="ok",
+            source_table="skill_action",
+            field_path="description",
+            routing_scope="SINGLE_UNIT",
+            configs=configs,
+        )
