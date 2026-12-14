@@ -207,10 +207,13 @@ def _extract_table(
         for field_path, unescape_newlines in active_policies:
             source = physical[field_path]
             display = row_dict.get(field_path) if source != field_path else None
+            if not is_extractable_text(display):
+                display = None
             display_status = "OBSERVED_PROVIDER_UNAUTHENTICATED" if display is not None else None
             raw_val = row_dict.get(source)
             if not is_extractable_text(raw_val):
-                if source != field_path:
+                # A projected blank pair is an empty slot, not a missing translation.
+                if source != field_path and display is not None:
                     complete.discard(table_name + "." + field_path)
                     bindings.append(
                         (

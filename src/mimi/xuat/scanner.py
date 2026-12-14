@@ -10,7 +10,7 @@ import zlib
 from bisect import bisect_right
 from collections import defaultdict
 from dataclasses import dataclass
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from typing import IO, Any
 
 from mimi.config import ensure_within_root, is_reparse_or_symlink, reject_link_components
@@ -797,17 +797,40 @@ class Scan:
     partitions: dict[str, int]
 
 
+def _output_relative_path(root: Path, configured_output: str | Path) -> str:
+    """Validate before resolving so traversal cannot erase a link component."""
+    raw = str(configured_output).replace("\\", "/")
+    path = Path(raw)
+    try:
+        if ".." in path.parts or raw.endswith("/") or "\x00" in raw:
+            raise ValueError
+        if path.is_absolute():
+            path = path.relative_to(root)
+        if not path.parts or path.anchor or PureWindowsPath(path).anchor:
+            raise ValueError
+        if any(
+            ":" in part or part.endswith((" ", ".")) or PureWindowsPath(part).is_reserved()
+            for part in path.parts
+        ):
+            raise ValueError
+        target = ensure_within_root(root / path, root)
+        if any(parent.is_file() for parent in target.parents):
+            raise ValueError
+        if target == root or (target.exists() and not target.is_file()):
+            raise ValueError
+        return target.relative_to(root).as_posix()
+    except (OSError, ValueError) as exc:
+        raise CliUsageError(
+            "Output must name a file inside the TL root.", error_code="INVALID_OUTPUT"
+        ) from exc
+
+
 def scan_tl_root(tl_root, *, root_kind="priconnere_tl", allow_empty=False, configured_output=None):
     """Bounded filesystem scan. No database connection or persistence."""
     partitions = defaultdict(int)
     scan_root = _resolve_tl_scan_root(Path(tl_root))
-    if configured_output is not None and Path(configured_output).is_absolute():
-        try:
-            configured_output = Path(configured_output).relative_to(scan_root)
-        except ValueError as exc:
-            raise CliUsageError(
-                "Output must be within the TL root.", error_code="INVALID_OUTPUT"
-            ) from exc
+    if configured_output is not None:
+        configured_output = _output_relative_path(scan_root, configured_output)
     sources, ignored_count = _discover_tl_sources(scan_root, configured_output, partitions)
     sources.sort(
         key=lambda p: (

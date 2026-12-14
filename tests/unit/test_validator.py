@@ -413,7 +413,30 @@ def test_unverified_limits_and_scoped_evidence(configs):
         "effective_version": "1",
         "evidence_ref": "proof",
     }
+    assert "BUDGET_NOT_TESTED" in validate_candidate(**kwargs).warnings
+    context = {
+        key: rule["ui_evidence"][key]
+        for key in (
+            "build",
+            "component",
+            "font",
+            "scale",
+            "resolution",
+            "resizer_state",
+            "effective_version",
+        )
+    }
+    for key in context:
+        result = validate_candidate(**kwargs, ui_context={**context, key: "different"})
+        assert result.ok and "BUDGET_NOT_TESTED" in result.warnings
+    kwargs["ui_context"] = context
     assert "G6_UI_BUDGET_EXCEEDED:181>180" in validate_candidate(**kwargs).errors
+    rules = configs["routing_rules"]
+    rules["tables"]["skill_action"]["ui_evidence"] = rule["ui_evidence"]
+    rules["rules"].insert(0, {**rule, "routing_scope": "SINGLE_UNIT"})
+    del rules["rules"][0]["ui_evidence"]
+    assert "BUDGET_NOT_TESTED" in validate_candidate(**kwargs).warnings
+    rules["rules"].pop(0)
     del rule["ui_evidence"]["build"]
     assert validate_candidate(**kwargs).ok
 

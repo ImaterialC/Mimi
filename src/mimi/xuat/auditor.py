@@ -5,7 +5,6 @@ import json
 import sqlite3
 from collections import Counter, defaultdict
 from contextlib import closing, contextmanager
-from dataclasses import replace
 from pathlib import Path
 
 from mimi.config import reject_link_components
@@ -145,12 +144,6 @@ def audit(db, tl_root, snapshot_id=None, configured_output=None):
                     )
                 },
             )
-            if splitter and rule.pattern:
-                # The shipped fork adds textual anchors, without grouping alternatives.
-                pat = rule.pattern
-                pat = pat if pat.startswith("^") else "^" + pat
-                pat = pat if pat.endswith("$") else pat + "$"
-                rule = replace(rule, pattern=pat)
             identity = (rule.rule_kind, rule.pattern, rule.scope_json)
             if not rule.verifiable or rule.has_encoding_hazard or rule.scope_json:
                 issues["UNVERIFIED_RULE"] += 1
@@ -216,7 +209,10 @@ def audit(db, tl_root, snapshot_id=None, configured_output=None):
         "anomalies": dict(issues),
         "partitions": scan.partitions,
         "ignored": scan.summary.files_ignored,
-        "ordering": "ZIP before TXT, descending uppercase path approximation",
+        "ordering": {
+            "outer_sources": "ZIP before TXT, descending uppercase path approximation",
+            "archive_members": "ascending filename, then ascending header offset",
+        },
         "runtime_status": "NOT_TESTED",
         "hashes": {
             "git_blob": None,

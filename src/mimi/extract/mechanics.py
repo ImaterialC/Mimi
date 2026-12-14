@@ -5,7 +5,12 @@ import json
 import re
 from collections import defaultdict
 
-from mimi.extract.relations import _UNIT_SKILL_COL_PATTERNS, _list_columns, _matches_any
+from mimi.extract.relations import (
+    _UNIT_SKILL_COL_PATTERNS,
+    _list_columns,
+    _matches_any,
+    _to_positive_int,
+)
 
 
 def canonical(obj):
@@ -84,14 +89,19 @@ class Mechanics:
         owners = defaultdict(list)
         if slots:
             for row in _rows(conn, "unit_skill_data", ["unit_id", *slots]):
+                uid = _to_positive_int(row["unit_id"])
+                if uid is None:
+                    continue
                 for slot in slots:
-                    if row[slot]:
-                        owners[row[slot]].append((row["unit_id"], slot))
+                    skill_id = _to_positive_int(row[slot])
+                    if skill_id is not None:
+                        owners[skill_id].append((uid, slot))
         rf = defaultdict(list)
         for row in _rows(conn, "unit_skill_data_rf", windows):
             for key in {"skill_id", "rf_skill_id"} & row.keys():
                 rf[row[key]].append(row)
         self.skills = {}
+        self.incomplete_skills = set()
         self.parents = defaultdict(list)
         if "skill_id" in names("skill_data"):
             for row in _rows(conn, "skill_data", ["skill_id", *actions]):
@@ -105,6 +115,13 @@ class Mechanics:
                     "actions": {v: digest(self.actions[v]) for v in refs if v in self.actions},
                 }
                 self.skills[sid] = evidence
+                if (
+                    evidence["missing_refs"]
+                    or None in row.values()
+                    or any(None in window.values() for window in evidence["rf"])
+                    or any(None in self.actions[aid].values() for aid in evidence["actions"])
+                ):
+                    self.incomplete_skills.add(sid)
                 skill_digest = digest(evidence)
                 for aid in refs:
                     self.parents[aid].append((sid, skill_digest))
@@ -112,6 +129,9 @@ class Mechanics:
     def observe(self, table, row):
         if table == "skill_action":
             aid = row["action_id"]
+            incomplete = None in self.actions[aid].values() or any(
+                sid in self.incomplete_skills for sid, _ in self.parents[aid]
+            )
             data = {
                 "action": self.actions[aid],
                 "parents": self.parents[aid],
@@ -125,22 +145,11 @@ class Mechanics:
             }
         elif table == "skill_data":
             data = self.skills[row["skill_id"]]
+            incomplete = row["skill_id"] in self.incomplete_skills
         else:
             return None, None, None
         status = self.status
-        if status == "OBSERVED" and (
-            data.get("missing_refs") or any(v is None for v in data.get("action", {}).values())
-        ):
-            status = "INCOMPLETE"
-        if (
-            table == "skill_data"
-            and status == "OBSERVED"
-            and (
-                any(value is None for value in data["slots"].values())
-                or any(None in window.values() for window in data["rf"])
-                or any(None in self.actions[aid].values() for aid in data["actions"])
-            )
-        ):
+        if status == "OBSERVED" and incomplete:
             status = "INCOMPLETE"
         payload = {"version": 1, **data}
         return canonical(payload), digest(payload), status

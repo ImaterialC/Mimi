@@ -101,16 +101,19 @@ def load_workflow_configs(
     return configs
 
 
-UI_EVIDENCE_FIELDS = (
+UI_CONTEXT_FIELDS = (
     "build",
     "component",
     "font",
     "scale",
     "resolution",
     "resizer_state",
+    "effective_version",
+)
+UI_EVIDENCE_FIELDS = (
+    *UI_CONTEXT_FIELDS,
     "evidence_ref",
     "reviewer",
-    "effective_version",
     "verified",
     "limit",
 )
@@ -234,6 +237,8 @@ def routing_for(
             fallback.update(rule)
             break
     fallback.update(table_default)
+    # Only the winning field rule can supply evidence for its own limit.
+    fallback.pop("ui_evidence", None)
     keys = (
         (source_table, field_path, routing_scope),
         (source_table, field_path, "*"),
@@ -244,5 +249,7 @@ def routing_for(
         for rule in rules.get("rules", []):
             if (rule.get("source_table"), rule.get("field_path"), rule.get("routing_scope")) == key:
                 fallback.update(rule)
+                if key[1] == "*" or "min_ui_char_budget" not in rule:
+                    fallback.pop("ui_evidence", None)
                 return fallback
     return fallback

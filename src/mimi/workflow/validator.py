@@ -13,6 +13,7 @@ from typing import Any
 from mimi.exit_codes import WorkflowValidationError
 from mimi.extract.db_text import _PLACEHOLDER_PATTERN, extract_placeholder_tokens
 from mimi.workflow.glossary_matcher import (
+    UI_CONTEXT_FIELDS,
     UI_EVIDENCE_FIELDS,
     routing_for,
     terms_present,
@@ -489,6 +490,7 @@ def validate_candidate(
     routing_scope: str,
     configs: dict[str, dict[str, Any]],
     waiver_gates: set[str] | None = None,
+    ui_context: dict[str, str] | None = None,
 ) -> CandidateResult:
     """Run deterministic gates 2-7 on one current source/translation pair."""
     waiver_gates = waiver_gates or set()
@@ -661,7 +663,10 @@ def validate_candidate(
         if (
             isinstance(evidence, dict)
             and evidence.get("verified") is True
-            and evidence.get("limit") == budget
+            and type(evidence.get("limit")) is int
+            and evidence["limit"] == budget
+            and ui_context is not None
+            and all(ui_context.get(k) == evidence.get(k) for k in UI_CONTEXT_FIELDS)
             and all(
                 isinstance(evidence.get(k), str) and evidence[k].strip()
                 for k in UI_EVIDENCE_FIELDS
@@ -737,6 +742,7 @@ def validate_response(
                 source_table=str(context["source_table"]),
                 field_path=str(context["field_path"]),
                 routing_scope=str(context["routing_scope"]),
+                ui_context=context.get("ui_context"),
                 configs=configs,
             )
         )

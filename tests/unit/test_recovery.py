@@ -9,10 +9,11 @@ from pathlib import Path
 import pytest
 
 from mimi.cli import _detect_command_label, main
-from mimi.delta.activation import activate_snapshot, selection
+from mimi.delta.activation import activate_snapshot, complete_fields, selection
 from mimi.delta.engine import get_state_status, ingest_master_snapshot
 from mimi.exit_codes import (
     CliUsageError,
+    MassRemovalError,
     SchemaDriftError,
     StateDBBusyError,
     WorkflowValidationError,
@@ -20,6 +21,7 @@ from mimi.exit_codes import (
 from mimi.extract.entry_id import compute_entry_id
 from mimi.extract.export_jsonl import export_snapshot_jsonl
 from mimi.extract.master_v1 import adapter_spec, verify_release
+from mimi.extract.mechanics import Mechanics
 from mimi.state.db import init_state_db, list_packaged_migrations, open_state_db
 from mimi.state.transitions import create_revision, transition_work_state
 from mimi.workflow.batch_builder import create_batches, import_batch
@@ -337,7 +339,7 @@ def test_readonly_audit_layers_and_wal(tmp_path):
     for special in ["Plugins.txt", "out.txt", "_Substitutions.txt", "a.resizer.txt"]:
         (tl / special).write_text("excluded=x", encoding="ascii")
     (tl / "ordinary.txt").write_bytes(
-        b"one=1\r\none=other\r\n two =2\r\nr:^three$=3\r\nsr:four=4\r\n"
+        b"one=1\r\none=other\r\n two =2\r\nsr:(?i)bad=ignored\r\nr:^three$=3\r\nsr:four=4\r\n"
     )
     with closing(
         make_workflow_db(
@@ -357,7 +359,13 @@ def test_readonly_audit_layers_and_wal(tmp_path):
         with pytest.raises(sqlite3.OperationalError):
             c.execute("DELETE FROM entries")
     result = audit(db, tl, configured_output=Path("out.txt"))
-    assert result["lines"]["total"] == 5
+    assert result["runtime_status"] == "NOT_TESTED"
+    assert result["ordering"] == {
+        "outer_sources": "ZIP before TXT, descending uppercase path approximation",
+        "archive_members": "ascending filename, then ascending header offset",
+    }
+    assert result["lines"]["total"] == 6
+    assert result["anomalies"]["UNVERIFIED_RULE"] == 1
     assert result["distinct_db_strings"] == dict(
         literal=1, whitespace=1, r_fallback=1, sr_candidate=1, no_signal=1, total=5
     )
@@ -378,3 +386,101 @@ def test_profile_mirror():
     assert (root / "config" / name).read_bytes() == (
         root / "src/mimi/masterio/profiles" / name
     ).read_bytes()
+
+
+def _ingest_synthetic_master(conn, path, monkeypatch, **options):
+    spec = adapter_spec("master-v1")
+    spec["db_sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+    monkeypatch.setattr("mimi.extract.master_v1._load_packaged_profile_spec", lambda _: spec)
+    return ingest_master_snapshot(conn, path, profile="master-v1", **options)
+
+
+@pytest.mark.parametrize(
+    "damage",
+    [
+        "UPDATE skill_data SET action_2=NULL WHERE skill_id=1001001",
+        "UPDATE unit_skill_data_rf SET min_lv=NULL,max_lv=100 WHERE skill_id=1001001",
+        "UPDATE skill_action SET action_value_7=NULL WHERE action_id=900000101",
+    ],
+)
+def test_shared_action_inherits_incomplete_parent(tmp_path, monkeypatch, damage):
+    master = tmp_path / "master.db"
+    _prepare_master(master)
+    with closing(sqlite3.connect(master)) as db:
+        db.executescript("""
+            ALTER TABLE skill_data ADD COLUMN action_2 INTEGER DEFAULT 0;
+            UPDATE skill_data SET action_2=900000101 WHERE skill_id=1001001;
+            UPDATE skill_data SET action_1=100100101 WHERE skill_id=1001002;
+        """)
+        db.execute(damage)
+        db.commit()
+    state = tmp_path / "state.sqlite"
+    init_state_db(state)
+    eid = compute_entry_id("skill_action", "action_id=100100101", "description")
+    with closing(open_state_db(state)) as conn:
+        _ingest_synthetic_master(conn, master, monkeypatch)
+        status, payload, sv = conn.execute(
+            "SELECT mechanics_status,mechanics_json,source_version_id FROM source_bindings "
+            "JOIN snapshot_entries USING(snapshot_id,entry_id) WHERE entry_id=?", (eid,)
+        ).fetchone()
+        assert {sid for sid, _ in json.loads(payload)["parents"]} == {1001001, 1001002}
+        assert status == "INCOMPLETE"
+        _, warnings, _ = create_batches(
+            conn, workspace=tmp_path, snapshot_id=None, config=load_workflow_configs()
+        )
+        assert any(
+            w["code"] == "MECHANIC_AUDIT_REQUIRED" and w["detail"]["entry_id"] == eid
+            for w in warnings
+        )
+        revision = create_revision(
+            conn, entry_id=eid, source_version_id=sv, target_text="ok", origin="HUMAN",
+            validator_verdict="PASS", validator_policy_sha256="policy",
+        )
+        with pytest.raises(WorkflowValidationError, match="mechanics"):
+            transition_work_state(
+                conn, entry_id=eid, source_version_id=sv, to_state="REVIEWED", actor="human",
+                reason="verified", selected_revision_id=revision, detail={"mechanic_note": "ok"},
+            )
+
+
+def test_negative_slot_is_not_an_owner(tmp_path):
+    master = tmp_path / "master.db"
+    _prepare_master(master)
+    with closing(sqlite3.connect(master)) as db:
+        db.execute("UPDATE unit_skill_data SET main_skill_2=-1")
+        db.execute("UPDATE skill_data SET skill_id=-1,action_1=-1 WHERE skill_id=1001002")
+        mechanics = Mechanics(db, "master-v1")
+        assert mechanics.skills[-1]["owners"] == []
+        assert mechanics.skills[-1]["slots"]["action_1"] == -1
+        assert -1 not in mechanics.parents
+        assert (100101, "union_burst") in mechanics.skills[1001001]["owners"]
+
+
+def test_empty_projection_preserves_removal_breaker(tmp_path, monkeypatch):
+    master = tmp_path / "master.db"
+    _prepare_master(master)
+    state = tmp_path / "state.sqlite"
+    init_state_db(state)
+    with closing(sqlite3.connect(master)) as db, closing(open_state_db(state)) as conn:
+        db.executemany(
+            "INSERT INTO unit_data(unit_id,unit_name,comment,unit_name_jp) VALUES (?,'','',?)",
+            [(i, "source") for i in range(1, 26)] + [(26, ""), (27, None), (28, "  ")],
+        )
+        db.commit()
+        _ingest_synthetic_master(conn, master, monkeypatch)
+        fields = complete_fields(conn, 1)
+        assert "unit_data.unit_name" in fields
+        assert "unit_profile.unit_name" not in fields
+        assert not conn.execute(
+            "SELECT 1 FROM source_bindings WHERE native_table='unit_data' "
+            "AND (binding_status='MISSING_JP' OR observed_display='')"
+        ).fetchone()
+        db.execute("DELETE FROM unit_data WHERE unit_id BETWEEN 1 AND 10")
+        db.commit()
+        with pytest.raises(MassRemovalError) as exc:
+            _ingest_synthetic_master(conn, master, monkeypatch)
+        trip = exc.value.detail["tripped_tables"][0]
+        assert trip["table"] == "unit_data" and trip["prev_active"] >= 25
+        assert trip["removed_count"] == 10 and trip["ratio"] > 0.2
+        report = _ingest_synthetic_master(conn, master, monkeypatch, allow_mass_removal=True)
+        assert report.removed_count == 10
