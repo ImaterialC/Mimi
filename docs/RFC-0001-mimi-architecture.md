@@ -1,3 +1,5 @@
+> **Architecture Recovery status (2026-12-14):** See [ADR-0011](adr/ADR-0011-steward-mission-and-canonical-repo.md), [ADR-0012](adr/ADR-0012-master-v1-bootstrap-and-crosswalk.md), [ADR-0013](adr/ADR-0013-orthogonal-statuses-and-category-policy.md), [ADR-0014](adr/ADR-0014-shipped-xuat-parity-and-cutover-contracts.md), [ADR-0015](adr/ADR-0015-folder-docs-and-html-ledger-contract.md), and [CODEC_SPEC.md](CODEC_SPEC.md) for the ratified current contracts. Historical sections remain as recorded.
+
 # RFC-0001: Mimi Translation Toolkit (`ImaterialC/Leave-it-to-Mimi`) — Master Architecture & ADR Baseline
 
 - **Repository:** `ImaterialC/Leave-it-to-Mimi` (`D:\Leave-it-to-Mimi`)
