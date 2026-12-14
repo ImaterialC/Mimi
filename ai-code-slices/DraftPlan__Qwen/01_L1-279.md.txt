@@ -1,0 +1,279 @@
+# Mimi (`ImaterialC/Mimi-Translation-Kit`) — Strategic Development Plan
+
+**Role:** Principal Software Architect / Localization Systems Engineer · **Date:** 2026-12-08 · **Status:** Pre-Stage-1, for cross-AI census comparison · **Budget:** $0 metered API spend, stdlib-only core, solo maintainer
+
+---
+
+## 1. Executive Summary & Architectural Philosophy
+
+**Core thesis: Mimi is a deterministic state machine with AI-shaped holes in it — never an AI wrapper with a database bolted on.** Every byte that touches disk, every ID, every diff, every XUAT line is produced by reproducible Python. The only non-deterministic components (Gemini translation, ChatGPT/Qwen review) are quarantined behind file-based contracts and a fail-closed validator. This makes the system debuggable by one person, survives frequent JP patches, and survives model/quota churn without rework.
+
+Five load-bearing principles:
+
+1. **SQLite is truth; files are views.** One authoritative State DB (ACID, indexed, single-file backup). Batch packs, prompt packs, reports, manifests, and XUAT output are *regenerable exports*. Nothing authoritative ever lives in a JSON file a human or AI can half-edit.
+2. **Own the row, not the character.** An entry is `(source_table, record_key, field_path)` — the same identity scheme Kyouka already ships. Unit/character association is a many-to-many *link* used only for batching and context. This dissolves the shared-skill, costume-variant, and RF-replacement traps structurally instead of patching them with ID-prefix heuristics.
+3. **The XUAT key-space is global and hostile.** Folder layout is cosmetic; the runtime dictionary is flat. The compiler treats key collisions (including XUAT's whitespace-equivalent lookup forms and keys already present in `PriconneRe-TL`) as **hard build failures**, never warnings.
+4. **Fail closed, lose nothing.** Corrupt state → quarantine `.corrupt.*.bak` and stop. Disappeared JP text → `REMOVED`, never deleted. Changed JP text → demote status, keep history. Unknown schema → block ingest with a drift report. No silent recovery paths anywhere.
+5. **Vendor, don't couple.** Kyouka is frozen at v1.0.109 and Misora is out-of-scope downstream. Copy their proven modules into Mimi with pinned provenance (`VENDOR.md`), never `sys.path`-hack across repos. Mimi runs standalone on any Python 3.12 with zero third-party runtime deps; Kyouka integration is a versioned subprocess contract, not a code dependency.
+
+**Non-goals (locked):** no story-bundle editing (Misora's domain), no `master.db` patching, no story body dialogue, no GUI in v1 (the CLI JSON contract *is* the future GUI seam), no paid APIs, no browser automation, no game assets in git.
+
+---
+
+## 2. Proposed Repository Structure, Module Reuse Map & CLI Contract
+
+### 2.1 Repository layout
+
+```text
+Mimi-Translation-Kit/
+├── pyproject.toml                  # stdlib-only runtime; console_script "mimi"; dev extras: pytest, hypothesis
+├── README.md
+├── VENDOR.md                       # per-file provenance: source repo, commit/tag, local diff summary
+├── .gitignore                      # var/, *.db, *.cdb, *.unity3d, *.sig, batches/, out/ (defense in depth)
+├── .gdrive-sync-filter             # mirror of PriconneRe-TL's existing convention: code-only Drive shares
+├── docs/
+│   ├── ARCHITECTURE.md
+│   ├── CONTRACTS.md                # CLI JSON envelopes, exit codes, Kyouka contract v1, AI response schemas
+│   ├── CODEC_SPEC.md               # XUAT truth table (verified against TextHelper.cs + TL plugin fork)
+│   ├── STATE_SCHEMA.md             # DDL + migration policy + delta decision table
+│   ├── RUNBOOK.md                  # the zero-budget operational loop, step by step
+│   └── adr/ADR-0001-*.md …         # one ADR per locked decision in §8
+├── src/mimi/
+│   ├── __main__.py  cli.py         # argparse subcommands; --json machine mode; stable exit codes
+│   ├── masterio/                   # ro_open.py (URI ro+immutable, query_only, progress guard), fingerprint.py
+│   ├── extract/                    # entry_id.py (Kyouka-identical), anchors.py, relations.py, db_text.py,
+│   │   └── categories/             # declarative registry: one module per category, table/field specs
+│   ├── state/                      # db.py, integrity.py, backups.py, migrations/0001_init.sql …
+│   ├── delta/                      # engine.py, report.py
+│   ├── codec/                      # xuat.py, ngui.py, placeholders.py, lookup_forms.py
+│   ├── tmaudit/                    # index.py, ingest.py, anomalies.py, coverage.py
+│   ├── batch/                      # builder.py, context.py, packs.py, validator.py
+│   ├── review/                     # packs.py, verdicts.py
+│   ├── compile/                    # keyspace.py, conflicts.py, writer.py, manifest.py
+│   └── util/                       # paths.py (Misora security port), hashing.py, jsonio.py (atomic writes)
+├── tests/                          # PUBLIC: synthetic fixtures only
+│   ├── fixtures/synthetic/*.sql    # ASCII / \uXXXX-escaped synthetic master schemas + rows
+│   ├── golden/codec_vectors.json   # XUAT encode/decode truth-table vectors
+│   └── unit/ integration/
+├── tools/
+│   ├── make_synthetic_fixture.py
+│   ├── verify_private_samples.py   # local-only runner against D:\Kyouka-Reference\sample\ (never CI)
+│   ├── hygiene_scan.py             # pre-commit + CI: binary/JP-literal leak scanner
+│   └── kyouka_hook.py              # thin wrapper: derived.db path → mimi ingest (no Kyouka changes)
+└── var/                            # GITIGNORED runtime workspace (single instance, main worktree only)
+    ├── mimi.config.json            # workspace paths; fail-closed load
+    ├── state/mimi_state.sqlite3
+    ├── batches/B-*/                # prompt packs + AI responses (contain JP literals → never committed)
+    ├── reports/                    # delta, audit, coverage, conflict reports
+    └── out/                        # compile staging → human copies into TL repo for PR
+```
+
+**Hygiene invariant:** anything containing real JP dialogue (`var/`, batch packs, responses, staging output) is gitignored *and* caught by `hygiene_scan.py` in pre-commit + CI. Public tests use synthetic fixtures; the only Japanese in committed code is short functional strings as ASCII `\uXXXX` escapes.
+
+### 2.2 Module reuse map
+
+| Mimi module | Source | Strategy |
+|---|---|---|
+| `extract/entry_id.py` | Kyouka `translation_export.py` | **Port byte-identical algorithm.** Cross-tool `entry_id` parity is a hard test (Stage 2 exit criterion). |
+| `extract/anchors.py` | Kyouka `cdb_anchor_map.py` (+ `cdb_master_adapter.py`) | Vendor SHA-256 anchor maps for the 20 verified non-Story tables + `unit_data`; extend registry for Phase C3 tables against `MASTER_DB.md`. |
+| `extract/relations.py` | Kyouka `metadata_catalog.py` | Port `Unit → Skill → Action → RF` traversal, `unit_comments`, `room_unit_comments`; add verified costume/variant parent link per the ledger. |
+| `extract/categories/*` | Kyouka `master_db_translation.py` | Reference for full-category coverage; re-implement as declarative registry (table, PK serialization, field paths, category, context builder). |
+| `delta/engine.py` | Kyouka `delta_update.py` | Adapt `build_master_record_snapshot()` concept, **re-scoped from per-row to per-translatable-field** + `context_hash`. |
+| `batch/context.py`, glossary | Kyouka `alias_catalog.py` + `config/aliases.json`, `glossary.py` | Vendor data + transliteration; aliases/glossary are curated romaji/codenames, safe to commit. |
+| `codec/xuat.py` | Misora `text_encoding.py` | Port, then **re-verify against XUAT `TextHelper.cs` truth table** (§4.1) — do not trust the port blindly. |
+| `codec/ngui.py` | Misora `ngui_tags.py` | Port `[FFBB00]`/`[-]` parse/balance validation; extend to Unity rich-text tags. |
+| `tmaudit/index.py`, `anomalies.py` | Misora `xuat_index.py`, `xuat_cleanup.py` | Port recursive tree indexing, dedup/anomaly detection; add global collision classes (§4.3). |
+| `compile/keyspace.py` | Misora `xunity_sync.py` | Port conflict-handling concepts; the hard-block gate and Shared consolidation are **built fresh**. |
+| `util/paths.py` | Misora `security.py` | Port path-safety guards for TL tree walks and import. |
+| `state/*`, `batch/validator.py`, `review/*`, `compile/writer.py`, CLI/contracts | — | **Build fresh.** This is Mimi's actual novel value; nothing upstream does it. |
+
+Vendoring rule: every copied file gets a provenance header (repo, tag/commit, date) and a `VENDOR.md` row. Kyouka is permanently frozen, so drift risk is one-directional (Mimi evolves; upstream never does).
+
+### 2.3 Data flow
+
+```text
+ Kyouka v1.0.109 (frozen)                    MIMI (deterministic Python)                         HUMANS + WEB AI
+ ────────────────────────    ┌──────────────────────────────────────────────────┐   ─────────────────────────────
+ 0003.cdb ──decrypt──►       │ masterio (ro+immutable, query_only, progress cap) │
+ master_cdb_derived.db ────► │   └► extract (registry + relations + anchors)     │
+ cdb_master_provenance.json  │        └► delta engine ──► STATE DB (SQLite) ◄──┐ │
+                             │                              │                 │ │
+ D:\PriconneRe-TL ─────────► │ tmaudit: index/ingest/seed ──┤ (TM + external   │ │
+ (existing .txt tree)        │                              │  key-space)      │ │
+                             │ batch builder ──► var/batches/B-*/prompt.md ────┼─┼──► Gemini Pro (web) ──► response.json
+                             │ validator ◄──────────────────┼─────────────────┼─┼──── mimi response import
+                             │ review pack ─────────────────┼─────────────────┼─┼──► ChatGPT / Qwen (web) ──► verdicts.json
+                             │ approvals (human CLI) ───────┘                 │ │
+                             │ compile: keyspace gate + conflict hard-block   │ │
+                             │   └► var/out/ (XUAT .txt + manifest) ──────────┼─┼──► human PR ──► PriconneRe-TL ──► in-game XUAT
+                             └──────────────────────────────────────────────────┘
+```
+
+### 2.4 CLI contract (v1)
+
+All commands: human-readable log → stderr; `--json` → single JSON envelope → stdout. Envelope: `{"contract_version": 1, "command": "...", "ok": bool, "result": {...}, "warnings": [], "errors": []}`.
+
+| Command | Purpose |
+|---|---|
+| `mimi init --workspace D:\Mimi-Translation-Kit` | Create `var/`, config, State DB (refuses to overwrite existing) |
+| `mimi ingest --master <path> [--provenance <json>] [--label jp-2026-12]` | Fingerprint → extract → delta → atomic state update |
+| `mimi status` / `mimi delta report --from S1 --to S2` | Counts per category/status; diff report (MD + JSON) |
+| `mimi tl import --repo D:\PriconneRe-TL [--dry-run]` | Seed TM from community tree with provenance |
+| `mimi tl audit [--report-dir …]` | Anomalies, duplicates, coverage, external key-space index |
+| `mimi batch create --unit <id> --category <cat> [--max 80]` | Build 30–80-entry pack + context + JSON skeleton |
+| `mimi response import --batch B --file resp.json --origin gemini` | Validate + store candidates |
+| `mimi review pack --batch B --reviewer chatgpt` / `mimi review import --batch B --file v.json` | QA loop |
+| `mimi approve --batch B [--entry …]` / `mimi reject --entry … --reason …` | **Human-only** state promotion |
+| `mimi compile --check` / `mimi compile --stage --out var\out` | Collision gate; deterministic XUAT writer + manifest |
+| `mimi coverage [--unit …] [--json]` | Real coverage: total / seeded / approved / compiled |
+| `mimi doctor` / `mimi backup` | Integrity checks, quarantine, pre-migration backups |
+
+**Exit codes (contractual):** `0` OK · `2` usage/validation failure · `3` compile blocked (conflict) · `4` state/config integrity failure · `5` master IO / schema-drift block · `6` contract version mismatch.
+
+**Kyouka integration:** zero changes inside the frozen Kyouka repo. `tools/kyouka_hook.py` (or a future Kyouka "Send to Mimi" button) invokes:
+
+```text
+py -3.12 -m mimi ingest --master <derived.db> --provenance <cdb_master_provenance.json> --json
+```
+
+Mimi reads the derived DB **in place, read-only**; writes only to its own `var/`. The result JSON (`snapshot_id`, `run_hash`, delta counts, `state_db` path) is the entire integration surface — versioned in `docs/CONTRACTS.md`, snapshot-tested in CI, no shared venv, no shared imports.
+
+---
+
+## 3. Data Model, State Machine & Delta Engine Design
+
+### 3.1 Store choice: SQLite-only authority (JSONL rejected as truth)
+
+- **Atomicity:** one ingest touches snapshots + entries + revisions + links; it must commit or vanish. JSONL append logs cannot enforce cross-file transactions or uniqueness; rewrite-on-update JSON has partial-write corruption windows — precisely the failure class guardrail #5 forbids.
+- **Query power:** collision detection, coverage, and batching are joins/aggregations over ~10⁵ entries. SQLite indexes make them milliseconds; JSONL forces full scans and bespoke index code (maintenance debt).
+- **Ops:** single-file backup, `PRAGMA integrity_check`, `user_version` migrations, WAL for the *state* DB (it is ours; the read-only lock applies to *master* inputs only).
+- JSON/Markdown exist strictly as **exports** (packs, reports, manifests) with a `schema_version` field; any exported file can be deleted and regenerated.
+
+### 3.2 Schema (migration `0001_init.sql`, condensed DDL)
+
+```sql
+CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);            -- schema_version, workspace_id
+CREATE TABLE master_snapshots (
+  snapshot_id INTEGER PRIMARY KEY, label TEXT, file_sha256 TEXT NOT NULL,
+  schema_fingerprint TEXT NOT NULL, provenance_json TEXT, truth_version TEXT,
+  ingested_utc TEXT NOT NULL, entry_count INTEGER NOT NULL, run_hash TEXT NOT NULL UNIQUE);
+CREATE TABLE units (
+  unit_id INTEGER PRIMARY KEY, base_unit_id INTEGER,                      -- verified parent link (costume/variant)
+  name_jp TEXT NOT NULL, name_romaji TEXT, name_en TEXT, notes TEXT);
+CREATE TABLE entries (
+  entry_id TEXT PRIMARY KEY,                                              -- Kyouka-identical deterministic id
+  source_table TEXT NOT NULL, record_key TEXT NOT NULL, field_path TEXT NOT NULL,
+  category TEXT NOT NULL,
+  raw_text TEXT NOT NULL,                                                 -- verbatim DB string
+  key_text TEXT NOT NULL,                                                 -- decoded runtime string (XUAT key pre-escape)
+  source_hash TEXT NOT NULL, context_hash TEXT NOT NULL,
+  placeholder_sig TEXT NOT NULL, tag_sig TEXT NOT NULL,
+  presence TEXT NOT NULL DEFAULT 'ACTIVE',                                -- ACTIVE | REMOVED | ARCHIVED
+  status TEXT NOT NULL DEFAULT 'NEW',                                     -- §3.3
+  active_translation_id INTEGER, compile_policy TEXT NOT NULL DEFAULT 'AUTO',  -- AUTO | EXCLUDE | SHARED_FORCE
+  exclude_reason TEXT,
+  first_seen_snapshot INTEGER NOT NULL, last_seen_snapshot INTEGER NOT NULL,
+  UNIQUE(source_table, record_key, field_path));
+CREATE INDEX idx_entries_cat ON entries(category, status, presence);
+CREATE INDEX idx_entries_key ON entries(key_text);
+CREATE TABLE entry_unit_links (
+  entry_id TEXT NOT NULL, unit_id INTEGER NOT NULL,
+  link_kind TEXT NOT NULL,                                                -- owner | consumer | rf_variant | costume_parent
+  PRIMARY KEY (entry_id, unit_id, link_kind));
+CREATE TABLE source_revisions (
+  revision_id INTEGER PRIMARY KEY, entry_id TEXT NOT NULL, snapshot_id INTEGER NOT NULL,
+  old_source_hash TEXT, new_source_hash TEXT NOT NULL, old_raw_text TEXT, new_raw_text TEXT NOT NULL,
+  change_kind TEXT NOT NULL, detected_utc TEXT NOT NULL);                 -- NEW|CHANGED|CONTEXT_CHANGED|REMOVED|RESTORED
+CREATE TABLE translations (
+  translation_id INTEGER PRIMARY KEY, entry_id TEXT NOT NULL, en_text TEXT NOT NULL,
+  origin TEXT NOT NULL,                                                   -- community_import|gemini|chatgpt_fix|qwen_fix|human
+  origin_ref TEXT, source_hash_at_creation TEXT NOT NULL,                 -- staleness guard
+  validator_verdict TEXT NOT NULL, validator_report_json TEXT,
+  created_utc TEXT NOT NULL, supersedes INTEGER);
+CREATE TABLE reviews (
+  review_id INTEGER PRIMARY KEY, translation_id INTEGER NOT NULL,
+  reviewer TEXT NOT NULL, verdict TEXT NOT NULL, note TEXT, reviewed_utc TEXT NOT NULL);  -- APPROVE|REVISE|REJECT
+CREATE TABLE approvals (
+  approval_id INTEGER PRIMARY KEY, entry_id TEXT NOT NULL, translation_id INTEGER NOT NULL,
+  approved_by TEXT NOT NULL DEFAULT 'human:imaterialc', approved_utc TEXT NOT NULL, basis_json TEXT);
+CREATE TABLE batches (
+  batch_id TEXT PRIMARY KEY, unit_id INTEGER, category TEXT NOT NULL, snapshot_id INTEGER NOT NULL,
+  pack_sha256 TEXT NOT NULL, glossary_sha256 TEXT NOT NULL, translator_model TEXT,
+  created_utc TEXT NOT NULL, state TEXT NOT NULL);                        -- OPEN|RESPONDED|VALIDATED|IN_REVIEW|CLOSED
+CREATE TABLE batch_items (
+  batch_id TEXT NOT NULL, entry_id TEXT NOT NULL, position INTEGER NOT NULL,
+  PRIMARY KEY (batch_id, entry_id));
+CREATE TABLE import_runs (
+  import_run_id INTEGER PRIMARY KEY, repo_path TEXT NOT NULL, repo_commit TEXT,
+  started_utc TEXT NOT NULL, files_scanned INTEGER, lines_parsed INTEGER, report_json TEXT);
+CREATE TABLE external_keys (                                              -- current TL tree = external key-space
+  key_text TEXT NOT NULL, en_text TEXT NOT NULL, file_path TEXT NOT NULL, line_no INTEGER NOT NULL,
+  import_run_id INTEGER NOT NULL, PRIMARY KEY (key_text, file_path, line_no));
+CREATE TABLE compile_runs (
+  compile_run_id INTEGER PRIMARY KEY, snapshot_id INTEGER NOT NULL, out_dir TEXT NOT NULL,
+  manifest_json TEXT NOT NULL, result TEXT NOT NULL, created_utc TEXT NOT NULL);  -- OK|BLOCKED_CONFLICT|BLOCKED_STALE
+CREATE TABLE compile_items (
+  compile_run_id INTEGER NOT NULL, key_text TEXT NOT NULL, entry_ids_json TEXT NOT NULL,
+  en_text TEXT NOT NULL, file_path TEXT NOT NULL, PRIMARY KEY (compile_run_id, key_text));
+```
+
+**Identity:** `entry_id` is Kyouka's existing deterministic function of `(source_table, record_key, field_path)` — ported verbatim, with the tuple stored as columns for queryability. Shared `skill_data`/`skill_action` rows yield **one entry** with many `entry_unit_links`; costume variants are separate `unit_data` rows linked to their base via the verified parent relation from `MASTER_DB.md` (never ID-prefix guessing); `unit_skill_data_rf` rows produce entries annotated with "replaces skill X at rarity/level Y" and are batched *with* their base skill.
+
+**`raw_text` vs `key_text`:** Master DB text frequently stores control sequences as *literal* two-character `\n`. XUAT receives real newlines at runtime. `extract/db_text.py` decodes DB-literal sequences into `key_text` (the true runtime string), verified against private samples in Stage 2. All hashing/collision/codec work uses `key_text`; `raw_text` is retained for provenance. Getting this wrong is the single most likely source of "translation exists but never shows in-game" bugs.
+
+### 3.3 Entry lifecycle
+
+```text
+                (AI draft imported, validator PASS)        (QA verdict recorded)         (human CLI)
+   NEW ────────────────────────────────► DRAFTED ──────────────────────────► REVIEWED ──────────────► APPROVED
+    ▲                                       ▲   │ REJECT/REVISE loop            │                        │
+    │                                       └───┘ (new candidate row)           │                        │ compile eligibility
+    │ JP source changed (any status)                                          ▼                        ▼
+    └────────────────────────────────────────────────────────────────── NEEDS_REVIEW            [COMPILED = derived view]
+   presence axis (orthogonal): ACTIVE ──► REMOVED ──► (reappears) RESTORED ──► ACTIVE ; ARCHIVED = manual, permanent TM retention
+```
+
+Deliberate refinement of the requested `NEW → DRAFTED → REVIEWED → APPROVED → COMPILED`: **`COMPILED` is a derived view, not a stored status.** Approval must survive recompiles, delta runs, and rollbacks; overwriting `APPROVED` with `COMPILED` loses the approval semantics and forces fake transitions on every rebuild. `v_compiled` = `APPROVED ⋈ compile_items(latest OK run)` gives the exact requested lifecycle observable, while `NEEDS_REVIEW` (TM exists but JP changed) is distinguished from `NEW` (no TM). AI verdicts **never** auto-approve; `mimi approve` is an explicit human act recorded in `approvals` with its basis (review IDs + validator run).
+
+**Compile eligibility predicate:** `presence=ACTIVE ∧ status=APPROVED ∧ translations.source_hash_at_creation = entries.source_hash ∧ validator_verdict=PASS ∧ compile_policy≠EXCLUDE`. Stale approvals are auto-excluded with a warning list; `--strict` escalates to a block.
+
+### 3.4 Delta engine — exact decision table
+
+`mimi ingest` = fingerprint (file SHA-256 + schema fingerprint + anchor check) → full deterministic extraction → single `BEGIN IMMEDIATE` transaction applying:
+
+| Condition (vs. state) | presence | status action | revision logged |
+|---|---|---|---|
+| Tuple unseen | ACTIVE | `NEW` | `NEW` |
+| `source_hash` + `context_hash` equal | ACTIVE | unchanged; bump `last_seen` | none (idempotent) |
+| `source_hash` differs | ACTIVE | any translated status → `NEEDS_REVIEW`; keep active candidate for reference; recompute `placeholder_sig`/`tag_sig`; block stale compile | `CHANGED` (old+new text kept) |
+| only `context_hash` differs (e.g., skill gained a consumer unit) | ACTIVE | status kept; context-refresh flag queued for next review pack | `CONTEXT_CHANGED` |
+| tuple absent from new snapshot | REMOVED | status frozen; excluded from batches/compile; **TM intact** | `REMOVED` |
+| REMOVED tuple reappears, same `source_hash` as stored candidate | ACTIVE | restore pre-removal status | `RESTORED` |
+| REMOVED tuple reappears, different hash | ACTIVE | `NEEDS_REVIEW` path | `CHANGED` |
+
+Determinism guarantees: canonical ordering everywhere, `run_hash` over the extracted set makes re-ingesting the same master a provable no-op, and idempotence is a CI test. Per-snapshot membership is reconstructable from `first_seen`/`last_seen` + revisions (full junction table rejected as O(entries×snapshots) bloat — §8).
+
+---
+
+## 4. XUAT Codec, Global Collision Resolution & Misora-Style Audit Engine
+
+### 4.1 Codec truth table (verified against XUAT `TextHelper.cs`, not assumed)
+
+I verified the actual parser/encoder ([`TextHelper.cs`](https://raw.githubusercontent.com/bbepis/XUnity.AutoTranslator/master/src/XUnity.AutoTranslator.Plugin.Core/Utilities/TextHelper.cs)); several behaviors differ from naive ports and **must** be golden-tested:
+
+| Rule | Verified behavior | Mimi implementation |
+|---|---|---|
+| Escapes written | `\` → `\\`, `=` → `\=`, LF → `\n`, CR → `\r`, and **`//` → `\/\/`** (pairwise) | Single-pass encoder in this order; backslash first |
+| Tab | **Not escaped** by XUAT; writing `\t` would decode to literal `\t` (unknown-escape fallback) | Pass literal tabs through; audit-warn; never emit `\t` |
+| Unknown escape `\X` | Decoder keeps `\` + `X` verbatim (lenient) | Mirror for parsing; **audit-flag** as anomaly; never generate |
+| `\uXXXX` | Decoder parses 4 hex digits into a codepoint | Literal `\u` in text is safe only because `\` is escaped first (`\\uXXXX`); golden test |
+| `%3D` | Legacy decode: `%3D` → `=` at parse time | **Hard-block** keys/values containing literal `%3D` with a report (escape hatch: `%3\u0044`); audit the TL tree for occurrences |
+| `=` splitting | First *unescaped* `=` splits; a **second unescaped `=` invalidates the line** | Scanner, not `str.split("=")` |
+| `//` | **Inline** comment anywhere: terminates value if key+value parsed, else invalidates line | Escape all `//` pairs; preserve comment lines on TL passthrough |
+| Whitespace | Parser does **not** trim; runtime performs 4-form lookup (raw; trimmed; whitespace-around-newlines normalized; both) [[1]] | Keys stored byte-exact; `lookup_forms.py` mirrors the 4 forms for collision detection |
+| Directives | Keys starting `r:` = regex translation, `sr:` = splitter regex [[1]] | Rejected in AI output and in compiled keys; detected/ quarantined during TL audit |
+
+Round-trip obligations: `decode(encode(x)) == x` property-tested (hypothesis, dev-only) over the full Unicode BMP minus blocked classes; golden vectors committed as ASCII/`\uXXXX` JSON. Output files: UTF-8 (BOM policy matched to TL repo census), LF, trailing newline, `//` provenance header carrying `snapshot fingerprint + compile_run id` — **no wall-clock timestamps**, so recompiles are byte-stable and PR diffs stay minimal.
+
+**Fork pinning (critical):** PriconneRe-TL ships a fork of BepInEx BE with the **Kevga/XUnity.AutoTranslator** plugin [[21]]. Stage 3 must diff the fork's `TextHelper.cs` and shipped `AutoTranslator.ini` (whitespace/tag/`PersistRichTextMode` behaviors change the *effective runtime key*) against upstream and pin the truth table to the fork. The codec spec documents both.
+

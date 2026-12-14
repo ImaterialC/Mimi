@@ -1,0 +1,518 @@
+"""CLI entrypoint and JSON envelope v1 handler (RFC-0001 §5.2)."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import Any, NoReturn
+
+from mimi import __version__
+from mimi.config import reject_link_components
+from mimi.delta.activation import activate_snapshot
+from mimi.delta.engine import get_state_status, ingest_master_snapshot
+from mimi.exit_codes import CliUsageError, ExitCode, MimiError
+from mimi.extract.export_jsonl import export_snapshot_jsonl
+from mimi.extract.master_v1 import adapter_spec, verify_release
+from mimi.masterio.readonly import open_master_readonly
+from mimi.masterio.schema_probe import probe_derived_schema
+from mimi.state.db import begin_immediate, init_state_db, open_state_db
+from mimi.workflow.batch_builder import create_batches, finish_batch_artifacts, import_batch
+from mimi.workflow.glossary_matcher import load_workflow_configs
+from mimi.workflow.review import (
+    approve_batch,
+    approve_entry,
+    approve_seed_run,
+    archive_entry,
+    review_import,
+)
+from mimi.xuat.collision import run_codec_validation_gate, run_global_collision_gate
+from mimi.xuat.indexer import index_tl_root, seed_from_external_keys
+
+CONTRACT_VERSION = 1
+
+
+class _HelpRequested(Exception):
+    def __init__(self, help_text: str, command_label: str) -> None:
+        super().__init__(help_text)
+        self.help_text = help_text
+        self.command_label = command_label
+
+
+class _VersionRequested(Exception):
+    pass
+
+
+class _HelpAction(argparse.Action):
+    def __init__(
+        self,
+        option_strings: list[str],
+        dest: str = argparse.SUPPRESS,
+        default: str = argparse.SUPPRESS,
+        help: str | None = None,
+    ) -> None:
+        super().__init__(
+            option_strings=option_strings,
+            dest=dest,
+            default=default,
+            nargs=0,
+            help=help,
+        )
+
+    def __call__(
+        self,
+        parser: argparse.ArgumentParser,
+        namespace: argparse.Namespace,
+        values: Any,
+        option_string: str | None = None,
+    ) -> NoReturn:
+        cmd_label = getattr(parser, "_mimi_command_label", parser.prog)
+        raise _HelpRequested(parser.format_help(), str(cmd_label))
+
+
+class _VersionAction(argparse.Action):
+    def __init__(
+        self,
+        option_strings: list[str],
+        dest: str = argparse.SUPPRESS,
+        default: str = argparse.SUPPRESS,
+        help: str | None = None,
+    ) -> None:
+        super().__init__(
+            option_strings=option_strings,
+            dest=dest,
+            default=default,
+            nargs=0,
+            help=help,
+        )
+
+    def __call__(
+        self,
+        parser: argparse.ArgumentParser,
+        namespace: argparse.Namespace,
+        values: Any,
+        option_string: str | None = None,
+    ) -> NoReturn:
+        raise _VersionRequested()
+
+
+class _MimiArgumentParser(argparse.ArgumentParser):
+    """ArgumentParser subclass that raises CliUsageError instead of exiting directly."""
+
+    def __init__(self, *args: Any, command_label: str = "mimi", **kwargs: Any) -> None:
+        kwargs.setdefault("add_help", False)
+        super().__init__(*args, **kwargs)
+        self._mimi_command_label = command_label
+        self.add_argument("-h", "--help", action=_HelpAction, help="Show help and exit.")
+
+    def error(self, message: str) -> NoReturn:
+        raise CliUsageError(
+            message,
+            error_code="CLI_ARGUMENT_ERROR",
+            detail={"_command_label": self._mimi_command_label},
+        )
+
+
+def _configure_utf8_streams() -> None:
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if callable(reconfigure):
+            try:
+                reconfigure(encoding="utf-8")
+            except (OSError, ValueError):
+                pass
+
+
+def build_envelope(
+    *,
+    ok: bool,
+    command: str,
+    exit_code: int,
+    summary: dict[str, Any] | None = None,
+    warnings: list[dict[str, Any]] | None = None,
+    errors: list[dict[str, Any]] | None = None,
+    artifacts: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Construct a schema-valid cli_envelope.v1 dict."""
+    code = int(exit_code)
+    if code != 0 and ok:
+        raise ValueError("Non-zero exit_code must never be paired with ok=True.")
+    return {
+        "contract_version": CONTRACT_VERSION,
+        "ok": ok,
+        "command": command,
+        "exit_code": code,
+        "summary": summary if summary is not None else {},
+        "warnings": warnings if warnings is not None else [],
+        "errors": errors if errors is not None else [],
+        "artifacts": artifacts if artifacts is not None else {},
+    }
+
+
+def _add_shared_flags(target: argparse.ArgumentParser, *, is_root: bool) -> None:
+    json_default: Any = False if is_root else argparse.SUPPRESS
+    ws_default: Any = Path.cwd() / "workspace" if is_root else argparse.SUPPRESS
+    sdb_default: Any = None if is_root else argparse.SUPPRESS
+    target.add_argument(
+        "--json",
+        dest="json_output",
+        action="store_true",
+        default=json_default,
+        help="Emit a single UTF-8 cli_envelope.v1 JSON object on stdout.",
+    )
+    target.add_argument(
+        "--workspace",
+        type=Path,
+        default=ws_default,
+        help="Runtime workspace root directory (gitignored).",
+    )
+    target.add_argument(
+        "--state-db",
+        type=Path,
+        default=sdb_default,
+        help="Explicit path to mimi_state.sqlite3 (overrides --workspace default).",
+    )
+    target.add_argument("--config-dir", type=Path, default=None if is_root else argparse.SUPPRESS)
+
+
+def _build_parser() -> _MimiArgumentParser:
+    parser = _MimiArgumentParser(
+        prog="mimi",
+        command_label="mimi",
+        description="Leave it to Mimi — deterministic Priconne JP Master DB localization toolkit.",
+    )
+    parser.add_argument("--version", action=_VersionAction, help="Show program version and exit.")
+    _add_shared_flags(parser, is_root=True)
+
+    subparsers = parser.add_subparsers(dest="command_group")
+
+    init_parser = subparsers.add_parser(
+        "init",
+        command_label="init",
+        help="Initialize or migrate workspace and State DB.",
+    )
+    _add_shared_flags(init_parser, is_root=False)
+    init_parser.set_defaults(handler=_cmd_init, command_label="init")
+
+    db_parser = subparsers.add_parser(
+        "db",
+        command_label="db",
+        help="Read-only Master DB inspection commands.",
+    )
+    _add_shared_flags(db_parser, is_root=False)
+    db_sub = db_parser.add_subparsers(dest="db_command")
+
+    inspect_parser = db_sub.add_parser(
+        "inspect",
+        command_label="db inspect",
+        help="Inspect a Master DB snapshot read-only and verify schema anchors.",
+    )
+    _add_shared_flags(inspect_parser, is_root=False)
+    inspect_parser.add_argument(
+        "--master-db",
+        type=Path,
+        required=True,
+        help="Path to finalized read-only Master DB (e.g. master_cdb_derived.db).",
+    )
+    inspect_parser.add_argument(
+        "--profile",
+        choices=("derived-v1", "master-v1"),
+        default="derived-v1",
+        help="Adapter profile to verify (derived-v1 or master-v1).",
+    )
+    inspect_parser.add_argument(
+        "--profile-config",
+        type=Path,
+        default=None,
+        help="Optional explicit path to adapter anchor JSON config.",
+    )
+    inspect_parser.add_argument(
+        "--quick-check",
+        action="store_true",
+        help="Run SQLite PRAGMA quick_check(2) on the read-only Master DB.",
+    )
+    inspect_parser.set_defaults(handler=_cmd_db_inspect, command_label="db inspect")
+
+    ingest_parser = subparsers.add_parser(
+        "ingest",
+        command_label="ingest",
+        help="Extract a finalized Master DB read-only and publish a Delta snapshot.",
+    )
+    _add_shared_flags(ingest_parser, is_root=False)
+    ingest_parser.add_argument(
+        "--master-db",
+        type=Path,
+        required=True,
+        help="Path to finalized read-only Master DB (e.g. master_cdb_derived.db).",
+    )
+    ingest_parser.add_argument(
+        "--profile",
+        choices=("derived-v1", "master-v1"),
+        default="derived-v1",
+        help="Adapter profile to extract (derived-v1 or master-v1).",
+    )
+    ingest_parser.add_argument(
+        "--profile-config",
+        type=Path,
+        default=None,
+        help="Optional explicit path to adapter anchor JSON config.",
+    )
+    ingest_parser.add_argument(
+        "--allow-mass-removal",
+        action="store_true",
+        help="Explicitly override the >20%% per-table mass-removal circuit breaker.",
+    )
+    ingest_parser.add_argument(
+        "--quick-check",
+        action="store_true",
+        help="Run SQLite PRAGMA quick_check(2) on the read-only Master DB.",
+    )
+    ingest_parser.set_defaults(handler=_cmd_ingest, command_label="ingest")
+
+    export_parser = subparsers.add_parser(
+        "export-jsonl",
+        command_label="export-jsonl",
+        help="Export a COMPLETE snapshot from State DB into a Kyouka-compatible JSONL file.",
+    )
+    _add_shared_flags(export_parser, is_root=False)
+    export_parser.add_argument(
+        "--output",
+        type=Path,
+        required=True,
+        help="Destination path for the exported UTF-8 JSONL file.",
+    )
+    export_parser.add_argument(
+        "--snapshot-id",
+        type=int,
+        default=None,
+        help="Specific COMPLETE snapshot_id to export (defaults to active COMPLETE).",
+    )
+    export_parser.set_defaults(handler=_cmd_export_jsonl, command_label="export-jsonl")
+
+    status_parser = subparsers.add_parser(
+        "status",
+        command_label="status",
+        help="Report State DB snapshot, presence, and workflow counts.",
+    )
+    _add_shared_flags(status_parser, is_root=False)
+    status_parser.set_defaults(handler=_cmd_status, command_label="status")
+
+    index_tl_parser = subparsers.add_parser(
+        "index-tl",
+        command_label="index-tl",
+        help="Index a PriconneRe-TL XUAT translation tree read-only into State DB.",
+    )
+    _add_shared_flags(index_tl_parser, is_root=False)
+    index_tl_parser.add_argument(
+        "--tl-root",
+        type=Path,
+        required=True,
+        help="Path to PriconneRe-TL repository root or Translation/en/Text directory.",
+    )
+    index_tl_parser.add_argument(
+        "--allow-empty",
+        action="store_true",
+        help="Allow clearing an existing external index when the scanned TL root has no keys.",
+    )
+    index_tl_parser.set_defaults(handler=_cmd_index_tl, command_label="index-tl")
+
+    seed_tl_parser = subparsers.add_parser(
+        "seed-tl",
+        command_label="seed-tl",
+        help="Conservatively seed exact PriconneRe-TL matches as DRAFTED revisions.",
+    )
+    _add_shared_flags(seed_tl_parser, is_root=False)
+    seed_tl_parser.add_argument(
+        "--snapshot-id",
+        type=int,
+        default=None,
+        help="Specific COMPLETE snapshot_id to seed (defaults to active COMPLETE).",
+    )
+    seed_tl_parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Evaluate candidate seeds without writing to State DB.",
+    )
+    seed_tl_parser.set_defaults(handler=_cmd_seed_tl, command_label="seed-tl")
+
+    collisions_parser = subparsers.add_parser(
+        "check-collisions",
+        command_label="check-collisions",
+        help="Run the global 4-form whitespace XUAT collision gate (Classes A/B/C/D).",
+    )
+    _add_shared_flags(collisions_parser, is_root=False)
+    collisions_parser.add_argument(
+        "--snapshot-id",
+        type=int,
+        default=None,
+        help="Specific COMPLETE snapshot_id to check (defaults to active COMPLETE).",
+    )
+    collisions_parser.set_defaults(handler=_cmd_check_collisions, command_label="check-collisions")
+
+    codec_parser = subparsers.add_parser(
+        "check-codec",
+        command_label="check-codec",
+        help="Validate active translated candidates against XUAT codec & tag/placeholder rules.",
+    )
+    _add_shared_flags(codec_parser, is_root=False)
+    codec_parser.add_argument(
+        "--snapshot-id",
+        type=int,
+        default=None,
+        help="Specific COMPLETE snapshot_id to validate (defaults to active COMPLETE).",
+    )
+    codec_parser.set_defaults(handler=_cmd_check_codec, command_label="check-codec")
+
+    batch_parser = subparsers.add_parser(
+        "batch", command_label="batch", help="Build and manage pinned translation batches."
+    )
+    _add_shared_flags(batch_parser, is_root=False)
+    batch_sub = batch_parser.add_subparsers(dest="batch_command")
+    p = batch_sub.add_parser("create", command_label="batch create")
+    _add_shared_flags(p, is_root=False)
+    p.add_argument("--snapshot-id", type=int)
+    p.add_argument("--unit-id", type=int)
+    p.add_argument("--category")
+    p.add_argument("--max-batches", type=int)
+    p.add_argument("--clipboard", action="store_true")
+    p.set_defaults(handler=_cmd_batch_create, command_label="batch create")
+    p = batch_sub.add_parser("import", command_label="batch import")
+    _add_shared_flags(p, is_root=False)
+    p.add_argument("--batch-id", type=int, required=True)
+    p.add_argument("--input", type=Path, required=True)
+    p.add_argument("--retry", action="store_true")
+    p.add_argument("--origin", choices=("ai", "human"), default="ai")
+    p.add_argument("--waive-gates", default="")
+    p.add_argument("--waive-reason")
+    p.set_defaults(handler=_cmd_batch_import, command_label="batch import")
+    p = batch_sub.add_parser("status", command_label="batch status")
+    _add_shared_flags(p, is_root=False)
+    p.add_argument("--batch-id", type=int)
+    p.add_argument("--regenerate-artifacts", action="store_true")
+    p.set_defaults(handler=_cmd_batch_status, command_label="batch status")
+    p = batch_sub.add_parser("cancel", command_label="batch cancel")
+    _add_shared_flags(p, is_root=False)
+    p.add_argument("--batch-id", type=int, required=True)
+    p.add_argument("--reason", required=True)
+    p.set_defaults(handler=_cmd_batch_cancel, command_label="batch cancel")
+
+    review_parser = subparsers.add_parser(
+        "review", command_label="review", help="Import tiered QA review decisions."
+    )
+    _add_shared_flags(review_parser, is_root=False)
+    review_sub = review_parser.add_subparsers(dest="review_command")
+    p = review_sub.add_parser("import", command_label="review import")
+    _add_shared_flags(p, is_root=False)
+    p.add_argument("--input", type=Path, required=True)
+    p.add_argument("--role", choices=("chatgpt", "qwen", "human"), required=True)
+    p.add_argument("--batch-id", type=int)
+    p.add_argument("--waive-gates", default="")
+    p.add_argument("--waive-reason")
+    p.set_defaults(handler=_cmd_review_import, command_label="review import")
+
+    p = subparsers.add_parser("approve", command_label="approve")
+    _add_shared_flags(p, is_root=False)
+    g = p.add_mutually_exclusive_group(required=True)
+    g.add_argument("--entry-id")
+    g.add_argument("--batch-id", type=int)
+    g.add_argument("--import-run", type=int)
+    p.add_argument("--source-version-id", type=int)
+    p.add_argument("--clean-only", action="store_true")
+    p.add_argument("--spot-check-note")
+    p.add_argument("--approved-by", default="maintainer")
+    p.set_defaults(handler=_cmd_approve, command_label="approve")
+
+    entry_parser = subparsers.add_parser("entry", command_label="entry")
+    _add_shared_flags(entry_parser, is_root=False)
+    entry_sub = entry_parser.add_subparsers(dest="entry_command")
+    for action in ("archive", "unarchive"):
+        p = entry_sub.add_parser(action, command_label=f"entry {action}")
+        _add_shared_flags(p, is_root=False)
+        p.add_argument("entry_id")
+        p.add_argument("--reason", required=True)
+        p.set_defaults(
+            handler=_cmd_entry_presence,
+            command_label=f"entry {action}",
+            unarchive=action == "unarchive",
+        )
+
+    group = subparsers.add_parser("snapshot", command_label="snapshot")
+    _add_shared_flags(group, is_root=False)
+    actions = group.add_subparsers(dest="snapshot_command")
+    p = actions.add_parser("activate", command_label="snapshot activate")
+    _add_shared_flags(p, is_root=False)
+    p.add_argument("--snapshot-id", required=True, type=int)
+    p.add_argument("--reason", required=True)
+    p.add_argument("--expected-generation", type=int)
+    p.set_defaults(handler=_cmd_activate, command_label="snapshot activate")
+
+    tl_parser = subparsers.add_parser("tl", command_label="tl")
+    _add_shared_flags(tl_parser, is_root=False)
+    tl_sub = tl_parser.add_subparsers(dest="tl_command")
+    p = tl_sub.add_parser("audit", command_label="tl audit")
+    _add_shared_flags(p, is_root=False)
+    p.add_argument("--tl-root", required=True, type=Path)
+    p.add_argument("--snapshot-id", type=int)
+    p.add_argument("--configured-output", type=Path)
+    p.set_defaults(handler=_cmd_audit, command_label="tl audit")
+    p = tl_sub.add_parser("seed", command_label="tl seed")
+    _add_shared_flags(p, is_root=False)
+    p.add_argument("--snapshot-id", type=int)
+    p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--recheck-drafted-seeds", action="store_true")
+    p.add_argument("--tl-root", type=Path)
+    p.set_defaults(handler=_cmd_tl_seed, command_label="tl seed")
+
+    return parser
+
+
+def _resolve_state_db_path(args: argparse.Namespace) -> Path:
+    if args.state_db is not None:
+        return Path(args.state_db)
+    return Path(args.workspace) / "state" / "mimi_state.sqlite3"
+
+
+def _cmd_init(
+    args: argparse.Namespace,
+) -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, Any]]:
+    workspace = reject_link_components(Path(args.workspace))
+    state_db_path = reject_link_components(_resolve_state_db_path(args))
+
+    summary = init_state_db(state_db_path)
+
+    for subdir in ("state", "quarantine", "reports", "batches", "out"):
+        target_dir = reject_link_components(workspace / subdir)
+        target_dir.mkdir(parents=True, exist_ok=True)
+
+    artifacts = {
+        "workspace": str(workspace),
+        "state_db": summary["state_db"],
+    }
+    return summary, [], artifacts
+
+
+def _cmd_db_inspect(
+    args: argparse.Namespace,
+) -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, Any]]:
+    quarantine_dir = reject_link_components(Path(args.workspace) / "quarantine")
+    profile_spec = adapter_spec(args.profile, args.profile_config, quarantine_dir)
+
+    with open_master_readonly(
+        args.master_db,
+        run_quick_check=bool(args.quick_check),
+    ) as handle:
+        verify_release(profile_spec, handle.sha256)
+        report = probe_derived_schema(handle.connection, profile_spec)
+        master_sha256 = handle.sha256
+        master_size = handle.size_bytes
+        master_path = str(handle.path)
+
+    summary = report.to_summary_dict()
+    summary["master_db_sha256"] = master_sha256
+    summary["master_db_size_bytes"] = master_size
+    warnings = [w.to_dict() for w in report.warnings]
+    artifacts = {"master_db": master_path}
+    return summary, warnings, artifacts
+
+

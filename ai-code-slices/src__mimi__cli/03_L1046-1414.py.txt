@@ -1,0 +1,369 @@
+def _cmd_batch_cancel(args: argparse.Namespace):
+    if not args.reason.strip():
+        raise CliUsageError(
+            "A nonblank reason is required.", error_code="BATCH_CANCEL_REASON_REQUIRED"
+        )
+    conn = _workflow_db(args)
+    try:
+        begin_immediate(conn, "batch cancel")
+        row = conn.execute(
+            "SELECT status FROM batches WHERE batch_id=?", (args.batch_id,)
+        ).fetchone()
+        if row is None or row[0] not in ("OPEN", "REPAIR_NEEDED", "IMPORTED"):
+            raise CliUsageError(
+                "Batch cannot be cancelled in this state.", error_code="BATCH_NOT_CANCELLABLE"
+            )
+        conn.execute(
+            "UPDATE batch_items SET status='SKIPPED' WHERE batch_id=? "
+            "AND status IN ('PENDING','FAILED')",
+            (args.batch_id,),
+        )
+        conn.execute(
+            (
+                "UPDATE batches SET status='CANCELLED',updated_at=strftime('%"
+                "Y-%m-%dT%H:%M:%SZ','now') WHERE batch_id=?"
+            ),
+            (args.batch_id,),
+        )
+        from mimi.state.transitions import record_state_event
+
+        record_state_event(
+            conn,
+            entity_type="batch",
+            entity_id=str(args.batch_id),
+            from_state=row[0],
+            to_state="CANCELLED",
+            actor="maintainer",
+            reason=args.reason,
+        )
+        conn.execute("COMMIT")
+    except Exception:
+        if conn.in_transaction:
+            conn.execute("ROLLBACK")
+        raise
+    finally:
+        conn.close()
+    return {"batch_id": args.batch_id, "status": "CANCELLED"}, [], {}
+
+
+def _cmd_review_import(args: argparse.Namespace):
+    config = load_workflow_configs(
+        args.config_dir, quarantine_dir=Path(args.workspace) / "quarantine"
+    )
+    conn = _workflow_db(args)
+    try:
+        summary, warnings = review_import(
+            conn,
+            payload=_read_workflow_input(args.input),
+            role=args.role,
+            configs=config,
+            batch_id=args.batch_id,
+            waiver_gates={x.strip().upper() for x in args.waive_gates.split(",") if x.strip()},
+            waiver_reason=args.waive_reason,
+        )
+        return summary, warnings, {}
+    finally:
+        conn.close()
+
+
+def _cmd_approve(args: argparse.Namespace):
+    config = load_workflow_configs(
+        args.config_dir, quarantine_dir=Path(args.workspace) / "quarantine"
+    )
+    conn = _workflow_db(args)
+    approved = []
+    summary = {}
+    try:
+        begin_immediate(conn, "approve")
+        if args.entry_id:
+            if args.clean_only or args.spot_check_note is not None:
+                raise CliUsageError(
+                    "Seed-run approval flags cannot be used with --entry-id.",
+                    error_code="APPROVAL_MODE_FLAGS_INVALID",
+                )
+            if args.source_version_id is None:
+                raise CliUsageError(
+                    "--source-version-id is required with --entry-id",
+                    error_code="APPROVAL_SOURCE_VERSION_REQUIRED",
+                )
+            from mimi.workflow.glossary_matcher import validator_policy_sha256
+
+            approve_entry(
+                conn,
+                args.entry_id,
+                args.source_version_id,
+                approved_by=args.approved_by,
+                policy_hash=validator_policy_sha256(config),
+            )
+            approved.append(args.entry_id)
+        elif args.batch_id is not None:
+            if (
+                args.source_version_id is not None
+                or args.clean_only
+                or args.spot_check_note is not None
+            ):
+                raise CliUsageError(
+                    "Batch approval does not accept entry or seed-run flags.",
+                    error_code="APPROVAL_MODE_FLAGS_INVALID",
+                )
+            from mimi.workflow.glossary_matcher import validator_policy_sha256
+
+            summary = approve_batch(
+                conn,
+                args.batch_id,
+                approved_by=args.approved_by,
+                policy_hash=validator_policy_sha256(config),
+            )
+        else:
+            if args.source_version_id is not None:
+                raise CliUsageError(
+                    "--source-version-id cannot be used with --import-run.",
+                    error_code="APPROVAL_MODE_FLAGS_INVALID",
+                )
+            if (
+                not args.clean_only
+                or args.spot_check_note is None
+                or not args.spot_check_note.strip()
+            ):
+                raise CliUsageError(
+                    "--import-run requires --clean-only and nonblank --spot-check-note",
+                    error_code="IMPORT_RUN_APPROVAL_ARGS",
+                )
+            from mimi.workflow.glossary_matcher import validator_policy_sha256
+
+            summary = approve_seed_run(
+                conn,
+                args.import_run,
+                approved_by=args.approved_by,
+                policy_hash=validator_policy_sha256(config),
+                spot_check_note=args.spot_check_note,
+            )
+        conn.execute("COMMIT")
+    except Exception:
+        if conn.in_transaction:
+            conn.execute("ROLLBACK")
+        raise
+    finally:
+        conn.close()
+    if args.entry_id:
+        return {"approved": approved, "approved_count": len(approved)}, [], {}
+    warnings = summary.pop("warnings", []) if args.batch_id is not None else []
+    return summary, warnings, {}
+
+
+def _cmd_entry_presence(args: argparse.Namespace):
+    if not args.reason.strip():
+        raise CliUsageError("A nonblank reason is required.", error_code="ENTRY_REASON_REQUIRED")
+    conn = _workflow_db(args)
+    try:
+        summary = archive_entry(conn, args.entry_id, reason=args.reason, unarchive=args.unarchive)
+    finally:
+        conn.close()
+    return summary, [], {}
+
+
+def _cmd_tl_seed(args: argparse.Namespace):
+    from mimi.xuat.indexer import fingerprint_tl_root, seed_from_external_keys
+
+    config = load_workflow_configs(
+        args.config_dir, quarantine_dir=Path(args.workspace) / "quarantine"
+    )
+    conn = _workflow_db(args)
+    try:
+        disk_fingerprint = fingerprint_tl_root(args.tl_root) if args.tl_root else None
+        report = seed_from_external_keys(
+            conn,
+            snapshot_id=args.snapshot_id,
+            dry_run=bool(args.dry_run),
+            root_kind="priconnere_tl",
+            stage4=True,
+            workflow_configs=config,
+            expected_fingerprint=disk_fingerprint,
+            recheck_drafted_seeds=bool(args.recheck_drafted_seeds),
+        )
+        return report.to_summary_dict(), report.warnings[:50], {"seed_run_id": report.seed_run_id}
+    finally:
+        conn.close()
+
+
+def _detect_command_label(argv: list[str]) -> str:
+    value_options = {
+        "--workspace",
+        "--state-db",
+        "--config-dir",
+        "--reason",
+        "--snapshot-id",
+        "--expected-generation",
+        "--tl-root",
+        "--configured-output",
+        "--profile",
+        "--profile-config",
+        "--master-db",
+    }
+    tokens: list[str] = []
+    skip_value = False
+    for token in argv:
+        if skip_value:
+            skip_value = False
+            continue
+        if token in value_options:
+            skip_value = True
+            continue
+        if token.startswith(tuple(f"{option}=" for option in value_options)):
+            continue
+        if not token.startswith("-"):
+            tokens.append(token)
+    if not tokens:
+        return "mimi"
+    if tokens[0] in {"db", "batch", "review", "entry", "tl", "snapshot"} and len(tokens) >= 2:
+        return f"{tokens[0]} {tokens[1]}"
+    return tokens[0]
+
+
+def _emit_output(*, json_mode: bool, envelope: dict[str, Any]) -> None:
+    envelope = _sanitize_envelope(envelope)
+    if json_mode:
+        sys.stdout.write(json.dumps(envelope, ensure_ascii=True) + "\n")
+        sys.stdout.flush()
+        return
+
+    if envelope["ok"]:
+        sys.stdout.write(
+            f"[OK] {envelope['command']}: {json.dumps(envelope['summary'], ensure_ascii=True)}\n"
+        )
+        for warning in envelope["warnings"]:
+            sys.stderr.write(f"[WARN] {warning['code']}: {warning['message']}\n")
+    else:
+        for err in envelope["errors"]:
+            sys.stderr.write(f"[ERROR] {err['code']}: {err['message']}\n")
+
+
+def _sanitize_envelope(value: Any) -> Any:
+    if isinstance(value, str):
+        return "".join("[SURROGATE]" if 0xD800 <= ord(ch) <= 0xDFFF else ch for ch in value)
+    if isinstance(value, list):
+        return [_sanitize_envelope(item) for item in value]
+    if isinstance(value, dict):
+        return {
+            str(_sanitize_envelope(key)): _sanitize_envelope(item) for key, item in value.items()
+        }
+    return value
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Execute the Mimi CLI and return a contractual ExitCode integer."""
+    _configure_utf8_streams()
+    raw_argv = list(sys.argv[1:] if argv is None else argv)
+    json_mode = "--json" in raw_argv
+    command_label = _detect_command_label(raw_argv)
+    parser = _build_parser()
+
+    try:
+        args = parser.parse_args(raw_argv)
+        json_mode = bool(getattr(args, "json_output", json_mode))
+        handler = getattr(args, "handler", None)
+        if handler is None:
+            raise CliUsageError(
+                "A subcommand is required (try `mimi init`, `mimi db inspect`, "
+                "`mimi ingest`, `mimi export-jsonl`, `mimi status`, "
+                "`mimi snapshot activate`, `mimi tl audit`, "
+                "`mimi index-tl`, `mimi seed-tl`, `mimi check-collisions`, or `mimi check-codec`).",
+                error_code="MISSING_SUBCOMMAND",
+            )
+        command_label = str(getattr(args, "command_label", command_label))
+        summary, warnings, artifacts = handler(args)
+        envelope = build_envelope(
+            ok=True,
+            command=command_label,
+            exit_code=ExitCode.OK,
+            summary=summary,
+            warnings=warnings,
+            errors=[],
+            artifacts=artifacts,
+        )
+        _emit_output(json_mode=json_mode, envelope=envelope)
+        return int(ExitCode.OK)
+
+    except _HelpRequested as exc:
+        if json_mode:
+            envelope = build_envelope(
+                ok=True,
+                command=exc.command_label,
+                exit_code=ExitCode.OK,
+                summary={"help": exc.help_text},
+                warnings=[],
+                errors=[],
+                artifacts={},
+            )
+            _emit_output(json_mode=True, envelope=envelope)
+        else:
+            sys.stdout.write(exc.help_text)
+            sys.stdout.flush()
+        return int(ExitCode.OK)
+
+    except _VersionRequested:
+        if json_mode:
+            envelope = build_envelope(
+                ok=True,
+                command="version",
+                exit_code=ExitCode.OK,
+                summary={"version": __version__},
+                warnings=[],
+                errors=[],
+                artifacts={},
+            )
+            _emit_output(json_mode=True, envelope=envelope)
+        else:
+            sys.stdout.write(f"mimi {__version__}\n")
+            sys.stdout.flush()
+        return int(ExitCode.OK)
+
+    except MimiError as exc:
+        parser_label = exc.detail.pop("_command_label", None)
+        if parser_label:
+            command_label = str(parser_label)
+        envelope = build_envelope(
+            ok=False,
+            command=command_label,
+            exit_code=exc.exit_code,
+            summary=getattr(exc, "summary", {}),
+            warnings=getattr(exc, "warnings", []),
+            errors=[exc.to_error_dict()],
+            artifacts=getattr(exc, "artifacts", {}),
+        )
+        _emit_output(json_mode=json_mode, envelope=envelope)
+        return int(exc.exit_code)
+
+    except SystemExit as exc:
+        code = exc.code if isinstance(exc.code, int) else int(ExitCode.INTERNAL_ERROR)
+        if code == 0:
+            return 0
+        envelope = build_envelope(
+            ok=False,
+            command=command_label,
+            exit_code=code if 0 <= code <= 8 else ExitCode.INTERNAL_ERROR,
+            summary={},
+            warnings=[],
+            errors=[{"code": "SYSTEM_EXIT", "message": f"Exited with code {code}."}],
+            artifacts={},
+        )
+        _emit_output(json_mode=json_mode, envelope=envelope)
+        return int(envelope["exit_code"])
+
+    except Exception as exc:
+        envelope = build_envelope(
+            ok=False,
+            command=command_label,
+            exit_code=ExitCode.INTERNAL_ERROR,
+            summary={},
+            warnings=[],
+            errors=[
+                {
+                    "code": "INTERNAL_ERROR",
+                    "message": f"{type(exc).__name__}: {exc}",
+                }
+            ],
+            artifacts={},
+        )
+        _emit_output(json_mode=json_mode, envelope=envelope)
+        return int(ExitCode.INTERNAL_ERROR)

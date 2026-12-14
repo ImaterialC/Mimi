@@ -1,0 +1,370 @@
+def test_readonly_audit_layers_and_wal(tmp_path):
+    db = tmp_path / "state.sqlite3"
+    tl = tmp_path / "tl"
+    tl.mkdir()
+    for special in ["Plugins.txt", "out.txt", "_Substitutions.txt", "a.resizer.txt"]:
+        (tl / special).write_text("excluded=x", encoding="ascii")
+    (tl / "ordinary.txt").write_bytes(
+        b"one=1\r\none=other\r\n two =2\r\nsr:(?i)bad=ignored\r\nr:^three$=3\r\nsr:four=4\r\n"
+    )
+    with closing(
+        make_workflow_db(
+            tmp_path, [{"key": k} for k in ["one", "one", "two", "three", "four", "missing"]]
+        )
+    ) as writer:
+        writer.execute("UPDATE schema_meta SET value='new' WHERE key='initialized_at_utc'")
+        writer.commit()
+        assert Path(str(db) + "-wal").stat().st_size > 0
+        before = _files(tmp_path)
+        with pytest.raises(CliUsageError, match="checkpointed"):
+            audit(db, tl)
+        assert before == _files(tmp_path)
+    before = _files(tmp_path)
+    with audit_connection(db) as c:
+        assert c.execute("PRAGMA query_only").fetchone() == (1,)
+        with pytest.raises(sqlite3.OperationalError):
+            c.execute("DELETE FROM entries")
+    result = audit(db, tl, configured_output=Path("out.txt"))
+    assert result["runtime_status"] == "NOT_TESTED"
+    assert result["ordering"] == {
+        "outer_sources": "ZIP before TXT, descending uppercase path approximation",
+        "archive_members": "ascending filename, then ascending header offset",
+    }
+    assert result["lines"]["total"] == 6
+    assert result["anomalies"]["UNVERIFIED_RULE"] == 1
+    assert result["distinct_db_strings"] == dict(
+        literal=1, whitespace=1, r_fallback=1, sr_candidate=1, no_signal=1, total=5
+    )
+    assert result["field_instances"]["literal"] == 2
+    assert result["anomalies"]["DUPLICATE_CONFLICT"] == 1
+    assert result["hashes"]["git_blob"] is None
+    assert before == _files(tmp_path)
+    db.write_bytes(b"bad header")
+    before = _files(tmp_path)
+    with pytest.raises(CliUsageError):
+        audit(db, tl)
+    assert before == _files(tmp_path)
+
+
+def test_profile_mirror():
+    root = Path(__file__).resolve().parents[2]
+    name = "adapters_master_v1.json"
+    assert (root / "config" / name).read_bytes() == (
+        root / "src/mimi/masterio/profiles" / name
+    ).read_bytes()
+
+
+def _ingest_synthetic_master(conn, path, monkeypatch, **options):
+    spec = adapter_spec("master-v1")
+    spec["db_sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+    monkeypatch.setattr("mimi.extract.master_v1._load_packaged_profile_spec", lambda _: spec)
+    return ingest_master_snapshot(conn, path, profile="master-v1", **options)
+
+
+@pytest.mark.parametrize(
+    "damage",
+    [
+        "UPDATE skill_data SET action_2=NULL WHERE skill_id=1001001",
+        "UPDATE unit_skill_data_rf SET min_lv=NULL,max_lv=100 WHERE skill_id=1001001",
+        "UPDATE skill_action SET action_value_7=NULL WHERE action_id=900000101",
+    ],
+)
+def test_shared_action_inherits_incomplete_parent(tmp_path, monkeypatch, damage):
+    master = tmp_path / "master.db"
+    _prepare_master(master)
+    with closing(sqlite3.connect(master)) as db:
+        db.executescript("""
+            ALTER TABLE skill_data ADD COLUMN action_2 INTEGER DEFAULT 0;
+            UPDATE skill_data SET action_2=900000101 WHERE skill_id=1001001;
+            UPDATE skill_data SET action_1=100100101 WHERE skill_id=1001002;
+        """)
+        db.execute(damage)
+        db.commit()
+    state = tmp_path / "state.sqlite"
+    init_state_db(state)
+    eid = compute_entry_id("skill_action", "action_id=100100101", "description")
+    with closing(open_state_db(state)) as conn:
+        _ingest_synthetic_master(conn, master, monkeypatch)
+        status, payload, sv = conn.execute(
+            "SELECT mechanics_status,mechanics_json,source_version_id FROM source_bindings "
+            "JOIN snapshot_entries USING(snapshot_id,entry_id) WHERE entry_id=?", (eid,)
+        ).fetchone()
+        assert {sid for sid, _ in json.loads(payload)["parents"]} == {1001001, 1001002}
+        assert status == "INCOMPLETE"
+        _, warnings, _ = create_batches(
+            conn, workspace=tmp_path, snapshot_id=None, config=load_workflow_configs()
+        )
+        assert any(
+            w["code"] == "MECHANIC_AUDIT_REQUIRED" and w["detail"]["entry_id"] == eid
+            for w in warnings
+        )
+        revision = create_revision(
+            conn, entry_id=eid, source_version_id=sv, target_text="ok", origin="HUMAN",
+            validator_verdict="PASS", validator_policy_sha256="policy",
+        )
+        with pytest.raises(WorkflowValidationError, match="mechanics"):
+            transition_work_state(
+                conn, entry_id=eid, source_version_id=sv, to_state="REVIEWED", actor="human",
+                reason="verified", selected_revision_id=revision, detail={"mechanic_note": "ok"},
+            )
+
+
+def test_negative_slot_is_not_an_owner(tmp_path):
+    master = tmp_path / "master.db"
+    _prepare_master(master)
+    with closing(sqlite3.connect(master)) as db:
+        db.execute("UPDATE unit_skill_data SET main_skill_2=-1")
+        db.execute("UPDATE skill_data SET skill_id=-1,action_1=-1 WHERE skill_id=1001002")
+        mechanics = Mechanics(db, "master-v1")
+        assert mechanics.skills[-1]["owners"] == []
+        assert mechanics.skills[-1]["slots"]["action_1"] == -1
+        assert -1 not in mechanics.parents
+        assert (100101, "union_burst") in mechanics.skills[1001001]["owners"]
+
+
+def test_empty_projection_preserves_removal_breaker(tmp_path, monkeypatch):
+    master = tmp_path / "master.db"
+    _prepare_master(master)
+    state = tmp_path / "state.sqlite"
+    init_state_db(state)
+    with closing(sqlite3.connect(master)) as db, closing(open_state_db(state)) as conn:
+        db.executemany(
+            "INSERT INTO unit_data(unit_id,unit_name,comment,unit_name_jp) VALUES (?,'','',?)",
+            [(i, "source") for i in range(1, 26)] + [(26, ""), (27, None), (28, "  ")],
+        )
+        db.commit()
+        _ingest_synthetic_master(conn, master, monkeypatch)
+        fields = complete_fields(conn, 1)
+        assert "unit_data.unit_name" in fields
+        assert "unit_profile.unit_name" not in fields
+        assert not conn.execute(
+            "SELECT 1 FROM source_bindings WHERE native_table='unit_data' "
+            "AND (binding_status='MISSING_JP' OR observed_display='')"
+        ).fetchone()
+        db.execute("DELETE FROM unit_data WHERE unit_id BETWEEN 1 AND 10")
+        db.commit()
+        with pytest.raises(MassRemovalError) as exc:
+            _ingest_synthetic_master(conn, master, monkeypatch)
+        trip = exc.value.detail["tripped_tables"][0]
+        assert trip["table"] == "unit_data" and trip["prev_active"] >= 25
+        assert trip["removed_count"] == 10 and trip["ratio"] > 0.2
+        report = _ingest_synthetic_master(conn, master, monkeypatch, allow_mass_removal=True)
+        assert report.removed_count == 10
+
+
+@pytest.mark.parametrize(
+    "bad_slot",
+    [
+        900000101.5,
+        "not-an-action-id",
+        b"\xde\xad\xbe\xef",
+        float("inf"),
+    ],
+)
+def test_f01_malformed_action_slot_marks_skill_and_shared_action_incomplete(
+    tmp_path, monkeypatch, bad_slot
+):
+    master = tmp_path / "master.db"
+    _prepare_master(master)
+    with closing(sqlite3.connect(master)) as db:
+        db.executescript("""
+            ALTER TABLE skill_data ADD COLUMN action_2 INTEGER DEFAULT 0;
+            UPDATE skill_data SET action_1=100100101 WHERE skill_id=1001002;
+        """)
+        db.execute("UPDATE skill_data SET action_2=? WHERE skill_id=1001001", (bad_slot,))
+        db.commit()
+
+    state = tmp_path / "state.sqlite"
+    init_state_db(state)
+    action_eid = compute_entry_id("skill_action", "action_id=100100101", "description")
+    skill_eid = compute_entry_id("skill_data", "skill_id=1001001", "description")
+    with closing(open_state_db(state)) as conn:
+        _ingest_synthetic_master(conn, master, monkeypatch)
+        action_status, action_payload, action_sv, action_ctx = conn.execute(
+            "SELECT b.mechanics_status,b.mechanics_json,se.source_version_id,se.context_sha256 "
+            "FROM source_bindings b JOIN snapshot_entries se USING(snapshot_id,entry_id) "
+            "WHERE b.entry_id=?",
+            (action_eid,),
+        ).fetchone()
+        skill_status, skill_payload = conn.execute(
+            "SELECT mechanics_status,mechanics_json FROM source_bindings WHERE entry_id=?",
+            (skill_eid,),
+        ).fetchone()
+
+        assert skill_status == "INCOMPLETE"
+        assert action_status == "INCOMPLETE"
+        assert {sid for sid, _ in json.loads(action_payload)["parents"]} == {1001001, 1001002}
+        slots = json.loads(skill_payload)["slots"]
+        if isinstance(bad_slot, bytes):
+            assert slots["action_2"] == {"__blob_hex__": bad_slot.hex()}
+        elif isinstance(bad_slot, float) and bad_slot == float("inf"):
+            assert slots["action_2"] == {"__non_finite_float__": "inf"}
+        else:
+            assert slots["action_2"] == bad_slot
+
+        _, warnings, _ = create_batches(
+            conn, workspace=tmp_path, snapshot_id=None, config=load_workflow_configs()
+        )
+        assert any(
+            w["code"] == "MECHANIC_AUDIT_REQUIRED" and w["detail"]["entry_id"] == action_eid
+            for w in warnings
+        )
+        assert any(
+            w["code"] == "MECHANIC_AUDIT_REQUIRED" and w["detail"]["entry_id"] == skill_eid
+            for w in warnings
+        )
+
+        revision = create_revision(
+            conn,
+            entry_id=action_eid,
+            source_version_id=action_sv,
+            target_text="ok",
+            origin="HUMAN",
+            validator_verdict="PASS",
+            validator_policy_sha256="policy",
+        )
+        with pytest.raises(WorkflowValidationError, match="mechanics"):
+            transition_work_state(
+                conn,
+                entry_id=action_eid,
+                source_version_id=action_sv,
+                to_state="REVIEWED",
+                actor="human",
+                reason="verified",
+                selected_revision_id=revision,
+                detail={"mechanic_note": "ok"},
+            )
+
+        # Forced workflow/compile rows must still be excluded from v_compiled when INCOMPLETE.
+        conn.execute(
+            "INSERT INTO entry_work(entry_id,source_version_id,workflow_state,"
+            "selected_revision_id,context_sha256,reviewed_context_sha256,"
+            "reviewed_mechanics_sha256,approved_by,approved_at,updated_at) "
+            "VALUES(?,?,'APPROVED',?,?,?,'deadbeef','lead','now','now') "
+            "ON CONFLICT(entry_id,source_version_id) DO UPDATE SET workflow_state='APPROVED',"
+            "selected_revision_id=excluded.selected_revision_id,"
+            "reviewed_context_sha256=excluded.reviewed_context_sha256,"
+            "reviewed_mechanics_sha256=excluded.reviewed_mechanics_sha256",
+            (action_eid, action_sv, revision, action_ctx, action_ctx),
+        )
+        conn.execute(
+            "INSERT INTO compile_runs(compile_id,snapshot_id,status,manifest_sha256,"
+            "output_dir,summary_json,created_at) VALUES(1,1,'OK','m','out','{}','now')"
+        )
+        conn.execute(
+            "INSERT INTO compile_items(compile_id,entry_id,source_version_id,revision_id,"
+            "context_sha256,output_path,key_text,en_text,emitted_en_sha256) "
+            "VALUES(1,?,?,?,?,'f','k','ok','h')",
+            (action_eid, action_sv, revision, action_ctx),
+        )
+        assert (
+            conn.execute(
+                "SELECT COUNT(*) FROM v_compiled WHERE entry_id=?", (action_eid,)
+            ).fetchone()[0]
+            == 0
+        )
+
+
+def test_f01_bool_and_nan_action_slot_rejected_safely(tmp_path, monkeypatch):
+    master = tmp_path / "master.db"
+    _prepare_master(master)
+    with closing(sqlite3.connect(master)) as db:
+        from mimi.extract import mechanics as mechanics_mod
+
+        real_rows = mechanics_mod._rows
+
+        def fake_rows(conn, table, columns):
+            for row in real_rows(conn, table, columns):
+                if table == "skill_data" and row.get("skill_id") == 1001001:
+                    row["action_1"] = True
+                    if "depend_action_1" in row:
+                        row["depend_action_1"] = float("nan")
+                yield row
+
+        monkeypatch.setattr(mechanics_mod, "_rows", fake_rows)
+        mechanics = Mechanics(db, "master-v1")
+        assert 1001001 in mechanics.incomplete_skills
+        assert True not in mechanics.parents
+        assert 1 not in mechanics.parents
+        payload_json, _, status = mechanics.observe("skill_data", {"skill_id": 1001001})
+        assert status == "INCOMPLETE"
+        slots = json.loads(payload_json)["slots"]
+        assert slots["action_1"] is True
+        if "depend_action_1" in slots:
+            assert slots["depend_action_1"] == {"__non_finite_float__": "nan"}
+
+
+def test_f06_exact_positive_int_rejects_bad_owner_and_id_slots(tmp_path):
+    for bad in (
+        None,
+        0,
+        -1,
+        True,
+        False,
+        888000101.75,
+        -888000101.75,
+        float("inf"),
+        float("-inf"),
+        float("nan"),
+        "not-an-action-id",
+        "100.5",
+        "100_101",
+        "",
+        b"100101",
+    ):
+        assert _to_positive_int(bad) is None
+    assert _to_positive_int(888000101) == 888000101
+    assert _to_positive_int("888000101") == 888000101
+
+    master = tmp_path / "master.db"
+    _prepare_master(master)
+    with closing(sqlite3.connect(master)) as db:
+        db.executescript("""
+            ALTER TABLE unit_skill_data ADD COLUMN main_skill_3 INTEGER DEFAULT 0;
+            ALTER TABLE unit_skill_data ADD COLUMN sp_skill_1 INTEGER DEFAULT 0;
+            ALTER TABLE unit_skill_data ADD COLUMN sp_skill_2 INTEGER DEFAULT 0;
+            ALTER TABLE unit_skill_data RENAME TO unit_skill_data_integer_pk;
+            CREATE TABLE unit_skill_data (
+                unit_id NOT NULL PRIMARY KEY,
+                union_burst INTEGER NOT NULL,
+                main_skill_1 INTEGER NOT NULL,
+                main_skill_2 INTEGER NOT NULL,
+                main_skill_revolution_1 INTEGER NOT NULL DEFAULT 0,
+                ex_skill_1 INTEGER NOT NULL,
+                sp_skill_revolution_2 INTEGER DEFAULT 1001001,
+                main_skill_3 INTEGER DEFAULT 0,
+                sp_skill_1 INTEGER DEFAULT 0,
+                sp_skill_2 INTEGER DEFAULT 0
+            );
+            INSERT INTO unit_skill_data SELECT * FROM unit_skill_data_integer_pk;
+            DROP TABLE unit_skill_data_integer_pk;
+        """)
+        db.execute(
+            "INSERT INTO skill_data(skill_id,name,description,action_1,depend_action_1) "
+            "VALUES(888000101,'s','d',0,0)"
+        )
+        db.execute("UPDATE unit_skill_data SET main_skill_2=0 WHERE unit_id=100101")
+        db.execute("UPDATE unit_skill_data SET main_skill_3=-1 WHERE unit_id=100101")
+        db.execute("UPDATE unit_skill_data SET sp_skill_1=888000101.75 WHERE unit_id=100101")
+        db.execute("UPDATE unit_skill_data SET sp_skill_2=? WHERE unit_id=100101", (float("inf"),))
+        db.execute("UPDATE unit_skill_data SET ex_skill_1='not-an-id' WHERE unit_id=100101")
+        db.execute("UPDATE skill_data SET action_1=888000101.75 WHERE skill_id=1001002")
+        db.execute(
+            "INSERT INTO unit_skill_data("
+            "unit_id,union_burst,main_skill_1,main_skill_2,ex_skill_1) "
+            "VALUES(888000101.75,1001001,888000101,0,0)"
+        )
+        db.execute(
+            "INSERT INTO unit_skill_data("
+            "unit_id,union_burst,main_skill_1,main_skill_2,ex_skill_1) "
+            "VALUES(?,1001001,888000101,0,0)",
+            (float("inf"),),
+        )
+        db.commit()
+
+        graph = RelationGraph.from_connection(db)
+        mechanics = Mechanics(db, "master-v1")
+        assert 888000101 not in graph.skill_owners
+        assert 888000101 not in graph.action_owners
+        assert mechanics.skills[888000101]["owners"] == []
+        assert (100101, "union_burst") in mechanics.skills[1001001]["owners"]

@@ -1,0 +1,91 @@
+### The 7-Gate Deterministic Validator (`src/mimi/workflow/validator.py`)
+
+Every JSON response from Gemini, ChatGPT (`EDIT` items), or Qwen is parsed (stripping Markdown ` ```json ` fences automatically) and checked against 7 deterministic gates:
+
+1. **Gate 1 — Manifest & Schema Integrity:** Valid JSON list; `uid` set matches expected active items (`no missing`, `no hallucinated uids`, `en` is non-empty string).
+2. **Gate 2 — Placeholder & Rich-Text Tag Parity (`token_guard.py`):** Exact multiset and balanced nesting check for `{0}`, `%s`, `%d`, `{{A}}`, NGUI hex tags (`[FFBB00]` paired with `[-]`), and Unity `<color=...>`/`</color>`, `<b>`/`</b>`.
+3. **Gate 3 — XUAT Codec & Directive Safety:** Rejects leading `r:`/`sr:`, unescaped control chars (`\x00-\x08`, `\x0b-\x1f`), and proves lossless `encode -> decode` round-trip.
+4. **Gate 4 — Residual CJK & Encoding Hygiene:** Rejects leftover Hiragana (`\u3040-\u309F`), Katakana (`\u30A0-\u30FF`), CJK Unified Ideographs (`\u4E00-\u9FFF`), full-width ASCII (`Ａ-Ｚ`, `０-９` normalized or flagged), and `\uFFFD` replacement characters.
+5. **Gate 5 — Numeric & Magnitude Fidelity (Skill/Mission Guard):** Extracts Arabic and Kanji numerals/percentages (`15%`, `3秒`, `１体`) from `jp` and verifies corresponding numeric presence in `en` (catching classic LLM hallucinations like translating `３秒` as `5 seconds` or `特大` as `Moderately`).
+6. **Gate 6 — Tightest UI Character Budget:** Checks visible character length (**excluding** invisible NGUI `[FFBB00]`/`[-]` and `<color>` markup tags!) against `translation_units.min_ui_char_budget`.
+7. **Gate 7 — Mandatory Glossary Lock Check:** If a batch item triggered a `LOCKED` glossary term (e.g., `"ユニオンバースト"` -> `"Union Burst"`, `"ＴＰ"` -> `"TP"`), verifies case-sensitive/insensitive substring presence unless waived by human override.
+
+---
+
+## 6. Phased Implementation Roadmap & Pilot Strategy
+
+Development follows 6 incremental, strictly gated stages. No stage begins until the preceding stage meets its **Definition of Done (DoD)** and passes automated synthetic tests.
+
+| Stage | Scope & Deliverables | Definition of Done & Exit Criteria |
+| :--- | :--- | :--- |
+| **Stage 1: Read-Only Foundation, Schema Probe & Relational Graph MVP** | Project skeleton (`pyproject.toml`, `repo_guard.py`), `MasterReader` (`?mode=ro&immutable=1`, `query_only`, sidecar check), `SchemaProbe`, relational traversal for Characters (`unit_data`, `unit_profile`, `unit_comments`, `room_unit_comments`, `unit_skill_data`, `unit_skill_data_rf`, `skill_data`, `skill_action`). | 1. Synthetic `pytest` suite passes 100%.<br>2. Private smoke run on real local `master_cdb_derived.db` extracts full relational graph in `<3s` with **zero** `-wal`/`-shm` creation and unchanged DB hash.<br>3. Multi-owner shared skills and RF skill variants accurately linked without ID prefix guessing. |
+| **Stage 2: Two-Layer State DB, Delta Engine & Kyouka CLI Contract** | `StateStore` (`mimi_state.sqlite3` + automatic pre-sync backups + canonical `.jsonl` snapshot export), `DeltaEngine` (`NEW`, `UNCHANGED`, `CHANGED`, `REMOVED`), `mimi sync --format json --non-interactive` subprocess contract. | 1. Diffing synthetic Snapshot $S_1 \to S_2$ accurately classifies all 4 Delta states and retains `REMOVED` items in `ARCHIVED_MEMORY`.<br>2. Reactivating a `REMOVED` string in $S_3$ restores `APPROVED` state automatically.<br>3. Kyouka subprocess test harness verifies `stdout` JSON schema and all exit codes (`0`, `10`, `11`, `30`). |
+| **Stage 3: XUAT Codec, Global Collision Guard & `PriconneRe-TL` Audit** | `codec.py` (exact `=`/`\`/`\n` parity + `<color=#...>` LHS escaping), `token_guard.py`, `audit_importer.py` (`mimi audit-tl`), canonical single-home file router, `compiler.py` (`--dry-run` & `--verify-roundtrip`). | 1. 100% round-trip pass on corpus of tricky XUAT strings (`=`, `<color=#FFBB00>`, `[FFBB00][-]`, `\\n`, leading spaces).<br>2. Full read-only audit of local `PriconneRe-TL` produces coverage + collision + broken-tag report in `<10s` without modifying a single target file. |
+| **Stage 4: Multi-AI Batch Engine & 3-Character In-Game Pilot** | `glossary_matcher.py`, `batch_builder.py`, `validator.py` (7-Gate + micro-repair), `clipboard_win.py`. Execute **3-Character End-to-End In-Game Pilot** across diverse edge cases (see Pilot Matrix below). | 1. Complete Gemini -> ChatGPT -> Qwen -> `APPROVED` -> `mimi compile` loop for 3 pilot characters.<br>2. Load compiled `.txt` files into live JP game client with XUnity.AutoTranslator: verify zero missing lines, zero orange color-bleed, zero UI text overflow, and zero global key overwrites. |
+| **Stage 5: Full Catalog Expansion (Story Metadata + Phase C3 Tables)** | `story_meta.py` (`story_data`, `story_detail`, event/tower titles) + `catalog_tables.py` (`item_data`, `equipment_data`, `unique_equipment_data_1/2`, `ex_equipment_data`, `room_item`, `caravan_*`, `emblem_data`, `quest_data`, `*_mission_data`), seed clean `PriconneRe-TL` memory, resolve `CONFLICT_HOLD` queue. | 1. Full Master DB coverage across all target tables.<br>2. Clean `git diff` generation against `PriconneRe-TL` checkout preserving non-Master-DB `.unity3d` / regex files untouched.<br>3. First production PR ready for `PriconneRe-TL`. |
+| **Stage 6: Continuous Patch Operations & Optional Thin GUI** | Patch-day one-command workflow (`mimi patch-run`), Kyouka direct trigger integration, and optional lightweight local GUI wrapper (e.g., local FastAPI/HTMX or PySide6 viewer reading `StateStore` API—zero business logic in UI). | 1. Simulated game update processed end-to-end (sync -> delta batch -> AI loop -> compile) in `<15 minutes`.<br>2. Zero architectural coupling between CLI core and optional UI. |
+
+### Stage 4 In-Game 3-Character Pilot Selection Strategy
+Rather than picking three simple Launch units, the Stage 4 Pilot must deliberately stress-test every relational and linguistic edge case:
+1. **Unit 1 — Classic Base + 6-Star + UE1/UE2 Unit (e.g., Pecorine or Kyaru base form):** Tests standard `unit_skill_data`, `union_burst_evolution`, `main_skill_evolution_1..2`, cut-ins, homescreen & guildhouse lines, and existing `PriconneRe-TL` seed merge.
+2. **Unit 2 — Modern Complex Unit with `unit_skill_data_rf` / SP Skills / Mode-Switch (e.g., a recent Princess Fest / Alter / dual-unit character):** Tests `sp_skill_1..5`, level-gated RF skill replacements (`unit_skill_data_rf`), long multi-clause skill descriptions (`>250` JP chars) with `[FFBB00]` tags, and UI text-box wrapping in-game.
+3. **Unit 3 — Costume Variant Sharing Generic Actions + Archaic/Quirky Speech Persona (e.g., a seasonal alt of Yuni, Shinobu, or Chika):** Tests costume-to-base character glossary consistency, shared `skill_action` routing to `Translation/Shared/`, and ChatGPT/Qwen QA escalation on distinct character voice.
+
+### Verification Commands (Planned Test Harness)
+```powershell
+# Run full synthetic offline test suite (zero real game DB required; safe for GitHub Actions CI)
+pytest -q --tb=short
+
+# Verify repository asset/copyright guard before any git commit
+python -m mimi repo-guard --check-staged
+
+# Run non-destructive local verification against real Kyouka DB + PriconneRe-TL
+python -m mimi sync --master-db "D:\Kyouka\master_cdb_derived.db" --snapshot-tag "local_verify" --format json
+python -m mimi audit-tl --tl-root "D:\Repos\PriconneRe-TL" --report-out "workspace/reports/prtl_audit.json"
+python -m mimi compile --out-dir "workspace/build_out" --verify-roundtrip --dry-run
+```
+
+---
+
+## 7. Risk Register, Hidden Traps & Mitigation Plan
+
+| # | Specific Failure Mode / Hidden Trap | Concrete Impact | Upfront Architectural Mitigation in Mimi |
+| :- | :--- | :--- | :--- |
+| **R1** | **Unescaped `=` Inside Rich-Text Tags (`<color=#FFBB00>`) on XUAT LHS** | XUAT splits the Japanese key at `<color`, corrupting the dictionary entry so the string fails to translate in-game. | `codec.py` escapes every `=` in LHS keys as `\=` and runs a mandatory C#-parity `decode(encode(k, v)) == (k, v)` assertion before writing any `.txt` line. |
+| **R2** | **Visible Length vs. Markup Length Miscalculation** | Counting `[FFBB00]` (8 chars) + `[-]` (3 chars) toward UI character budgets rejects valid translations; conversely, ignoring line-wraps overflows Priconne's fixed skill/emblem plates. | `token_guard.py` computes `visible_len(text)` after stripping NGUI (`[HEX]`, `[-]`) and Unity (`<color...>`) markup tags, and enforces per-table `max_visible_chars` and `max_lines`. |
+| **R3** | **Full-Width Alphanumerics & Whitespace Normalization (`１`, `％`, `　`, `ＴＰ`)** | Cygames mixes full-width (`１体`, `ＴＰ`, `\u3000`) and half-width (`1体`, `TP`, `\x20`) in JP strings. If Mimi normalizes JP keys via `NFKC`, XUAT misses every full-width string at runtime! | **Strict Raw-Key Law:** `jp_raw` and `jp_xuat_key` are NEVER `NFKC`-normalized or `.strip()`ped. `NFKC` is used *only* transiently inside `glossary_matcher.py` and `validator.py` (while `en_raw` enforces clean half-width ASCII). |
+| **R4** | **SQLite `immutable=1` Torn Reads During Concurrent Kyouka Write** | If Kyouka invokes Mimi while still flushing `master_cdb_derived.db`, `immutable=1` disables SQLite lock checks and reads torn B-tree pages (`DatabaseError: malformed`). | Kyouka contract mandates atomic temp-file write + rename prior to spawn; `MasterReader` checks file modification settle time, verifies SQLite 100-byte header magic, and runs fast read-only `PRAGMA quick_check(1)` on open. |
+| **R5** | **Windows Console `cp1252` / `cp932` & Clipboard Mojibake** | Piping Japanese text on Windows PowerShell 5.1 or `clip.exe` with default ANSI encoding silently corrupts rare Kanji/symbols (`☆`, `♪`, `♡`, `～`) into `?`. | Startup forces UTF-8 `stdout`/`stderr`; `clipboard_win.py` encodes clipboard payloads strictly as **UTF-16LE** (`CF_UNICODETEXT` via Win32 `ctypes`—zero third-party DLLs required!). |
+| **R6** | **Runtime String Interpolation vs. Master DB Templates** | Certain Master DB fields use templates (`{0}を{1}個獲得` or dynamic skill value formulas calculated by client C# code from `action_value_1..7` rather than static `skill_data.description`). | Mimi separates static runtime strings (literal XUAT `.txt`) from parameterized client-assembled templates; `catalog_tables.py` flags dynamic `{0}` fields so we verify in Stage 4 Pilot whether Priconne substitutes `{0}` *before* or *after* XUAT's text hook fires. |
+| **R7** | **Clobbering Non-Master-DB Translations in `PriconneRe-TL`** | `PriconneRe-TL` also contains UI DLL strings, `.unity3d` story translations (from `Misora-Editor`), and curated `r:`/`sr:` regex rules for dynamic numbers. Naive folder wipe during `compile` would destroy them. | **Managed-Manifest Ownership:** `mimi compile` only writes inside Mimi-owned target files (or updates tracked sections) declared in `mimi_compiled_manifest.json`, never touches `Misora-Editor` story directories or regex files, and checks `legacy_unmatched_index` for collisions before emitting. |
+| **R8** | **Silent Schema Additions in Cygames Updates (New Skill/Action Slots)** | Cygames adds `action_11` or `ex_skill_evolution_6` or `unique_equipment_data_3`; hardcoded SQL `SELECT action_1..action_7` silently drops new skill effects without error. | `SchemaProbe` dynamically inspects `PRAGMA table_info` against regex column families (`^main_skill_\d+$`, `^action_\d+$`) to auto-include new numbered slots and emits an explicit `SCHEMA_DRIFT_WARNING` in `sync_report.v1` whenever unexpected columns or tables appear. |
+
+---
+
+## 8. Critical Design Trade-Offs & Questions to Lock Before Coding
+
+> [!WARNING]
+> **Owner Sign-Off Required Before Stage 1:** Please review the 5 architectural decisions below. Each presents two viable engineering paths along with a concrete Principal Architect recommendation. Once you confirm (or adjust) these choices, we can freeze the spec and begin Stage 1 coding cleanly.
+
+### Decision 1: Existing `PriconneRe-TL` Folder Layout Compatibility vs. Clean Canonical Layout
+- **Option A (Strict Drop-In Mirror):** Map Mimi's output paths to match `PriconneRe-TL`'s current exact directory/filename conventions, even where legacy folder names are inconsistent, only deduplicating cross-file collisions into a new `Translation/Shared/` folder.
+- **Option B (Clean Canonical Tree Migration):** Compile into a strictly normalized tree (`Translation/Characters/<unit_id>_<RomajiName>/{profile,skills,comments}.txt` + `Translation/Shared/<domain>.txt`) and retire superseded legacy Master-DB files in a coordinated PR.
+- **Recommendation:** **Hybrid (Config-Driven `routing_rules.toml` defaulting to Option A paths where clean, + `Translation/Shared/` for multi-owner collisions)**—minimizes git churn for `PriconneRe-TL` reviewers while still eliminating runtime collisions. *Question: Do you maintain/control `PriconneRe-TL` merges directly, or do external maintainers enforce an existing folder layout?*
+
+### Decision 2: Trust Level for Existing `PriconneRe-TL` Translations During Seed Import
+- **Option A (Trust-Clean Fast Seed):** Existing `PriconneRe-TL` entries that have zero global collisions and pass all deterministic tag/codec/placeholder gates are imported directly as `APPROVED` (`source = legacy_prtl`), reserving AI batches strictly for `UNTRANSLATED`, `CHANGED`, `CONFLICT_HOLD`, and `ANOMALY` entries.
+- **Option B (Strict Re-QA Everything):** Import all legacy entries as `SEEDED_UNVERIFIED` and withhold them from `mimi compile` until run through ChatGPT QA batches.
+- **Recommendation:** **Option A (`APPROVED` with `origin = 'legacy_prtl'` tag)** so Mimi achieves immediate drop-in parity without regression, while allowing targeted `mimi batch export --origin legacy_prtl --unit <id>` re-polishing over time.
+
+### Decision 3: Local Sibling Repo Path Discovery (Kyouka & Misora Reference Logic)
+- **Context:** Section 2 notes existing patterns in `Kyouka-Asset-Explorer-Beta` (read-only) and `Misora-Editor`.
+- **Question to Lock:** On your workstation, should we inspect local read-only checkouts of `Kyouka-Asset-Explorer-Beta`, `Misora-Editor`, and `PriconneRe-TL` (if present on `D:\`) during Stage 1/3 to align exact table anchor names, Cygames glossary formats, and `PriconneRe-TL` folder paths—while keeping Mimi 100% standalone with zero runtime imports from them? *(If yes, please share their local paths when approving Stage 1.)*
+
+### Decision 4: Python Dependency Policy (`Stdlib-Only Core` vs. `Pydantic + Typer + Rich`)
+- **Option A (Ultra-Lean Stdlib Core):** Core engine (`db`, `extract`, `delta`, `xuat`, `validator`, `clipboard_win`) uses **100% Python 3.12 standard library** (`sqlite3`, `dataclasses`, `tomllib`, `json`, `hashlib`, `argparse`, `ctypes`), with `pytest`/`ruff`/`mypy` as dev-only dependencies. Zero broken wheels or supply-chain churn on Windows.
+- **Option B (Modern CLI Stack):** Add runtime dependencies `pydantic>=2.0`, `typer`, and `rich` for declarative model validation and colored terminal tables.
+- **Recommendation:** **Option A (100% Python 3.12 Stdlib for runtime core; dev-only `pytest`/`ruff`/`mypy`)**, optionally supporting `rich` as an optional UI extra (`pip install .[pretty]`). Python 3.12 already includes `tomllib`, `sqlite3`, `dataclasses`, and Win32 `ctypes` out of the box—meaning Kyouka can invoke Mimi in *any* bare Python 3.12 venv with zero dependency conflicts.
+
+### Decision 5: Handling Dynamic Numeric Placeholders vs. XUAT `sr:`/`r:` Rules in Master DB Skills
+- **Context:** In *Priconne*, static skill flavor blurbs (`skill_data.description`) are fixed strings (`100% literal XUAT match`), whereas detailed combat effect lines (`skill_action` / `UI` computed stats like `"物理ダメージ（12450）"`) inject level-dependent numbers at runtime.
+- **Recommendation:** Mimi compiles `100% literal` keys for all static Master DB fields, and for fields verified during Stage 1/4 to inject runtime-computed numbers, **never lets AI write regexes**—instead, either excludes purely client-computed template strings if `PriconneRe-TL` already handles them via curated static `sr:` templates, or compiles deterministic **Python-templated** parameter patterns only if needed after Stage 4 in-game Pilot verification. *Confirm: Should Stage 1–4 strictly forbid all regex output and emit literal `.txt` entries only?*
