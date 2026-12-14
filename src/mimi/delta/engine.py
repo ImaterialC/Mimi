@@ -6,7 +6,7 @@ Invariants enforced:
   ingests are never swept or corrupted.
 - Startup sweep marks ONLY demonstrably abandoned `PREPARING` snapshots (no active
   unexpired lease) as `FAILED`.
-- Duplicate `run_hash` detection, latest `COMPLETE` baseline load, mass-removal circuit
+- Duplicate `run_hash` detection, active `COMPLETE` baseline load, mass-removal circuit
   breaker evaluation, and `UPDATE master_snapshots ... WHERE status = 'PREPARING'`
   all execute atomically inside Tx 2's `BEGIN IMMEDIATE` write lock.
 - Manually `ARCHIVED` entries are NEVER automatically resurrected to `ACTIVE` by ingestion.
@@ -30,6 +30,8 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
+from mimi.delta.activation import complete_fields, select_complete, selection
+from mimi.delta.crosswalk import publish_evidence
 from mimi.exit_codes import (
     CorruptStateDBError,
     MassRemovalError,
@@ -71,6 +73,7 @@ class DeltaIngestReport:
     restored_count: int
     archived_preserved_count: int
     warnings: list[dict[str, Any]]
+    handoff: dict | None = None
 
     def to_summary_dict(self) -> dict[str, Any]:
         return {
@@ -83,6 +86,7 @@ class DeltaIngestReport:
             "run_hash": self.run_hash,
             "profile_id": self.profile_id,
             "total_extracted": self.total_extracted,
+            "handoff": self.handoff,
             "counts": {
                 "new": self.new_count,
                 "unchanged": self.unchanged_count,
@@ -105,6 +109,7 @@ class _BaselineEntry:
     key_text: str
     context_sha256: str
     presence: str
+    field_path: str
 
 
 def _utc_plus_seconds_iso(seconds: int) -> str:
@@ -197,13 +202,10 @@ def _abort_preparing_snapshot(
         raise
 
 
-def _load_latest_complete_baseline(
+def _load_current_baseline(
     conn: sqlite3.Connection,
 ) -> tuple[int | None, dict[str, _BaselineEntry]]:
-    row = conn.execute(
-        "SELECT snapshot_id FROM master_snapshots "
-        "WHERE status = 'COMPLETE' ORDER BY snapshot_id DESC LIMIT 1;"
-    ).fetchone()
+    row = conn.execute("SELECT snapshot_id FROM v_current_snapshot;").fetchone()
     if row is None:
         return None, {}
 
@@ -217,7 +219,7 @@ def _load_latest_complete_baseline(
             se.raw_text,
             sv.key_text,
             se.context_sha256,
-            e.presence
+            e.presence,e.field_path
         FROM snapshot_entries AS se
         JOIN entries AS e
             ON e.entry_id = se.entry_id
@@ -239,6 +241,7 @@ def _load_latest_complete_baseline(
             key_text=str(item[4]),
             context_sha256=str(item[5]),
             presence=str(item[6]),
+            field_path=str(item[7]),
         )
         baseline[entry.entry_id] = entry
     return baseline_id, baseline
@@ -470,6 +473,7 @@ def ingest_master_snapshot(
     state_conn: sqlite3.Connection,
     master_db_path: str | Path,
     *,
+    profile: str = "derived-v1",
     profile_config_path: Path | None = None,
     quarantine_dir: Path | None = None,
     allow_mass_removal: bool = False,
@@ -489,6 +493,7 @@ def ingest_master_snapshot(
     try:
         bundle = extract_derived_v1(
             master_db_path,
+            profile=profile,
             profile_config_path=profile_config_path,
             quarantine_dir=quarantine_dir,
             run_quick_check=run_quick_check,
@@ -619,7 +624,7 @@ def _publish_extraction_bundle_tx2(
             conn.execute("COMMIT;")
             return DeltaIngestReport(
                 snapshot_id=existing_id,
-                baseline_snapshot_id=existing_id,
+                baseline_snapshot_id=selection(conn)[0],
                 noop=True,
                 abandoned_swept=abandoned_swept,
                 master_db_sha256=bundle.master_db_sha256,
@@ -638,12 +643,16 @@ def _publish_extraction_bundle_tx2(
                 warnings=warnings_dicts,
             )
 
-        # 3. Load latest COMPLETE baseline & evaluate mass-removal breaker inside Tx 2 lock.
-        baseline_id, baseline = _load_latest_complete_baseline(conn)
+        # 3. Load active COMPLETE baseline & evaluate mass-removal breaker inside Tx 2 lock.
+        baseline_id, baseline = _load_current_baseline(conn)
         extracted_ids = {entry.entry_id for entry in bundle.entries}
 
+        common = complete_fields(conn, baseline_id) & set(bundle.inventory["complete_fields"])
+        comparable = {
+            key: e for key, e in baseline.items() if f"{e.source_table}.{e.field_path}" in common
+        }
         if baseline_id is not None and not allow_mass_removal:
-            tripped = _check_mass_removal_breaker(baseline, extracted_ids)
+            tripped = _check_mass_removal_breaker(comparable, extracted_ids)
             if tripped:
                 conn.execute(
                     "UPDATE master_snapshots "
@@ -691,11 +700,13 @@ def _publish_extraction_bundle_tx2(
         # 4. Publish units, snapshot_tables, entries, versions, links, work rows & COMPLETE.
         for unit in bundle.units:
             conn.execute(
-                "INSERT INTO units(unit_id, unit_name_jp, unit_name_en, folder_slug) "
-                "VALUES (?, ?, NULL, ?) "
+                "INSERT INTO units(unit_id, unit_name_jp, unit_name_en, folder_slug, slug_curated) "
+                "VALUES (?, ?, NULL, ?, 0) "
                 "ON CONFLICT(unit_id) DO UPDATE SET "
                 "unit_name_jp = excluded.unit_name_jp, "
-                "folder_slug = excluded.folder_slug;",
+                "folder_slug = CASE WHEN units.slug_curated=0 AND "
+                "units.folder_slug='unit_'||units.unit_id THEN excluded.folder_slug "
+                "ELSE units.folder_slug END;",
                 (unit.unit_id, unit.unit_name_jp, unit.folder_slug),
             )
 
@@ -924,7 +935,7 @@ def _publish_extraction_bundle_tx2(
                 modified_count += 1
 
         # Mark ACTIVE baseline entries missing from this snapshot as REMOVED
-        for base_id_key in sorted(baseline):
+        for base_id_key in sorted(comparable):
             base_item = baseline[base_id_key]
             if base_item.presence != "ACTIVE":
                 continue
@@ -935,7 +946,11 @@ def _publish_extraction_bundle_tx2(
                     to_presence="REMOVED",
                     actor="delta",
                     reason="MISSING_IN_SNAPSHOT",
-                    detail={"snapshot_id": snapshot_id, "source_table": base_item.source_table},
+                    detail={
+                        "snapshot_id": snapshot_id,
+                        "source_table": base_item.source_table,
+                        "classification": "DELETED_IN_SOURCE",
+                    },
                     now_utc=now_tx2,
                 )
                 removed_count += 1
@@ -962,6 +977,14 @@ def _publish_extraction_bundle_tx2(
                 detail={"snapshot_id": snapshot_id},
             )
 
+        handoff = publish_evidence(conn, bundle, snapshot_id, baseline_id)
+        select_complete(
+            conn,
+            snapshot_id,
+            actor="delta",
+            reason="INGEST_ACTIVATED",
+            counts=dict(handoff, removed=removed_count, restored=restored_count),
+        )
         conn.execute(
             "DELETE FROM ingest_leases WHERE lease_id = 1 AND owner_token = ?;",
             (owner_token,),
@@ -1054,6 +1077,7 @@ def _publish_extraction_bundle_tx2(
         snapshot_id=snapshot_id,
         baseline_snapshot_id=baseline_id,
         noop=False,
+        handoff=handoff,
         abandoned_swept=abandoned_swept,
         master_db_sha256=bundle.master_db_sha256,
         schema_fingerprint=bundle.schema_fingerprint,
@@ -1086,8 +1110,7 @@ def get_state_status(conn: sqlite3.Connection) -> dict[str, Any]:
     latest_row = conn.execute(
         "SELECT snapshot_id, db_sha256, schema_fingerprint, adapter_profile, "
         "run_hash, completed_at "
-        "FROM master_snapshots WHERE status = 'COMPLETE' "
-        "ORDER BY snapshot_id DESC LIMIT 1;"
+        "FROM v_current_snapshot;"
     ).fetchone()
     latest_complete: dict[str, Any] | None = None
     if latest_row is not None:
@@ -1132,7 +1155,10 @@ def get_state_status(conn: sqlite3.Connection) -> dict[str, Any]:
     unit_count_row = conn.execute("SELECT COUNT(*) FROM units;").fetchone()
     event_count_row = conn.execute("SELECT COUNT(*) FROM state_events;").fetchone()
 
+    active_id, generation = selection(conn)
     return {
+        "active_snapshot_id": active_id,
+        "active_generation": generation,
         "schema_version": schema_version,
         "latest_complete_snapshot": latest_complete,
         "snapshots_by_status": snap_counts,

@@ -10,11 +10,13 @@ from typing import Any, NoReturn
 
 from mimi import __version__
 from mimi.config import reject_link_components
+from mimi.delta.activation import activate_snapshot
 from mimi.delta.engine import get_state_status, ingest_master_snapshot
 from mimi.exit_codes import CliUsageError, ExitCode, MimiError
 from mimi.extract.export_jsonl import export_snapshot_jsonl
+from mimi.extract.master_v1 import adapter_spec, verify_release
 from mimi.masterio.readonly import open_master_readonly
-from mimi.masterio.schema_probe import load_profile_spec, probe_derived_schema
+from mimi.masterio.schema_probe import probe_derived_schema
 from mimi.state.db import begin_immediate, init_state_db, open_state_db
 from mimi.workflow.batch_builder import create_batches, finish_batch_artifacts, import_batch
 from mimi.workflow.glossary_matcher import load_workflow_configs
@@ -215,9 +217,9 @@ def _build_parser() -> _MimiArgumentParser:
     )
     inspect_parser.add_argument(
         "--profile",
-        choices=("derived-v1",),
+        choices=("derived-v1", "master-v1"),
         default="derived-v1",
-        help="Adapter profile to verify (supports derived-v1).",
+        help="Adapter profile to verify (derived-v1 or master-v1).",
     )
     inspect_parser.add_argument(
         "--profile-config",
@@ -246,9 +248,9 @@ def _build_parser() -> _MimiArgumentParser:
     )
     ingest_parser.add_argument(
         "--profile",
-        choices=("derived-v1",),
+        choices=("derived-v1", "master-v1"),
         default="derived-v1",
-        help="Adapter profile to extract (supports derived-v1).",
+        help="Adapter profile to extract (derived-v1 or master-v1).",
     )
     ingest_parser.add_argument(
         "--profile-config",
@@ -284,7 +286,7 @@ def _build_parser() -> _MimiArgumentParser:
         "--snapshot-id",
         type=int,
         default=None,
-        help="Specific COMPLETE snapshot_id to export (defaults to latest COMPLETE).",
+        help="Specific COMPLETE snapshot_id to export (defaults to active COMPLETE).",
     )
     export_parser.set_defaults(handler=_cmd_export_jsonl, command_label="export-jsonl")
 
@@ -325,7 +327,7 @@ def _build_parser() -> _MimiArgumentParser:
         "--snapshot-id",
         type=int,
         default=None,
-        help="Specific COMPLETE snapshot_id to seed (defaults to latest COMPLETE).",
+        help="Specific COMPLETE snapshot_id to seed (defaults to active COMPLETE).",
     )
     seed_tl_parser.add_argument(
         "--dry-run",
@@ -344,7 +346,7 @@ def _build_parser() -> _MimiArgumentParser:
         "--snapshot-id",
         type=int,
         default=None,
-        help="Specific COMPLETE snapshot_id to check (defaults to latest COMPLETE).",
+        help="Specific COMPLETE snapshot_id to check (defaults to active COMPLETE).",
     )
     collisions_parser.set_defaults(handler=_cmd_check_collisions, command_label="check-collisions")
 
@@ -358,7 +360,7 @@ def _build_parser() -> _MimiArgumentParser:
         "--snapshot-id",
         type=int,
         default=None,
-        help="Specific COMPLETE snapshot_id to validate (defaults to latest COMPLETE).",
+        help="Specific COMPLETE snapshot_id to validate (defaults to active COMPLETE).",
     )
     codec_parser.set_defaults(handler=_cmd_check_codec, command_label="check-codec")
 
@@ -435,9 +437,25 @@ def _build_parser() -> _MimiArgumentParser:
             unarchive=action == "unarchive",
         )
 
+    group = subparsers.add_parser("snapshot", command_label="snapshot")
+    _add_shared_flags(group, is_root=False)
+    actions = group.add_subparsers(dest="snapshot_command")
+    p = actions.add_parser("activate", command_label="snapshot activate")
+    _add_shared_flags(p, is_root=False)
+    p.add_argument("--snapshot-id", required=True, type=int)
+    p.add_argument("--reason", required=True)
+    p.add_argument("--expected-generation", type=int)
+    p.set_defaults(handler=_cmd_activate, command_label="snapshot activate")
+
     tl_parser = subparsers.add_parser("tl", command_label="tl")
     _add_shared_flags(tl_parser, is_root=False)
     tl_sub = tl_parser.add_subparsers(dest="tl_command")
+    p = tl_sub.add_parser("audit", command_label="tl audit")
+    _add_shared_flags(p, is_root=False)
+    p.add_argument("--tl-root", required=True, type=Path)
+    p.add_argument("--snapshot-id", type=int)
+    p.add_argument("--configured-output", type=Path)
+    p.set_defaults(handler=_cmd_audit, command_label="tl audit")
     p = tl_sub.add_parser("seed", command_label="tl seed")
     _add_shared_flags(p, is_root=False)
     p.add_argument("--snapshot-id", type=int)
@@ -478,12 +496,13 @@ def _cmd_db_inspect(
     args: argparse.Namespace,
 ) -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, Any]]:
     quarantine_dir = reject_link_components(Path(args.workspace) / "quarantine")
-    profile_spec = load_profile_spec(args.profile_config, quarantine_dir=quarantine_dir)
+    profile_spec = adapter_spec(args.profile, args.profile_config, quarantine_dir)
 
     with open_master_readonly(
         args.master_db,
         run_quick_check=bool(args.quick_check),
     ) as handle:
+        verify_release(profile_spec, handle.sha256)
         report = probe_derived_schema(handle.connection, profile_spec)
         master_sha256 = handle.sha256
         master_size = handle.size_bytes
@@ -497,6 +516,28 @@ def _cmd_db_inspect(
     return summary, warnings, artifacts
 
 
+def _cmd_activate(args):
+    conn = open_state_db(_resolve_state_db_path(args), require_latest_schema=True)
+    try:
+        return (
+            activate_snapshot(conn, args.snapshot_id, args.reason, args.expected_generation),
+            [],
+            {},
+        )
+    finally:
+        conn.close()
+
+
+def _cmd_audit(args):
+    from mimi.xuat.auditor import audit
+
+    return (
+        audit(_resolve_state_db_path(args), args.tl_root, args.snapshot_id, args.configured_output),
+        [],
+        {},
+    )
+
+
 def _cmd_ingest(
     args: argparse.Namespace,
 ) -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, Any]]:
@@ -508,6 +549,7 @@ def _cmd_ingest(
         report = ingest_master_snapshot(
             conn,
             args.master_db,
+            profile=args.profile,
             profile_config_path=args.profile_config,
             quarantine_dir=quarantine_dir,
             allow_mass_removal=bool(args.allow_mass_removal),
@@ -553,19 +595,26 @@ def _cmd_status(
     state_db_path = reject_link_components(_resolve_state_db_path(args))
     conn = open_state_db(state_db_path, require_latest_schema=True)
     try:
+        conn.execute("BEGIN")
         summary = get_state_status(conn)
         summary["stage4"] = {
             "seed_runs": int(conn.execute("SELECT COUNT(*) FROM seed_runs").fetchone()[0]),
             "batches_open": int(
-                conn.execute("SELECT COUNT(*) FROM batches WHERE status='OPEN'").fetchone()[0]
+                conn.execute("""SELECT COUNT(*) FROM batches b JOIN v_current_snapshot s
+                      ON b.snapshot_id=s.snapshot_id AND b.snapshot_generation=s.generation
+                      WHERE b.status='OPEN'""").fetchone()[0]
             ),
             "batches_repair_needed": int(
                 conn.execute(
-                    "SELECT COUNT(*) FROM batches WHERE status='REPAIR_NEEDED'"
+                    """SELECT COUNT(*) FROM batches b JOIN v_current_snapshot s
+                      ON b.snapshot_id=s.snapshot_id AND b.snapshot_generation=s.generation
+                      WHERE b.status='REPAIR_NEEDED'"""
                 ).fetchone()[0]
             ),
             "batches_imported": int(
-                conn.execute("SELECT COUNT(*) FROM batches WHERE status='IMPORTED'").fetchone()[0]
+                conn.execute("""SELECT COUNT(*) FROM batches b JOIN v_current_snapshot s
+                      ON b.snapshot_id=s.snapshot_id AND b.snapshot_generation=s.generation
+                      WHERE b.status='IMPORTED'""").fetchone()[0]
             ),
             "review_events": int(conn.execute("SELECT COUNT(*) FROM review_events").fetchone()[0]),
             "compiled_rows": int(conn.execute("SELECT COUNT(*) FROM v_compiled").fetchone()[0]),
@@ -744,8 +793,7 @@ def _cmd_batch_create(args: argparse.Namespace):
                     {
                         "code": "CLIPBOARD_PACKS_SKIPPED",
                         "message": (
-                            "Copied the first deterministic batch; "
-                            "remaining packs were not copied."
+                            "Copied the first deterministic batch; remaining packs were not copied."
                         ),
                         "detail": {
                             "skipped_batch_ids": [
@@ -852,6 +900,15 @@ def _cmd_batch_status(args: argparse.Namespace):
                     unit_id,
                     category,
                 ) = row
+                if not conn.execute(
+                    """SELECT 1 FROM batches b JOIN v_current_snapshot s
+                     ON s.snapshot_id=b.snapshot_id AND s.generation=b.snapshot_generation
+                     WHERE b.batch_id=?""",
+                    (batch_id,),
+                ).fetchone():
+                    raise CliUsageError(
+                        "Cannot regenerate stale work.", error_code="STALE_GENERATION"
+                    )
                 manifest_path = reject_link_components(Path(manifest_raw))
                 batch_items = conn.execute(
                     """SELECT bi.entry_id,bi.source_version_id,bi.context_sha256,bi.item_order,
@@ -1175,7 +1232,19 @@ def _cmd_tl_seed(args: argparse.Namespace):
 
 
 def _detect_command_label(argv: list[str]) -> str:
-    value_options = {"--workspace", "--state-db", "--config-dir"}
+    value_options = {
+        "--workspace",
+        "--state-db",
+        "--config-dir",
+        "--reason",
+        "--snapshot-id",
+        "--expected-generation",
+        "--tl-root",
+        "--configured-output",
+        "--profile",
+        "--profile-config",
+        "--master-db",
+    }
     tokens: list[str] = []
     skip_value = False
     for token in argv:
@@ -1191,7 +1260,7 @@ def _detect_command_label(argv: list[str]) -> str:
             tokens.append(token)
     if not tokens:
         return "mimi"
-    if tokens[0] in {"db", "batch", "review", "entry", "tl"} and len(tokens) >= 2:
+    if tokens[0] in {"db", "batch", "review", "entry", "tl", "snapshot"} and len(tokens) >= 2:
         return f"{tokens[0]} {tokens[1]}"
     return tokens[0]
 
@@ -1242,6 +1311,7 @@ def main(argv: list[str] | None = None) -> int:
             raise CliUsageError(
                 "A subcommand is required (try `mimi init`, `mimi db inspect`, "
                 "`mimi ingest`, `mimi export-jsonl`, `mimi status`, "
+                "`mimi snapshot activate`, `mimi tl audit`, "
                 "`mimi index-tl`, `mimi seed-tl`, `mimi check-collisions`, or `mimi check-codec`).",
                 error_code="MISSING_SUBCOMMAND",
             )

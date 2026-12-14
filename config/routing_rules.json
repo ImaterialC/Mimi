@@ -1,7 +1,8 @@
 {
-  "policy_version": "stage4a-policy-1",
-  "validator_code_version": "stage4a-validator-1",
+  "policy_version": "category-policy-v1",
+  "validator_code_version": "m1-validator-2",
   "default_min_ui_char_budget": 120,
+  "budget_basis": "LEGACY_HEURISTIC",
   "default_category": "GENERAL",
   "tables": {
     "caravan_dish": {"category": "GENERAL", "min_ui_char_budget": 120},
@@ -37,8 +38,9 @@
     "unit_profile": {"category": "PROFILE", "min_ui_char_budget": 120}
   },
   "rules": [
-    {"source_table": "skill_action", "field_path": "description", "routing_scope": "*", "category": "SKILL", "min_ui_char_budget": 180, "numeric_policy": "FAIL", "magnitude_policy": "WARN"},
-    {"source_table": "skill_data", "field_path": "*", "routing_scope": "*", "category": "SKILL", "min_ui_char_budget": 180, "numeric_policy": "FAIL", "magnitude_policy": "WARN"},
+    {"source_table": "skill_action", "field_path": "description", "routing_scope": "*", "category": "SKILL", "tier": "SKILL_MECHANIC", "quality_status": "MECHANIC_AUDIT_REQUIRED", "min_ui_char_budget": 180, "numeric_policy": "FAIL", "magnitude_policy": "WARN"},
+    {"source_table": "skill_action", "field_path": "level_up_disp", "routing_scope": "*", "category": "SKILL", "tier": "SKILL_DISPLAY", "quality_status": "MECHANIC_AUDIT_REQUIRED", "min_ui_char_budget": 180, "numeric_policy": "FAIL", "magnitude_policy": "WARN"},
+    {"source_table": "skill_data", "field_path": "*", "routing_scope": "*", "category": "SKILL", "tier": "SKILL_MECHANIC", "quality_status": "MECHANIC_AUDIT_REQUIRED", "min_ui_char_budget": 180, "numeric_policy": "FAIL", "magnitude_policy": "WARN"},
     {"source_table": "daily_mission_data", "field_path": "*", "routing_scope": "*", "category": "MISSION", "min_ui_char_budget": 120, "numeric_policy": "FAIL", "magnitude_policy": "WARN"},
     {"source_table": "unit_profile", "field_path": "self_text", "routing_scope": "*", "category": "PROFILE", "min_ui_char_budget": 300, "numeric_policy": "WARN", "magnitude_policy": "WARN"},
     {"source_table": "*", "field_path": "*", "routing_scope": "*", "category": "GENERAL", "min_ui_char_budget": 120, "numeric_policy": "WARN", "magnitude_policy": "WARN"}

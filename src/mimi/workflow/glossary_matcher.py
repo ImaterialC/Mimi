@@ -13,7 +13,7 @@ from mimi.config import load_json_config, reject_link_components
 from mimi.exit_codes import CorruptConfigError
 
 CONFIG_NAMES = ("routing_rules.json", "glossary.json", "aliases.json")
-VALIDATOR_CODE_VERSION = "stage4a-validator-1"
+VALIDATOR_CODE_VERSION = "m1-validator-2"
 
 
 def _reject_pairs(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -27,6 +27,64 @@ def _reject_pairs(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
 
 def _reject_constant(value: str) -> None:
     raise ValueError(f"Non-finite JSON constant: {value}")
+
+
+def require_positive_int(value: Any, *, field_name: str) -> int:
+    """Require an exact positive integer (excluding bool, float, and str)."""
+    if type(value) is not int or value <= 0:
+        raise CorruptConfigError(
+            f"Workflow config field `{field_name}` must be a positive integer.",
+            error_code="WORKFLOW_CONFIG_SCHEMA_INVALID",
+            detail={"field": field_name, "value_type": type(value).__name__},
+        )
+    return value
+
+
+def validate_routing_budgets(rules: dict[str, Any]) -> None:
+    """Validate default, table-level, and rule-level `min_ui_char_budget` fields."""
+    if "default_min_ui_char_budget" in rules:
+        require_positive_int(
+            rules["default_min_ui_char_budget"],
+            field_name="default_min_ui_char_budget",
+        )
+    tables = rules.get("tables", {})
+    if not isinstance(tables, dict):
+        raise CorruptConfigError(
+            "Workflow config field `tables` must be an object.",
+            error_code="WORKFLOW_CONFIG_SCHEMA_INVALID",
+            detail={"field": "tables"},
+        )
+    for table_name, table_cfg in tables.items():
+        if not isinstance(table_cfg, dict):
+            raise CorruptConfigError(
+                f"Workflow config table entry `{table_name}` must be an object.",
+                error_code="WORKFLOW_CONFIG_SCHEMA_INVALID",
+                detail={"field": f"tables.{table_name}"},
+            )
+        if "min_ui_char_budget" in table_cfg:
+            require_positive_int(
+                table_cfg["min_ui_char_budget"],
+                field_name=f"tables.{table_name}.min_ui_char_budget",
+            )
+    rule_list = rules.get("rules", [])
+    if not isinstance(rule_list, list):
+        raise CorruptConfigError(
+            "Workflow config field `rules` must be an array.",
+            error_code="WORKFLOW_CONFIG_SCHEMA_INVALID",
+            detail={"field": "rules"},
+        )
+    for idx, rule in enumerate(rule_list):
+        if not isinstance(rule, dict):
+            raise CorruptConfigError(
+                f"Workflow config rule at index {idx} must be an object.",
+                error_code="WORKFLOW_CONFIG_SCHEMA_INVALID",
+                detail={"field": f"rules[{idx}]"},
+            )
+        if "min_ui_char_budget" in rule:
+            require_positive_int(
+                rule["min_ui_char_budget"],
+                field_name=f"rules[{idx}].min_ui_char_budget",
+            )
 
 
 def load_workflow_configs(
@@ -91,37 +149,91 @@ def load_workflow_configs(
             "aliases.json": {"voice_cards": list, "sibling_mappings": list},
         }[filename]
         if any(
-            key not in value or not isinstance(value[key], kind) for key, kind in required.items()
+            key not in value
+            or (type(value[key]) is not int if kind is int else not isinstance(value[key], kind))
+            for key, kind in required.items()
         ):
             raise CorruptConfigError(
                 f"Workflow config is missing required properties: {filename}",
                 error_code="WORKFLOW_CONFIG_SCHEMA_INVALID",
             )
+        if filename == "routing_rules.json":
+            validate_routing_budgets(value)
         configs[filename.removesuffix(".json")] = value
     return configs
+
+
+UI_CONTEXT_FIELDS = (
+    "build",
+    "component",
+    "font",
+    "scale",
+    "resolution",
+    "resizer_state",
+    "effective_version",
+)
+UI_EVIDENCE_FIELDS = (
+    *UI_CONTEXT_FIELDS,
+    "evidence_ref",
+    "reviewer",
+    "verified",
+    "limit",
+)
 
 
 def validator_policy_sha256(configs: dict[str, dict[str, Any]]) -> str:
     """Hash only deterministic gate-affecting policy fields."""
     rules = configs["routing_rules"]
+    validate_routing_budgets(rules)
     glossary = configs["glossary"]
+
+    def project(row, fields):
+        return {key: row[key] for key in fields if key in row}
+
+    def gate_rule(rule):
+        selected = project(
+            rule,
+            (
+                "source_table",
+                "field_path",
+                "routing_scope",
+                "numeric_policy",
+                "magnitude_policy",
+                "min_ui_char_budget",
+            ),
+        )
+        evidence = rule.get("ui_evidence")
+        if isinstance(evidence, dict):
+            selected["ui_evidence"] = project(evidence, UI_EVIDENCE_FIELDS)
+        return selected
+
+    defaults = project(
+        rules,
+        ("default_numeric_policy", "default_magnitude_policy", "default_min_ui_char_budget"),
+    )
+    defaults.setdefault("default_min_ui_char_budget", 120)
     policy = {
         "validator_code_version": rules.get("validator_code_version", VALIDATOR_CODE_VERSION),
-        "policy_version": rules.get("policy_version", "stage4a-policy-1"),
-        "gate4_allowlist": rules.get("gate4_allowlist", {}),
-        "gate5_strictness_and_compounds": [
-            rules.get("default_numeric_policy"),
-            rules.get("default_magnitude_policy"),
-            rules.get("rules", []),
-            glossary.get("magnitude_tiers", []),
-            glossary.get("unit_synonyms", {}),
+        "gate4_allowlist": project(rules.get("gate4_allowlist", {}), ("codepoints", "tokens")),
+        "defaults": defaults,
+        "tables": {k: gate_rule(v) for k, v in rules["tables"].items()},
+        "rules": [gate_rule(rule) for rule in rules["rules"]],
+        "tiers": [
+            project(
+                t,
+                ("tier", "source_jp", "target_en", "excluded_jp_compounds", "allowed_jp_compounds"),
+            )
+            for t in glossary["magnitude_tiers"]
         ],
-        "gate6_budgets": {
-            "default": rules.get("default_min_ui_char_budget", 120),
-            "tables": rules.get("tables", {}),
-            "rules": rules.get("rules", []),
-        },
-        "gate7_locked_glossary_terms": glossary.get("locked_terms", []),
+        "markers": glossary.get("magnitude_markers", []),
+        "units": project(
+            glossary["unit_synonyms"], ("seconds", "turns", "percent", "multipliers", "counts")
+        ),
+        "locked": [
+            project(t, ("source_jp", "target_en", "accepted_targets", "allow_plural"))
+            for t in glossary["locked_terms"]
+        ],
+        "advisory_sources": [t.get("source_jp") for t in glossary["advisory_terms"]],
     }
     raw = json.dumps(
         policy,
@@ -173,6 +285,7 @@ def routing_for(
     rules: dict[str, Any], source_table: str, field_path: str, routing_scope: str
 ) -> dict[str, Any]:
     """Resolve routing metadata with exact, wildcard, table-default, then global fallback."""
+    validate_routing_budgets(rules)
     tables = rules.get("tables", {})
     table_default = dict(tables.get(source_table, {}))
     fallback = {
@@ -190,6 +303,8 @@ def routing_for(
             fallback.update(rule)
             break
     fallback.update(table_default)
+    # Only the winning field rule can supply evidence for its own limit.
+    fallback.pop("ui_evidence", None)
     keys = (
         (source_table, field_path, routing_scope),
         (source_table, field_path, "*"),
@@ -200,5 +315,11 @@ def routing_for(
         for rule in rules.get("rules", []):
             if (rule.get("source_table"), rule.get("field_path"), rule.get("routing_scope")) == key:
                 fallback.update(rule)
+                if key[1] == "*" or "min_ui_char_budget" not in rule:
+                    fallback.pop("ui_evidence", None)
+                require_positive_int(
+                    fallback["min_ui_char_budget"], field_name="min_ui_char_budget"
+                )
                 return fallback
+    require_positive_int(fallback["min_ui_char_budget"], field_name="min_ui_char_budget")
     return fallback

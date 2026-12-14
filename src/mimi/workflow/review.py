@@ -124,8 +124,7 @@ def _current_entry(conn: sqlite3.Connection, entry_id: str) -> sqlite3.Row | tup
             "ND sv.entry_id=se.entry_id\n           JOIN entry_work ew ON "
             "ew.entry_id=se.entry_id AND ew.source_version_id=se.source_v"
             "ersion_id\n           WHERE ms.status='COMPLETE' AND ms.snaps"
-            "hot_id=(SELECT MAX(snapshot_id) FROM master_snapshots WHERE "
-            "status='COMPLETE')\n             AND se.entry_id=? LIMIT 1;"
+            "hot_id=(SELECT snapshot_id FROM v_current_snapshot) AND se.entry_id=? LIMIT 1;"
         ),
         (entry_id,),
     ).fetchone()
@@ -166,16 +165,12 @@ def review_import(
         batch = None
         if batch_id is not None:
             batch = conn.execute(
-                "SELECT snapshot_id,status FROM batches WHERE batch_id=?", (batch_id,)
+                """SELECT b.snapshot_id,b.status FROM batches b JOIN v_current_snapshot s
+                ON s.snapshot_id=b.snapshot_id AND s.generation=b.snapshot_generation
+                WHERE b.batch_id=?""",
+                (batch_id,),
             ).fetchone()
-            latest = conn.execute(
-                "SELECT MAX(snapshot_id) FROM master_snapshots WHERE status='COMPLETE'"
-            ).fetchone()[0]
-            if (
-                batch is None
-                or batch[1] not in ("IMPORTED", "REPAIR_NEEDED")
-                or int(batch[0]) != int(latest or 0)
-            ):
+            if batch is None or batch[1] not in ("IMPORTED", "REPAIR_NEEDED"):
                 raise CliUsageError("Batch is not reviewable.", error_code="BATCH_NOT_REVIEWABLE")
         for item in items:
             eid = item["entry_id"]
@@ -310,6 +305,7 @@ def review_import(
                 context_sha256=str(row[2]),
                 detail={
                     "review_id": None,
+                    "mechanic_note": item.get("note") or (waiver_reason if waiver_gates else None),
                     "gate_errors": outcome.errors,
                     "waiver_reason": waiver_reason if outcome.report.get("waived") else None,
                     "waived_gates": outcome.report.get("waived", []),
@@ -409,8 +405,8 @@ def approve_entry(
         "JOIN entry_work ew ON ew.entry_id=se.entry_id "
         "AND ew.source_version_id=se.source_version_id "
         "JOIN entries e ON e.entry_id=se.entry_id WHERE ms.status='COMPLETE' "
-        "AND ms.snapshot_id=(SELECT MAX(snapshot_id) FROM master_snapshots "
-        "WHERE status='COMPLETE') AND se.entry_id=? AND se.source_version_id=?",
+        "AND ms.snapshot_id=(SELECT snapshot_id FROM v_current_snapshot) "
+        "AND se.entry_id=? AND se.source_version_id=?",
         (entry_id, source_version_id),
     ).fetchone()
     if row is None or row[3] != "ACTIVE" or row[4] == "EXCLUDE":
@@ -441,12 +437,12 @@ def approve_batch(
     conn: sqlite3.Connection, batch_id: int, *, approved_by: str, policy_hash: str
 ) -> dict[str, Any]:
     batch = conn.execute(
-        "SELECT snapshot_id,status FROM batches WHERE batch_id=?", (batch_id,)
+        """SELECT b.status FROM batches b JOIN v_current_snapshot s
+           ON s.snapshot_id=b.snapshot_id AND s.generation=b.snapshot_generation
+           WHERE b.batch_id=?""",
+        (batch_id,),
     ).fetchone()
-    latest = conn.execute(
-        "SELECT MAX(snapshot_id) FROM master_snapshots WHERE status='COMPLETE'"
-    ).fetchone()[0]
-    if batch is None or batch[1] != "IMPORTED" or int(batch[0]) != int(latest or 0):
+    if batch is None or batch[0] != "IMPORTED":
         raise CliUsageError("Batch is not approvable.", error_code="BATCH_NOT_APPROVABLE")
     items = conn.execute(
         "SELECT entry_id,source_version_id,context_sha256,status,revision_id "
@@ -556,8 +552,7 @@ def approve_seed_run(
             "ew.workflow_state='REVIEWED' AND ew.reviewed_context_sha256="
             "se.context_sha256\n             AND e.presence='ACTIVE' AND e"
             ".compile_policy!='EXCLUDE'\n             AND ms.snapshot_id=("
-            "SELECT MAX(snapshot_id) FROM master_snapshots WHERE status='"
-            "COMPLETE')\n           ORDER BY ew.entry_id"
+            "SELECT (SELECT snapshot_id FROM v_current_snapshot))\n           ORDER BY ew.entry_id"
         ),
         (seed_run_id, policy_hash),
     ).fetchall()
@@ -609,8 +604,7 @@ def archive_entry(
             "JOIN snapshot_entries se ON se.snapshot_id=ms.snapshot_id "
             "JOIN entries e ON e.entry_id=se.entry_id "
             "WHERE ms.status='COMPLETE' "
-            "AND ms.snapshot_id=(SELECT MAX(snapshot_id) FROM master_snapshots "
-            "WHERE status='COMPLETE') AND se.entry_id=?",
+            "AND ms.snapshot_id=(SELECT snapshot_id FROM v_current_snapshot) AND se.entry_id=?",
             (entry_id,),
         ).fetchone()
         if current is None:

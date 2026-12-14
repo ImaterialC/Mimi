@@ -21,7 +21,11 @@ from mimi.exit_codes import (
 )
 from mimi.state.db import LATEST_SCHEMA_VERSION, init_state_db, open_state_db, quarantine_state_db
 
-EXPECTED_STAGE3_TABLES = {
+EXPECTED_TABLES = {
+    "active_snapshot",
+    "legacy_corpus_fingerprints",
+    "legacy_decisions",
+    "source_bindings",
     "schema_meta",
     "schema_migrations",
     "ingest_leases",
@@ -57,7 +61,7 @@ def test_init_and_open_state_db_stage3_schema(tmp_path: Path) -> None:
     assert info["journal_mode"] == "wal"
     assert info["foreign_keys"] is True
     assert info["schema_version"] == LATEST_SCHEMA_VERSION
-    assert info["migrations_applied"] == ["0001", "0002", "0003", "0004", "0005"]
+    assert info["migrations_applied"] == ["0001", "0002", "0003", "0004", "0005", "0006"]
 
     conn = open_state_db(db_path, full_integrity_check=True, require_latest_schema=True)
     try:
@@ -68,7 +72,7 @@ def test_init_and_open_state_db_stage3_schema(tmp_path: Path) -> None:
                 "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%';"
             ).fetchall()
         }
-        assert tables == EXPECTED_STAGE3_TABLES
+        assert tables == EXPECTED_TABLES
 
         applied = [
             row[0]
@@ -76,7 +80,7 @@ def test_init_and_open_state_db_stage3_schema(tmp_path: Path) -> None:
                 "SELECT version FROM schema_migrations ORDER BY version ASC;"
             ).fetchall()
         ]
-        assert applied == ["0001", "0002", "0003", "0004", "0005"]
+        assert applied == ["0001", "0002", "0003", "0004", "0005", "0006"]
 
         conn.execute(
             "INSERT INTO master_snapshots"
@@ -202,8 +206,8 @@ def test_upgrade_stage1_0001_and_stage2_0002_db_to_stage3_0004(tmp_path: Path) -
 
     upgraded1 = init_state_db(db_0001)
     assert upgraded1["created"] is False
-    assert upgraded1["schema_version"] == "0005"
-    assert upgraded1["migrations_applied"] == ["0002", "0003", "0004", "0005"]
+    assert upgraded1["schema_version"] == "0006"
+    assert upgraded1["migrations_applied"] == ["0002", "0003", "0004", "0005", "0006"]
 
     conn_check = open_state_db(db_0001, full_integrity_check=True, require_latest_schema=True)
     try:
@@ -214,7 +218,7 @@ def test_upgrade_stage1_0001_and_stage2_0002_db_to_stage3_0004(tmp_path: Path) -
                 "SELECT version FROM schema_migrations ORDER BY version ASC;"
             ).fetchall()
         ]
-        assert applied == ["0001", "0002", "0003", "0004", "0005"]
+        assert applied == ["0001", "0002", "0003", "0004", "0005", "0006"]
     finally:
         conn_check.close()
 
@@ -245,8 +249,8 @@ def test_upgrade_stage1_0001_and_stage2_0002_db_to_stage3_0004(tmp_path: Path) -
         conn3.close()
 
     upgraded3 = init_state_db(db_0003)
-    assert upgraded3["schema_version"] == "0005"
-    assert upgraded3["migrations_applied"] == ["0004", "0005"]
+    assert upgraded3["schema_version"] == "0006"
+    assert upgraded3["migrations_applied"] == ["0004", "0005", "0006"]
     conn_check3 = open_state_db(db_0003, full_integrity_check=True, require_latest_schema=True)
     try:
         assert conn_check3.execute("PRAGMA foreign_key_check;").fetchall() == []
@@ -277,8 +281,8 @@ def test_upgrade_stage1_0001_and_stage2_0002_db_to_stage3_0004(tmp_path: Path) -
     assert outdated2.value.error_code == "STATE_DB_MIGRATION_REQUIRED"
 
     upgraded2 = init_state_db(db_0002)
-    assert upgraded2["schema_version"] == "0005"
-    assert upgraded2["migrations_applied"] == ["0003", "0004", "0005"]
+    assert upgraded2["schema_version"] == "0006"
+    assert upgraded2["migrations_applied"] == ["0003", "0004", "0005", "0006"]
 
     # Verify composite UNIQUE(root_kind, rel_path) and ON DELETE CASCADE on external_regex_rules
     conn_u2 = open_state_db(db_0002, full_integrity_check=True, require_latest_schema=True)
@@ -307,7 +311,7 @@ def test_upgrade_stage1_0001_and_stage2_0002_db_to_stage3_0004(tmp_path: Path) -
         conn_u2.close()
 
 
-def test_upgrade_exact_0004_to_0005_is_additive_and_fk_clean(tmp_path: Path) -> None:
+def test_upgrade_exact_0004_to_0006_is_additive_and_fk_clean(tmp_path: Path) -> None:
     migrations = importlib.resources.files("mimi.state.migrations")
     path = tmp_path / "exact_0004.sqlite3"
     conn = sqlite3.connect(path)
@@ -329,14 +333,14 @@ def test_upgrade_exact_0004_to_0005_is_additive_and_fk_clean(tmp_path: Path) -> 
         conn.close()
 
     result = init_state_db(path)
-    assert result["schema_version"] == "0005"
-    assert result["migrations_applied"] == ["0005"]
+    assert result["schema_version"] == "0006"
+    assert result["migrations_applied"] == ["0005", "0006"]
     checked = open_state_db(path, full_integrity_check=True, require_latest_schema=True)
     try:
         assert checked.execute("PRAGMA foreign_key_check").fetchall() == []
         assert checked.execute(
             "SELECT value FROM schema_meta WHERE key='schema_version'"
-        ).fetchone() == ("0005",)
+        ).fetchone() == ("0006",)
     finally:
         checked.close()
 
@@ -353,6 +357,7 @@ def test_v_compiled_requires_all_current_approval_pins_and_latest_ok_compile(
             "hema_fingerprint,adapter_profile,run_hash,created_at) VALUES"
             "(1,'COMPLETE','a','s','derived-v1','r','now')"
         )
+        conn.execute("UPDATE active_snapshot SET snapshot_id=1,generation=1")
         conn.execute(
             "INSERT INTO entries(entry_id,source_table,record_key,field_path) "
             "VALUES('e','tips','k','text')"
@@ -397,6 +402,28 @@ def test_v_compiled_requires_all_current_approval_pins_and_latest_ok_compile(
             (revision,),
         )
         assert conn.execute("SELECT COUNT(*) FROM v_compiled").fetchone()[0] == 1
+        # The eligibility view follows explicit selection even with a newer COMPLETE.
+        conn.execute("""INSERT INTO master_snapshots(snapshot_id,status,db_sha256,
+            schema_fingerprint,adapter_profile,run_hash,created_at)
+            VALUES(2,'COMPLETE','b','s','derived-v1','r2','later')""")
+        assert conn.execute("SELECT COUNT(*) FROM v_compiled").fetchone()[0] == 1
+        conn.execute("UPDATE active_snapshot SET snapshot_id=2,generation=2")
+        assert conn.execute("SELECT COUNT(*) FROM v_compiled").fetchone()[0] == 0
+        conn.execute("UPDATE active_snapshot SET snapshot_id=1,generation=3")
+        conn.execute("UPDATE entries SET source_table='skill_action'")
+        assert conn.execute("SELECT COUNT(*) FROM v_compiled").fetchone()[0] == 0
+        conn.execute(
+            """INSERT INTO source_bindings(snapshot_id,native_table,native_pk_json,
+            native_field,entry_id,rule_version,binding_status,mechanics_json,mechanics_sha256,
+            mechanics_status) VALUES(1,'skill_action','[]','text','e','v1','EXACT_TYPED_PK_FIELD',
+            '{}',?,'NOT_OBSERVED_IN_D')""",
+            ("a" * 64,),
+        )
+        conn.execute("UPDATE entry_work SET reviewed_mechanics_sha256=?", ("a" * 64,))
+        assert conn.execute("SELECT COUNT(*) FROM v_compiled").fetchone()[0] == 0
+        conn.execute("UPDATE source_bindings SET mechanics_status='OBSERVED'")
+        assert conn.execute("SELECT COUNT(*) FROM v_compiled").fetchone()[0] == 1
+        conn.execute("UPDATE entries SET source_table='tips'")
         conn.execute(
             "INSERT INTO compile_runs(compile_id,snapshot_id,status,summary_json,created_at) "
             "VALUES(2,1,'BLOCKED','{}','later')"

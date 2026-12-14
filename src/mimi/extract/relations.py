@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import re
 import sqlite3
 from collections import defaultdict, deque
@@ -82,14 +83,27 @@ def _table_exists(conn: sqlite3.Connection, table_name: str) -> bool:
     return row is not None
 
 
+_EXACT_INT_TEXT_RE = re.compile(r"[+-]?[0-9]+")
+
+
 def _to_positive_int(value: object) -> int | None:
+    """Return exact positive int, rejecting bool, bad floats, BLOBs, and nonnumeric text."""
     if value is None or isinstance(value, bool):
         return None
-    try:
+    if isinstance(value, int):
+        return value if value > 0 else None
+    if isinstance(value, float):
+        if not math.isfinite(value) or not value.is_integer():
+            return None
         parsed = int(value)
-    except (TypeError, ValueError):
-        return None
-    return parsed if parsed > 0 else None
+        return parsed if parsed > 0 else None
+    if isinstance(value, str):
+        text = value.strip()
+        if not _EXACT_INT_TEXT_RE.fullmatch(text):
+            return None
+        parsed = int(text, 10)
+        return parsed if parsed > 0 else None
+    return None
 
 
 class RelationGraph:
@@ -111,13 +125,15 @@ class RelationGraph:
         self.action_rf_metadata = action_rf_metadata
 
     @classmethod
-    def from_connection(cls, conn: sqlite3.Connection) -> RelationGraph:
+    def from_connection(
+        cls, conn: sqlite3.Connection, *, name_field: str = "unit_name"
+    ) -> RelationGraph:
         """Build deterministic unit/skill/action ownership graph from a read-only connection."""
         units: dict[int, UnitRecord] = {}
         unit_cols = set(_list_columns(conn, "unit_data"))
-        if "unit_name" in unit_cols:
+        if name_field in unit_cols:
             unit_rows = conn.execute(
-                'SELECT unit_id, unit_name FROM "unit_data" ORDER BY unit_id ASC;'
+                f'SELECT unit_id, "{name_field}" FROM "unit_data" ORDER BY unit_id ASC;'
             ).fetchall()
             for raw_uid, raw_name in unit_rows:
                 uid = _to_positive_int(raw_uid)

@@ -16,15 +16,97 @@ py -3.12 -m mimi --json check-codec --workspace "D:\Leave-it-to-Mimi\workspace"
 ```
 
 ## Subcommands (Stages 1–3)
-- `mimi init [--workspace <dir>] [--state-db <path>]` — Initialize or migrate State DB (`0001 -> 0002 -> 0003`) and workspace directories.
-- `mimi db inspect --master-db <path> [--profile derived-v1] [--quick-check]` — Read-only structural verification and dynamic slot inspection.
-- `mimi ingest --master-db <path> [--profile derived-v1] [--allow-mass-removal] [--quick-check]` — Lease-coordinated, two-transaction `PREPARING -> COMPLETE` extraction and Delta publication.
+- `mimi init [--workspace <dir>] [--state-db <path>]` — Initialize or migrate State DB (`0001 through 0006`) and workspace directories.
+- `mimi db inspect --master-db <path> [--profile derived-v1|master-v1] [--quick-check]` — Read-only structural verification and dynamic slot inspection.
+- `mimi ingest --master-db <path> [--profile derived-v1|master-v1] [--allow-mass-removal] [--quick-check]` — Lease-coordinated, two-transaction `PREPARING -> COMPLETE` extraction and Delta publication.
 - `mimi export-jsonl --output <path> [--snapshot-id <id>]` — Deterministic atomic UTF-8 JSONL export from a `COMPLETE` snapshot (refuses overwriting open State DB or SQLite sidecars).
 - `mimi status` — Report schema version, snapshot counts, entry presence counts, and current workflow counts.
 - `mimi index-tl --tl-root <dir> [--allow-empty]` — Read-only recursive scan of `PriconneRe-TL` `.txt`/`.zip` files (ignoring `*resizer.txt`, `*.bak*`, and dotfiles) with streaming size/member caps, strict CR/LF/CRLF line splitting, `#set`/`#unset` scope tracking, `%3D` provenance, and `r:`/`sr:` rule persistence in State DB. Fails closed on empty/non-TL roots unless `--allow-empty` is supplied.
 - `mimi seed-tl [--snapshot-id <id>] [--dry-run]` — Conservatively seed clean exact-matched **`UNMANAGED`, unscoped** `PriconneRe-TL` translations as `PRICONNERE_SEED` in **`DRAFTED` state only** (never `REVIEWED` or `APPROVED`), skipping `EXCLUDE`-policy entries, `%3D`-sourced keys, codec hazards, tag/placeholder mismatches, and Class B/C/D (including `r:`/`sr:`) collision preflight conflicts (`ADR-0006`).
 - `mimi check-collisions [--snapshot-id <id>]` — Run the 4-class global collision gate (`B -> C -> D -> A`) over active translated candidates (`DRAFTED`/`REVIEWED`/`APPROVED`) and unmanaged external keys + `r:`/`sr:` rules, persist `collision_reports`/`collision_items`, and exit `0` (clean/Class A only) or `5` (Class B/C/D blocked).
 - `mimi check-codec [--snapshot-id <id>]` — Validate active translated candidates (`DRAFTED`/`REVIEWED`/`APPROVED`) against ADR-0007 XUAT codec round-trip safety and placeholder/tag parity, exiting `0` (clean) or `7` (`VALIDATION_OR_CODEC_BLOCKED`).
+
+## M1 steward commands (schema 0006)
+
+```text
+mimi db inspect --profile master-v1 --master-db PATH
+mimi ingest --profile master-v1 --master-db PATH
+mimi snapshot activate --snapshot-id ID --reason TEXT [--expected-generation N]
+mimi tl audit --tl-root DIR [--snapshot-id ID] [--configured-output PATH]
+```
+
+These commands accept the shared workspace, State DB and JSON flags.
+
+### Source identity and capability
+
+The default stays `derived-v1`. Bootstrap `master-v1` accepts only the pinned digest for release
+`10071800` and its packaged profile or an identical override. A different release or schema
+fails with Exit 4. Both adapters require a standalone, link-free input without WAL, SHM or
+journal sidecars (Exit 3). The extra Master graph pass has an 8 million instruction budget.
+Derived extraction retains the 2 million default.
+
+Native bindings preserve physical keys and field names. The two room keys use canonical derived
+order. The four mapped JP fields are the only source for their logical fields. An absent source
+cannot be filled from an observed display. The ingest summary adds `handoff` with matched field
+instances, context changes, additional unchanged-context losses of nonzero action values 4 to 7,
+and all entries marked `NOT_OBSERVED_IN_D`. The latter is a capability count and overlaps the
+other cohorts. Cross-version stability remains unproven.
+
+### Active selection and restore
+
+Schema 0006 supersedes the RFC 3.4 chronological selector and the 3.5 removal baseline.
+Migration selects the newest COMPLETE once. A fresh database starts at null and generation 0.
+`status` adds `active_snapshot_id` and `active_generation`. The compatibility field
+`latest_complete_snapshot` describes the selection. Existing snapshot and presence counts remain
+inventory totals. Current work counts, actionable batches and compiled rows use the selection.
+
+New publication selects its snapshot atomically. Repeating a known run returns the original ID
+and `noop=true`, leaving the active selection unchanged. Activation requires a nonblank reason
+and a COMPLETE target. Omit the generation to capture it immediately before locking. A stale
+generation or live ingest lease returns Exit 8. Every successful activation increments the
+generation, including a return to a previous ID. The summary includes previous and active IDs
+and generations, restored, removed, unknown and rechecked counts. A stale batch cannot be
+imported, reviewed, approved or regenerated. Recreate work predating generation pins.
+
+The selected snapshot supplies membership, raw source, versions and links. Restore preserves
+manual archives, revisions and curated slugs. Only a complete common field can prove removal.
+Unobserved scope retains the previous presence record but cannot participate in current work
+without membership. Pre-0006 snapshots can be restored with unknown capability and held skill
+eligibility. Explicit snapshot IDs on export, collision, codec and audit reads select the requested
+COMPLETE source. Editorial state remains current. This is not an event-time ledger.
+
+### Read-only inventory
+
+Audit reads a quiescent schema 0006 checkpoint in query-only mode. A nonempty WAL or rollback
+journal returns `AUDIT_UNSAFE_SIDECAR` (Exit 2). Close writers and provide a clean checkpoint.
+The auditor cannot checkpoint, migrate, quarantine, index or seed. It emits aggregate JSON only.
+A missing Git blob digest is null. Checkout stream and decoded stream manifests hash sorted
+path/digest pairs separately. ZIP entries are logical streams.
+
+The scanner separates the plugin prefix, configured output (default
+`_AutoGeneratedTranslations.txt`), settings sidecars, resizers and backups. A custom output
+is relative to the resolved text root or an absolute path beneath it. Ordinary Settings folder
+and font text remain visible in inventory. ZIP precedes loose text in the audit approximation.
+The summary distinguishes physical lines, distinct DB strings and field instances. Each DB
+probe records its first signal in literal, whitespace, `r_fallback`, `sr_candidate`, no-signal
+order. A splitter candidate never certifies translation coverage. Python rule probes do not
+establish runtime parity. No signal does not imply an obsolete or untranslated entry.
+
+### Category policy v1
+
+`skill_action.level_up_disp` uses SKILL display rules. Both skill tables require documented
+human mechanical review. Supply a nonblank review item `note` with `review import --role human`
+or a documented applicable waiver. Missing capability blocks review, automatic routing and
+approval. Seed skips mechanical candidates with `MECHANIC_AUDIT_REQUIRED`. A changed reviewed
+digest invalidates eligibility without deleting historical revisions.
+
+Gate 5 composes one omitted single target with ordinal differences. Other numeric and unit
+differences remain subject to the configured policy. Guessed UI budgets produce
+`BUDGET_NOT_TESTED` and `LEGACY_HEURISTIC` warnings on overflow. Hard Gate 6 enforcement requires
+a rule with `ui_evidence.verified=true`, a matching numeric `limit`, and nonblank string values
+for `build`, `component`, `font`, `scale`, `resolution`, `resizer_state`, `reviewer`,
+`evidence_ref` and `effective_version`. Output naming and folder metadata do not affect the
+validator digest.
 
 ## Stage 4A Workflow Commands
 

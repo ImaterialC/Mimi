@@ -1,4 +1,4 @@
-"""Read-only `derived_v1` Master DB catalog extractor (RFC-0001 §3.2, §3.5)."""
+"""Read-only Master DB catalog extractor (RFC-0001 §3.2, §3.5)."""
 
 from __future__ import annotations
 
@@ -9,11 +9,14 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from mimi.exit_codes import SchemaDriftError
 from mimi.extract.db_text import is_extractable_text, normalize_db_text
 from mimi.extract.entry_id import compute_entry_id, format_record_key
+from mimi.extract.master_v1 import adapter_spec, verify_release
+from mimi.extract.mechanics import Mechanics, canonical
 from mimi.extract.relations import EntryContext, RelationGraph, UnitRecord
-from mimi.masterio.readonly import open_master_readonly
-from mimi.masterio.schema_probe import DriftWarning, load_profile_spec, probe_derived_schema
+from mimi.masterio.readonly import DEFAULT_MAX_PROGRESS_TICKS, open_master_readonly
+from mimi.masterio.schema_probe import DriftWarning, probe_derived_schema
 
 EXTRACTOR_VERSION = "derived-v1-stage2"
 
@@ -114,6 +117,8 @@ class ExtractionBundle:
     tables: list[TableExtractionSummary]
     entries: list[ExtractedEntry]
     warnings: list[DriftWarning]
+    inventory: dict
+    bindings: list[tuple]
 
 
 def _declared_pk_columns(conn: sqlite3.Connection, table_name: str) -> tuple[list[str], list[str]]:
@@ -155,11 +160,22 @@ def _extract_table(
     table_name: str,
     field_policies: list[tuple[str, bool]],
     graph: RelationGraph,
+    table_spec: dict,
+    mechanics: Mechanics,
+    bindings: list[tuple],
 ) -> tuple[TableExtractionSummary, list[ExtractedEntry]]:
     all_cols, pk_cols = _declared_pk_columns(conn, table_name)
     all_col_set = set(all_cols)
-    active_policies = [(col, unescape) for col, unescape in field_policies if col in all_col_set]
-    text_fields = [col for col, _ in active_policies]
+    config = table_spec.get("text_fields", {})
+    physical = {f: config.get(f, {}).get("physical", f) for f, _ in field_policies}
+    active_policies = [(f, decode) for f, decode in field_policies if physical[f] in all_col_set]
+    text_fields = list(physical.values()) + list(physical)
+    canonical_pk = table_spec.get("canonical_pk", pk_cols)
+    if set(canonical_pk) != set(pk_cols) or len(canonical_pk) != len(pk_cols):
+        raise SchemaDriftError(
+            "Incompatible canonical primary key.", error_code="INVALID_CANONICAL_PK"
+        )
+    complete = {table_name + "." + f for f, _ in active_policies}
 
     needed_cols: list[str] = []
     for col in [*pk_cols, "unit_id", "skill_id", "action_id", *text_fields]:
@@ -179,14 +195,38 @@ def _extract_table(
         row_count += 1
         row_dict: dict[str, Any] = dict(zip(needed_cols, row, strict=True))
         pk_pairs = [(pk_col, row_dict[pk_col]) for pk_col in pk_cols]
-        record_key = format_record_key(pk_pairs)
+        if any(value is None or not isinstance(value, (int, str)) for _, value in pk_pairs):
+            raise SchemaDriftError("Invalid native key type.", error_code="INVALID_NATIVE_PK")
+        record_key = format_record_key(row_dict, pk_order=canonical_pk)
+        native = canonical(pk_pairs)
+        evidence = mechanics.observe(table_name, row_dict)
         pk_hasher.update(record_key.encode("utf-8"))
         pk_hasher.update(b"\n")
 
         context = graph.resolve_context(table_name, row_dict)
         for field_path, unescape_newlines in active_policies:
-            raw_val = row_dict.get(field_path)
+            source = physical[field_path]
+            display = row_dict.get(field_path) if source != field_path else None
+            if not is_extractable_text(display):
+                display = None
+            display_status = "OBSERVED_PROVIDER_UNAUTHENTICATED" if display is not None else None
+            raw_val = row_dict.get(source)
             if not is_extractable_text(raw_val):
+                # A projected blank pair is an empty slot, not a missing translation.
+                if source != field_path and display is not None:
+                    complete.discard(table_name + "." + field_path)
+                    bindings.append(
+                        (
+                            table_name,
+                            native,
+                            source,
+                            None,
+                            "MISSING_JP",
+                            display,
+                            display_status,
+                            *evidence,
+                        )
+                    )
                 continue
             normalized = normalize_db_text(
                 str(raw_val),
@@ -205,6 +245,18 @@ def _extract_table(
                 tag_sig=normalized.tag_sig,
                 context=context,
             )
+            bindings.append(
+                (
+                    table_name,
+                    native,
+                    source,
+                    entry_id,
+                    "EXACT_TYPED_PK_FIELD",
+                    display,
+                    display_status,
+                    *evidence,
+                )
+            )
             entries.append(entry)
             digest_line = json.dumps(
                 [
@@ -219,6 +271,7 @@ def _extract_table(
             content_hasher.update(digest_line.encode("utf-8"))
             content_hasher.update(b"\n")
 
+    mechanics.inventory["complete_fields"].extend(sorted(complete))
     summary = TableExtractionSummary(
         table_name=table_name,
         row_count=row_count,
@@ -233,16 +286,28 @@ def _extract_table(
 def extract_derived_v1(
     master_db_path: str | Path,
     *,
+    profile: str = "derived-v1",
     profile_config_path: Path | None = None,
     quarantine_dir: Path | None = None,
     run_quick_check: bool = False,
 ) -> ExtractionBundle:
-    """Verify schema anchors and extract all `derived_v1` entries strictly read-only."""
-    profile_spec = load_profile_spec(profile_config_path, quarantine_dir=quarantine_dir)
+    """Verify the selected adapter and extract canonical entries strictly read-only."""
+    profile_spec = adapter_spec(profile, profile_config_path, quarantine_dir)
 
-    with open_master_readonly(master_db_path, run_quick_check=run_quick_check) as handle:
+    # The extra bounded graph pass reads up to 40 slots per skill on the pinned release.
+    with open_master_readonly(
+        master_db_path,
+        run_quick_check=run_quick_check,
+        max_progress_ticks=8_000_000 if profile == "master-v1" else DEFAULT_MAX_PROGRESS_TICKS,
+    ) as handle:
+        verify_release(profile_spec, handle.sha256)
         probe = probe_derived_schema(handle.connection, profile_spec)
-        graph = RelationGraph.from_connection(handle.connection)
+        graph = RelationGraph.from_connection(
+            handle.connection, name_field="unit_name_jp" if profile == "master-v1" else "unit_name"
+        )
+        mechanics = Mechanics(handle.connection, profile)
+        bindings = []
+        specs = profile_spec["required_tables"] | profile_spec.get("optional_tables", {})
 
         present_tables = set(probe.required_tables_verified) | set(probe.optional_tables_present)
         candidate_tables = set(DERIVED_V1_TEXT_FIELDS)
@@ -267,6 +332,9 @@ def extract_derived_v1(
                 table_name=table_name,
                 field_policies=field_policies,
                 graph=graph,
+                table_spec=specs.get(table_name, {}),
+                mechanics=mechanics,
+                bindings=bindings,
             )
             table_summaries.append(summary)
             all_entries.extend(table_entries)
@@ -298,4 +366,6 @@ def extract_derived_v1(
             tables=table_summaries,
             entries=all_entries,
             warnings=list(probe.warnings),
+            inventory=mechanics.inventory,
+            bindings=bindings,
         )

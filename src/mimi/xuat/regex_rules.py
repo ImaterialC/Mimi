@@ -410,7 +410,9 @@ def _required_literal(pattern: str) -> str | None:
         if parsed.state.flags & re.IGNORECASE or has_case_insensitive_subpattern(parsed):
             return None
         return max(requirements(parsed), key=len, default=None)
-    except (AttributeError, IndexError, TypeError, ValueError, re.error):
+    except (
+        AttributeError, IndexError, TypeError, ValueError, re.error, OverflowError, RecursionError
+    ):
         return None
 
 
@@ -554,7 +556,11 @@ def _evaluate_regex_batch(
     try:
         for rule_id, pattern in rules:
             connection.send(("start", rule_id))
-            compiled = re.compile(pattern)
+            try:
+                compiled = re.compile(pattern)
+            except (re.error, OverflowError, RecursionError, ValueError) as exc:
+                connection.send(("invalid", rule_id, str(exc)))
+                continue
             literal = required_literals.get(rule_id)
             hit_bits = bytearray((len(forms) + 7) // 8)
             for candidate_index, value in enumerate(forms):
@@ -700,6 +706,9 @@ def evaluate_external_regexes_detailed(
                     completed[rule_id] = zlib.decompress(message[2])
                     evaluated_count += 1
                     current_rule = None
+                elif message[0] == "invalid":
+                    unverifiable[int(message[1])] = message[2]
+                    current_rule = None
                 elif message[0] == "failed":
                     worker_error = f"Regex worker failed: {message[1]}: {message[2]}"
                     break
@@ -763,6 +772,12 @@ def compile_external_regex_rule(
     translated_pattern: str | None = None
     translation_error: str | None = None
     if pattern is not None:
+        if effective_kind == "SPLITTER_REGEX":
+            # The shipped fork adds textual anchors without grouping alternatives.
+            if not pattern.startswith("^"):
+                pattern = "^" + pattern
+            if not pattern.endswith("$"):
+                pattern += "$"
         translated_pattern, translation_error = translate_dotnet_regex(pattern)
     if extract_err is not None or pattern is None or translation_error is not None:
         return CompiledExternalRegex(
@@ -783,7 +798,26 @@ def compile_external_regex_rule(
 
     pattern = str(translated_pattern)
 
-    if _has_nested_repeats(str(translated_pattern)):
+    try:
+        compiled = re.compile(pattern)
+    except (re.error, OverflowError, RecursionError, ValueError) as exc:
+        return CompiledExternalRegex(
+            rule_id=rule_id,
+            rel_path=rel_path,
+            line_no=line_no,
+            rule_kind=effective_kind,
+            decoded_key=decoded_key,
+            decoded_value=decoded_value,
+            scope_json=scope_json,
+            pattern=pattern,
+            replacement=replacement,
+            compiled=None,
+            verifiable=False,
+            compile_error=str(exc),
+            has_encoding_hazard=has_encoding_hazard,
+        )
+
+    if _has_nested_repeats(pattern):
         return CompiledExternalRegex(
             rule_id=rule_id,
             rel_path=rel_path,
@@ -802,25 +836,6 @@ def compile_external_regex_rule(
             has_encoding_hazard=has_encoding_hazard,
         )
 
-    try:
-        compiled = re.compile(pattern)
-    except re.error as exc:
-        return CompiledExternalRegex(
-            rule_id=rule_id,
-            rel_path=rel_path,
-            line_no=line_no,
-            rule_kind=effective_kind,
-            decoded_key=decoded_key,
-            decoded_value=decoded_value,
-            scope_json=scope_json,
-            pattern=pattern,
-            replacement=replacement,
-            compiled=None,
-            verifiable=False,
-            compile_error=str(exc),
-            has_encoding_hazard=has_encoding_hazard,
-        )
-
     if has_encoding_hazard:
         return CompiledExternalRegex(
             rule_id=rule_id,
@@ -830,7 +845,7 @@ def compile_external_regex_rule(
             decoded_key=decoded_key,
             decoded_value=decoded_value,
             scope_json=scope_json,
-            pattern=str(translated_pattern),
+            pattern=pattern,
             replacement=replacement,
             compiled=compiled,
             verifiable=False,

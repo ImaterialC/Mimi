@@ -36,7 +36,11 @@ from mimi.state.transitions import (
     transition_entry_presence,
     transition_work_state,
 )
-from tests.fixtures.synthetic_master import build_stage2_derived_db, build_synthetic_derived_db
+from tests.fixtures.synthetic_master import (
+    add_mechanics,
+    build_stage2_derived_db,
+    build_synthetic_derived_db,
+)
 
 
 def test_db_text_normalization_per_field_policy_and_signatures() -> None:
@@ -121,6 +125,7 @@ def test_rf_base_skill_retargeting_changes_context_sha256_and_demotes_approval(
     m1 = build_stage2_derived_db(tmp_path / "m1.db", rf_base_skill_id=1001001, item_count=3)
     m2 = build_stage2_derived_db(tmp_path / "m2.db", rf_base_skill_id=1001002, item_count=3)
 
+    add_mechanics(m1)
     conn = open_state_db(state_db, require_latest_schema=True)
     try:
         r1 = ingest_master_snapshot(conn, m1)
@@ -147,7 +152,8 @@ def test_rf_base_skill_retargeting_changes_context_sha256_and_demotes_approval(
             entry_id=rf_eid,
             source_version_id=sv1,
             to_state="REVIEWED",
-            actor="tester",
+            actor="human",
+            detail={"mechanic_note": "checked RF"},
             reason="REVIEW",
             selected_revision_id=rev1,
         )
@@ -361,7 +367,7 @@ def test_delta_tx2_revalidates_duplicate_baseline_and_rowcount_guard(
     """PR #6 P1-4: Directly verify Tx 2 write-lock duplicate/baseline rechecks & rowcount guard."""
     real_extract = extract_derived_v1
     real_verify_lease = delta_engine._verify_active_lease_and_preparing
-    real_load_baseline = delta_engine._load_latest_complete_baseline
+    real_load_baseline = delta_engine._load_current_baseline
 
     # 1. Duplicate run_hash committed between Tx 1 and Tx 2 -> Tx 2 holds immediate write lock
     #    during revalidation (competing BEGIN IMMEDIATE fails BUSY) and returns noop=True.
@@ -460,6 +466,13 @@ def test_delta_tx2_revalidates_duplicate_baseline_and_rowcount_guard(
             )
             injected_baseline_id = int(cur.lastrowid)
             conn_b2.execute(
+                "UPDATE active_snapshot SET snapshot_id=?,generation=1", (injected_baseline_id,)
+            )
+            conn_b2.execute(
+                "UPDATE master_snapshots SET capability_inventory_json=? WHERE snapshot_id=?",
+                ('{"complete_fields":["unit_comments.description"]}', injected_baseline_id),
+            )
+            conn_b2.execute(
                 "INSERT INTO entries(entry_id, source_table, record_key, field_path, presence) "
                 "VALUES (?, 'unit_comments', 'id=1002001', 'description', 'ACTIVE');",
                 (eid,),
@@ -480,7 +493,7 @@ def test_delta_tx2_revalidates_duplicate_baseline_and_rowcount_guard(
             conn_b2.execute("COMMIT;")
             return bundle
 
-        monkeypatch.setattr("mimi.delta.engine._load_latest_complete_baseline", _spy_baseline)
+        monkeypatch.setattr("mimi.delta.engine._load_current_baseline", _spy_baseline)
         monkeypatch.setattr(
             "mimi.delta.engine.extract_derived_v1",
             _extract_then_inject_complete_baseline,
@@ -606,6 +619,7 @@ def test_delta_raw_drift_context_demotion_modified_removed_restored(tmp_path: Pa
     init_state_db(state_db)
     m1 = build_stage2_derived_db(tmp_path / "m1.db", raw_newline_style="escaped", item_count=5)
 
+    add_mechanics(m1)
     conn = open_state_db(state_db, require_latest_schema=True)
     try:
         r1 = ingest_master_snapshot(conn, m1)
@@ -635,7 +649,8 @@ def test_delta_raw_drift_context_demotion_modified_removed_restored(tmp_path: Pa
                 entry_id=eid,
                 source_version_id=sv_id,
                 to_state="REVIEWED",
-                actor="tester",
+                actor="human",
+                detail={"mechanic_note": "checked action"},
                 reason="SEED",
                 selected_revision_id=rev_id,
             )
