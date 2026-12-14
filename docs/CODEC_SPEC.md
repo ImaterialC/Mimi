@@ -2,7 +2,11 @@
 
 ## Pinned evidence
 
-Architecture recovery identifies the shipped Kevga `XUnity.AutoTranslator.Plugin.Core.dll` as version `5.6.1.0`, with SHA-256 prefix `f64f0d2d...`. The supplied recovery record abbreviates this digest, so the complete DLL hash is not asserted here. It also reports `AutoTranslatorConfig.ini` Git blob SHA-256 `9bc149f3...` and Windows checkout SHA-256 `a2262971...`. These are distinct hash layers. Line-ending conversion (LF to CRLF) explains the reported config digest difference. A hash record must name its layer: Git blob bytes, checkout bytes, or decoded stream.
+The pinned community repository is `PriconneRe-TL` commit `5ec159e2c37ce1f2b887054f58f98de4b5bff32b`. The shipped Kevga `XUnity.AutoTranslator.Plugin.Core.dll` is version `5.6.1.0`, informational version `5.6.1+588e7516ad782f238131da32202d5a6b49e0fb4c`, SHA-256 `f64f0d2d1708faa2426201d1c7e894f484922ea0ede61d10a88441fb06d7dcb6`.
+
+`AutoTranslatorConfig.ini` Git blob (LF) SHA-256 is `9bc149f3a364c23774b0d645c3369ad8e8dbf8082546cc19adefe42605a3961e`. Its Windows checkout (CRLF) SHA-256 is `a226297159bcea94eb9c3c9552ab8b85286c0b60b65e2185ef76315b1ae0ce13`. These are distinct hash layers. Line-ending conversion explains the digest difference. The pinned settings are `IgnoreWhitespaceInDialogue=True`, `MinDialogueChars=0`, `HandleRichText=False`, `MaxCharactersPerTranslation=2000`, `MaxTextParserRecursion=6`, `EnableUIResizing=True`, and `ForceUIResizing=True`. Scoping directives are disabled.
+
+The `codec.py` reader matched the reconstructed DLL reader across 1,827 files and 223,228 pairs. Hashes identify their byte layer: Git blob bytes, checkout bytes, or decoded stream.
 
 ## Parity matrix
 
