@@ -1,3 +1,6 @@
+> **Architecture Recovery status (2026-12-14):** See [ADR-0011](docs/adr/ADR-0011-steward-mission-and-canonical-repo.md), [ADR-0012](docs/adr/ADR-0012-master-v1-bootstrap-and-crosswalk.md), [ADR-0013](docs/adr/ADR-0013-orthogonal-statuses-and-category-policy.md), [ADR-0014](docs/adr/ADR-0014-shipped-xuat-parity-and-cutover-contracts.md), [ADR-0015](docs/adr/ADR-0015-folder-docs-and-html-ledger-contract.md), and [CODEC_SPEC.md](docs/CODEC_SPEC.md) for the ratified current contracts. Historical sections remain as recorded.
+
+
 # Leave it to Mimi (`mimi`)
 
 Standalone, deterministic Python 3.12 localization pipeline for *Princess Connect! Re:Dive* (JP) Master Database translation, bridging `Kyouka-Asset-Explorer-Beta` and `PriconneRe-TL`.
