@@ -101,10 +101,7 @@ def _resolve_complete_snapshot_id(
             )
         return int(row[0])
 
-    row = conn.execute(
-        "SELECT snapshot_id FROM master_snapshots "
-        "WHERE status = 'COMPLETE' ORDER BY snapshot_id DESC LIMIT 1;"
-    ).fetchone()
+    row = conn.execute("SELECT snapshot_id FROM v_current_snapshot;").fetchone()
     if row is None:
         raise CliUsageError(
             "No COMPLETE snapshot exists in State DB (run `mimi ingest` first).",

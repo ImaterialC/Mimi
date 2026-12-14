@@ -13,6 +13,7 @@ from typing import Any
 from mimi.exit_codes import WorkflowValidationError
 from mimi.extract.db_text import _PLACEHOLDER_PATTERN, extract_placeholder_tokens
 from mimi.workflow.glossary_matcher import (
+    UI_EVIDENCE_FIELDS,
     routing_for,
     terms_present,
     validator_policy_sha256,
@@ -417,12 +418,10 @@ def _compare_counters(source: Counter, target: Counter) -> bool:
     }
     for value in values:
         s_count, s_mult, s_any = (
-            source[(value, kind)]
-            for kind in ("count", "multiplier", "multiplier_or_count")
+            source[(value, kind)] for kind in ("count", "multiplier", "multiplier_or_count")
         )
         t_count, t_mult, t_any = (
-            target[(value, kind)]
-            for kind in ("count", "multiplier", "multiplier_or_count")
+            target[(value, kind)] for kind in ("count", "multiplier", "multiplier_or_count")
         )
         if s_count + s_mult + s_any != t_count + t_mult + t_any:
             return False
@@ -561,16 +560,15 @@ def validate_candidate(
             source_without_single_target[single_key] -= 1
             if not source_without_single_target[single_key]:
                 del source_without_single_target[single_key]
+
+        def nonordinal(numbers):
+            return Counter({k: v for k, v in numbers.items() if k[1] != "ordinal"})
+
+        target_nonordinal = nonordinal(target_nums)
+        ordinal_only_mismatch = _compare_counters(nonordinal(source_nums), target_nonordinal)
         single_target_omission = single_target and _compare_counters(
-            source_without_single_target, Counter(target_nums)
+            nonordinal(source_without_single_target), target_nonordinal
         )
-        source_nonordinal = Counter(
-            {key: count for key, count in source_nums.items() if key[1] != "ordinal"}
-        )
-        target_nonordinal = Counter(
-            {key: count for key, count in target_nums.items() if key[1] != "ordinal"}
-        )
-        ordinal_only_mismatch = _compare_counters(source_nonordinal, target_nonordinal)
         if numeric_policy == "FAIL" and not (single_target_omission or ordinal_only_mismatch):
             errors.append(code)
         else:
@@ -605,10 +603,7 @@ def validate_candidate(
     for start, end, _tier_index, tier_name in sorted(
         magnitude_candidates, key=lambda item: (-(item[1] - item[0]), item[0], item[2])
     ):
-        if any(
-            start < span_end and end > span_start
-            for span_start, span_end in tier_exclusions
-        ):
+        if any(start < span_end and end > span_start for span_start, span_end in tier_exclusions):
             continue
         if any(start < old_end and end > old_start for old_start, old_end in used_magnitude_spans):
             continue
@@ -662,7 +657,22 @@ def validate_candidate(
     if not has_field_route:
         warnings.append("G6_UI_BUDGET_ROUTE_UNMAPPED")
     if visible_len(translation) > budget:
-        errors.append(f"G6_UI_BUDGET_EXCEEDED:{visible_len(translation)}>{budget}")
+        evidence = route.get("ui_evidence")
+        if (
+            isinstance(evidence, dict)
+            and evidence.get("verified") is True
+            and evidence.get("limit") == budget
+            and all(
+                isinstance(evidence.get(k), str) and evidence[k].strip()
+                for k in UI_EVIDENCE_FIELDS
+                if k not in ("limit", "verified")
+            )
+        ):
+            errors.append(f"G6_UI_BUDGET_EXCEEDED:{visible_len(translation)}>{budget}")
+        else:
+            warnings.extend(["BUDGET_NOT_TESTED", "LEGACY_HEURISTIC"])
+    if source_table in ("skill_data", "skill_action"):
+        warnings.append("MECHANIC_AUDIT_REQUIRED")
 
     for term in terms_present(source_key_text, glossary):
         target_terms = [term.get("target_en", []), term.get("accepted_targets", [])]

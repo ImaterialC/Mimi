@@ -14,7 +14,7 @@ import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-import mimi.xuat.indexer as indexer_mod
+import mimi.xuat.scanner as scanner_mod
 from mimi.delta.engine import ingest_master_snapshot
 from mimi.exit_codes import (
     CliUsageError,
@@ -81,7 +81,7 @@ def test_space_flag_printf_and_br_void_codec_parity() -> None:
 
 def test_streamreader_decode_replaces_bad_utf8_and_detects_utf16_bom() -> None:
     raw = b"Key=Value\nBroken=bad\x81\xae\n"
-    text, encoding, hazards = indexer_mod._decode_streamreader_text(raw)
+    text, encoding, hazards = scanner_mod._decode_streamreader_text(raw)
     assert encoding == "UTF-8"
     assert text == "Key=Value\nBroken=bad\ufffd\ufffd\n"
     assert [item["byte_offset"] for item in hazards] == [20, 21]
@@ -89,7 +89,7 @@ def test_streamreader_decode_replaces_bad_utf8_and_detects_utf16_bom() -> None:
     assert [item["bad_bytes_hex"] for item in hazards] == ["81", "ae"]
 
     utf16 = "Key=Value\r\n".encode("utf-16")
-    text16, encoding16, hazards16 = indexer_mod._decode_streamreader_text(utf16)
+    text16, encoding16, hazards16 = scanner_mod._decode_streamreader_text(utf16)
     assert text16 == "Key=Value\r\n"
     assert encoding16 == "UTF-16LE"
     assert hazards16 == []
@@ -326,7 +326,7 @@ def test_unicode_word_regex_blocks_seed_and_collision_for_japanese_key(tmp_path:
 
 
 def test_invalid_utf8_source_is_indexed_visible_and_seed_hazard(tmp_path: Path) -> None:
-    parsed = indexer_mod._parse_text_source("bad.txt", b"BadKey=bad\x81\xae\n")
+    parsed = scanner_mod._parse_text_source("bad.txt", b"BadKey=bad\x81\xae\n")
     assert len(parsed) == 9
     assert parsed[4][0]["decoded_key"] == "BadKey"
     assert parsed[4][0]["decoded_value"] == "bad\ufffd\ufffd"
@@ -358,7 +358,7 @@ def test_invalid_utf8_source_is_indexed_visible_and_seed_hazard(tmp_path: Path) 
 
 def test_malformed_utf16_reports_utf16_anomaly_code() -> None:
     malformed = b"\xff\xfe" + "Key=Value\n".encode("utf-16-le") + b"\x00\xd8"
-    parsed = indexer_mod._parse_text_source("bad16.txt", malformed)
+    parsed = scanner_mod._parse_text_source("bad16.txt", malformed)
     anomalies = [item for item in parsed[7] if item["code"] == "TL_INVALID_UTF16_REPLACED"]
     assert len(anomalies) == 1
     assert anomalies[0]["code"] == "TL_INVALID_UTF16_REPLACED"
@@ -840,7 +840,7 @@ def test_indexer_fail_closed_walk_empty_root_and_streaming_caps(
             return iter(())
 
         with monkeypatch.context() as mp:
-            mp.setattr(indexer_mod.os, "walk", _failing_walk)
+            mp.setattr(scanner_mod.os, "walk", _failing_walk)
             with pytest.raises(CliUsageError) as walk_exc:
                 index_tl_root(conn, healthy_root)
             assert walk_exc.value.error_code == "TL_SCAN_IO_ERROR"
@@ -851,7 +851,7 @@ def test_indexer_fail_closed_walk_empty_root_and_streaming_caps(
         big_txt_root.mkdir()
         (big_txt_root / "big.txt").write_text("K=" + ("A" * 512) + "\n", encoding="utf-8")
         with monkeypatch.context() as mp:
-            mp.setattr(indexer_mod, "MAX_TEXT_FILE_BYTES", 128)
+            mp.setattr(scanner_mod, "MAX_TEXT_FILE_BYTES", 128)
             with pytest.raises(CliUsageError) as txt_exc:
                 index_tl_root(conn, big_txt_root)
             assert txt_exc.value.error_code == "TL_FILE_TOO_LARGE"
@@ -873,7 +873,7 @@ def test_indexer_fail_closed_walk_empty_root_and_streaming_caps(
 
         with monkeypatch.context() as mp:
             mp.setattr(zipfile.ZipFile, "infolist", _spoofed_infolist)
-            mp.setattr(indexer_mod, "MAX_ZIP_ENTRY_BYTES", 256)
+            mp.setattr(scanner_mod, "MAX_ZIP_ENTRY_BYTES", 256)
             with pytest.raises(CliUsageError) as tampered_exc:
                 index_tl_root(conn, spoof_root)
             assert tampered_exc.value.error_code == "CORRUPT_TL_ZIP_ARCHIVE"
@@ -886,7 +886,7 @@ def test_indexer_fail_closed_walk_empty_root_and_streaming_caps(
                 "open",
                 lambda self, info, mode="r": io.BytesIO(b"K=" + (b"B" * 2048) + b"\n"),
             )
-            mp.setattr(indexer_mod, "MAX_ZIP_ENTRY_BYTES", 256)
+            mp.setattr(scanner_mod, "MAX_ZIP_ENTRY_BYTES", 256)
             with pytest.raises(CliUsageError) as spoof_exc:
                 index_tl_root(conn, spoof_root)
             assert spoof_exc.value.error_code == "ZIP_MEMBER_TOO_LARGE"
@@ -898,8 +898,8 @@ def test_indexer_fail_closed_walk_empty_root_and_streaming_caps(
             zf.writestr("a.txt", "A=" + ("X" * 180) + "\n")
             zf.writestr("b.txt", "B=" + ("Y" * 180) + "\n")
         with monkeypatch.context() as mp:
-            mp.setattr(indexer_mod, "MAX_ZIP_ENTRY_BYTES", 256)
-            mp.setattr(indexer_mod, "MAX_ZIP_TOTAL_BYTES", 250)
+            mp.setattr(scanner_mod, "MAX_ZIP_ENTRY_BYTES", 256)
+            mp.setattr(scanner_mod, "MAX_ZIP_TOTAL_BYTES", 250)
             with pytest.raises(CliUsageError) as agg_exc:
                 index_tl_root(conn, agg_root)
             assert agg_exc.value.error_code == "ZIP_ARCHIVE_TOO_LARGE"
@@ -911,7 +911,7 @@ def test_indexer_fail_closed_walk_empty_root_and_streaming_caps(
             for idx in range(5):
                 zf.writestr(f"f{idx}.txt", f"K{idx}=V{idx}\n")
         with monkeypatch.context() as mp:
-            mp.setattr(indexer_mod, "MAX_ZIP_MEMBERS", 3)
+            mp.setattr(scanner_mod, "MAX_ZIP_MEMBERS", 3)
             with pytest.raises(CliUsageError) as cnt_exc:
                 index_tl_root(conn, cnt_root)
             assert cnt_exc.value.error_code == "ZIP_TOO_MANY_MEMBERS"

@@ -71,7 +71,7 @@ def test_cli_json_init_and_db_inspect_success(tmp_path: Path) -> None:
     assert rc == ExitCode.OK
     assert init_env["command"] == "init"
     assert init_env["summary"]["journal_mode"] == "wal"
-    assert init_env["summary"]["schema_version"] == "0005"
+    assert init_env["summary"]["schema_version"] == "0006"
     assert Path(init_env["artifacts"]["state_db"]).is_file()
 
     master_db = build_synthetic_derived_db(tmp_path / "master_cdb_derived.db")
@@ -575,11 +575,9 @@ def test_cli_json_unexpected_exception_emits_exit_1(monkeypatch, capsys) -> None
 
 def test_stage4_status_counts_and_nested_usage_labels_are_additive(tmp_path: Path) -> None:
     workspace = tmp_path / "stage4_status"
-    rc, initialized = _run_mimi(
-        "--json", "--workspace", str(workspace), "init"
-    )
+    rc, initialized = _run_mimi("--json", "--workspace", str(workspace), "init")
     assert rc == ExitCode.OK
-    assert initialized["summary"]["schema_version"] == "0005"
+    assert initialized["summary"]["schema_version"] == "0006"
 
     rc, status = _run_mimi("--json", "--workspace", str(workspace), "status")
     assert rc == ExitCode.OK

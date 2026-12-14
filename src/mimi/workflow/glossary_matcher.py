@@ -13,7 +13,7 @@ from mimi.config import load_json_config, reject_link_components
 from mimi.exit_codes import CorruptConfigError
 
 CONFIG_NAMES = ("routing_rules.json", "glossary.json", "aliases.json")
-VALIDATOR_CODE_VERSION = "stage4a-validator-1"
+VALIDATOR_CODE_VERSION = "m1-validator-2"
 
 
 def _reject_pairs(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -101,27 +101,71 @@ def load_workflow_configs(
     return configs
 
 
+UI_EVIDENCE_FIELDS = (
+    "build",
+    "component",
+    "font",
+    "scale",
+    "resolution",
+    "resizer_state",
+    "evidence_ref",
+    "reviewer",
+    "effective_version",
+    "verified",
+    "limit",
+)
+
+
 def validator_policy_sha256(configs: dict[str, dict[str, Any]]) -> str:
     """Hash only deterministic gate-affecting policy fields."""
     rules = configs["routing_rules"]
     glossary = configs["glossary"]
+
+    def project(row, fields):
+        return {key: row[key] for key in fields if key in row}
+
+    def gate_rule(rule):
+        selected = project(
+            rule,
+            (
+                "source_table",
+                "field_path",
+                "routing_scope",
+                "numeric_policy",
+                "magnitude_policy",
+                "min_ui_char_budget",
+            ),
+        )
+        evidence = rule.get("ui_evidence")
+        if isinstance(evidence, dict):
+            selected["ui_evidence"] = project(evidence, UI_EVIDENCE_FIELDS)
+        return selected
+
     policy = {
         "validator_code_version": rules.get("validator_code_version", VALIDATOR_CODE_VERSION),
-        "policy_version": rules.get("policy_version", "stage4a-policy-1"),
-        "gate4_allowlist": rules.get("gate4_allowlist", {}),
-        "gate5_strictness_and_compounds": [
-            rules.get("default_numeric_policy"),
-            rules.get("default_magnitude_policy"),
-            rules.get("rules", []),
-            glossary.get("magnitude_tiers", []),
-            glossary.get("unit_synonyms", {}),
+        "gate4_allowlist": project(rules.get("gate4_allowlist", {}), ("codepoints", "tokens")),
+        "defaults": project(
+            rules,
+            ("default_numeric_policy", "default_magnitude_policy", "default_min_ui_char_budget"),
+        ),
+        "tables": {k: gate_rule(v) for k, v in rules["tables"].items()},
+        "rules": [gate_rule(rule) for rule in rules["rules"]],
+        "tiers": [
+            project(
+                t,
+                ("tier", "source_jp", "target_en", "excluded_jp_compounds", "allowed_jp_compounds"),
+            )
+            for t in glossary["magnitude_tiers"]
         ],
-        "gate6_budgets": {
-            "default": rules.get("default_min_ui_char_budget", 120),
-            "tables": rules.get("tables", {}),
-            "rules": rules.get("rules", []),
-        },
-        "gate7_locked_glossary_terms": glossary.get("locked_terms", []),
+        "markers": glossary.get("magnitude_markers", []),
+        "units": project(
+            glossary["unit_synonyms"], ("seconds", "turns", "percent", "multipliers", "counts")
+        ),
+        "locked": [
+            project(t, ("source_jp", "target_en", "accepted_targets", "allow_plural"))
+            for t in glossary["locked_terms"]
+        ],
+        "advisory_sources": [t.get("source_jp") for t in glossary["advisory_terms"]],
     }
     raw = json.dumps(
         policy,

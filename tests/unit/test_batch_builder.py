@@ -440,6 +440,7 @@ def test_superseded_import_auto_cancels_with_state_event(tmp_path: Path):
             "adapter_profile,run_hash,created_at) VALUES(2,'COMPLETE','db2','schema',"
             "'derived-v1','run2','2026-12-12T01:00:00Z')"
         )
+        conn.execute("UPDATE active_snapshot SET snapshot_id=2,generation=2")
         conn.commit()
         with pytest.raises(CliUsageError, match="superseded"):
             import_batch(

@@ -406,3 +406,26 @@ def build_stage2_derived_db(
         conn.close()
 
     return db_path
+
+
+def add_mechanics(db_path: Path) -> None:
+    """Supply observed evidence for tests which require a reviewable skill."""
+    db = sqlite3.connect(db_path)
+    try:
+        for col in [
+            "action_type",
+            *(f"action_value_{i}" for i in range(1, 8)),
+            *(f"action_detail_{i}" for i in range(1, 4)),
+            "target_type",
+            "target_count",
+            "target_area",
+            "target_range",
+            "target_assignment",
+            "target_number",
+        ]:
+            db.execute(f"ALTER TABLE skill_action ADD COLUMN {col} INTEGER DEFAULT 1")
+        db.execute("ALTER TABLE unit_skill_data_rf ADD COLUMN min_lv INTEGER DEFAULT 1")
+        db.execute("ALTER TABLE unit_skill_data_rf ADD COLUMN max_lv INTEGER DEFAULT -1")
+        db.commit()
+    finally:
+        db.close()

@@ -266,13 +266,44 @@ def transition_work_state(
         ts = now_utc or utc_now_iso()
         next_ctx = context_sha256 if context_sha256 is not None else current_ctx
         approved_at_value = approved_at or ts
+        mechanics_digest = None
+        if to_state in ("REVIEWED", "APPROVED"):
+            skill = conn.execute(
+                """
+                SELECT b.mechanics_status,b.mechanics_sha256,ew.reviewed_mechanics_sha256
+                FROM entries e JOIN entry_work ew USING(entry_id)
+                LEFT JOIN source_bindings b ON b.entry_id=e.entry_id
+                    AND b.snapshot_id=(SELECT snapshot_id FROM v_current_snapshot)
+                WHERE e.entry_id=? AND ew.source_version_id=?
+                    AND e.source_table IN ('skill_data','skill_action')
+            """,
+                (entry_id, source_version_id),
+            ).fetchone()
+            if skill:
+                mechanics_digest = skill[1]
+                if (
+                    skill[0] != "OBSERVED"
+                    or not mechanics_digest
+                    or (
+                        to_state == "REVIEWED"
+                        and (
+                            actor != "human"
+                            or not str((detail or {}).get("mechanic_note") or "").strip()
+                        )
+                    )
+                    or (to_state == "APPROVED" and skill[2] != mechanics_digest)
+                ):
+                    raise WorkflowValidationError(
+                        "Skill requires observed mechanics and a documented human review.",
+                        error_code="MECHANIC_AUDIT_REQUIRED",
+                        detail={"entry_id": entry_id},
+                    )
         if to_state == "REVIEWED":
             current_row = conn.execute(
                 "SELECT se.context_sha256 FROM snapshot_entries AS se "
                 "JOIN master_snapshots AS ms ON ms.snapshot_id = se.snapshot_id "
                 "WHERE se.entry_id = ? AND se.source_version_id = ? AND ms.status = 'COMPLETE' "
-                "AND ms.snapshot_id = (SELECT MAX(snapshot_id) FROM master_snapshots "
-                "WHERE status='COMPLETE') "
+                "AND ms.snapshot_id = (SELECT snapshot_id FROM v_current_snapshot) "
                 "LIMIT 1;",
                 (entry_id, source_version_id),
             ).fetchone()
@@ -364,6 +395,11 @@ def transition_work_state(
                 (to_state, next_rev_id, next_ctx, ts, entry_id, source_version_id),
             )
 
+        conn.execute(
+            "UPDATE entry_work SET reviewed_mechanics_sha256=? "
+            "WHERE entry_id=? AND source_version_id=?",
+            (mechanics_digest, entry_id, source_version_id),
+        )
         event_detail: dict[str, Any] = dict(detail) if detail is not None else {}
         event_detail["source_version_id"] = source_version_id
         if next_rev_id is not None:

@@ -111,13 +111,15 @@ class RelationGraph:
         self.action_rf_metadata = action_rf_metadata
 
     @classmethod
-    def from_connection(cls, conn: sqlite3.Connection) -> RelationGraph:
+    def from_connection(
+        cls, conn: sqlite3.Connection, *, name_field: str = "unit_name"
+    ) -> RelationGraph:
         """Build deterministic unit/skill/action ownership graph from a read-only connection."""
         units: dict[int, UnitRecord] = {}
         unit_cols = set(_list_columns(conn, "unit_data"))
-        if "unit_name" in unit_cols:
+        if name_field in unit_cols:
             unit_rows = conn.execute(
-                'SELECT unit_id, unit_name FROM "unit_data" ORDER BY unit_id ASC;'
+                f'SELECT unit_id, "{name_field}" FROM "unit_data" ORDER BY unit_id ASC;'
             ).fetchall()
             for raw_uid, raw_name in unit_rows:
                 uid = _to_positive_int(raw_uid)

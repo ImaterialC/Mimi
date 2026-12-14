@@ -129,9 +129,7 @@ def render_batch_artifacts(
     }
     voice_card = None
     for card in aliases.get("voice_cards", []):
-        if card.get("category") == category and (
-            card.get("unit_id") == unit_id
-        ):
+        if card.get("category") == category and (card.get("unit_id") == unit_id):
             voice_card = str(card.get("text", ""))
             break
     prompt_lines = [
@@ -179,9 +177,11 @@ def render_batch_artifacts(
         if prior:
             prev_key, prev_en = prior
             prompt_lines.append(f"CHANGED: previous key={prev_key}; previous en={prev_en}")
-    return manifest, "\n".join(prompt_lines) + "\n", hashlib.sha256(
-        ("\n".join(prompt_lines) + "\n").encode("utf-8")
-    ).hexdigest()
+    return (
+        manifest,
+        "\n".join(prompt_lines) + "\n",
+        hashlib.sha256(("\n".join(prompt_lines) + "\n").encode("utf-8")).hexdigest(),
+    )
 
 
 def render_repair_prompt(failures: list[dict[str, Any]]) -> str:
@@ -204,9 +204,7 @@ def create_batches(
     category_filter: str | None = None,
     max_batches: int | None = None,
 ) -> tuple[dict[str, Any], list[dict[str, Any]], list[tuple[Path, Path]]]:
-    current = conn.execute(
-        "SELECT MAX(snapshot_id) FROM master_snapshots WHERE status='COMPLETE';"
-    ).fetchone()[0]
+    current = conn.execute("SELECT (SELECT snapshot_id FROM v_current_snapshot);").fetchone()[0]
     if current is None:
         raise CliUsageError("No COMPLETE snapshot is available.", error_code="NO_COMPLETE_SNAPSHOT")
     current = int(current)
@@ -224,7 +222,8 @@ def create_batches(
                 "     FROM batches b JOIN batch_items bi ON bi.batch_id=b.bat"
                 "ch_id\n               LEFT JOIN entry_work ew ON ew.entry_id="
                 "bi.entry_id AND ew.source_version_id=bi.source_version_id\n  "
-                "             WHERE b.snapshot_id=? AND (\n                 (b"
+                "             WHERE b.snapshot_id=? AND b.snapshot_generation="
+                "(SELECT generation FROM active_snapshot) AND (\n                 (b"
                 ".status IN ('OPEN','REPAIR_NEEDED') AND bi.status IN ('PENDI"
                 "NG','PASSED','FAILED'))\n                 OR (b.status='IMPOR"
                 "TED' AND bi.status='PASSED' AND ew.selected_revision_id=bi.r"
@@ -265,6 +264,22 @@ def create_batches(
     for row in rows:
         eid, sv, ctx, scope, key, table, field, presence, policy, state = row
         eid, sv = str(eid), int(sv)
+        if (
+            table in ("skill_data", "skill_action")
+            and not conn.execute(
+                "SELECT 1 FROM source_bindings WHERE snapshot_id=? AND entry_id=? "
+                "AND mechanics_status='OBSERVED'",
+                (current, eid),
+            ).fetchone()
+        ):
+            warnings.append(
+                {
+                    "code": "MECHANIC_AUDIT_REQUIRED",
+                    "message": "No automatic routing without observed mechanics.",
+                    "detail": {"entry_id": eid},
+                }
+            )
+            continue
         if (eid, sv) in active:
             continue
         key = str(key)
@@ -367,9 +382,10 @@ def create_batches(
     created: list[dict[str, Any]] = []
     for (scope_key, uid, category), items in packs:
         inserted = conn.execute(
-            "INSERT INTO batches(snapshot_id,scope_key,unit_id,category,status,"
+            "INSERT INTO batches(snapshot_id,snapshot_generation,scope_key,unit_id,category,status,"
             "prompt_sha256,manifest_path,retry_count,created_at,updated_at) "
-            "VALUES(?,?,?,?, 'OPEN', ?, ?, 0, strftime('%Y-%m-%dT%H:%M:%SZ','now'), "
+            "VALUES(?,(SELECT generation FROM active_snapshot),?,?,?, 'OPEN', ?, ?, 0, "
+            "strftime('%Y-%m-%dT%H:%M:%SZ','now'), "
             "strftime('%Y-%m-%dT%H:%M:%SZ','now'));",
             (current, scope_key, uid, category, "pending", "pending"),
         )
@@ -468,14 +484,16 @@ def import_batch(
     begin_immediate(conn, "batch import")
     try:
         batch = conn.execute(
-            "SELECT snapshot_id,status,retry_count FROM batches WHERE batch_id=?", (batch_id,)
+            "SELECT snapshot_id,status,retry_count,snapshot_generation FROM batches "
+            "WHERE batch_id=?",
+            (batch_id,),
         ).fetchone()
-        latest = conn.execute(
-            "SELECT MAX(snapshot_id) FROM master_snapshots WHERE status='COMPLETE'"
-        ).fetchone()[0]
         if batch is None or batch[1] not in {"OPEN", "REPAIR_NEEDED"}:
             raise CliUsageError("Batch is not importable.", error_code="BATCH_NOT_IMPORTABLE")
-        if int(batch[0]) != int(latest or 0):
+        if not conn.execute(
+            "SELECT 1 FROM v_current_snapshot WHERE snapshot_id=? AND generation=?",
+            (batch[0], batch[3]),
+        ).fetchone():
             conn.execute(
                 "UPDATE batches SET status='CANCELLED',updated_at=? WHERE batch_id=?",
                 (now, batch_id),
@@ -688,8 +706,7 @@ def import_batch(
                 {
                     "code": "BATCH_ARTIFACT_REPLACE_FAILED",
                     "message": (
-                        "Batch database updates committed; regenerate artifacts "
-                        "with batch status."
+                        "Batch database updates committed; regenerate artifacts with batch status."
                     ),
                     "detail": {"error": str(exc)},
                 }
