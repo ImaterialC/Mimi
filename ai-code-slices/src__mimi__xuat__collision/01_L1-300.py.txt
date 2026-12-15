@@ -1,0 +1,300 @@
+"""Global 4-form whitespace XUAT collision gate & Stage 3 codec gate (RFC-0001 §4.2, ADR-0008).
+
+Deterministic evaluation order:
+1. Class B (BLOCK, Exit 5): Same exact `key_text` across active translated Mimi entries
+   (`DRAFTED`, `REVIEWED`, `APPROVED`) with conflicting target translations.
+2. Class C (BLOCK, Exit 5): Distinct exact keys across `Mimi candidates U unmanaged external_keys`
+   that collapse under XUAT's upstream 4 whitespace forms (`trimmed`, `ws_collapsed`,
+   `trimmed_ws_collapsed`) with conflicting target translations, grouped canonically by the
+   coarsest `trimmed_ws_collapsed` equivalence class with all triggering `matched_forms`.
+3. Class D (BLOCK, Exit 5):
+   - Active Mimi candidate whose exact `key_text` collides with an unmanaged `external_keys`
+     entry carrying a conflicting translation (identical unscoped external translation marks
+     the key baseline-satisfied without blocking; scoped external entries never satisfy global
+     baseline).
+   - Unmanaged `external_regex_rules` (`r:` / `sr:`) matching any active Mimi candidate's
+     4 whitespace forms, or unverifiable (`.NET`-only / malformed) external regex rules
+     failing closed whenever active Mimi candidates exist.
+4. Class A (INFO, non-blocking): Same exact `key_text` + identical target translation across
+   >= 2 active Mimi entries (not already baseline-satisfied by Class D), consolidated with
+   lexicographic-min `source_table` tie-break.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import sqlite3
+from collections import defaultdict
+from dataclasses import dataclass, replace
+from typing import Any
+
+from mimi.exit_codes import GlobalCollisionError, StateDBBusyError, XuatCodecError
+from mimi.state.db import is_busy_error
+from mimi.state.transitions import record_state_event, utc_now_iso
+from mimi.xuat.codec import encode_xuat_line
+from mimi.xuat.indexer import resolve_complete_snapshot
+from mimi.xuat.lookup_forms import WhitespaceForms, compute_whitespace_forms
+from mimi.xuat.regex_rules import (
+    CompiledExternalRegex,
+    compile_external_regex_rule,
+    evaluate_external_regexes_detailed,
+    parse_scope_json,
+)
+from mimi.xuat.tags import validate_tags_and_placeholders
+
+# Only active translated states participate in collision & codec gates (excludes
+# UNTRANSLATED, NEEDS_RETRANSLATION, and FLAGGED even if a stale revision pointer exists).
+COLLISION_CANDIDATE_STATES = ("DRAFTED", "REVIEWED", "APPROVED")
+
+
+@dataclass(frozen=True)
+class CollisionFinding:
+    """Single collision finding persisted into `collision_items`."""
+
+    collision_class: str  # A | B | C | D
+    severity: str  # INFO | BLOCK
+    normalized_form: str
+    detail: dict[str, Any]
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "collision_class": self.collision_class,
+            "severity": self.severity,
+            "normalized_form": self.normalized_form,
+            "detail": dict(self.detail),
+        }
+
+
+@dataclass(frozen=True)
+class CollisionGateReport:
+    """Persisted result of one global collision gate run."""
+
+    report_id: int
+    snapshot_id: int
+    class_a_count: int
+    class_b_count: int
+    class_c_count: int
+    class_d_count: int
+    blocking_count: int
+    baseline_satisfied_count: int
+    findings: list[CollisionFinding]
+    regex_unverifiable_count: int = 0
+    regex_timeout_count: int = 0
+
+    def to_summary_dict(self) -> dict[str, Any]:
+        return {
+            "report_id": self.report_id,
+            "snapshot_id": self.snapshot_id,
+            "class_a_count": self.class_a_count,
+            "class_b_count": self.class_b_count,
+            "class_c_count": self.class_c_count,
+            "class_d_count": self.class_d_count,
+            "blocking_count": self.blocking_count,
+            "baseline_satisfied_count": self.baseline_satisfied_count,
+            "regex_unverifiable_count": self.regex_unverifiable_count,
+            "regex_timeout_count": self.regex_timeout_count,
+        }
+
+
+@dataclass(frozen=True)
+class CodecGateReport:
+    """Structured result of Stage 3 XUAT codec & tag/placeholder validation over active drafts."""
+
+    snapshot_id: int
+    checked_count: int
+    violation_count: int
+    violations: list[dict[str, Any]]
+
+    def to_summary_dict(self) -> dict[str, Any]:
+        return {
+            "snapshot_id": self.snapshot_id,
+            "checked_count": self.checked_count,
+            "violation_count": self.violation_count,
+        }
+
+
+@dataclass(frozen=True)
+class _MimiCandidate:
+    entry_id: str
+    source_table: str
+    record_key: str
+    field_path: str
+    workflow_state: str
+    key_text: str
+    target_text: str
+    forms: WhitespaceForms
+
+
+@dataclass(frozen=True)
+class _ExternalCandidate:
+    rel_path: str
+    line_no: int
+    key_text: str
+    target_text: str
+    scope_json: str | None
+    has_encoding_hazard: bool
+    forms: WhitespaceForms
+
+
+def _load_active_mimi_candidates(
+    conn: sqlite3.Connection,
+    snapshot_id: int,
+) -> list[_MimiCandidate]:
+    rows = conn.execute(
+        """
+        SELECT
+            e.entry_id,
+            e.source_table,
+            e.record_key,
+            e.field_path,
+            ew.workflow_state,
+            sv.key_text,
+            r.target_text
+        FROM snapshot_entries AS se
+        JOIN entries AS e
+            ON e.entry_id = se.entry_id
+        JOIN source_versions AS sv
+            ON sv.source_version_id = se.source_version_id
+           AND sv.entry_id = se.entry_id
+        JOIN entry_work AS ew
+            ON ew.entry_id = se.entry_id
+           AND ew.source_version_id = se.source_version_id
+        JOIN revisions AS r
+            ON r.revision_id = ew.selected_revision_id
+           AND r.entry_id = ew.entry_id
+           AND r.source_version_id = ew.source_version_id
+        WHERE se.snapshot_id = ?
+          AND e.presence = 'ACTIVE'
+          AND e.compile_policy != 'EXCLUDE'
+          AND ew.workflow_state IN ('DRAFTED', 'REVIEWED', 'APPROVED')
+        ORDER BY e.source_table ASC, e.record_key ASC, e.field_path ASC;
+        """,
+        (snapshot_id,),
+    ).fetchall()
+    candidates: list[_MimiCandidate] = []
+    for row in rows:
+        ktext = str(row[5])
+        candidates.append(
+            _MimiCandidate(
+                entry_id=str(row[0]),
+                source_table=str(row[1]),
+                record_key=str(row[2]),
+                field_path=str(row[3]),
+                workflow_state=str(row[4]),
+                key_text=ktext,
+                target_text=str(row[6]),
+                forms=compute_whitespace_forms(ktext),
+            )
+        )
+    return candidates
+
+
+def _load_unmanaged_external_candidates(conn: sqlite3.Connection) -> list[_ExternalCandidate]:
+    rows = conn.execute(
+        """
+        SELECT
+            ef.rel_path,
+            ek.line_no,
+            ek.decoded_key,
+            ek.decoded_value,
+            ek.scope_json,
+            ek.form_exact,
+            ek.form_trimmed,
+            ek.form_ws_collapsed,
+            ek.form_trimmed_ws_collapsed,
+            ek.has_encoding_hazard
+        FROM external_keys AS ek
+        JOIN external_files AS ef
+            ON ef.file_id = ek.file_id
+        WHERE ek.managed_status = 'UNMANAGED'
+        ORDER BY ef.rel_path ASC, ek.line_no ASC;
+        """
+    ).fetchall()
+    out: list[_ExternalCandidate] = []
+    for row in rows:
+        out.append(
+            _ExternalCandidate(
+                rel_path=str(row[0]),
+                line_no=int(row[1]),
+                key_text=str(row[2]),
+                target_text=str(row[3]),
+                scope_json=str(row[4]) if row[4] is not None else None,
+                has_encoding_hazard=bool(row[9]),
+                forms=WhitespaceForms(
+                    exact=str(row[5]),
+                    trimmed=str(row[6]),
+                    ws_collapsed=str(row[7]),
+                    trimmed_ws_collapsed=str(row[8]),
+                ),
+            )
+        )
+    return out
+
+
+def _load_unmanaged_regex_rules(conn: sqlite3.Connection) -> list[CompiledExternalRegex]:
+    rows = conn.execute(
+        """
+        SELECT
+            er.rule_id,
+            ef.rel_path,
+            er.line_no,
+            er.rule_kind,
+            er.decoded_key,
+            er.decoded_value,
+            er.scope_json,
+            er.has_encoding_hazard
+        FROM external_regex_rules AS er
+        JOIN external_files AS ef
+            ON ef.file_id = er.file_id
+        WHERE er.managed_status = 'UNMANAGED'
+        ORDER BY ef.rel_path ASC, er.line_no ASC, er.rule_id ASC;
+        """
+    ).fetchall()
+    return [
+        compile_external_regex_rule(
+            rule_id=int(row[0]),
+            rel_path=str(row[1]),
+            line_no=int(row[2]),
+            rule_kind=str(row[3]),
+            decoded_key=str(row[4]),
+            decoded_value=str(row[5]),
+            scope_json=str(row[6]) if row[6] is not None else None,
+            has_encoding_hazard=bool(row[7]),
+        )
+        for row in rows
+    ]
+
+
+def _format_external_ref(ext: _ExternalCandidate) -> dict[str, Any]:
+    ref: dict[str, Any] = {"rel_path": ext.rel_path, "line_no": ext.line_no}
+    scope = parse_scope_json(ext.scope_json)
+    if scope is not None:
+        ref["scope"] = scope
+    return ref
+
+
+def _detect_matched_ws_forms(
+    m_group: list[_MimiCandidate],
+    e_group: list[_ExternalCandidate],
+) -> list[str]:
+    """Return every whitespace normalization form exhibiting a Class C conflict in this cluster."""
+    matched: list[str] = []
+    for form_kind in ("trimmed", "ws_collapsed", "trimmed_ws_collapsed"):
+        sub_exact: dict[str, set[str]] = defaultdict(set)
+        sub_targets: dict[str, set[str]] = defaultdict(set)
+        sub_has_mimi: set[str] = set()
+        for m in m_group:
+            fk = getattr(m.forms, form_kind)
+            sub_exact[fk].add(m.forms.exact)
+            sub_targets[fk].add(m.target_text)
+            sub_has_mimi.add(fk)
+        for e in e_group:
+            fk = getattr(e.forms, form_kind)
+            sub_exact[fk].add(e.forms.exact)
+            sub_targets[fk].add(e.target_text)
+        if any(len(sub_exact[fk]) >= 2 and len(sub_targets[fk]) >= 2 for fk in sub_has_mimi):
+            matched.append(form_kind)
+    return matched
+
+

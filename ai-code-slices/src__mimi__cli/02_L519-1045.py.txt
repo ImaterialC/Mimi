@@ -1,0 +1,527 @@
+def _cmd_activate(args):
+    conn = open_state_db(_resolve_state_db_path(args), require_latest_schema=True)
+    try:
+        return (
+            activate_snapshot(conn, args.snapshot_id, args.reason, args.expected_generation),
+            [],
+            {},
+        )
+    finally:
+        conn.close()
+
+
+def _cmd_audit(args):
+    from mimi.xuat.auditor import audit
+
+    return (
+        audit(_resolve_state_db_path(args), args.tl_root, args.snapshot_id, args.configured_output),
+        [],
+        {},
+    )
+
+
+def _cmd_ingest(
+    args: argparse.Namespace,
+) -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, Any]]:
+    quarantine_dir = reject_link_components(Path(args.workspace) / "quarantine")
+    state_db_path = reject_link_components(_resolve_state_db_path(args))
+
+    conn = open_state_db(state_db_path, require_latest_schema=True)
+    try:
+        report = ingest_master_snapshot(
+            conn,
+            args.master_db,
+            profile=args.profile,
+            profile_config_path=args.profile_config,
+            quarantine_dir=quarantine_dir,
+            allow_mass_removal=bool(args.allow_mass_removal),
+            run_quick_check=bool(args.quick_check),
+        )
+    finally:
+        conn.close()
+
+    artifacts = {
+        "state_db": str(state_db_path),
+        "master_db": str(Path(args.master_db).resolve()),
+    }
+    return report.to_summary_dict(), list(report.warnings), artifacts
+
+
+def _cmd_export_jsonl(
+    args: argparse.Namespace,
+) -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, Any]]:
+    state_db_path = reject_link_components(_resolve_state_db_path(args))
+    out_path = reject_link_components(Path(args.output))
+
+    conn = open_state_db(state_db_path, require_latest_schema=True)
+    try:
+        summary = export_snapshot_jsonl(
+            conn,
+            out_path,
+            snapshot_id=args.snapshot_id,
+            protected_db_path=state_db_path,
+        )
+    finally:
+        conn.close()
+
+    artifacts = {
+        "state_db": str(state_db_path),
+        "jsonl": summary["output_path"],
+    }
+    return summary, [], artifacts
+
+
+def _cmd_status(
+    args: argparse.Namespace,
+) -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, Any]]:
+    state_db_path = reject_link_components(_resolve_state_db_path(args))
+    conn = open_state_db(state_db_path, require_latest_schema=True)
+    try:
+        conn.execute("BEGIN")
+        summary = get_state_status(conn)
+        summary["stage4"] = {
+            "seed_runs": int(conn.execute("SELECT COUNT(*) FROM seed_runs").fetchone()[0]),
+            "batches_open": int(
+                conn.execute("""SELECT COUNT(*) FROM batches b JOIN v_current_snapshot s
+                      ON b.snapshot_id=s.snapshot_id AND b.snapshot_generation=s.generation
+                      WHERE b.status='OPEN'""").fetchone()[0]
+            ),
+            "batches_repair_needed": int(
+                conn.execute(
+                    """SELECT COUNT(*) FROM batches b JOIN v_current_snapshot s
+                      ON b.snapshot_id=s.snapshot_id AND b.snapshot_generation=s.generation
+                      WHERE b.status='REPAIR_NEEDED'"""
+                ).fetchone()[0]
+            ),
+            "batches_imported": int(
+                conn.execute("""SELECT COUNT(*) FROM batches b JOIN v_current_snapshot s
+                      ON b.snapshot_id=s.snapshot_id AND b.snapshot_generation=s.generation
+                      WHERE b.status='IMPORTED'""").fetchone()[0]
+            ),
+            "review_events": int(conn.execute("SELECT COUNT(*) FROM review_events").fetchone()[0]),
+            "compiled_rows": int(conn.execute("SELECT COUNT(*) FROM v_compiled").fetchone()[0]),
+        }
+    finally:
+        conn.close()
+
+    artifacts = {"state_db": str(state_db_path)}
+    return summary, [], artifacts
+
+
+def _cmd_index_tl(
+    args: argparse.Namespace,
+) -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, Any]]:
+    state_db_path = reject_link_components(_resolve_state_db_path(args))
+    conn = open_state_db(state_db_path, require_latest_schema=True)
+    try:
+        report = index_tl_root(conn, args.tl_root, allow_empty=bool(args.allow_empty))
+    finally:
+        conn.close()
+
+    warnings = [
+        {
+            "code": str(a.get("code", "TL_ANOMALY")),
+            "message": str(a.get("detail", a.get("code", "TL anomaly detected."))),
+            "detail": {k: v for k, v in a.items() if k not in ("code", "detail")},
+        }
+        for a in report.anomalies[:50]
+    ]
+    artifacts = {
+        "state_db": str(state_db_path),
+        "tl_root": report.root_path,
+    }
+    return report.to_summary_dict(), warnings, artifacts
+
+
+def _cmd_seed_tl(
+    args: argparse.Namespace,
+) -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, Any]]:
+    state_db_path = reject_link_components(_resolve_state_db_path(args))
+    conn = open_state_db(state_db_path, require_latest_schema=True)
+    try:
+        report = seed_from_external_keys(
+            conn,
+            snapshot_id=args.snapshot_id,
+            dry_run=bool(args.dry_run),
+        )
+    finally:
+        conn.close()
+
+    artifacts = {"state_db": str(state_db_path)}
+    return report.to_summary_dict(), list(report.warnings[:50]), artifacts
+
+
+def _cmd_check_collisions(
+    args: argparse.Namespace,
+) -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, Any]]:
+    state_db_path = reject_link_components(_resolve_state_db_path(args))
+    conn = open_state_db(state_db_path, require_latest_schema=True)
+    try:
+        report = run_global_collision_gate(
+            conn,
+            snapshot_id=args.snapshot_id,
+            raise_on_block=True,
+        )
+    finally:
+        conn.close()
+
+    artifacts = {"state_db": str(state_db_path)}
+    return report.to_summary_dict(), [], artifacts
+
+
+def _cmd_check_codec(
+    args: argparse.Namespace,
+) -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, Any]]:
+    state_db_path = reject_link_components(_resolve_state_db_path(args))
+    conn = open_state_db(state_db_path, require_latest_schema=True)
+    try:
+        report = run_codec_validation_gate(
+            conn,
+            snapshot_id=args.snapshot_id,
+            raise_on_block=True,
+        )
+    finally:
+        conn.close()
+
+    artifacts = {"state_db": str(state_db_path)}
+    return report.to_summary_dict(), [], artifacts
+
+
+def _workflow_db(args: argparse.Namespace):
+    return open_state_db(
+        reject_link_components(_resolve_state_db_path(args)), require_latest_schema=True
+    )
+
+
+def _read_workflow_input(path: Path) -> bytes:
+    try:
+        safe = reject_link_components(path)
+        if not safe.is_file():
+            raise OSError("input is not a regular file")
+        if safe.stat().st_size > 8 * 1024 * 1024:
+            from mimi.exit_codes import WorkflowValidationError
+
+            raise WorkflowValidationError(
+                "Workflow input exceeds 8 MiB.",
+                error_code="PAYLOAD_TOO_LARGE",
+                detail={"max_bytes": 8 * 1024 * 1024},
+            )
+        return safe.read_bytes()
+    except MimiError:
+        raise
+    except OSError as exc:
+        raise CliUsageError(
+            f"Cannot read workflow input {path}: {exc}", error_code="WORKFLOW_INPUT_UNREADABLE"
+        ) from exc
+
+
+def _cmd_batch_create(args: argparse.Namespace):
+    if args.clipboard and sys.platform != "win32":
+        raise CliUsageError(
+            "Clipboard support is available only on Windows.", error_code="PLATFORM_UNSUPPORTED"
+        )
+    config = load_workflow_configs(
+        args.config_dir, quarantine_dir=Path(args.workspace) / "quarantine"
+    )
+    conn = _workflow_db(args)
+    staged = []
+    try:
+        begin_immediate(conn, "batch create")
+        summary, warnings, staged = create_batches(
+            conn,
+            workspace=Path(args.workspace),
+            snapshot_id=args.snapshot_id,
+            config=config,
+            unit_id_filter=args.unit_id,
+            category_filter=args.category,
+            max_batches=args.max_batches,
+        )
+        conn.execute("COMMIT")
+        try:
+            finish_batch_artifacts(staged)
+        except OSError as exc:
+            warnings.append(
+                {
+                    "code": "BATCH_ARTIFACT_REPLACE_FAILED",
+                    "message": (
+                        "Batch was committed but artifact replacement failed; "
+                        "regenerate with batch status."
+                    ),
+                    "detail": {"error": str(exc)},
+                }
+            )
+    except Exception:
+        if conn.in_transaction:
+            conn.execute("ROLLBACK")
+        for temp_path, _target_path in staged:
+            temp_path.unlink(missing_ok=True)
+        raise
+    finally:
+        conn.close()
+    if args.clipboard and not any(
+        warning.get("code") == "BATCH_ARTIFACT_REPLACE_FAILED" for warning in warnings
+    ):
+        if not summary.get("batches_created"):
+            warnings.append(
+                {
+                    "code": "CLIPBOARD_NO_BATCH",
+                    "message": "No batch was created; clipboard was not changed.",
+                    "detail": {},
+                }
+            )
+        else:
+            if len(summary["batches_created"]) > 1:
+                warnings.append(
+                    {
+                        "code": "CLIPBOARD_PACKS_SKIPPED",
+                        "message": (
+                            "Copied the first deterministic batch; remaining packs were not copied."
+                        ),
+                        "detail": {
+                            "skipped_batch_ids": [
+                                b["batch_id"] for b in summary["batches_created"][1:]
+                            ]
+                        },
+                    }
+                )
+            from mimi.workflow.clipboard_win import copy_text
+
+            batch_path = (
+                Path(args.workspace)
+                / "batches"
+                / str(summary["batches_created"][0]["batch_id"])
+                / "prompt_translate_gemini.md"
+            )
+            copy_text(batch_path.read_text(encoding="utf-8"))
+    return summary, warnings, {"state_db": str(_resolve_state_db_path(args))}
+
+
+def _cmd_batch_import(args: argparse.Namespace):
+    config = load_workflow_configs(
+        args.config_dir, quarantine_dir=Path(args.workspace) / "quarantine"
+    )
+    conn = _workflow_db(args)
+    try:
+        summary, warnings, artifacts = import_batch(
+            conn,
+            batch_id=args.batch_id,
+            payload=_read_workflow_input(args.input),
+            origin=args.origin,
+            retry=args.retry,
+            config=config,
+            workspace=Path(args.workspace),
+            waiver_gates={x.strip().upper() for x in args.waive_gates.split(",") if x.strip()},
+            waiver_reason=args.waive_reason,
+        )
+        return summary, warnings, artifacts
+    finally:
+        conn.close()
+
+
+def _cmd_batch_status(args: argparse.Namespace):
+    config = (
+        load_workflow_configs(args.config_dir, quarantine_dir=Path(args.workspace) / "quarantine")
+        if args.regenerate_artifacts
+        else None
+    )
+    conn = _workflow_db(args)
+    staged = []
+    try:
+        if args.regenerate_artifacts:
+            begin_immediate(conn, "batch status artifact regeneration")
+        sql = (
+            "SELECT batch_id,snapshot_id,scope_key,status,retry_count,pro"
+            "mpt_sha256,manifest_path,unit_id,category FROM batches"
+        )
+        rows = conn.execute(
+            sql + (" WHERE batch_id=?" if args.batch_id is not None else "") + " ORDER BY batch_id",
+            ((args.batch_id,) if args.batch_id is not None else ()),
+        ).fetchall()
+        summary = {
+            "batches": [
+                dict(
+                    zip(
+                        (
+                            "batch_id",
+                            "snapshot_id",
+                            "scope_key",
+                            "status",
+                            "retry_count",
+                            "prompt_sha256",
+                            "manifest_path",
+                            "unit_id",
+                            "category",
+                        ),
+                        row,
+                        strict=True,
+                    )
+                )
+                for row in rows
+            ]
+        }
+        warnings = []
+        if args.regenerate_artifacts:
+            from mimi.state.transitions import record_state_event
+            from mimi.workflow.batch_builder import (
+                _canonical_json,
+                _prior_translation,
+                _write_after_commit,
+                render_batch_artifacts,
+                render_repair_prompt,
+            )
+
+            for row in rows:
+                (
+                    batch_id,
+                    snapshot,
+                    scope,
+                    status,
+                    retry_count,
+                    old_hash,
+                    manifest_raw,
+                    unit_id,
+                    category,
+                ) = row
+                if not conn.execute(
+                    """SELECT 1 FROM batches b JOIN v_current_snapshot s
+                     ON s.snapshot_id=b.snapshot_id AND s.generation=b.snapshot_generation
+                     WHERE b.batch_id=?""",
+                    (batch_id,),
+                ).fetchone():
+                    raise CliUsageError(
+                        "Cannot regenerate stale work.", error_code="STALE_GENERATION"
+                    )
+                manifest_path = reject_link_components(Path(manifest_raw))
+                batch_items = conn.execute(
+                    """SELECT bi.entry_id,bi.source_version_id,bi.context_sha256,bi.item_order,
+                              bi.status,bi.revision_id,bi.validation_report_json,sv.key_text,
+                              e.source_table,e.field_path,se.routing_scope,ew.workflow_state,
+                              r.origin,r.agent_role
+                       FROM batch_items bi JOIN source_versions sv ON sv.entry_id=bi.entry_id
+                        AND sv.source_version_id=bi.source_version_id
+                       JOIN entries e ON e.entry_id=bi.entry_id
+                       JOIN snapshot_entries se ON se.snapshot_id=? AND se.entry_id=bi.entry_id
+                        AND se.source_version_id=bi.source_version_id
+                       LEFT JOIN entry_work ew ON ew.entry_id=bi.entry_id
+                        AND ew.source_version_id=bi.source_version_id
+                       LEFT JOIN revisions r ON r.revision_id=bi.revision_id
+                       WHERE bi.batch_id=? ORDER BY bi.item_order""",
+                    (snapshot, batch_id),
+                ).fetchall()
+                render_items = []
+                for item in batch_items:
+                    prior = None
+                    prior = _prior_translation(conn, str(item[0]), int(item[1]), int(snapshot))
+                    render_items.append(
+                        {
+                            "entry_id": str(item[0]),
+                            "source_version_id": int(item[1]),
+                            "context_sha256": str(item[2]),
+                            "key_text": str(item[7]),
+                            "source_table": str(item[8]),
+                            "field_path": str(item[9]),
+                            "routing_scope": str(item[10]),
+                            "prior": prior,
+                        }
+                    )
+                manifest, prompt_text, new_hash = render_batch_artifacts(
+                    conn,
+                    batch_id=int(batch_id),
+                    snapshot_id=int(snapshot),
+                    scope_key=str(scope),
+                    unit_id=unit_id,
+                    category=str(category),
+                    items=render_items,
+                    config=config,
+                )
+                staged.append(_write_after_commit(manifest_path, _canonical_json(manifest) + "\n"))
+                staged.append(
+                    _write_after_commit(
+                        manifest_path.parent / "prompt_translate_gemini.md", prompt_text
+                    )
+                )
+                ai_failed = any(
+                    item[4] == "FAILED"
+                    and item[5] is not None
+                    and (item[12] == "AI_DRAFT" or item[13] == "GEMINI")
+                    for item in batch_items
+                )
+                if status == "REPAIR_NEEDED" and int(retry_count) < 2 and ai_failed:
+                    failures = [item for item in batch_items if item[4] == "FAILED"]
+                    repair_rows = []
+                    for item in failures:
+                        try:
+                            report = json.loads(item[6] or "{}")
+                        except (TypeError, ValueError):
+                            report = {}
+                        errors = report.get("errors", []) if isinstance(report, dict) else []
+                        repair_rows.append(
+                            {"entry_id": item[0], "errors": errors or ["GATE_FAILURE"]}
+                        )
+                    staged.append(
+                        _write_after_commit(
+                            manifest_path.parent / "repair_prompt.md",
+                            render_repair_prompt(repair_rows),
+                        )
+                    )
+                conn.execute(
+                    (
+                        "UPDATE batches SET prompt_sha256=?,updated_at=strftime('%Y-%"
+                        "m-%dT%H:%M:%SZ','now') WHERE batch_id=?"
+                    ),
+                    (new_hash, batch_id),
+                )
+                record_state_event(
+                    conn,
+                    entity_type="batch",
+                    entity_id=str(batch_id),
+                    from_state=status,
+                    to_state=status,
+                    actor="maintainer",
+                    reason="BATCH_ARTIFACT_REGENERATED",
+                    detail={"old_prompt_sha256": old_hash, "new_prompt_sha256": new_hash},
+                )
+                if new_hash != old_hash:
+                    warnings.append(
+                        {
+                            "code": "BATCH_CONFIG_DRIFT",
+                            "message": "Stored prompt hash differs from the generated prompt.",
+                            "detail": {"batch_id": batch_id},
+                        }
+                    )
+            conn.execute("COMMIT")
+            try:
+                finish_batch_artifacts(staged)
+            except OSError as exc:
+                warnings.append(
+                    {
+                        "code": "BATCH_ARTIFACT_REPLACE_FAILED",
+                        "message": (
+                            "Database status is current but artifacts need another "
+                            "regeneration attempt."
+                        ),
+                        "detail": {"error": str(exc)},
+                    }
+                )
+            summary["batches"] = [
+                {
+                    **batch,
+                    "prompt_sha256": conn.execute(
+                        "SELECT prompt_sha256 FROM batches WHERE batch_id=?", (batch["batch_id"],)
+                    ).fetchone()[0],
+                }
+                for batch in summary["batches"]
+            ]
+    except Exception:
+        if conn.in_transaction:
+            conn.execute("ROLLBACK")
+        for temp, _target in staged:
+            temp.unlink(missing_ok=True)
+        raise
+    finally:
+        conn.close()
+    if args.regenerate_artifacts:
+        return summary, warnings, {}
+    return summary, [], {}
+
+

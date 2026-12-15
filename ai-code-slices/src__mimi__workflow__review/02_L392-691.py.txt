@@ -1,0 +1,300 @@
+def approve_entry(
+    conn: sqlite3.Connection,
+    entry_id: str,
+    source_version_id: int,
+    *,
+    approved_by: str,
+    policy_hash: str,
+) -> None:
+    row = conn.execute(
+        "SELECT se.context_sha256,ew.workflow_state,ew.selected_revision_id,"
+        "e.presence,e.compile_policy "
+        "FROM snapshot_entries se JOIN master_snapshots ms "
+        "ON ms.snapshot_id=se.snapshot_id "
+        "JOIN entry_work ew ON ew.entry_id=se.entry_id "
+        "AND ew.source_version_id=se.source_version_id "
+        "JOIN entries e ON e.entry_id=se.entry_id WHERE ms.status='COMPLETE' "
+        "AND ms.snapshot_id=(SELECT snapshot_id FROM v_current_snapshot) "
+        "AND se.entry_id=? AND se.source_version_id=?",
+        (entry_id, source_version_id),
+    ).fetchone()
+    if row is None or row[3] != "ACTIVE" or row[4] == "EXCLUDE":
+        raise CliUsageError(
+            "Entry is not approvable in current snapshot.", error_code="APPROVAL_ENTRY_NOT_CURRENT"
+        )
+    transition_work_state(
+        conn,
+        entry_id=entry_id,
+        source_version_id=source_version_id,
+        to_state="APPROVED",
+        actor=approved_by,
+        reason="HUMAN_APPROVAL",
+        expected_context_sha256=str(row[0]),
+        expected_policy_sha256=policy_hash,
+        approved_by=approved_by,
+        approved_at=_now(),
+    )
+    conn.execute(
+        "INSERT INTO review_events(entry_id,source_version_id,revision_id,"
+        "reviewer_role,decision,note,created_at) "
+        "VALUES(?,?,?,'HUMAN','APPROVE',NULL,?)",
+        (entry_id, source_version_id, row[2], _now()),
+    )
+
+
+def approve_batch(
+    conn: sqlite3.Connection, batch_id: int, *, approved_by: str, policy_hash: str
+) -> dict[str, Any]:
+    batch = conn.execute(
+        """SELECT b.status FROM batches b JOIN v_current_snapshot s
+           ON s.snapshot_id=b.snapshot_id AND s.generation=b.snapshot_generation
+           WHERE b.batch_id=?""",
+        (batch_id,),
+    ).fetchone()
+    if batch is None or batch[0] != "IMPORTED":
+        raise CliUsageError("Batch is not approvable.", error_code="BATCH_NOT_APPROVABLE")
+    items = conn.execute(
+        "SELECT entry_id,source_version_id,context_sha256,status,revision_id "
+        "FROM batch_items WHERE batch_id=? ORDER BY item_order",
+        (batch_id,),
+    ).fetchall()
+    if any(item[3] in {"PENDING", "FAILED"} for item in items):
+        raise CliUsageError("Batch has unresolved items.", error_code="BATCH_ITEMS_UNRESOLVED")
+    approved: list[str] = []
+    skipped = 0
+    warnings: list[dict[str, Any]] = []
+    for item in items:
+        eid, sv, pin_ctx, status, revision_id = item
+        if status == "SKIPPED":
+            skipped += 1
+            continue
+        current = _current_entry(conn, str(eid))
+        if current is None or current[7] != "ACTIVE" or current[8] == "EXCLUDE":
+            conn.execute(
+                "UPDATE batch_items SET status='SKIPPED' WHERE batch_id=? AND entry_id=?",
+                (batch_id, eid),
+            )
+            skipped += 1
+            warnings.append(
+                {
+                    "code": "BATCH_APPROVAL_ITEM_SKIPPED",
+                    "message": "Batch item became ineligible and was skipped.",
+                    "detail": {"entry_id": eid},
+                }
+            )
+            continue
+        if int(current[1]) != int(sv) or current[2] != pin_ctx:
+            raise WorkflowValidationError(
+                "Batch item is stale or its selected revision changed.",
+                error_code="BATCH_APPROVAL_STALE",
+                detail={"entry_id": eid},
+            )
+        if current[9] != "REVIEWED":
+            from mimi.exit_codes import IllegalStateTransitionError
+
+            raise IllegalStateTransitionError(
+                "Batch item is not in REVIEWED state.", detail={"entry_id": eid}
+            )
+        if current[10] != revision_id:
+            raise WorkflowValidationError(
+                "Batch item selected revision does not match its pin.",
+                error_code="BATCH_APPROVAL_STALE",
+                detail={"entry_id": eid},
+            )
+        approve_entry(conn, str(eid), int(sv), approved_by=approved_by, policy_hash=policy_hash)
+        approved.append(str(eid))
+    if approved:
+        conn.execute(
+            "UPDATE batches SET status='COMPLETED',updated_at=? WHERE batch_id=?",
+            (_now(), batch_id),
+        )
+    return {
+        "batch_id": batch_id,
+        "approved_count": len(approved),
+        "skipped_count": skipped,
+        "warnings": warnings,
+    }
+
+
+def approve_seed_run(
+    conn: sqlite3.Connection,
+    seed_run_id: int,
+    *,
+    approved_by: str,
+    policy_hash: str,
+    spot_check_note: str,
+) -> dict[str, Any]:
+    if not spot_check_note.strip():
+        raise CliUsageError(
+            "A nonblank spot-check note is required.", error_code="SPOT_CHECK_NOTE_REQUIRED"
+        )
+    exists = conn.execute("SELECT 1 FROM seed_runs WHERE seed_run_id=?", (seed_run_id,)).fetchone()
+    if exists is None:
+        raise CliUsageError("Seed run does not exist.", error_code="SEED_RUN_NOT_FOUND")
+    total_revisions = int(
+        conn.execute(
+            "SELECT COUNT(*) FROM revisions WHERE seed_run_id=?", (seed_run_id,)
+        ).fetchone()[0]
+    )
+    state_counts = {
+        str(row[0]): int(row[1])
+        for row in conn.execute(
+            """SELECT ew.workflow_state,COUNT(*) FROM entry_work ew
+               JOIN revisions r ON r.revision_id=ew.selected_revision_id
+               WHERE r.seed_run_id=? GROUP BY ew.workflow_state""",
+            (seed_run_id,),
+        ).fetchall()
+    }
+    flagged_count = state_counts.get("FLAGGED", 0)
+    already_approved_count = state_counts.get("APPROVED", 0)
+    rows = conn.execute(
+        (
+            "SELECT ew.entry_id,ew.source_version_id FROM entry_work ew\n "
+            "          JOIN revisions r ON r.revision_id=ew.selected_revi"
+            "sion_id\n           JOIN entries e ON e.entry_id=ew.entry_id\n"
+            "           JOIN snapshot_entries se ON se.entry_id=ew.entry_"
+            "id AND se.source_version_id=ew.source_version_id\n           "
+            "JOIN master_snapshots ms ON ms.snapshot_id=se.snapshot_id AN"
+            "D ms.status='COMPLETE'\n           WHERE r.seed_run_id=? AND "
+            "r.origin='PRICONNERE_SEED' AND r.validator_verdict='PASS'\n  "
+            "           AND r.validator_policy_sha256=?\n             AND "
+            "ew.workflow_state='REVIEWED' AND ew.reviewed_context_sha256="
+            "se.context_sha256\n             AND e.presence='ACTIVE' AND e"
+            ".compile_policy!='EXCLUDE'\n             AND ms.snapshot_id=("
+            "SELECT (SELECT snapshot_id FROM v_current_snapshot))\n           ORDER BY ew.entry_id"
+        ),
+        (seed_run_id, policy_hash),
+    ).fetchall()
+    approved = 0
+    skipped = max(0, total_revisions - len(rows) - flagged_count - already_approved_count)
+    for eid, sv in rows:
+        try:
+            approve_entry(conn, str(eid), int(sv), approved_by=approved_by, policy_hash=policy_hash)
+            approved += 1
+        except WorkflowValidationError:
+            skipped += 1
+        except CliUsageError:
+            skipped += 1
+    record_state_event(
+        conn,
+        entity_type="seed_run",
+        entity_id=str(seed_run_id),
+        from_state="REVIEWED",
+        to_state="APPROVED",
+        actor=approved_by,
+        reason="MANDATORY_SPOT_CHECK",
+        detail={"note": spot_check_note, "approved_count": approved, "skipped_count": skipped},
+    )
+    return {
+        "seed_run_id": seed_run_id,
+        "approved_count": approved,
+        "flagged_count": flagged_count,
+        "already_approved_count": already_approved_count,
+        "skipped_count": skipped,
+    }
+
+
+def archive_entry(
+    conn: sqlite3.Connection, entry_id: str, *, reason: str, unarchive: bool = False
+) -> dict[str, Any]:
+    if not reason.strip():
+        raise CliUsageError("A nonblank reason is required.", error_code="ENTRY_REASON_REQUIRED")
+    begin_immediate(conn, "entry archive")
+    try:
+        if not unarchive:
+            transition_entry_presence(
+                conn, entry_id=entry_id, to_presence="ARCHIVED", actor="maintainer", reason=reason
+            )
+            conn.execute("COMMIT;")
+            return {"entry_id": entry_id, "presence": "ARCHIVED"}
+        current = conn.execute(
+            "SELECT se.source_version_id,se.context_sha256,ms.snapshot_id,e.presence "
+            "FROM master_snapshots ms "
+            "JOIN snapshot_entries se ON se.snapshot_id=ms.snapshot_id "
+            "JOIN entries e ON e.entry_id=se.entry_id "
+            "WHERE ms.status='COMPLETE' "
+            "AND ms.snapshot_id=(SELECT snapshot_id FROM v_current_snapshot) AND se.entry_id=?",
+            (entry_id,),
+        ).fetchone()
+        if current is None:
+            raise CliUsageError(
+                "Entry is absent from the current complete snapshot.",
+                error_code="ENTRY_ABSENT_IN_CURRENT_SNAPSHOT",
+            )
+        if current[3] != "ARCHIVED":
+            raise CliUsageError(
+                "Only ARCHIVED entries may be unarchived.",
+                error_code="ENTRY_NOT_ARCHIVED",
+            )
+        sv, ctx = int(current[0]), str(current[1])
+        transition_entry_presence(
+            conn, entry_id=entry_id, to_presence="ACTIVE", actor="maintainer", reason=reason
+        )
+        work = conn.execute(
+            (
+                "SELECT workflow_state,context_sha256,reviewed_context_sha256"
+                " FROM entry_work WHERE entry_id=? AND source_version_id=?"
+            ),
+            (entry_id, sv),
+        ).fetchone()
+        if work is None:
+            conn.execute(
+                (
+                    "INSERT INTO entry_work(entry_id,source_version_id,workflow_s"
+                    "tate,selected_revision_id,context_sha256,updated_at) VALUES("
+                    "?,?,'UNTRANSLATED',NULL,?,?)"
+                ),
+                (entry_id, sv, ctx, _now()),
+            )
+        elif work[0] in ("REVIEWED", "APPROVED") and (
+            work[1] != ctx or work[2] is None or work[2] != ctx
+        ):
+            transition_work_state(
+                conn,
+                entry_id=entry_id,
+                source_version_id=sv,
+                to_state="DRAFTED",
+                actor="maintainer",
+                reason="UNARCHIVE_CONTEXT_DRIFT",
+                context_sha256=ctx,
+                keep_selected_revision=True,
+            )
+            resulting_state = "DRAFTED"
+        elif work[0] in ("REVIEWED", "APPROVED"):
+            conn.execute(
+                "UPDATE entry_work SET context_sha256=?,updated_at=? "
+                "WHERE entry_id=? AND source_version_id=?",
+                (ctx, _now(), entry_id, sv),
+            )
+            resulting_state = str(work[0])
+        else:
+            conn.execute(
+                (
+                    "UPDATE entry_work SET context_sha256=?,reviewed_context_sha2"
+                    "56=NULL,approved_by=NULL,approved_at=NULL,updated_at=? WHERE"
+                    " entry_id=? AND source_version_id=?"
+                ),
+                (ctx, _now(), entry_id, sv),
+            )
+            resulting_state = str(work[0])
+            if work[1] != ctx:
+                record_state_event(
+                    conn,
+                    entity_type="entry_work",
+                    entity_id=f"{entry_id}:{sv}",
+                    from_state=str(work[0]),
+                    to_state=str(work[0]),
+                    actor="maintainer",
+                    reason="UNARCHIVE_CONTEXT_RECONCILED",
+                    detail={"context_sha256": ctx},
+                )
+        conn.execute("COMMIT;")
+        return {
+            "entry_id": entry_id,
+            "presence": "ACTIVE",
+            "workflow_state": resulting_state if work else "UNTRANSLATED",
+        }
+    except Exception:
+        if conn.in_transaction:
+            conn.execute("ROLLBACK;")
+        raise

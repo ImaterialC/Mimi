@@ -1,0 +1,139 @@
+# Leave-it-to-Mimi Refactor Audit & Phased Implementation Plan
+
+## Goal Description
+
+Refactor **Leave-it-to-Mimi** into an organized, hygienic, repeatable, strictly **$0-budget** localization ecosystem for **Parallel Web AI** and **Local Agents** (with a clean extension seam for future local **Sugoi Translator**), designed for recurring `master_cdb_derived.db` game updates targeting `ImaterialC/PriconneRe-TL`:
+
+1. Export all Mimi-managed files under `Text/MasterDB/`, drop `*_legacy` folder/file renaming completely, and keep all backups/archives strictly outside `PriconneRe-TL/src/` (under `D:\Leave-it-to-Mimi\data\archive\<run_id>\`).
+2. Consolidate all true single-unit content (including unique unit-only `skill_action` regexes) into `Name_ID.txt` / `Name(Variant)_ID.txt` (no `#` in filenames; `//` comments only).
+3. Hoist cross-unit and unowned keys to `1_Shared.txt` (no leading `_`), and convert verified repetitive structured patterns (e.g., `第１話`, episode titles) into safe XUAT regex rules.
+4. Keep non-unit catalogs as one file per category with sibling record fields paired together in both exports and AI workpacks.
+5. Remove paid/token API execution (`OpenAICompatBackend`, `--backend api`, API key/base/model config), keeping Parallel Web AI (`prepare`), Local Agent CLI (`agent-cli`), and a future local Sugoi Translator adapter seam.
+
+### Verified Empirical Baseline
+
+| Target | Verified State |
+|---|---|
+| `D:\Leave-it-to-Mimi` | `HEAD` is `b60dceb` (1 commit ahead of prompt's `b303b78`: added `Name(Variant)_#ID.txt` which must now drop `#`). 21/21 `pytest` tests pass. Local `data/mimi.db` has snapshot 1 (`game_version=10071800`, 76,954 active entries, 31,624 `SEEDED`), **0 managed files applied**, **0 archive runs** (clean slate in `PriconneRe-TL`). |
+| `D:\Kyouka-Asset-Explorer-Beta\master_cdb_derived.db` | 34 tables, 76,954 extractable rows → **44,305** unique literal 4-form keys + **10,931** parameterized `skill_action` rows (**871** unique templates). 465 `unit_data` rows (409 in `10xxxx`–`19xxxx`, 25 in `40xxxx`, 31 in `9xxxxx`). |
+| `C:\[Gacha]\PriconneRe-TL` | 1,819 active `.txt` files, 220,272 literal entries (213,660 unique 4-form keys; 3,394 identical dups; 2,867 conflicting dups), **2,676 regexes** (2,332 `r:`, 344 `sr:`), 0 `#set` directives, 2,700 `#` legacy comments. Ships `Kevga/XUnity.AutoTranslator` (`Tag=5.2.0`) with `EnableTranslationScoping=False`, `IgnoreWhitespaceInDialogue=True`, `CacheRegexLookups=False`, `HandleRichText=False`. |
+
+---
+
+## Audit Findings & Concrete Blockers
+
+Every finding below was verified directly against `master_cdb_derived.db`, `C:\[Gacha]\PriconneRe-TL`, `Leave-it-to-Mimi`, and the actual C# source of `Kevga/XUnity.AutoTranslator` (`TextTranslationCache.cs`).
+
+### 1. XUAT Runtime Load Order, Key Shadowing & Regex Double-Inversion
+
+Directly verified in `Kevga/XUnity.AutoTranslator` `TextTranslationCache.cs`:
+- **File load order (`L114-128`)**: `GetTranslationFiles()` loads `.zip` first, then `.txt` files in **descending alphabetical order (`Z → A`)** by full path (`OrderByDescending(IsZipped).ThenByDescending(FullName, OrdinalIgnoreCase)`).
+- **Literal key overwrite (`L954`)**: `_translations[key] = value;` (**last-loaded = alphabetically earlier `A`-side wins**).
+- **Exact duplicate regex string (`L888-895`)**: `!_registeredRegexes.Contains(regex.Original)` (**first-loaded = `Z`-side wins**; later duplicate is silently dropped!).
+- **Overlapping non-identical regexes (`L1049`, `L1560`)**: Both `_defaultRegexes` (`r:`) and `_splitterRegexes` (`sr:`) are iterated **backwards** (`Count - 1` down to `0`), so **later-loaded (`A`-side) files and bottom lines within a file evaluate FIRST**.
+- **Lookup priority (`L1087-1600`)**: Exact 4-form literal match **always beats** `r:` and `sr:`. `r:` matches against raw `TemplatedOriginal_Text` (uncollapsed `\n`), NOT internally trimmed text.
+
+```mermaid
+flowchart LR
+    subgraph LoadOrder["XUAT File Load Order (Z -> A)"]
+        Z["World names.txt / Story/ / Status.txt (N-Z)"] --> M["MasterDB/ (M)"]
+        M --> MUnit["MasterDB/Units/*.txt or A-Z"]
+        MUnit --> MShared["MasterDB/1_Shared.txt (1)"]
+        MShared --> AL["Character/ / GuildHouse/ / Home Screen/ / Item/ (A-L)"]
+    end
+    AL -. "Wins literal keys & non-identical regexes" .-> M
+    Z -. "Blocks IDENTICAL regex.Original string" .-> M
+```
+
+| Concrete Blocker | Empirical Impact | Mitigation |
+|---|---|---|
+| **B1.1 `A–L` folders shadow `Text/MasterDB/`** | 14,500+ line hits of DB keys currently live in `Character/` (4,880), `GuildHouse/` (3,857), `Home Screen/` (3,061), `Item/` (1,469), `Event/` (1,034), `Ex Equip/` (610), `Enemy/` (323), `Caravan/` (150), `Album/` (145) — ALL sort before `MasterDB/` (`M`) and **will silently override `Text/MasterDB/`** unless archived. | Keep archive-first duplicate line cleanup across all unmanaged `Text/` files (outside `PriconneRe-TL/src/`), defaulting to ON on `--apply`. When `--no-archive-duplicates` is used, print an explicit **Shadowing Risk Warning** listing exact counts in `A–L` files. |
+| **B1.2 `1_Shared.txt` loads AFTER unit files inside `MasterDB/`** | Because `1` < `A–Z`, `1_Shared.txt` loads LAST inside `MasterDB/`. Its regexes evaluate **before** unit-specific regexes in reverse scan. | Enforce a hard pre-export **Regex Disjointness Gate**: verify no regex in `1_Shared.txt` matches any sample string belonging to a unit-only regex. Within each file, sort regexes **general → specific (top → bottom)** so XUAT's reverse loop hits specific rules first. |
+| **B1.3 Existing `PriconneRe-TL` `r:`/`sr:` collisions** | **147 / 871** `skill_action` templates, **2,535 / 2,747** `story_detail.title` (`Story/Story.txt`), **58 / 58** `dear_story_detail.title` (`Event/Event.txt`), **1,247 / 1,395** `item_data.item_name` (`Item/Memory Shard.txt`), **841 / 1,485** `equipment_data.equipment_name`, and **1,082 / 1,082** `quest_data.quest_name` (`World names.txt`) already match existing unmanaged regexes. Also, `archiver.py` currently skips `parsed.kind == "regex"` completely! | Add a **Regex Overlap & Collision Analyzer** to `indexer.py`, `auditor.py`, and `exporter.py`. Never emit an identical `regex.Original` that is already registered in a `Z`-side unmanaged file unless archiving it; detect and report overlap with existing `sr:`/`r:` rules; optionally support archiving exact-duplicate unmanaged regexes. |
+| **B1.4 Multi-action skill descriptions vs single-action regexes** | `Character/Kyouka.txt:201,219` contains hand-crafted multi-action concatenated `r:` regexes (for UI panels joining multiple actions). Mimi's per-action `r:` rules match single-action displays (`skill_action.description` / `level_up_disp`) and `PriconneSkillTLFixup.dll`. | Keep Mimi's `skill_action` regexes anchored (`^...$`) to single-action strings so they never interfere with multi-action regexes in unmanaged `Character/*.txt`. |
+
+---
+
+### 2. Ownership, Single-Unit Consolidation & Global Non-JP Key Hazards
+
+| Concrete Blocker | Empirical Impact | Mitigation |
+|---|---|---|
+| **B2.1 Row-level `SINGLE_UNIT` != Key-level Single-Unit** | **731 literal keys** appear across `>= 2` `SINGLE_UNIT` rows (e.g., `バトル開始時に自分の物理攻撃力を中アップする。` × 168 units; `ヒューマン` × 133; `美食殿` × 26; 89 `catch_copy`, 89 `favorite`, 89 `voice`, 77 `bg_name`, 59 `skill_data.description`). **882 literal keys** appear in BOTH `SINGLE_UNIT` and `GLOBAL`/`SHARED`. **413 keys** cross categories. For `skill_action` regexes (871 unique templates): **301** are true unit-only, **57** are 1 unit + unowned/enemy, **210** are multi-unit, **303** are unowned. | Replace row-level routing with **corpus-wide key-level ownership**: a literal 4-form key or `skill_action` template routes to `Name_ID.txt` **iff** 100% of its active DB occurrences belong to the exact same single `unit_id` (and 0 unowned/non-unit occurrences). Everything shared across `>= 2` units, mixed unit+non-unit, or unowned hoists to `1_Shared.txt`. |
+| **B2.2 Pure ASCII/Numeric/Hex keys corrupt global XUAT dictionary** | Under `EnableTranslationScoping=False`, current `extraction_schema.json` extracts pure ASCII numbers/codes: `unit_profile.age` (358 ASCII rows like `'17'`), `birth_month` (358: `'1'`..`'12'`), `birth_day` (358: `'1'`..`'31'`), `height` (362: `'156'`), `weight` (355: `'46'`), `blood_type` (357: `'O'`,`'A'`,`'B'`,`'AB'`), `ex_equipment_category.category_base` (`red`/`yellow`/`blue`), `ex_equipment_category.outline` (`#D23232` — **starts with `#`!**), `skill_data.description` (`sample` × 34), `unit_profile.self_text` (`test` × 9). Exporting `'11'=November` or `'A'=A` would corrupt every `"11"`/`"A"` in the game UI! | Drop UI-metadata columns (`ex_equipment_category.category_base`, `ex_equipment_category.outline`) and pure-numeric columns (`unit_profile.birth_month`, `birth_day`, `height`). Add a deterministic **non-translatable filter** in `extractor.py`: skip entries with no Japanese characters unless explicitly whitelisted (retaining the 8 real JP values in `age`/`weight`/`blood_type` such as `享年17`, `中等部`, `全重量252`, `青`), and skip dummy strings (`sample`, `test`, `ohoho`). |
+| **B2.3 Unresolved `room_unit_comments` (1,041 rows) & `unique_equipment_data` (372 rows)** | `relations.py:50` only resolves unit suffixes `(31, 32, 61)`, leaving **47 `unit_id`s (1,041 rows)** in `room_unit_comments` stuck as `SHARED` — **44 of 47** are suffix `02` (e.g., `100102` → `100101` Hiyori)! Meanwhile `unique_equipment_data` has **372 / 372 (100%)** deterministic match via `((equipment_id - 130000)//10 + 1000)*100 + 1`. | Extend `resolve_unit_id` suffix handling to include `02` (verified against `unit_data`). Optionally wire `unique_equipment_data` to unit ownership (see Open Question 1). |
+| **B2.4 Filename `#` removal & 58 unresolved variant names** | `b60dceb` introduced `#` (`Kyouka_#103601.txt`). Additionally, **31 distinct `variant_jp`** values (58 units: `怪盗`, `リベレイター`, `フォールン`, `ウォーロック`, `リトルリリカル`, `ハツネ&シオリ`, `アキノ＆サレン`, `アン＆グレア`, `シズル&リノ`, `アストライア`, `アルファ`, `バニー`, `パイロット`, `シスター`, `ゴシック`, `コラボ`, `エアリアル`, etc.) are missing from `config/glossary_overrides.json`, and 2 playable units (`129001 エリス`, `135001 エリス（サマー）`) lack a base character mapping (`Unit_129001`). | Remove `#` everywhere (`Name_ID`, `Name(Variant)_ID`, `Unit_ID`). Populate all 31 missing `variants` + `エリス -> Eris` in `config/glossary_overrides.json`. Add an extraction warning whenever any playable `10xxxx–18xxxx` unit resolves to `Unit_ID` or drops a variant. |
+
+---
+
+### 3. `skill_action` Regex Bugs & Structured Pattern Recognition False Positives
+
+| Concrete Blocker | Empirical Impact | Mitigation |
+|---|---|---|
+| **B3.1 Multiline `\n` breaks `_build_skill_action_regex` (8 real DB templates)** | `exporter.py:105` calls `re.escape(part)` on strings containing `\n`, emitting `\\\n` (a real line break!) that splits `r:"^...$"` across 2 physical lines and breaks XUAT parsing. | Escape literal chunks safely while encoding `\n` as `\n` (two chars: backslash + `n`), keeping every `r:` line strictly single-line. |
+| **B3.2 Duplicate `{0}` placeholder overwrite (`action_id=316209102`)** | `'敵全体のＨＰが{0}％未満：[{1}]\n敵全体のＨＰが{0}％以上：[{2}]（飛行効果無視）'` uses `{0}` twice; `idx_to_group[part] = group_num` overwrites group 1 with group 3. | Map each `{N}` occurrence to its positional capture group list (or backreference `\1` for repeated `{0}` in pattern and `$1` in replacement), and round-trip verify with a synthetic sample string before emitting. |
+| **B3.3 Narrow number pattern in `_build_skill_action_regex`** | `r"(\d+(?:\.\d+)?)"` fails on comma-grouped (`1,234`), signed (`-50`), or full-width (`１００`) numbers. | Use `r"([+-]?[0-9０-９,]+(?:\.[0-9０-９]+)?)"`. |
+| **B3.4 `r:` vs `sr:` & global false-positive hazard in structured patterns** | Using `r:` on `^(.+)のエピソード第(\d+)話$` outputs half-JP `"ヒヨリ's Episode 2"`. Using unvalidated `sr:"^(.+)..."` globally (`EnableTranslationScoping=False`) risks hijacking dialogue/UI text and slows every lookup (`CacheRegexLookups=False`). Full-width digits (`第１話`) captured verbatim leak `Episode １`. | Use a **curated declarative `config/pattern_rules.json`** (never blind auto-generated wildcards) separating `r:` (numeric-only captures, e.g., `^第(\d+)話$`, `^ルナの塔 第(\d+)章 第(\d+)話$`) from `sr:` (proper-noun captures where `$1` is dictionary-verified). Add a **read-only `mimi analyze-patterns` suggester** for discovering new families and a **False-Positive Preflight Harness** testing every rule against all 220,272 `PriconneRe-TL` keys + 44,305 DB keys before export. Handle full-width digits explicitly or via literal fallback. |
+
+---
+
+### 4. Partial-Export Overwrite, Stale Files, Manual-Edit Sync & Undo Fidelity
+
+| Concrete Blocker | Empirical Impact | Mitigation |
+|---|---|---|
+| **B4.1 Partial `--category` / `--unit` export clobbers consolidated files** | Under single-unit consolidation, `Kyouka_103601.txt` combines Character + HomeScreen + GuildHouse + Skills. Running `mimi export --category Skills --apply` currently filters SQL to `Skills` only and **overwrites `Kyouka_103601.txt` and `1_Shared.txt`**, silently wiping all other categories! It also breaks key-level sharing detection if filtered before grouping. | **Always resolve key-level ownership over the FULL active `mimi.db`**. Compile outputs at **complete target-file granularity**: filtering by `--unit` compiles every eligible category for those units; filtering by `--category` compiles complete target files for every affected unit/catalog + full `1_Shared.txt` (never a partial slice of a multi-category file!). |
+| **B4.2 Orphaned `Text/MasterDB/` files left on disk after renames/hoisting** | If a unit's stem changes (e.g., variant added) or all keys hoist to `1_Shared.txt`, old managed files stay in `Text/MasterDB/`, causing stale duplicates. | On full export, diff `managed_files` against planned `Text/MasterDB/` paths; back up orphaned managed files to `data/archive/<run_id>/removed_managed/`, record them in `manifest.json` (reversible by `mimi undo`), and remove them. |
+| **B4.3 `sync_manual_edits` silently drops manual regex edits & deletions** | `indexer.py:347` skips `parsed.kind == "regex"` and ignores deleted lines, then updates `file_sha256` — so the next `export --apply` silently destroys manual `skill_action` regex edits! | Teach `sync_manual_edits` to parse & reverse-map `r:` lines back to `skill_action` entries (via canonical pattern/template hash stored during export) and warn on unmanaged/unmapped regex edits or deleted lines instead of silently updating `file_sha256`. |
+| **B4.4 Multi-run undo & post-edit append fidelity** | `undo --run-id <older>` can clobber newer runs; post-modified file fallback in `archiver.py:409-416` drops UTF-8 BOM, lacks duplicate-line idempotency, and doesn't guard against `#set` scope blocks. Dropping `*_legacy` also removes `archive_renames` complexity. | Enforce LIFO undo ordering by default (require `--force` for non-latest); preserve BOM and check idempotency on fallback append; track `removed_managed_files` in `manifest.json`; assert at runtime that `archive_dir` is strictly outside `priconne_tl_root / "src"`. |
+
+---
+
+### 5. Non-Unit Catalog Pairing & Strictly $0-Budget Workflow
+
+| Concrete Blocker | Empirical Impact | Mitigation |
+|---|---|---|
+| **B5.1 Sibling fields split across files and AI batches** | `extraction_schema.json` splits `equipment_data` into `Equipment` + `EquipmentDescriptions`, `StoryTitles` into 6 files, `Quests` into 2, `Events` into 2, `Enemies` into 2, `ExEquipment` into 2, `Caravan` into 2. Worse, `ORDER BY source_table, field_path, entry_id` separates `item_name` from `description` by 1,817 lines and splits them into different AI workpacks! | Consolidate to **1 file per non-unit category** under `Text/MasterDB/`. Add `record_group_key` (supporting cross-table pairing like `room_item.id` ↔ `room_item_detail.room_item_id`) and `field_order`. Sort exports by `(table_order, numeric_record_group_key, field_order)`. In `splitter.py`, chunk by **atomic sibling record bundles** (never splitting one record across two workpacks) and inject already-translated sibling `en_text` into `context`! |
+| **B5.2 Paid/token API execution embedded in core pipeline** | `OpenAICompatBackend`, `--backend api`, `MIMI_API_KEY`/`API_BASE`/`MODEL`, `mimi.bat` Option 1, and `README.md` still target paid APIs. | Delete `OpenAICompatBackend` and all paid API config/env/CLI/menu hooks. Keep `prepare` (Parallel Web AI) and `agent-cli` (Local Agent, hardened for Windows paths with spaces). Add a clean loopback-only `LocalSugoiAdapter` interface seam (`origin="sugoi_local"`, forced `DRAFT` status, full 7-gate validation) without bundling external dependencies. |
+| **B5.3 Stale workpacks across game updates & glossary false positive** | `split_workpacks` leaves old completed `.prompt.md`/`.workpack.json` files inside `workspace/workpacks/` across updates. Also `validator.py` & `auditor.py` fire false-positive `GLOSSARY_VIOLATION` on `クリア` → `Clear` (quest clear vs character `Quria`). | Auto-prune/archive stale workpack files when regenerating `MANIFEST.json` (`split --clean`, default on for `run`). Add context-aware exclusions in `glossary_overrides.json` (e.g., `クリア` only checked as character name when not preceded/followed by quest-clear verbs like `クリアしよう`/`クリアで`/`をクリア`). |
+
+---
+
+## User Review Required
+
+> [!IMPORTANT]
+> **Breaking Layout & Ownership Changes**
+> - All Mimi-managed output moves exclusively to `src/BepInEx/Translation/en/Text/MasterDB/`. Existing `*_legacy` folder/file renaming is removed entirely.
+> - Because `Text/MasterDB/` (`M`) loads **before** `Character/`, `GuildHouse/`, `Home Screen/`, `Item/`, `Event/`, `Enemy/`, `Caravan/`, `Ex Equip/` (`A–L`) in XUAT's `Z → A` load order, **archiving duplicate lines from unmanaged `Text/` files is required for `MasterDB/` translations to take effect in-game**. Archives remain strictly outside `PriconneRe-TL/src/` (`D:\Leave-it-to-Mimi\data\archive\<run_id>\`) and fully reversible via `mimi undo`.
+
+> [!WARNING]
+> **Paid API Removal**
+> - `OpenAICompatBackend`, `--backend api`, `MIMI_API_KEY`, `MIMI_API_BASE`, `MIMI_MODEL`, and `mimi.bat` Option 1 will be permanently removed to enforce a strictly $0-budget workflow.
+
+> [!CAUTION]
+> **Schema & Non-JP Filtering Reset**
+> - Removing pure-ASCII/numeric/CSS fields (`unit_profile.birth_month/birth_day/height`, `ex_equipment_category.category_base/outline`, pure-ASCII `age`/`weight`/`blood_type`) and re-resolving `room_unit_comments` suffix `02` will re-classify ~1,900 junk rows as `REMOVED` and ~1,041 `room_unit_comments` rows as `SINGLE_UNIT` on the next `mimi extract`. Since 0 managed files have been applied yet, this transition is completely clean.
+
+---
+
+## Open Questions
+
+> [!IMPORTANT]
+> Please confirm your preference on these 4 design choices before execution:
+
+1. **Single-Unit Consolidation Boundary (`Name_ID.txt`)**:
+   - Core unit tables (`unit_data`, `unit_profile`, `unit_background`, `unit_comments`, `room_unit_comments`, unit-only `skill_data`, true unit-only `skill_action` literal + regex) will definitely live in `Name_ID.txt`.
+   - For the 3 borderline table groups, what is your preference?
+     - **`unique_equipment_data`** (372/372 map 100% deterministically to `unit_id`): **(Recommended)** Consolidate into `Name_ID.txt`, *or* keep as `Text/MasterDB/UniqueEquipment.txt`?
+     - **`chara_story_status` + unit-owned `story_detail`** (bond story titles/subtitles): **(Recommended)** Consolidate unit-owned subtitles into `Name_ID.txt` (with repetitive `第N話` titles handled by regex in `1_Shared.txt`), *or* keep all story titles in `Text/MasterDB/StoryTitles.txt`?
+     - **`event_navi_comment` / `caravan_navi_comment` / `seven_navi_comment`**: **(Recommended)** Keep grouped in `Text/MasterDB/Events.txt` and `Text/MasterDB/Caravan.txt` (feature-grouped rather than scattered across unit files), *or* fold single-unit rows into `Name_ID.txt`?
+
+2. **Directory Structure Inside `Text/MasterDB/`**:
+   - **(Recommended)** `Text/MasterDB/1_Shared.txt` + `Text/MasterDB/<Category>.txt` (~10–12 non-unit catalogs) + `Text/MasterDB/Units/Name_ID.txt` (~400 unit files in a `Units/` subfolder so `MasterDB/` root stays browsable), *or* completely flat directly under `Text/MasterDB/Name_ID.txt`?
+
+3. **Existing `PriconneRe-TL` Regex Overlap Policy**:
+   - **(Recommended)** Phase 1–4 treats existing unmanaged `PriconneRe-TL` `r:`/`sr:` rules (`Story/Story.txt`, `Status.txt`, `World names.txt`, `Item/Memory Shard.txt`) as read-only: Mimi detects overlaps, avoids emitting conflicting/shadowed duplicates, and emits only net-new curated rules (e.g., `chara_story_status`, true unit-only & shared `skill_action` regexes). Optionally add an explicit opt-in `--archive-duplicate-regexes` flag later?
+
+4. **Non-Playable `unit_data` IDs (`19xxxx` NPCs/dummies, `40xxxx` summons, `9xxxxx` astral duplicates)**:
+   - **(Recommended)** Route non-playable `unit_data` rows (outside playable `10xxxx–18xxxx`, or lacking `unit_profile` + skills) to `1_Shared.txt` rather than spawning `Unit_193001.txt` (`宝箱`) / `Unit_407701.txt` (`ぷちゴーレム`), *or* emit per-ID files for all 465 `unit_data` rows?
+
+---
+

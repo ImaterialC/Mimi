@@ -1,0 +1,221 @@
+### Core State DB Schema (`mimi_state.sqlite3`)
+
+```mermaid
+erDiagram
+    SNAPSHOTS ||--o{ SOURCE_OCCURRENCES : "captures"
+    TRANSLATION_UNITS ||--o{ SOURCE_OCCURRENCES : "deduplicates via jp_key_sha256"
+    TRANSLATION_UNITS ||--o{ UNIT_REVISIONS : "audit history"
+    BATCHES ||--o{ BATCH_ITEMS : "packages 30-80 units"
+    TRANSLATION_UNITS ||--o{ BATCH_ITEMS : "assigned to"
+
+    SNAPSHOTS {
+        int snapshot_id PK
+        text snapshot_tag UK
+        text master_db_sha256
+        text ingested_at_utc
+    }
+    TRANSLATION_UNITS {
+        text jp_key_sha256 PK "SHA-256 of exact jp_xuat_key"
+        text jp_raw "Exact Master DB JP string"
+        text jp_xuat_key "Escaped XUAT LHS key"
+        text lifecycle_state "UNTRANSLATED..APPROVED..CONFLICT_HOLD"
+        text approved_en_raw "Unescaped approved EN text"
+        text approved_xuat_val "Escaped XUAT RHS value"
+        text token_signature_json "Ordered tags & placeholders"
+        int min_ui_char_budget "Tightest max_len across occurrences"
+        int active_ref_count "0 when all occurrences REMOVED"
+        text canonical_out_relpath "Single deterministic .txt target"
+    }
+    SOURCE_OCCURRENCES {
+        text entry_id PK "source_table:record_pk:field_path"
+        text source_table
+        text record_pk
+        text field_path
+        text jp_key_sha256 FK
+        text prev_jp_key_sha256 "Populated when delta_state=CHANGED"
+        text owner_scope "CHARACTER | SHARED_SKILL | C3_CATALOG | STORY_META"
+        int chara_id "Nullable canonical character ID"
+        int unit_id "Nullable specific unit variant ID"
+        text delta_state "NEW | UNCHANGED | CHANGED | REMOVED"
+        int last_seen_snapshot_id FK
+    }
+    UNIT_REVISIONS {
+        int revision_id PK
+        text jp_key_sha256 FK
+        text prev_state
+        text new_state
+        text candidate_en
+        text actor "seed_import | gemini_pro | chatgpt_qa | qwen_tb | human"
+        text notes
+        text created_at_utc
+    }
+    BATCHES {
+        text batch_id PK
+        text scope_label
+        text stage "TRANSLATE | QA | TIEBREAK | COMPLETED"
+        text created_at_utc
+    }
+    BATCH_ITEMS {
+        text batch_id PK,FK
+        text short_uid PK "8-char batch-bound token e.g. u_8f3a1c"
+        text jp_key_sha256 FK
+        text prev_approved_en_hint "Diff hint if CHANGED"
+        text draft_en
+        text qa_verdict
+        text validation_errors_json
+    }
+```
+
+### Entry Lifecycle State Machine (`translation_units.lifecycle_state`)
+
+```mermaid
+stateDiagram-v2
+    [*] --> UNTRANSLATED : New JP string extracted from Master DB
+    [*] --> SEEDED_UNVERIFIED : Imported from PriconneRe-TL (passes codec + tags)
+    [*] --> CONFLICT_HOLD : PriconneRe-TL has >=2 conflicting EN values for same JP key
+
+    SEEDED_UNVERIFIED --> APPROVED : Passes deterministic lint + human/batch sign-off
+    CONFLICT_HOLD --> UNTRANSLATED : Discard legacy conflict
+    CONFLICT_HOLD --> APPROVED : Canonical EN winner selected & validated
+
+    UNTRANSLATED --> IN_BATCH : Exported in 30-80 item batch pack
+    IN_BATCH --> DRAFT_VALIDATED : Gemini JSON passes all 7 deterministic gates
+    IN_BATCH --> NEEDS_REPAIR : Partial failure -> 2-5 item micro-repair prompt
+    NEEDS_REPAIR --> DRAFT_VALIDATED : Repair response passes 7 gates
+
+    DRAFT_VALIDATED --> QA_PASSED : ChatGPT QA verdict = PASS (or EDIT passing 7 gates)
+    DRAFT_VALIDATED --> ESCALATED : ChatGPT QA verdict = ESCALATE / ambiguity
+    ESCALATED --> QA_PASSED : Qwen tie-break + 7 gates pass
+
+    QA_PASSED --> APPROVED : Human batch sign-off (mimi batch approve)
+    APPROVED --> ARCHIVED_MEMORY : All source_occurrences become REMOVED (active_ref_count = 0)
+    ARCHIVED_MEMORY --> APPROVED : Identical JP string re-appears in future game patch!
+```
+
+### Exact Delta Diffing Behavior Across Game Updates
+
+When `mimi sync --master-db <new_db>` runs against snapshot $S_{n}$ (comparing against prior snapshot $S_{n-1}$):
+
+1. **Relational Extraction Pass:** Extracts every active `(entry_id, jp_raw, owner_scope, chara_id, unit_id, ui_budget)` tuple from $S_n$, where `entry_id = f"{source_table}:{record_pk}:{field_path}"` (e.g., `skill_data:1058001:description` or `unit_comments:105801003:description`).
+2. **Occurrence-Level Classification (`source_occurrences.delta_state`):**
+   - **`UNCHANGED`**: `entry_id` existed in $S_{n-1}$ (active) and `curr.jp_key_sha256 == prev.jp_key_sha256`. Zero translation action required.
+   - **`NEW`**: `entry_id` was never seen before (or was previously `REMOVED` and re-added).
+     - *Translation Memory Fast-Path:* Mimi checks if `curr.jp_key_sha256` **already exists** in `translation_units`! If an identical JP string is already `APPROVED` (e.g., standard mission text or returning Caravan dish, or `ARCHIVED_MEMORY` reactivated), `active_ref_count` increments and **zero re-translation is needed** (unless the new occurrence tightens `min_ui_char_budget` below `len(approved_en_raw)`, which flags `BUDGET_REVIEW`).
+   - **`CHANGED`**: `entry_id` existed in $S_{n-1}$, **and** `curr.jp_key_sha256 != prev.jp_key_sha256` (e.g., Cygames buffed a skill description after 6-Star or Unique Equipment rebalance).
+     - Mimi records `prev_jp_key_sha256` on the occurrence.
+     - Decrements `active_ref_count` on the old `translation_unit` (if `0`, transitions old unit to `ARCHIVED_MEMORY`—**never deleted**).
+     - Creates/links the new `translation_unit` for the updated JP string and attaches **`prev_jp` + `prev_approved_en` + inline character diff** into the next translation batch prompt so Gemini Pro modifies only the changed clause while preserving established skill phrasing!
+   - **`REMOVED`**: `entry_id` was active in $S_{n-1}$ but absent in $S_n$.
+     - Occurrence marked `delta_state = 'REMOVED'`.
+     - Associated `translation_unit.active_ref_count` decremented. When `active_ref_count == 0`, the unit transitions to `ARCHIVED_MEMORY` and is omitted from active `.txt` compilation (keeping `PriconneRe-TL` clean) while remaining 100% intact in `mimi_state.sqlite3` for instant revival.
+
+---
+
+## 4. XUAT Codec, Global Collision Resolution & Audit Engine
+
+### Exact XUAT Escaping & Codec Specification (`src/mimi/xuat/codec.py`)
+
+XUnity.AutoTranslator parses `.txt` files line-by-line into a single runtime `Dictionary<string, string>` using specific escape semantics that trip up naive `line.split("=", 1)` scripts:
+
+1. **First Unescaped `=` Rule (The `<color=#FFBB00>` Trap):**
+   - In XUAT, `=` is the key-value separator **unless escaped as `\=`**.
+   - If a Japanese string contains `<color=#FFBB00>物理攻撃力</color>` or `Lv=10` and `=` is written raw on the left-hand side (LHS), XUAT splits the key at `<color`!
+   - **Mimi Codec Rule:**
+     - **Encode LHS (`jp_raw -> jp_xuat_key`):** Escape `\` -> `\\`, `\n` -> `\n` (two literal chars), `\r` -> `\r`, `=` -> `\=`. If the key starts with `//`, escape or guard per XUAT literal key rules; **never `.strip()` leading/trailing spaces or `\u3000`**.
+     - **Encode RHS (`en_raw -> en_xuat_val`):** Escape `\` -> `\\`, `\n` -> `\n`, `\r` -> `\r` (and `\=` where required by XUAT's `TextHelper.Decode` round-trip rules).
+     - **Decode (exact port of XUAT `TextHelper` state machine):** Scan character-by-character tracking backslash parity to find the first unescaped `=`, then unescape `\\`, `\n`, `\r`, `\=`, `\t`.
+     - **Mandatory Round-Trip Theorem:** Before any line is written to disk, `compiler.py` asserts:
+       `decode_xuat_line(encode_xuat_pair(jp_raw, en_raw)) == (jp_raw, en_raw)`
+       Any mismatch aborts compilation fail-closed (`Exit Code 20`).
+2. **Directive & Regex Quarantine:**
+   - Lines beginning with `r:`, `sr:`, `$`, or `[Section]` headers are XUAT engine directives, not literal translations.
+   - `validator.py` rejects any AI translation or constructed line whose encoded LHS starts with `r:` or `sr:` or contains unescaped raw `\r`/`\n`.
+
+### Deterministic Prevention of the XUAT Global Key-Space Collision Trap
+
+> [!CAUTION]
+> **Why Folder Organization Does Not Isolate Keys in XUAT:** Organizing files into `Translation/Characters/105801_Pecorine/skills.txt` and `Translation/Characters/105901_Kokkoro/skills.txt` is purely for human git maintainers. At game boot, XUAT loads every `.txt` recursively into **one flat hash map**. Last-loaded file wins silently (dependent on OS filesystem enumeration order!).
+
+Mimi eliminates this trap deterministically across three layers:
+
+1. **Database Primary Key Uniqueness:** `translation_units` is keyed by `jp_key_sha256 = SHA256(jp_xuat_key)`. It is **impossible** for `mimi_state.sqlite3` to store two different `approved_en_raw` values for the same Japanese string.
+2. **Single-Home Canonical File Router (`compiler.py`):** Even identical `JP=EN` pairs duplicated across multiple `.txt` files create maintenance drift if a human later edits one file in `PriconneRe-TL`. Mimi emits each `APPROVED` `translation_unit` to **exactly one canonical `.txt` file**, chosen deterministically by inspecting its active `source_occurrences`:
+   - **Rule A (Single Unit):** All active occurrences belong to one `unit_id` -> `Translation/Characters/<unit_id>_<UnitSlug>/<category>.txt` (e.g., `105801_Pecorine/skills.txt`).
+   - **Rule B (Multi-Variant Same Character):** Active occurrences span multiple costume variants (`unit_id`s) of the **same `chara_id`** -> `Translation/Characters/<base_unit_id>_<CharaSlug>/shared_chara.txt` (or lowest `unit_id` per config).
+   - **Rule C (Cross-Character / Shared System):** Active occurrences span `>=2` distinct `chara_id`s, or span both character tables and C3 tables -> **auto-promoted** to `Translation/Shared/<domain>.txt` (e.g., `Translation/Shared/skills_common.txt`, `Translation/Shared/ui_and_items.txt`).
+   - Within every `.txt` file, lines are sorted deterministically by `(first_occurrence_table_order, record_pk_numeric, field_order, jp_key_sha256)` so git diffs in `PriconneRe-TL` only touch lines that actually changed.
+3. **Homograph & Cross-Context Length Budget Resolver:**
+   - When one short Japanese string (e.g., `"通常"`, `"なし"`, or an emblem name matching a story subtitle) appears in multiple UI surfaces with different character budgets (e.g., Emblem plate `max=24` chars vs Story title `max=60` chars), `translation_units.min_ui_char_budget` automatically takes `MIN(ui_budget)` across all active occurrences and injects **all active UI contexts** into the AI batch prompt so the chosen English string fits every screen where XUAT will substitute it.
+
+### `PriconneRe-TL` Audit & Seed Ingestion Engine (`mimi audit-tl`)
+
+Running `mimi audit-tl --tl-root <path>` recursively scans existing `PriconneRe-TL` `.txt` trees (adapting `Misora-Editor`'s recursive indexer & NGUI parser) and categorizes every line into four buckets without mutating `PriconneRe-TL`:
+
+1. **`CLEAN_MATCH` (Auto-Seedable):** Valid XUAT syntax, exact match to an active or known Master DB `jp_xuat_key`, single consistent EN translation across the entire repo, passes `token_guard` (balanced `[FFBB00]`/`[-]`, matching `{0}` placeholders, zero stray JP chars). Imported as `SEEDED_UNVERIFIED` (or `APPROVED` if `--trust-clean` flag is explicitly authorized by owner).
+2. **`GLOBAL_COLLISION` (`CONFLICT_HOLD`):** Same `jp_xuat_key` appears in 2+ files in `PriconneRe-TL`:
+   - *Sub-case 2a (Redundant Duplicate):* Identical EN value in all files -> deduplicated automatically into single canonical target; audit report lists redundant source files for cleanup PR.
+   - *Sub-case 2b (True Conflict):* Different EN values across files (e.g., File A has `"Physical ATK Up"` and File B has `"Boosts Phys. ATK"`) -> inserted as `CONFLICT_HOLD` with all candidate EN variants preserved in `unit_revisions` for deterministic tie-break batching.
+3. **`SYNTAX_OR_TAG_ANOMALY` (Quarantined):** Unescaped `=` inside `<color=#...>`, unbalanced NGUI `[FFBB00]` missing `[-]`, dropped `{0}` placeholder, trailing UTF-8 mojibake, or untranslated Kanji leftovers. Emitted into `audit_anomalies.json` + Markdown report with file path and line number.
+4. **`UNMATCHED_OR_LEGACY_REGEX` (External/Preserved):** Lines matching `r:`/`sr:` directives or UI strings outside Master DB (e.g., `.unity3d` story lines owned by `Misora-Editor` or hardcoded client DLL strings). Recorded in `legacy_unmatched_index` so `mimi compile` **never deletes or clobbers non-Master-DB files** in `PriconneRe-TL`, AND checks new Master DB compilations against `legacy_unmatched_index` to prevent cross-domain key collisions!
+
+---
+
+## 5. Zero-Budget Human-in-the-Loop Multi-AI Workflow
+
+### Operational Goal: `<90 Seconds` of Human Effort per 60-Entry Batch at \$0 API Cost
+
+To eliminate copy-paste friction and token bloat across web UIs (**Gemini Pro**, **ChatGPT**, **Qwen**), Mimi drives a structured **3-Stage Prompt Pack Pipeline** using short batch-local tokens (`uid: "u_01"`..`"u_60"`) cryptographically mapped to `jp_key_sha256` inside `batch_manifest.json`.
+
+```mermaid
+sequenceDiagram
+    actor Maintainer
+    participant Mimi as Mimi CLI (Clipboard + 7-Gate Validator)
+    participant Gemini as Gemini Pro Web (Primary Translator)
+    participant ChatGPT as ChatGPT Web (QA Reviewer)
+    participant Qwen as Qwen Web (Edge-Case Tie-Breaker)
+
+    Maintainer->>Mimi: mimi batch export --unit 105801 --clipboard
+    Mimi-->>Maintainer: Copies 01_translate_gemini.md (UTF-16LE clipboard)
+    Maintainer->>Gemini: Paste prompt -> Copy JSON array output
+    Maintainer->>Mimi: mimi batch ingest --from-clipboard
+    alt 1-4 items fail deterministic tag/length gates
+        Mimi-->>Maintainer: Stages 56 valid items + copies 4-item 01b_repair.md
+        Maintainer->>Gemini: Paste micro-repair -> Copy fixed 4 items
+        Maintainer->>Mimi: mimi batch ingest --from-clipboard
+    end
+    Mimi-->>Maintainer: All 60 pass 7 gates! Auto-copies 02_qa_chatgpt.md
+    Maintainer->>ChatGPT: Paste QA pack -> Copy QA verdicts JSON
+    Maintainer->>Mimi: mimi batch ingest --from-clipboard
+    opt 1-5 items marked ESCALATE (archaic speech / pun / dispute)
+        Mimi-->>Maintainer: Auto-copies 5-item 03_tiebreak_qwen.md
+        Maintainer->>Qwen: Paste tie-break pack -> Copy resolution JSON
+        Maintainer->>Mimi: mimi batch ingest --from-clipboard
+    end
+    Maintainer->>Mimi: mimi batch approve --batch-id BATCH-20261208-001
+    Mimi-->>Maintainer: Marks 60 units APPROVED + updates JSONL snapshot
+```
+
+### Anatomy of a Batch Prompt Pack (`01_translate_gemini.md`)
+
+1. **System & Output Contract Header (~350 tokens):** Instructs the model to translate Japanese *Princess Connect! Re:Dive* Master DB strings into natural, punchy American English, preserve every tag/placeholder byte-for-byte, forbid `r:`/`sr:` directives, respect `max_chars`, and output **strictly a single JSON array** (`[{"uid": "...", "en": "..."}]`).
+2. **Relational Character & Group Context (~250 tokens):** When batching a character (`unit_id = 105801`), Mimi auto-injects the character's `unit_profile` summary (Name, Guild, Age, Race, Voice/Speech Persona note from `character_aliases.json`, e.g., *"Pecorine: energetic, royal foodie, uses catchphrase 'How crazy is that?!' for 'ヤバイですね☆'"*), plus already-approved base skills so costume variants stay consistent.
+3. **Dynamic Aho-Corasick Scoped Glossary (~200–500 tokens):** Instead of pasting 3,000 glossary rows, `glossary_matcher.py` scans the 60 Japanese items and injects **only** the 15–40 glossary terms, skill names, and buff formulas that actually appear as substrings in that batch.
+4. **Compact Input Items Array (`30–80` items):**
+   ```json
+   [
+     {
+       "uid": "u_01",
+       "ctx": "UB Desc | Pecorine (105801) | max_chars: 120",
+       "must_keep": ["[FFBB00]", "[-]"],
+       "jp": "目の前の敵１体に特大の物理ダメージを与え、さらに自分の物理防御力と魔法防御力を特大アップさせる。"
+     },
+     {
+       "uid": "u_02",
+       "ctx": "Skill 1 Desc (CHANGED in patch) | max_chars: 110",
+       "prev_jp": "自分の物理攻撃力を中アップさせる。",
+       "prev_en": "Moderately boosts own Physical ATK.",
+       "jp": "自分の物理攻撃力を大アップさせ、さらにＴＰを小回復する。"
+     }
+   ]
+   ```
+
