@@ -9,7 +9,7 @@ import pytest
 
 from mimi.docs.folder_notes import generate_folder_docs
 from mimi.docs.release_check import verify_release_md_exclusion
-from mimi.exit_codes import CliUsageError, WorkflowValidationError
+from mimi.exit_codes import PathSafetyError, WorkflowValidationError
 
 
 def _roots(tmp_path: Path) -> tuple[Path, Path]:
@@ -26,7 +26,9 @@ def test_single_marker_preserves_human_tail_bytes_for_line_endings_and_unicode(t
         generate_folder_docs(tl_root=tl, output_dir=out)
         note = out / "README.md"
         raw = note.read_bytes()
-        marker = b"<!-- mimi:generated:end -->\n"
+        marker = b"<!-- mimi:generated:end -->\n".replace(b"\n", eol)
+        raw = raw.replace(b"<!-- mimi:generated:end -->\n", marker)
+        note.write_bytes(raw)
         assert raw.endswith(marker)
         tail = b"Human note  \nUnicode: \xe2\x98\x83\r\n"
         note.write_bytes(raw + tail)
@@ -71,7 +73,7 @@ def test_existing_notes_fail_closed_on_unsafe_bytes_or_markers(
     assert exc_info.value.error_code == error_code
 
 
-def test_tampered_header_moved_folder_and_symlink_fail_closed(tmp_path: Path):
+def test_tampered_header_and_moved_folder_fail_closed(tmp_path: Path):
     tl, out = _roots(tmp_path)
     generate_folder_docs(tl_root=tl, output_dir=out)
     note = out / "README.md"
@@ -90,6 +92,11 @@ def test_tampered_header_moved_folder_and_symlink_fail_closed(tmp_path: Path):
         generate_folder_docs(tl_root=tl, output_dir=out)
 
     note.unlink(missing_ok=True)
+
+
+def test_symlink_readme_fails_closed_with_path_safety_error(tmp_path: Path):
+    tl, out = _roots(tmp_path)
+    out.mkdir()
     target = tmp_path / "target.md"
     target.write_bytes(b"safe")
     link = out / "README.md"
@@ -97,8 +104,9 @@ def test_tampered_header_moved_folder_and_symlink_fail_closed(tmp_path: Path):
         link.symlink_to(target)
     except OSError as exc:
         pytest.skip(f"symlinks are unavailable: {exc}")
-    with pytest.raises(CliUsageError):
+    with pytest.raises(PathSafetyError) as exc_info:
         generate_folder_docs(tl_root=tl, output_dir=out)
+    assert exc_info.value.error_code == "REPARSE_OR_SYMLINK_FORBIDDEN"
 
 
 def test_companion_mode_keeps_human_owned_companion_untouched(tmp_path: Path):

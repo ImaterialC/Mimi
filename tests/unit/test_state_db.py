@@ -403,6 +403,48 @@ def test_upgrade_each_prior_schema_to_0007_is_integral_and_append_only(
                 ).fetchall()
                 assert rows, f"missing BEFORE {operation} append-only trigger on {table}"
                 assert all("RAISE(ABORT" in row[0].upper() for row in rows)
+
+        conn.execute(
+            "INSERT INTO state_events(entity_type,entity_id,to_state,actor,reason,created_at) "
+            "VALUES('test','event-1','RECORDED','test','append-only-check','2026-12-15T00:00:00Z')"
+        )
+        event_id = conn.execute("SELECT last_insert_rowid()").fetchone()[0]
+        conn.execute(
+            "INSERT INTO legacy_corpus_fingerprints("
+            "corpus_sha256,path,member,layer,sha256,observed_at) "
+            "VALUES(?, 'a.txt', '', 'CHECKOUT', ?, '2026-12-15T00:00:00Z')",
+            ("a" * 64, "b" * 64),
+        )
+        conn.execute(
+            "INSERT INTO ledger_corpus_observations(event_id,corpus_sha256,"
+            "decoded_manifest_sha256,scan_complete,observed_at) VALUES(?,?,?,1,?)",
+            (event_id, "c" * 64, "d" * 64, "2026-12-15T00:00:00Z"),
+        )
+        row_ids = {
+            "state_events": ("event_id", event_id),
+            "legacy_corpus_fingerprints": ("fingerprint_id", 0),
+            "ledger_corpus_observations": (
+                "observation_id",
+                conn.execute(
+                    "SELECT MAX(observation_id) FROM ledger_corpus_observations"
+                ).fetchone()[0],
+            ),
+        }
+        fingerprint_id = conn.execute(
+            "SELECT fingerprint_id FROM legacy_corpus_fingerprints "
+            "WHERE corpus_sha256=?",
+            ("a" * 64,),
+        ).fetchone()[0]
+        row_ids["legacy_corpus_fingerprints"] = ("fingerprint_id", fingerprint_id)
+        for table, (pk, row_id) in row_ids.items():
+            for operation in ("UPDATE", "DELETE"):
+                statement = (
+                    f"UPDATE {table} SET {pk}={pk} WHERE {pk}=?"
+                    if operation == "UPDATE"
+                    else f"DELETE FROM {table} WHERE {pk}=?"
+                )
+                with pytest.raises(sqlite3.IntegrityError):
+                    conn.execute(statement, (row_id,))
     finally:
         conn.close()
 
