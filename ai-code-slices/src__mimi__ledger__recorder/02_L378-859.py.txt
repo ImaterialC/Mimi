@@ -1,0 +1,482 @@
+def record_ledger_observation(
+    conn: sqlite3.Connection,
+    *,
+    tl_root: str | Path | None = None,
+    snapshot_id: int | None = None,
+    tl_commit: str | None = None,
+    editor: str | None = None,
+    observed_at: str | None = None,
+    configured_output: str | Path | None = None,
+    no_git: bool = False,
+    config_dir: Path | None = None,
+    quarantine_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Record an immutable, delta-only corpus & snapshot observation into the 0007 event log."""
+    validated_commit = validate_commit_sha(tl_commit)
+    configs = load_workflow_configs(config_dir, quarantine_dir=quarantine_dir)
+    routing_rules = configs["routing_rules"]
+
+    scan = None
+    resolved_commit = validated_commit
+    if tl_root is not None:
+        safe_tl = reject_link_components(Path(tl_root))
+        scan = scan_tl_root(safe_tl, allow_empty=True, configured_output=configured_output)
+        if resolved_commit is None and not no_git:
+            resolved_commit = _resolve_git_head(safe_tl)
+
+    begin_immediate(conn, "ledger record")
+    try:
+        ts = _resolve_monotonic_observed_at(conn, observed_at)
+        sid: int | None = None
+        if snapshot_id is not None:
+            sid = resolve_complete_snapshot(conn, snapshot_id, action_label="recorded")
+        else:
+            row = conn.execute("SELECT snapshot_id FROM v_current_snapshot;").fetchone()
+            if row is not None:
+                sid = int(row[0])
+
+        if scan is None and sid is None:
+            raise CliUsageError(
+                "Either --tl-root or an active COMPLETE snapshot is required to record "
+                "ledger state.",
+                error_code="LEDGER_NOTHING_TO_RECORD",
+            )
+
+        corpus_sha = (
+            _manifest_sha256(scan.files, "file_sha256")
+            if scan is not None
+            else hashlib.sha256(b"").hexdigest()
+        )
+        decoded_sha = (
+            _manifest_sha256(scan.files, "decoded_sha256")
+            if scan is not None
+            else hashlib.sha256(b"").hexdigest()
+        )
+        scan_complete = 1 if scan is not None else 0
+
+        record_state_event(
+            conn,
+            entity_type="ledger_observation",
+            entity_id=corpus_sha[:16],
+            from_state=None,
+            to_state="RECORDED",
+            actor=editor or "steward",
+            reason="LEDGER_OBSERVATION_RECORDED",
+            detail={
+                "snapshot_id": sid,
+                "tl_commit": resolved_commit,
+                "corpus_sha256": corpus_sha,
+                "scan_complete": bool(scan_complete),
+            },
+            created_at=ts,
+        )
+        ev_row = conn.execute("SELECT last_insert_rowid();").fetchone()
+        assert ev_row is not None
+        event_id = int(ev_row[0])
+
+        obs_cur = conn.execute(
+            "INSERT INTO ledger_corpus_observations("
+            "event_id, snapshot_id, tl_commit, corpus_sha256, "
+            "decoded_manifest_sha256, scan_complete, observed_at"
+            ") VALUES (?, ?, ?, ?, ?, ?, ?);",
+            (event_id, sid, resolved_commit, corpus_sha, decoded_sha, scan_complete, ts),
+        )
+        assert obs_cur.lastrowid is not None
+        observation_id = int(obs_cur.lastrowid)
+
+        file_fingerprints: dict[str, int] = {}
+        if scan is not None:
+            obs_file_rows: list[tuple[Any, ...]] = []
+            for pf in scan.files:
+                rel = str(pf["rel_path"])
+                outer, member = _split_rel_member(rel)
+                fp_checkout = _insert_fingerprint(
+                    conn,
+                    corpus_sha256=corpus_sha,
+                    path=outer,
+                    member=member,
+                    layer="CHECKOUT",
+                    sha256=str(pf["file_sha256"]),
+                    observed_at=ts,
+                )
+                _insert_fingerprint(
+                    conn,
+                    corpus_sha256=corpus_sha,
+                    path=outer,
+                    member=member,
+                    layer="DECODED",
+                    sha256=str(pf["decoded_sha256"]),
+                    observed_at=ts,
+                )
+                file_fingerprints[rel] = fp_checkout
+                obs_file_rows.append(
+                    (
+                        observation_id,
+                        outer,
+                        member,
+                        str(pf["file_sha256"]),
+                        str(pf["decoded_sha256"]),
+                        int(pf["line_count"]),
+                        fp_checkout,
+                    )
+                )
+            if obs_file_rows:
+                conn.executemany(
+                    "INSERT INTO ledger_observation_files("
+                    "observation_id, path, member, file_sha256, decoded_sha256, "
+                    "line_count, fingerprint_id"
+                    ") VALUES (?, ?, ?, ?, ?, ?, ?);",
+                    obs_file_rows,
+                )
+
+        # Load DB snapshot context if available.
+        db_by_key: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        db_by_ws: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        db_entries: dict[str, dict[str, Any]] = {}
+        units_map: dict[int, tuple[str | None, str]] = {}
+        entry_units: dict[str, set[int]] = defaultdict(set)
+
+        if sid is not None:
+            for uid, uname_en, slug in conn.execute(
+                "SELECT unit_id, unit_name_en, folder_slug FROM units;"
+            ):
+                units_map[int(uid)] = (uname_en, str(slug))
+            for eid, uid in conn.execute(
+                "SELECT entry_id, unit_id FROM entry_unit_links WHERE snapshot_id = ?;",
+                (sid,),
+            ):
+                entry_units[str(eid)].add(int(uid))
+            for eid, sv_id, src_table, field_path, scope, key_text in conn.execute(
+                """
+                SELECT se.entry_id, se.source_version_id, e.source_table,
+                       e.field_path, se.routing_scope, sv.key_text
+                FROM snapshot_entries se
+                JOIN entries e ON e.entry_id = se.entry_id
+                JOIN source_versions sv
+                  ON sv.entry_id = se.entry_id AND sv.source_version_id = se.source_version_id
+                WHERE se.snapshot_id = ?;
+                """,
+                (sid,),
+            ):
+                rec = {
+                    "entry_id": str(eid),
+                    "source_version_id": int(sv_id),
+                    "source_table": str(src_table),
+                    "field_path": str(field_path),
+                    "routing_scope": str(scope),
+                }
+                db_entries[str(eid)] = rec
+                db_by_key[str(key_text)].append(rec)
+                ws_form = compute_whitespace_forms(str(key_text)).trimmed_ws_collapsed
+                db_by_ws[ws_form].append(rec)
+
+        # Build candidate asset map for this observation.
+        observed_assets: dict[str, dict[str, Any]] = {}
+        matched_db_entries: set[str] = set()
+
+        if scan is not None:
+            by_key: dict[str, list[dict[str, Any]]] = defaultdict(list)
+            for pf in scan.files:
+                rel = str(pf["rel_path"])
+                outer, member = _split_rel_member(rel)
+                fp_id = file_fingerprints.get(rel)
+                for item in pf["entries"]:
+                    v_sha = hashlib.sha256(str(item["decoded_value"]).encode("utf-8")).hexdigest()
+                    by_key[str(item["decoded_key"])].append(
+                        {
+                            "path": outer,
+                            "member": member,
+                            "line": int(item["line_no"]),
+                            "key_sha256": str(item["key_sha256"]),
+                            "value_sha256": v_sha,
+                            "ws_form": str(item["form_trimmed_ws_collapsed"]),
+                            "fingerprint_id": fp_id,
+                        }
+                    )
+
+            for decoded_key, occ_items in by_key.items():
+                key_sha = occ_items[0]["key_sha256"]
+                occ_tuples = sorted(
+                    (
+                        item["path"],
+                        item["member"],
+                        item["line"],
+                        item["key_sha256"],
+                        item["value_sha256"],
+                    )
+                    for item in occ_items
+                )
+                occ_fps = {
+                    (item["path"], item["member"], item["line"], item["key_sha256"]): item[
+                        "fingerprint_id"
+                    ]
+                    for item in occ_items
+                }
+                primary_path = occ_tuples[0][0]
+                primary_folder = _folder_for_path(primary_path)
+                exact_matches = db_by_key.get(decoded_key, [])
+
+                if len(exact_matches) == 1:
+                    m = exact_matches[0]
+                    eid = m["entry_id"]
+                    matched_db_entries.add(eid)
+                    asset_id = f"text:entry:{eid}"
+                    route = routing_for(
+                        routing_rules, m["source_table"], m["field_path"], m["routing_scope"]
+                    )
+                    owners = entry_units.get(eid, set())
+                    uid = next(iter(owners)) if len(owners) == 1 else None
+                    observed_assets[asset_id] = {
+                        "asset_id": asset_id,
+                        "category": str(route.get("category", "GENERAL")),
+                        "category_tier": _category_tier_for(
+                            source_table=m["source_table"],
+                            field_path=m["field_path"],
+                            folder_path=primary_folder,
+                        ),
+                        "unit_id": uid,
+                        "display_label_policy": _ascii_policy_label(uid, units_map),
+                        "folder_path": primary_folder,
+                        "file_path": primary_path,
+                        "mapping_status": "EXACT_UNIQUE",
+                        "migration_status": "LEGACY_ANCHORED",
+                        "quality_status": (
+                            "MECHANIC_AUDIT_REQUIRED"
+                            if m["source_table"] in ("skill_data", "skill_action")
+                            else "UNAUDITED"
+                        ),
+                        "runtime_status": "NOT_TESTED",
+                        "provenance_status": (
+                            "GIT_COMMIT_ATTRIBUTED" if resolved_commit else "UNVERIFIED_LEGACY"
+                        ),
+                        "bindings": [(eid, m["source_version_id"], "EXACT_UNIQUE")],
+                        "occurrences": occ_tuples,
+                        "occ_fps": occ_fps,
+                        "kind_extra": {
+                            "source_table": m["source_table"],
+                            "field_path": m["field_path"],
+                        },
+                    }
+                elif len(exact_matches) > 1:
+                    asset_id = f"text:tl:{key_sha}"
+                    for m in exact_matches:
+                        matched_db_entries.add(m["entry_id"])
+                    bindings = sorted(
+                        (m["entry_id"], m["source_version_id"], "EXACT_SHARED")
+                        for m in exact_matches
+                    )
+                    any_skill = any(
+                        m["source_table"] in ("skill_data", "skill_action")
+                        for m in exact_matches
+                    )
+                    observed_assets[asset_id] = {
+                        "asset_id": asset_id,
+                        "category": "SKILL" if any_skill else "GENERAL",
+                        "category_tier": _category_tier_for(
+                            source_table="skill_data" if any_skill else None,
+                            field_path=None,
+                            folder_path=primary_folder,
+                        ),
+                        "unit_id": None,
+                        "display_label_policy": None,
+                        "folder_path": primary_folder,
+                        "file_path": primary_path,
+                        "mapping_status": "EXACT_SHARED",
+                        "migration_status": "LEGACY_ANCHORED",
+                        "quality_status": "MECHANIC_AUDIT_REQUIRED" if any_skill else "UNAUDITED",
+                        "runtime_status": "NOT_TESTED",
+                        "provenance_status": (
+                            "GIT_COMMIT_ATTRIBUTED" if resolved_commit else "UNVERIFIED_LEGACY"
+                        ),
+                        "bindings": bindings,
+                        "occurrences": occ_tuples,
+                        "occ_fps": occ_fps,
+                        "kind_extra": {},
+                    }
+                else:
+                    ws_matches = db_by_ws.get(occ_items[0]["ws_form"], [])
+                    asset_id = f"text:tl:{key_sha}"
+                    if ws_matches:
+                        bindings = sorted(
+                            (m["entry_id"], m["source_version_id"], "CANDIDATE_AMBIGUOUS")
+                            for m in ws_matches
+                        )
+                        m_status = "CANDIDATE_AMBIGUOUS"
+                    else:
+                        bindings = []
+                        m_status = "UNRESOLVED"
+                    observed_assets[asset_id] = {
+                        "asset_id": asset_id,
+                        "category": "GENERAL",
+                        "category_tier": _category_tier_for(
+                            source_table=None,
+                            field_path=None,
+                            folder_path=primary_folder,
+                        ),
+                        "unit_id": None,
+                        "display_label_policy": None,
+                        "folder_path": primary_folder,
+                        "file_path": primary_path,
+                        "mapping_status": m_status,
+                        "migration_status": "LEGACY_ANCHORED",
+                        "quality_status": "UNAUDITED",
+                        "runtime_status": "NOT_TESTED",
+                        "provenance_status": (
+                            "GIT_COMMIT_ATTRIBUTED" if resolved_commit else "UNVERIFIED_LEGACY"
+                        ),
+                        "bindings": bindings,
+                        "occurrences": occ_tuples,
+                        "occ_fps": occ_fps,
+                        "kind_extra": {},
+                    }
+
+        # Add DB-backed entries with no TL occurrence yet.
+        for eid, m in db_entries.items():
+            if eid in matched_db_entries:
+                continue
+            asset_id = f"text:entry:{eid}"
+            route = routing_for(
+                routing_rules, m["source_table"], m["field_path"], m["routing_scope"]
+            )
+            owners = entry_units.get(eid, set())
+            uid = next(iter(owners)) if len(owners) == 1 else None
+            observed_assets[asset_id] = {
+                "asset_id": asset_id,
+                "category": str(route.get("category", "GENERAL")),
+                "category_tier": _category_tier_for(
+                    source_table=m["source_table"],
+                    field_path=m["field_path"],
+                    folder_path=None,
+                ),
+                "unit_id": uid,
+                "display_label_policy": _ascii_policy_label(uid, units_map),
+                "folder_path": None,
+                "file_path": None,
+                "mapping_status": "UNRESOLVED",
+                "migration_status": "LEGACY_ANCHORED",
+                "quality_status": (
+                    "MECHANIC_AUDIT_REQUIRED"
+                    if m["source_table"] in ("skill_data", "skill_action")
+                    else "UNAUDITED"
+                ),
+                "runtime_status": "NOT_TESTED",
+                "provenance_status": "UNVERIFIED_LEGACY",
+                "bindings": [(eid, m["source_version_id"], "DB_ENTRY")],
+                "occurrences": [],
+                "occ_fps": {},
+                "kind_extra": {
+                    "source_table": m["source_table"],
+                    "field_path": m["field_path"],
+                },
+            }
+
+        prior_states = _load_prior_asset_states(conn, asset_kind="text")
+        stats = {
+            "assets_recorded": 0,
+            "content_edits": 0,
+            "path_moves": 0,
+            "line_shifts": 0,
+            "ambiguous_moves": 0,
+            "removals": 0,
+            "unchanged_skipped": 0,
+            "bindings_recorded": 0,
+            "occurrences_recorded": 0,
+        }
+
+        for asset_id in sorted(observed_assets):
+            cur_asset = observed_assets[asset_id]
+            content_sha = _content_sha256_for_occurrences(cur_asset["occurrences"])
+            loc_set = sorted((occ[0], occ[1]) for occ in cur_asset["occurrences"])
+            kind_extra = dict(cur_asset["kind_extra"])
+            prior = prior_states.get(asset_id)
+
+            if prior is None:
+                event_kind = "OBSERVED"
+                orig_author = "unknown"
+                orig_ts = None
+                first_commit = resolved_commit if cur_asset["occurrences"] else None
+                first_at = ts if cur_asset["occurrences"] else None
+                last_content_commit = resolved_commit if content_sha is not None else None
+                last_content_editor = editor if content_sha is not None else None
+                last_content_at = ts if content_sha is not None else None
+                last_move_commit = None
+                last_move_at = None
+                q_status = cur_asset["quality_status"]
+                rev_by = None
+                rev_at = None
+                app_by = None
+                app_at = None
+            else:
+                prior_loc = sorted((occ[0], occ[1]) for occ in prior["occurrences"])
+                prior_content = prior["content_sha256"]
+                orig_author = prior["original_author"]
+                orig_ts = prior["original_translated_at"]
+                first_commit = prior["first_seen_in_repo_commit"] or (
+                    resolved_commit if cur_asset["occurrences"] else None
+                )
+                first_at = prior["first_seen_at"] or (ts if cur_asset["occurrences"] else None)
+                last_content_commit = prior["last_content_change_commit"]
+                last_content_editor = prior["last_content_editor"]
+                last_content_at = prior["last_content_changed_at"]
+                last_move_commit = prior["last_path_move_commit"]
+                last_move_at = prior["last_path_moved_at"]
+                q_status = prior["quality_status"]
+                rev_by = prior["mimi_reviewed_by"]
+                rev_at = prior["mimi_reviewed_at"]
+                app_by = prior["mimi_approved_by"]
+                app_at = prior["mimi_approved_at"]
+
+                same_exact = (
+                    prior["presence_state"] == "PRESENT"
+                    and prior["occurrences"] == cur_asset["occurrences"]
+                    and prior["bindings"] == cur_asset["bindings"]
+                    and prior_content == content_sha
+                    and prior["folder_path"] == cur_asset["folder_path"]
+                    and prior["file_path"] == cur_asset["file_path"]
+                    and prior["category"] == cur_asset["category"]
+                    and prior["category_tier"] == cur_asset["category_tier"]
+                    and prior["unit_id"] == cur_asset["unit_id"]
+                    and prior["display_label_policy"] == cur_asset["display_label_policy"]
+                    and prior["mapping_status"] == cur_asset["mapping_status"]
+                )
+                if same_exact:
+                    stats["unchanged_skipped"] += 1
+                    continue
+
+                if content_sha != prior_content:
+                    event_kind = "CONTENT_EDIT"
+                    stats["content_edits"] += 1
+                    last_content_commit = resolved_commit
+                    last_content_editor = editor
+                    last_content_at = ts
+                    if (
+                        loc_set != prior_loc
+                        and len(prior_loc) == 1
+                        and len(loc_set) == 1
+                        and len(prior["occurrences"]) == 1
+                        and len(cur_asset["occurrences"]) == 1
+                    ):
+                        last_move_commit = resolved_commit
+                        last_move_at = ts
+                elif loc_set != prior_loc:
+                    unambiguous_move = (
+                        len(prior_loc) == 1
+                        and len(loc_set) == 1
+                        and len(prior["occurrences"]) == 1
+                        and len(cur_asset["occurrences"]) == 1
+                    )
+                    if unambiguous_move:
+                        event_kind = "PATH_MOVE"
+                        stats["path_moves"] += 1
+                        last_move_commit = resolved_commit
+                        last_move_at = ts
+                    else:
+                        event_kind = "OBSERVED"
+                        stats["ambiguous_moves"] += 1
+                        kind_extra["move_attribution"] = "AMBIGUOUS"
+                elif cur_asset["occurrences"] != prior["occurrences"]:
+                    event_kind = "LINE_SHIFT"
+                    stats["line_shifts"] += 1
+                else:
+                    event_kind = "STATUS_UPDATE"
+

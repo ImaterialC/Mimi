@@ -1,0 +1,591 @@
+def _publish_extraction_bundle_tx2(
+    conn: sqlite3.Connection,
+    bundle: ExtractionBundle,
+    *,
+    snapshot_id: int,
+    owner_token: str,
+    abandoned_swept: int,
+    allow_mass_removal: bool,
+) -> DeltaIngestReport:
+    warnings_dicts = [w.to_dict() for w in bundle.warnings]
+    now_tx2 = utc_now_iso()
+    provenance_json = json.dumps(
+        {
+            "master_db_path": bundle.master_db_path,
+            "master_db_size_bytes": bundle.master_db_size_bytes,
+            "owner_token": owner_token,
+            "table_count": len(bundle.tables),
+            "entry_count": len(bundle.entries),
+        },
+        sort_keys=True,
+        separators=(",", ":"),
+        ensure_ascii=True,
+    )
+
+    baseline_id: int | None = None
+    new_count = 0
+    unchanged_count = 0
+    raw_drift_count = 0
+    context_changed_count = 0
+    modified_count = 0
+    removed_count = 0
+    restored_count = 0
+    archived_preserved_count = 0
+
+    try:
+        conn.execute("BEGIN IMMEDIATE;")
+
+        # 1. Verify we still own the ingest lease and our snapshot is still PREPARING.
+        _verify_active_lease_and_preparing(
+            conn,
+            snapshot_id=snapshot_id,
+            owner_token=owner_token,
+        )
+
+        # 2. Recheck duplicate COMPLETE run_hash strictly under the Tx 2 write lock.
+        existing = conn.execute(
+            "SELECT snapshot_id FROM master_snapshots "
+            "WHERE run_hash = ? AND status = 'COMPLETE' LIMIT 1;",
+            (bundle.run_hash,),
+        ).fetchone()
+        if existing is not None:
+            existing_id = int(existing[0])
+            conn.execute(
+                "DELETE FROM ingest_leases WHERE lease_id = 1 AND owner_token = ?;",
+                (owner_token,),
+            )
+            conn.execute(
+                "DELETE FROM master_snapshots WHERE snapshot_id = ? AND status = 'PREPARING';",
+                (snapshot_id,),
+            )
+            record_state_event(
+                conn,
+                entity_type="master_snapshot",
+                entity_id=str(existing_id),
+                from_state="COMPLETE",
+                to_state="COMPLETE",
+                actor="delta",
+                reason="INGEST_IDEMPOTENT_NOOP",
+                detail={"run_hash": bundle.run_hash, "discarded_preparing_id": snapshot_id},
+                created_at=now_tx2,
+            )
+            conn.execute("COMMIT;")
+            return DeltaIngestReport(
+                snapshot_id=existing_id,
+                baseline_snapshot_id=selection(conn)[0],
+                noop=True,
+                abandoned_swept=abandoned_swept,
+                master_db_sha256=bundle.master_db_sha256,
+                schema_fingerprint=bundle.schema_fingerprint,
+                run_hash=bundle.run_hash,
+                profile_id=bundle.profile_id,
+                total_extracted=len(bundle.entries),
+                new_count=0,
+                unchanged_count=len(bundle.entries),
+                raw_drift_count=0,
+                context_changed_count=0,
+                modified_count=0,
+                removed_count=0,
+                restored_count=0,
+                archived_preserved_count=0,
+                warnings=warnings_dicts,
+            )
+
+        # 3. Load active COMPLETE baseline & evaluate mass-removal breaker inside Tx 2 lock.
+        baseline_id, baseline = _load_current_baseline(conn)
+        extracted_ids = {entry.entry_id for entry in bundle.entries}
+
+        common = complete_fields(conn, baseline_id) & set(bundle.inventory["complete_fields"])
+        comparable = {
+            key: e for key, e in baseline.items() if f"{e.source_table}.{e.field_path}" in common
+        }
+        if baseline_id is not None and not allow_mass_removal:
+            tripped = _check_mass_removal_breaker(comparable, extracted_ids)
+            if tripped:
+                conn.execute(
+                    "UPDATE master_snapshots "
+                    "SET status = 'FAILED', db_sha256 = ?, schema_fingerprint = ?, "
+                    "    adapter_profile = ?, provenance_json = ?, run_hash = ?, "
+                    "    completed_at = ? "
+                    "WHERE snapshot_id = ? AND status = 'PREPARING';",
+                    (
+                        bundle.master_db_sha256,
+                        bundle.schema_fingerprint,
+                        bundle.profile_id,
+                        provenance_json,
+                        bundle.run_hash,
+                        now_tx2,
+                        snapshot_id,
+                    ),
+                )
+                conn.execute(
+                    "DELETE FROM ingest_leases WHERE lease_id = 1 AND owner_token = ?;",
+                    (owner_token,),
+                )
+                record_state_event(
+                    conn,
+                    entity_type="master_snapshot",
+                    entity_id=str(snapshot_id),
+                    from_state="PREPARING",
+                    to_state="FAILED",
+                    actor="delta",
+                    reason="MASS_REMOVAL_BREAKER_TRIPPED",
+                    detail={"baseline_snapshot_id": baseline_id, "tripped_tables": tripped},
+                    created_at=now_tx2,
+                )
+                conn.execute("COMMIT;")
+                raise MassRemovalError(
+                    f"Mass-removal circuit breaker tripped on {len(tripped)} table(s); "
+                    f"snapshot {snapshot_id} marked FAILED with zero removals committed "
+                    f"(pass --allow-mass-removal to override).",
+                    detail={
+                        "snapshot_id": snapshot_id,
+                        "baseline_snapshot_id": baseline_id,
+                        "tripped_tables": tripped,
+                    },
+                )
+
+        # 4. Publish units, snapshot_tables, entries, versions, links, work rows & COMPLETE.
+        for unit in bundle.units:
+            conn.execute(
+                "INSERT INTO units(unit_id, unit_name_jp, unit_name_en, folder_slug, slug_curated) "
+                "VALUES (?, ?, NULL, ?, 0) "
+                "ON CONFLICT(unit_id) DO UPDATE SET "
+                "unit_name_jp = excluded.unit_name_jp, "
+                "folder_slug = CASE WHEN units.slug_curated=0 AND "
+                "units.folder_slug='unit_'||units.unit_id THEN excluded.folder_slug "
+                "ELSE units.folder_slug END;",
+                (unit.unit_id, unit.unit_name_jp, unit.folder_slug),
+            )
+
+        for tbl in bundle.tables:
+            conn.execute(
+                "INSERT INTO snapshot_tables("
+                "snapshot_id, table_name, row_count, pk_fingerprint, content_sha256, status"
+                ") VALUES (?, ?, ?, ?, ?, ?);",
+                (
+                    snapshot_id,
+                    tbl.table_name,
+                    tbl.row_count,
+                    tbl.pk_fingerprint,
+                    tbl.content_sha256,
+                    tbl.status,
+                ),
+            )
+
+        existing_presence: dict[str, str] = {
+            str(r[0]): str(r[1])
+            for r in conn.execute("SELECT entry_id, presence FROM entries;").fetchall()
+        }
+
+        for entry in bundle.entries:
+            prior_presence = existing_presence.get(entry.entry_id)
+            if prior_presence is None:
+                conn.execute(
+                    "INSERT INTO entries("
+                    "entry_id, source_table, record_key, field_path, presence, compile_policy"
+                    ") VALUES (?, ?, ?, ?, 'ACTIVE', 'AUTO');",
+                    (entry.entry_id, entry.source_table, entry.record_key, entry.field_path),
+                )
+                existing_presence[entry.entry_id] = "ACTIVE"
+
+            sv_id = _ensure_source_version(conn, entry)
+
+            conn.execute(
+                "INSERT INTO snapshot_entries("
+                "snapshot_id, entry_id, source_version_id, raw_text, "
+                "routing_scope, context_sha256, context_json"
+                ") VALUES (?, ?, ?, ?, ?, ?, ?);",
+                (
+                    snapshot_id,
+                    entry.entry_id,
+                    sv_id,
+                    entry.raw_text,
+                    entry.context.routing_scope,
+                    entry.context.context_sha256,
+                    entry.context.context_json,
+                ),
+            )
+
+            for uid, rel_type in entry.context.relations:
+                conn.execute(
+                    "INSERT OR IGNORE INTO entry_unit_links("
+                    "snapshot_id, entry_id, unit_id, relation_type"
+                    ") VALUES (?, ?, ?, ?);",
+                    (snapshot_id, entry.entry_id, uid, rel_type),
+                )
+
+            base_entry = baseline.get(entry.entry_id)
+
+            if prior_presence is None:
+                conn.execute(
+                    "INSERT INTO entry_work("
+                    "entry_id, source_version_id, workflow_state, selected_revision_id, "
+                    "context_sha256, updated_at"
+                    ") VALUES (?, ?, 'UNTRANSLATED', NULL, ?, ?);",
+                    (entry.entry_id, sv_id, entry.context.context_sha256, now_tx2),
+                )
+                record_state_event(
+                    conn,
+                    entity_type="entry_work",
+                    entity_id=f"{entry.entry_id}:{sv_id}",
+                    from_state=None,
+                    to_state="UNTRANSLATED",
+                    actor="delta",
+                    reason="NEW_ENTRY",
+                    detail={
+                        "snapshot_id": snapshot_id,
+                        "source_version_id": sv_id,
+                        "context_sha256": entry.context.context_sha256,
+                    },
+                    created_at=now_tx2,
+                )
+                record_state_event(
+                    conn,
+                    entity_type="entry",
+                    entity_id=entry.entry_id,
+                    from_state=None,
+                    to_state="ACTIVE",
+                    actor="delta",
+                    reason="NEW_ENTRY",
+                    detail={"snapshot_id": snapshot_id, "source_version_id": sv_id},
+                    created_at=now_tx2,
+                )
+                new_count += 1
+                continue
+
+            if prior_presence == "ARCHIVED":
+                # RFC-0001 §3.4: Manually ARCHIVED entries must NEVER auto-resurrect to ACTIVE.
+                existing_work = conn.execute(
+                    "SELECT workflow_state, context_sha256 FROM entry_work "
+                    "WHERE entry_id = ? AND source_version_id = ?;",
+                    (entry.entry_id, sv_id),
+                ).fetchone()
+                if existing_work is None:
+                    conn.execute(
+                        "INSERT INTO entry_work("
+                        "entry_id, source_version_id, workflow_state, selected_revision_id, "
+                        "context_sha256, updated_at"
+                        ") VALUES (?, ?, 'UNTRANSLATED', NULL, ?, ?);",
+                        (entry.entry_id, sv_id, entry.context.context_sha256, now_tx2),
+                    )
+                    record_state_event(
+                        conn,
+                        entity_type="entry_work",
+                        entity_id=f"{entry.entry_id}:{sv_id}",
+                        from_state=None,
+                        to_state="UNTRANSLATED",
+                        actor="delta",
+                        reason="ARCHIVED_WORK_INITIALIZED",
+                        detail={
+                            "snapshot_id": snapshot_id,
+                            "source_version_id": sv_id,
+                            "context_sha256": entry.context.context_sha256,
+                        },
+                        created_at=now_tx2,
+                    )
+                archived_preserved_count += 1
+                continue
+
+            if prior_presence == "REMOVED":
+                transition_entry_presence(
+                    conn,
+                    entry_id=entry.entry_id,
+                    to_presence="ACTIVE",
+                    actor="delta",
+                    reason="RESTORED",
+                    detail={"snapshot_id": snapshot_id, "source_version_id": sv_id},
+                    now_utc=now_tx2,
+                )
+                existing_presence[entry.entry_id] = "ACTIVE"
+                existing_work = conn.execute(
+                    "SELECT workflow_state, context_sha256 FROM entry_work "
+                    "WHERE entry_id = ? AND source_version_id = ?;",
+                    (entry.entry_id, sv_id),
+                ).fetchone()
+                if existing_work is None:
+                    conn.execute(
+                        "INSERT INTO entry_work("
+                        "entry_id, source_version_id, workflow_state, selected_revision_id, "
+                        "context_sha256, updated_at"
+                        ") VALUES (?, ?, 'NEEDS_RETRANSLATION', NULL, ?, ?);",
+                        (entry.entry_id, sv_id, entry.context.context_sha256, now_tx2),
+                    )
+                    record_state_event(
+                        conn,
+                        entity_type="entry_work",
+                        entity_id=f"{entry.entry_id}:{sv_id}",
+                        from_state=None,
+                        to_state="NEEDS_RETRANSLATION",
+                        actor="delta",
+                        reason="RESTORED",
+                        detail={
+                            "snapshot_id": snapshot_id,
+                            "source_version_id": sv_id,
+                            "context_sha256": entry.context.context_sha256,
+                        },
+                        created_at=now_tx2,
+                    )
+                elif str(existing_work[1]) != entry.context.context_sha256:
+                    _handle_context_change_on_existing_work(
+                        conn,
+                        entry_id=entry.entry_id,
+                        source_version_id=sv_id,
+                        new_context_sha256=entry.context.context_sha256,
+                        old_context_sha256=str(existing_work[1]),
+                        snapshot_id=snapshot_id,
+                        now_utc=now_tx2,
+                    )
+                restored_count += 1
+                continue
+
+            # Existing ACTIVE entry
+            if base_entry is not None and base_entry.source_version_id == sv_id:
+                if entry.raw_text != base_entry.raw_text:
+                    raw_drift_count += 1
+                    record_state_event(
+                        conn,
+                        entity_type="entry",
+                        entity_id=entry.entry_id,
+                        from_state="ACTIVE",
+                        to_state="ACTIVE",
+                        actor="delta",
+                        reason="RAW_REPRESENTATION_DRIFT",
+                        detail={
+                            "snapshot_id": snapshot_id,
+                            "source_version_id": sv_id,
+                        },
+                        created_at=now_tx2,
+                    )
+
+                if entry.context.context_sha256 != base_entry.context_sha256:
+                    _handle_context_change_on_existing_work(
+                        conn,
+                        entry_id=entry.entry_id,
+                        source_version_id=sv_id,
+                        new_context_sha256=entry.context.context_sha256,
+                        old_context_sha256=base_entry.context_sha256,
+                        snapshot_id=snapshot_id,
+                        now_utc=now_tx2,
+                    )
+                    context_changed_count += 1
+                else:
+                    unchanged_count += 1
+            else:
+                existing_work = conn.execute(
+                    "SELECT workflow_state, context_sha256 FROM entry_work "
+                    "WHERE entry_id = ? AND source_version_id = ?;",
+                    (entry.entry_id, sv_id),
+                ).fetchone()
+                if existing_work is None:
+                    conn.execute(
+                        "INSERT INTO entry_work("
+                        "entry_id, source_version_id, workflow_state, selected_revision_id, "
+                        "context_sha256, updated_at"
+                        ") VALUES (?, ?, 'NEEDS_RETRANSLATION', NULL, ?, ?);",
+                        (entry.entry_id, sv_id, entry.context.context_sha256, now_tx2),
+                    )
+                    record_state_event(
+                        conn,
+                        entity_type="entry_work",
+                        entity_id=f"{entry.entry_id}:{sv_id}",
+                        from_state=None,
+                        to_state="NEEDS_RETRANSLATION",
+                        actor="delta",
+                        reason="MODIFIED",
+                        detail={
+                            "snapshot_id": snapshot_id,
+                            "previous_source_version_id": (
+                                base_entry.source_version_id if base_entry else None
+                            ),
+                            "new_source_version_id": sv_id,
+                        },
+                        created_at=now_tx2,
+                    )
+                else:
+                    if str(existing_work[1]) != entry.context.context_sha256:
+                        _handle_context_change_on_existing_work(
+                            conn,
+                            entry_id=entry.entry_id,
+                            source_version_id=sv_id,
+                            new_context_sha256=entry.context.context_sha256,
+                            old_context_sha256=str(existing_work[1]),
+                            snapshot_id=snapshot_id,
+                            now_utc=now_tx2,
+                        )
+                    else:
+                        record_state_event(
+                            conn,
+                            entity_type="entry_work",
+                            entity_id=f"{entry.entry_id}:{sv_id}",
+                            from_state=str(existing_work[0]),
+                            to_state=str(existing_work[0]),
+                            actor="delta",
+                            reason="REVERTED_TO_PRIOR_SOURCE_VERSION",
+                            detail={"snapshot_id": snapshot_id, "source_version_id": sv_id},
+                            created_at=now_tx2,
+                        )
+                modified_count += 1
+
+        # Mark ACTIVE baseline entries missing from this snapshot as REMOVED
+        for base_id_key in sorted(comparable):
+            base_item = baseline[base_id_key]
+            if base_item.presence != "ACTIVE":
+                continue
+            if base_id_key not in extracted_ids:
+                transition_entry_presence(
+                    conn,
+                    entry_id=base_id_key,
+                    to_presence="REMOVED",
+                    actor="delta",
+                    reason="MISSING_IN_SNAPSHOT",
+                    detail={
+                        "snapshot_id": snapshot_id,
+                        "source_table": base_item.source_table,
+                        "classification": "DELETED_IN_SOURCE",
+                    },
+                    now_utc=now_tx2,
+                )
+                removed_count += 1
+
+        pub_cur = conn.execute(
+            "UPDATE master_snapshots "
+            "SET status = 'COMPLETE', db_sha256 = ?, schema_fingerprint = ?, "
+            "    adapter_profile = ?, provenance_json = ?, run_hash = ?, completed_at = ? "
+            "WHERE snapshot_id = ? AND status = 'PREPARING';",
+            (
+                bundle.master_db_sha256,
+                bundle.schema_fingerprint,
+                bundle.profile_id,
+                provenance_json,
+                bundle.run_hash,
+                now_tx2,
+                snapshot_id,
+            ),
+        )
+        if pub_cur.rowcount != 1:
+            raise StateDBBusyError(
+                f"Failed to publish snapshot {snapshot_id}: expected status='PREPARING'.",
+                error_code="INGEST_LEASE_LOST",
+                detail={"snapshot_id": snapshot_id},
+            )
+
+        handoff = publish_evidence(conn, bundle, snapshot_id, baseline_id)
+        select_complete(
+            conn,
+            snapshot_id,
+            actor="delta",
+            reason="INGEST_ACTIVATED",
+            counts=dict(handoff, removed=removed_count, restored=restored_count),
+        )
+        conn.execute(
+            "DELETE FROM ingest_leases WHERE lease_id = 1 AND owner_token = ?;",
+            (owner_token,),
+        )
+        record_state_event(
+            conn,
+            entity_type="master_snapshot",
+            entity_id=str(snapshot_id),
+            from_state="PREPARING",
+            to_state="COMPLETE",
+            actor="delta",
+            reason="INGEST_PUBLISHED",
+            detail={
+                "baseline_snapshot_id": baseline_id,
+                "new": new_count,
+                "unchanged": unchanged_count,
+                "raw_drift": raw_drift_count,
+                "context_changed": context_changed_count,
+                "modified": modified_count,
+                "removed": removed_count,
+                "restored": restored_count,
+                "archived_preserved": archived_preserved_count,
+            },
+            created_at=now_tx2,
+        )
+        conn.execute("COMMIT;")
+    except MassRemovalError:
+        raise
+    except StateDBBusyError:
+        _rollback_quietly(conn)
+        raise
+    except sqlite3.OperationalError as exc:
+        _rollback_quietly(conn)
+        if is_busy_error(exc):
+            try:
+                _abort_preparing_snapshot(
+                    conn,
+                    snapshot_id=snapshot_id,
+                    owner_token=owner_token,
+                    reason="STATE_DB_BUSY_TX2",
+                )
+            except sqlite3.Error:
+                pass
+            raise StateDBBusyError(
+                f"State DB locked during ingest Tx 2: {exc}",
+                detail={"snapshot_id": snapshot_id, "phase": "tx2_publish"},
+            ) from exc
+        try:
+            _abort_preparing_snapshot(
+                conn,
+                snapshot_id=snapshot_id,
+                owner_token=owner_token,
+                reason="INGEST_TX2_FAILED",
+                detail={"error": str(exc)},
+            )
+        except sqlite3.Error:
+            pass
+        raise
+    except Exception as exc:
+        _rollback_quietly(conn)
+        try:
+            _abort_preparing_snapshot(
+                conn,
+                snapshot_id=snapshot_id,
+                owner_token=owner_token,
+                reason="INGEST_TX2_FAILED",
+                detail={"error": f"{type(exc).__name__}: {exc}"},
+            )
+        except sqlite3.Error:
+            pass
+        raise
+
+    # Post-ingest full integrity and foreign-key verification per ADR-0001
+    ic_rows = conn.execute("PRAGMA integrity_check;").fetchall()
+    if ic_rows != [("ok",)]:
+        raise CorruptStateDBError(
+            f"State DB failed post-ingest PRAGMA integrity_check: {ic_rows}",
+            error_code="POST_INGEST_INTEGRITY_FAILED",
+            detail={"snapshot_id": snapshot_id, "result": [str(r[0]) for r in ic_rows]},
+        )
+    fk_rows = conn.execute("PRAGMA foreign_key_check;").fetchall()
+    if fk_rows:
+        raise CorruptStateDBError(
+            f"State DB failed post-ingest PRAGMA foreign_key_check: {fk_rows[:5]}",
+            error_code="POST_INGEST_FK_FAILED",
+            detail={"snapshot_id": snapshot_id, "violations": len(fk_rows)},
+        )
+
+    return DeltaIngestReport(
+        snapshot_id=snapshot_id,
+        baseline_snapshot_id=baseline_id,
+        noop=False,
+        handoff=handoff,
+        abandoned_swept=abandoned_swept,
+        master_db_sha256=bundle.master_db_sha256,
+        schema_fingerprint=bundle.schema_fingerprint,
+        run_hash=bundle.run_hash,
+        profile_id=bundle.profile_id,
+        total_extracted=len(bundle.entries),
+        new_count=new_count,
+        unchanged_count=unchanged_count,
+        raw_drift_count=raw_drift_count,
+        context_changed_count=context_changed_count,
+        modified_count=modified_count,
+        removed_count=removed_count,
+        restored_count=restored_count,
+        archived_preserved_count=archived_preserved_count,
+        warnings=warnings_dicts,
+    )
+
+

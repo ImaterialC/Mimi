@@ -1,0 +1,388 @@
+def test_external_pathological_regex_fails_closed_with_bounded_cli_runtime(
+    tmp_path: Path,
+) -> None:
+    candidate = f"{'a' * 36}!"
+
+    def prepare_workspace(name: str) -> tuple[Path, Path, Path]:
+        ws = tmp_path / name
+        rc, _ = _run_mimi("--json", "--workspace", str(ws), "init")
+        assert rc == ExitCode.OK
+        master = build_stage2_derived_db(tmp_path / f"{name}.db", item_count=1)
+        with sqlite3.connect(master) as conn:
+            conn.execute("UPDATE item_data SET item_name = ? WHERE item_id = 1;", (candidate,))
+        rc, _ = _run_mimi("--json", "--workspace", str(ws), "ingest", "--master-db", str(master))
+        assert rc == ExitCode.OK
+        return ws, master, tmp_path / f"{name}_tl"
+
+    def run_bounded_cli(ws: Path, command: str) -> dict:
+        proc = subprocess.run(
+            [sys.executable, "-m", "mimi", "--json", "--workspace", str(ws), command],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=False,
+            timeout=12,
+        )
+        envelope = json.loads(proc.stdout)
+        assert set(envelope) == ENVELOPE_KEYS
+        assert envelope["contract_version"] == 1
+        assert envelope["command"] == command
+        assert envelope["exit_code"] == proc.returncode
+        return envelope
+
+    # The seed preflight must terminate and refuse to seed when regex execution times out.
+    seed_ws, _seed_master, seed_tl = prepare_workspace("seed_ws")
+    seed_tl.mkdir()
+    (seed_tl / "items.txt").write_text(
+        f"{candidate}=Safe Translation\nr:^(a+)+$=Regex Translation\n", encoding="utf-8"
+    )
+    rc, _ = _run_mimi("--json", "--workspace", str(seed_ws), "index-tl", "--tl-root", str(seed_tl))
+    assert rc == ExitCode.OK
+    seed_env = run_bounded_cli(seed_ws, "seed-tl")
+    assert seed_env["exit_code"] == ExitCode.OK
+    assert seed_env["summary"]["seeded_drafted"] == 0
+    assert any(
+        warning["detail"].get("conflict_kind") == "UNVERIFIABLE_EXTERNAL_REGEX"
+        for warning in seed_env["warnings"]
+    )
+
+    # A previously active candidate must make collision checking return Class D BLOCK.
+    collision_ws, _collision_master, collision_tl = prepare_workspace("collision_ws")
+    collision_tl.mkdir()
+    collision_file = collision_tl / "items.txt"
+    collision_file.write_text(f"{candidate}=Safe Translation\n", encoding="utf-8")
+    rc, _ = _run_mimi(
+        "--json", "--workspace", str(collision_ws), "index-tl", "--tl-root", str(collision_tl)
+    )
+    assert rc == ExitCode.OK
+    rc, _ = _run_mimi("--json", "--workspace", str(collision_ws), "seed-tl")
+    assert rc == ExitCode.OK
+    collision_file.write_text(
+        f"{candidate}=Safe Translation\nr:^(a+)+$=Regex Translation\n", encoding="utf-8"
+    )
+    rc, _ = _run_mimi(
+        "--json", "--workspace", str(collision_ws), "index-tl", "--tl-root", str(collision_tl)
+    )
+    assert rc == ExitCode.OK
+    collision_env = run_bounded_cli(collision_ws, "check-collisions")
+    assert collision_env["exit_code"] == ExitCode.GLOBAL_COLLISION_BLOCKED
+    assert collision_env["errors"][0]["code"] == "GLOBAL_COLLISION_BLOCKED"
+    assert collision_env["errors"][0]["detail"]["class_d_count"] >= 1
+
+
+def test_cli_export_jsonl_refuses_state_db_and_sidecar_overwrite(tmp_path: Path) -> None:
+    """PR #6 P1-1: Subprocess CLI rejects State DB + sidecar targets and leaves DB untouched."""
+    ws = tmp_path / "ws"
+    rc, init_env = _run_mimi("--json", "--workspace", str(ws), "init")
+    assert rc == ExitCode.OK
+    state_db = Path(init_env["artifacts"]["state_db"])
+
+    m1 = build_stage2_derived_db(tmp_path / "m1.db", item_count=3)
+    rc, _ = _run_mimi("--json", "--workspace", str(ws), "ingest", "--master-db", str(m1))
+    assert rc == ExitCode.OK
+
+    original_bytes = state_db.read_bytes()
+    forbidden_targets = [
+        str(state_db),
+        f"{state_db}-wal",
+        f"{state_db}-shm",
+        f"{state_db}-journal",
+    ]
+    if os.name == "nt":
+        forbidden_targets.append(str(state_db).upper())
+
+    for target in forbidden_targets:
+        rc, err_env = _run_mimi(
+            "--json",
+            "--workspace",
+            str(ws),
+            "--state-db",
+            str(state_db),
+            "export-jsonl",
+            "--output",
+            target,
+        )
+        assert rc == ExitCode.CLI_USAGE_ERROR
+        assert err_env["errors"][0]["code"] == "EXPORT_OVERWRITES_STATE_DB"
+
+    assert state_db.read_bytes() == original_bytes
+
+
+def test_cli_json_argument_error_emits_envelope_exit_2() -> None:
+    rc, env = _run_mimi("--json", "db", "inspect")
+    assert rc == ExitCode.CLI_USAGE_ERROR
+    assert env["ok"] is False
+    assert env["errors"][0]["code"] == "CLI_ARGUMENT_ERROR"
+
+
+def test_cli_json_sidecar_and_schema_drift_exit_codes(tmp_path: Path) -> None:
+    ws = tmp_path / "ws"
+    db_wal = build_synthetic_derived_db(tmp_path / "with_wal.db")
+    Path(f"{db_wal}-wal").write_bytes(b"wal")
+    rc, env = _run_mimi(
+        "--json",
+        "--workspace",
+        str(ws),
+        "db",
+        "inspect",
+        "--master-db",
+        str(db_wal),
+    )
+    assert rc == ExitCode.MASTER_DB_ERROR
+    assert env["errors"][0]["code"] == "MASTER_DB_SIDECAR_PRESENT"
+
+    db_drift = build_synthetic_derived_db(tmp_path / "drift.db", drop_table="unit_data")
+    rc, env = _run_mimi(
+        "--json",
+        "--workspace",
+        str(ws),
+        "db",
+        "inspect",
+        "--master-db",
+        str(db_drift),
+    )
+    assert rc == ExitCode.SCHEMA_DRIFT_OR_MASS_REMOVAL
+    assert env["errors"][0]["code"] == "SCHEMA_ANCHOR_MISMATCH"
+
+
+def test_cli_json_corrupt_profile_config_exit_6(tmp_path: Path) -> None:
+    ws = tmp_path / "ws"
+    bad_cfg = tmp_path / "bad_profile.json"
+    bad_cfg.write_text("{not valid json", encoding="utf-8")
+    db = build_synthetic_derived_db(tmp_path / "ok.db")
+
+    rc, env = _run_mimi(
+        "--json",
+        "--workspace",
+        str(ws),
+        "db",
+        "inspect",
+        "--master-db",
+        str(db),
+        "--profile-config",
+        str(bad_cfg),
+    )
+    assert rc == ExitCode.CORRUPT_STATE_OR_CONFIG
+    assert env["errors"][0]["code"] == "CORRUPT_CONFIG_JSON"
+
+
+def test_m2_docs_and_ledger_commands_emit_json_contract_envelopes(tmp_path: Path) -> None:
+    tl = tmp_path / "tl"
+    tl.mkdir()
+    (tl / "items.txt").write_text("item=Item\n", encoding="ascii")
+    release = tmp_path / "release.yml"
+    release.write_text("7z a game.7z . -xr!*.md\n", encoding="ascii")
+
+    rc, verify = _run_mimi(
+        "--json", "docs", "verify-release", "--tl-root", str(tl),
+        "--release-workflow", str(release),
+    )
+    assert rc == ExitCode.OK and verify["command"] == "docs verify-release"
+    rc, generate = _run_mimi(
+        "--json", "--workspace", str(tmp_path / "docs_ws"), "docs", "generate",
+        "--tl-root", str(tl),
+        "--output-dir", str(tmp_path / "docs"),
+    )
+    assert rc == ExitCode.OK and generate["command"] == "docs generate"
+
+    ws = tmp_path / "ws"
+    rc, initialized = _run_mimi("--json", "--workspace", str(ws), "init")
+    assert rc == ExitCode.OK
+    master = build_stage2_derived_db(tmp_path / "master.db", item_count=1)
+    rc, ingested = _run_mimi(
+        "--json", "--workspace", str(ws), "ingest", "--master-db", str(master),
+    )
+    assert rc == ExitCode.OK and ingested["command"] == "ingest"
+    rc, recorded = _run_mimi(
+        "--json", "--workspace", str(ws), "ledger", "record", "--tl-root", str(tl), "--no-git",
+    )
+    assert rc == ExitCode.OK and recorded["command"] == "ledger record"
+
+    texture_input = tmp_path / "textures.json"
+    texture_input.write_text(
+        json.dumps([{
+            "asset_id": "texture:test",
+            "file_path": "Texture/test.png",
+            "status_axes": {
+                "mapping_status": "EXACT_UNIQUE", "migration_status": "LEGACY_ANCHORED",
+                "quality_status": "PASS", "runtime_status": "NOT_TESTED",
+                "provenance_status": "UNVERIFIED_LEGACY",
+            },
+            "kind_payload": {
+                "file_sha256": "a" * 64, "png_profile": "original",
+                "texture_hash_strategy": "source-sha256", "original_hash": "original",
+            },
+        }]), encoding="ascii"
+    )
+    rc, imported = _run_mimi(
+        "--json", "--workspace", str(ws), "ledger", "import-textures",
+        "--input", str(texture_input),
+    )
+    assert rc == ExitCode.OK and imported["command"] == "ledger import-textures"
+    ledger_path = tmp_path / "ledger.json"
+    rc, exported = _run_mimi(
+        "--json", "--workspace", str(ws), "ledger", "export", "--output", str(ledger_path),
+    )
+    assert rc == ExitCode.OK and exported["command"] == "ledger export"
+    assert exported["summary"]["asset_count"] >= 1
+    assert ledger_path.is_file()
+
+
+def test_m2_cli_error_envelopes_cover_usage_master_config_and_validation_exits(
+    tmp_path: Path,
+) -> None:
+    rc, usage = _run_mimi("--json", "docs", "verify-release")
+    assert rc == ExitCode.CLI_USAGE_ERROR
+    assert usage["exit_code"] == 2 and usage["errors"]
+
+    missing_master = tmp_path / "missing.db"
+    rc, master_error = _run_mimi(
+        "--json", "--workspace", str(tmp_path / "ws"), "db", "inspect",
+        "--master-db", str(missing_master),
+    )
+    assert rc == ExitCode.MASTER_DB_ERROR
+    assert master_error["exit_code"] == 3
+
+    corrupt_db = tmp_path / "corrupt.sqlite3"
+    corrupt_db.write_bytes(b"not sqlite")
+    rc, config_error = _run_mimi(
+        "--json", "--state-db", str(corrupt_db), "init",
+    )
+    assert rc == ExitCode.CORRUPT_STATE_OR_CONFIG
+    assert config_error["exit_code"] == 6
+
+    ws = tmp_path / "validation_ws"
+    rc, _ = _run_mimi("--json", "--workspace", str(ws), "init")
+    assert rc == ExitCode.OK
+    invalid = tmp_path / "invalid-textures.json"
+    invalid.write_text("{bad", encoding="ascii")
+    rc, validation = _run_mimi(
+        "--json", "--workspace", str(ws), "ledger", "import-textures", "--input", str(invalid),
+    )
+    assert rc == ExitCode.VALIDATION_OR_CODEC_BLOCKED
+    assert validation["exit_code"] == 7
+    assert validation["errors"][0]["code"] == "TEXTURE_RECORD_INVALID"
+
+
+def test_cli_json_state_db_corrupt_exit_6_and_busy_exit_8_subprocess(tmp_path: Path) -> None:
+    ws = tmp_path / "ws"
+    corrupt_db = tmp_path / "corrupt_state.sqlite3"
+    corrupt_db.write_bytes(b"not a sqlite file")
+
+    rc, env6 = _run_mimi(
+        "--json",
+        "--workspace",
+        str(ws),
+        "--state-db",
+        str(corrupt_db),
+        "init",
+    )
+    assert rc == ExitCode.CORRUPT_STATE_OR_CONFIG
+    assert env6["errors"][0]["code"] == "CORRUPT_STATE_DB"
+
+    valid_db = tmp_path / "locked_state.sqlite3"
+    init_state_db(valid_db)
+    locker = sqlite3.connect(str(valid_db), isolation_level=None)
+    try:
+        locker.execute("BEGIN IMMEDIATE;")
+        rc, env8 = _run_mimi(
+            "--json",
+            "--workspace",
+            str(ws),
+            "--state-db",
+            str(valid_db),
+            "init",
+            extra_env={BUSY_TIMEOUT_ENV_VAR: "50"},
+        )
+        assert rc == ExitCode.STATE_DB_BUSY
+        assert env8["errors"][0]["code"] == "STATE_DB_BUSY"
+    finally:
+        locker.execute("ROLLBACK;")
+        locker.close()
+
+
+def test_cli_init_rejects_workspace_link_before_creating_subdirs(tmp_path: Path) -> None:
+    real_target = tmp_path / "real_target"
+    real_target.mkdir()
+    link_ws = tmp_path / "linked_ws"
+    outside_state = tmp_path / "outside_state.sqlite3"
+
+    if os.name == "nt":
+        mk = subprocess.run(
+            ["cmd", "/c", "mklink", "/J", str(link_ws), str(real_target)],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if mk.returncode != 0:
+            pytest.skip(f"Could not create Windows junction: {mk.stderr}")
+    else:
+        link_ws.symlink_to(real_target, target_is_directory=True)
+
+    rc, env = _run_mimi(
+        "--json",
+        "--workspace",
+        str(link_ws),
+        "--state-db",
+        str(outside_state),
+        "init",
+    )
+    assert rc == ExitCode.MASTER_DB_ERROR
+    assert env["errors"][0]["code"] == "REPARSE_OR_SYMLINK_FORBIDDEN"
+    assert list(real_target.iterdir()) == []
+    assert not outside_state.exists()
+
+
+def test_cli_json_unexpected_exception_emits_exit_1(monkeypatch, capsys) -> None:
+    def _boom(_args):
+        raise RuntimeError("simulated crash")
+
+    monkeypatch.setattr("mimi.cli._cmd_init", _boom)
+    rc = cli_main(["--json", "init"])
+    assert rc == ExitCode.INTERNAL_ERROR
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["exit_code"] == 1
+    assert payload["ok"] is False
+    assert payload["errors"][0]["code"] == "INTERNAL_ERROR"
+
+
+def test_stage4_status_counts_and_nested_usage_labels_are_additive(tmp_path: Path) -> None:
+    workspace = tmp_path / "stage4_status"
+    rc, initialized = _run_mimi("--json", "--workspace", str(workspace), "init")
+    assert rc == ExitCode.OK
+    assert initialized["summary"]["schema_version"] == "0007"
+
+    rc, status = _run_mimi("--json", "--workspace", str(workspace), "status")
+    assert rc == ExitCode.OK
+    assert "schema_version" in status["summary"]
+    assert "snapshots_by_status" in status["summary"]
+    assert status["summary"]["stage4"]["compiled_rows"] == 0
+    assert status["summary"]["stage4"]["batches_open"] == 0
+
+    rc, error = _run_mimi(
+        "--json",
+        "--workspace",
+        str(workspace),
+        "batch",
+        "import",
+        "--batch-id",
+        "1",
+    )
+    assert rc == ExitCode.CLI_USAGE_ERROR
+    assert error["command"] == "batch import"
+
+
+def test_approve_batch_id_zero_is_not_treated_as_missing(tmp_path: Path) -> None:
+    workspace = tmp_path / "approve_zero"
+    rc, _ = _run_mimi("--json", "--workspace", str(workspace), "init")
+    assert rc == ExitCode.OK
+    rc, error = _run_mimi(
+        "--json",
+        "--workspace",
+        str(workspace),
+        "approve",
+        "--batch-id",
+        "0",
+    )
+    assert rc == ExitCode.CLI_USAGE_ERROR
+    assert error["command"] == "approve"

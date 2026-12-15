@@ -1,0 +1,192 @@
+### 3.2 Logical schema
+
+The following is the minimum logical model. Column names may be refined during Stage 1, but these entities and relationships should be locked before implementing workflows.
+
+| Table | Key fields and constraints | Purpose |
+|---|---|---|
+| `schema_meta` | `key TEXT PRIMARY KEY`, `value TEXT NOT NULL` | Schema version, application version, migration state |
+| `master_snapshots` | `snapshot_id PK`, `db_sha256`, `source_kind`, `schema_fingerprint`, `adapter_profile`, `created_at`, `status`, `parent_snapshot_id FK` | One imported Master DB snapshot; only `COMPLETE` snapshots are eligible for delta comparison |
+| `snapshot_tables` | `(snapshot_id, table_name) PK`, `row_count`, `pk_fingerprint`, `content_sha256`, `status` | Proves each required table was scanned successfully |
+| `entries` | `entry_id PK`, `source_table`, `record_key`, `field_path`, `first_seen_at` | Stable source locator independent of its current JP value |
+| `source_versions` | `source_version_id PK`, `entry_id FK`, `source_sha256`, `source_text`, `created_at`, `UNIQUE(entry_id, source_sha256)` | Immutable JP value versions; exact original source text is retained |
+| `snapshot_entries` | `(snapshot_id, entry_id) PK`, `source_version_id FK`, `delta_kind`, `category`, `context_json`, `context_sha256`, `relation_sha256`, `present` | Membership, current text version, context, and delta classification per snapshot |
+| `entry_unit_links` | `(snapshot_id, entry_id, unit_id, relation_path, relation_role) PK` | Many-to-many unit association, including shared skills/effects/RF provenance |
+| `entry_work` | `(entry_id, source_version_id) PK`, `state`, `selected_revision_id`, `reviewed_context_sha256`, `approved_by`, `approved_at`, `last_updated_at` | Work lifecycle for a specific JP version |
+| `translation_revisions` | `revision_id PK`, `entry_id`, `source_version_id`, `target_locale`, `translation`, `origin`, `agent`, `import_ref`, `created_at`, `validator_version`, `validation_json` | Append-only human, community, or AI translation candidates |
+| `review_events` | `review_id PK`, `revision_id FK`, `batch_id`, `reviewer`, `role`, `verdict`, `review_note`, `proposed_translation`, `created_at` | Immutable independent QA results and reviewer provenance |
+| `state_events` | `event_id PK`, `entry_id`, `source_version_id`, `from_state`, `to_state`, `actor`, `reason`, `created_at` | Audit trail for every lifecycle transition |
+| `batches` | `batch_id PK`, `scope_key`, `category`, `snapshot_id`, `prompt_version`, `manifest_sha256`, `status`, `created_at` | Immutable AI handoff unit |
+| `batch_items` | `(batch_id, ordinal) PK`, `entry_id`, `source_version_id`, `context_sha256`, `UNIQUE(batch_id, entry_id)` | Exact batch membership and ordering |
+| `community_imports` | `import_id PK`, `root_fingerprint`, `repo_revision`, `encoding_policy`, `started_at`, `completed_at`, `status` | Provenance for each community scan |
+| `community_lines` | `line_id PK`, `import_id FK`, `relative_path`, `line_number`, `source_text`, `target_text`, `parse_status`, `anomaly_json` | Raw decoded XUAT records with path/line provenance |
+| `community_matches` | `(line_id, entry_id, source_version_id) PK`, `match_kind`, `match_status`, `notes` | Exact-key or advisory matches to Mimi entries |
+| `audit_runs` | `audit_id PK`, `scope`, `root_fingerprint`, `started_at`, `completed_at`, `status` | Reproducible audit execution record |
+| `audit_findings` | `finding_id PK`, `audit_id FK`, `severity`, `code`, `object_ref`, `detail_json`, `resolved_at`, `resolution_note` | Durable lint, collision, and data-integrity findings |
+| `compile_runs` | `compile_id PK`, `snapshot_id`, `baseline_fingerprint`, `output_fingerprint`, `status`, `created_at`, `manifest_sha256` | Immutable record of a build attempt |
+| `compile_files` | `(compile_id, relative_path) PK`, `sha256`, `entry_count` | Exact generated output manifest |
+| `compile_members` | `(compile_id, entry_id, source_version_id) PK`, `revision_id`, `xuat_key_sha256`, `relative_path` | Proves which approved revision was emitted |
+
+Use foreign keys and `CHECK` constraints for enums, locale, verdict values, and uniqueness. Store structured JSON only as validated text columns; do not depend on SQLite JSON extensions for core operation. Index `entry_id`, `source_sha256`, exact `source_text` lookups via a hash-plus-exact-string check, `state`, `batch_id`, and `xuat_key_sha256`.
+
+**Important versioning detail:** `source_sha256` is a lookup aid, not proof of equality by itself. Whenever a hash match is used, compare the exact stored JP string as a second check. Keep the source string exactly as extracted; do not normalize Unicode, whitespace, punctuation, or line endings in the identity layer.
+
+### 3.3 Entry identity and version binding
+
+- `entry_id = SHA-256(canonical_encode(source_table, canonical_record_key, field_path))`, using the exact encoding and tuple convention frozen from Kyouka's `translation_export.py`.
+- `source_version_id` refers to one exact source value for that `entry_id` and is immutable.
+- `context_sha256` fingerprints the translation-relevant context: category, relation path, unit/form associations, skill/level metadata, and approved glossary/alias context version. Do not hash volatile UI-only display data into this fingerprint.
+- A translation revision references both `entry_id` and `source_version_id`. It cannot be silently reused for a different JP value.
+- A review is valid only for the revision and context fingerprint that the reviewer saw. Context changes require review when the changed relation can change meaning, even when the JP string is byte-for-byte unchanged.
+
+This model prevents two common defects: a stale approved translation surviving a JP source change, and a shared skill text being translated as though it belonged exclusively to whichever unit happened to be encountered first.
+
+### 3.4 Lifecycle state machine
+
+Core states:
+
+```text
+NEW -> DRAFTED -> REVIEWED -> APPROVED -> COMPILED
+```
+
+Additional archival behavior:
+
+```text
+NEW | DRAFTED | REVIEWED | APPROVED | COMPILED -> ARCHIVED
+```
+
+Definitions and gates:
+
+| State | Meaning | Promotion requirement |
+|---|---|---|
+| `NEW` | Source version discovered; no active translation candidate | A candidate is imported or created for this exact source version |
+| `DRAFTED` | One or more translation candidates exist | Deterministic validation passes; a revision is selected for review |
+| `REVIEWED` | Required independent QA reviews have completed with no unresolved issue; review context hash matches current context | Explicit maintainer approval of a selected revision |
+| `APPROVED` | Human-approved revision for the exact JP version and reviewed context | Compiler revalidates all gates and global XUAT key space |
+| `COMPILED` | The approved revision was emitted in at least one successful compile run | A later source version receives its own work row; a new candidate/revision does not inherit this state |
+| `ARCHIVED` | Source record disappeared or was retired; history and translation memory remain | Reappearance creates/reuses a source version with an explicit reactivation/review decision |
+
+Rules:
+
+- Community translations seed `DRAFTED` candidates at most; they never become `APPROVED` merely because they are already in the production repository.
+- An AI translator's output becomes `DRAFTED` only after strict JSON and deterministic content validation pass.
+- `REVIEWED` is not an AI vote count alone: the configured review policy must pass, all issue findings must be resolved, and the reviewed context must match the current snapshot context.
+- `APPROVED` is a human action recorded with actor and timestamp. A language model cannot approve.
+- `COMPILED` is set only after staged files and manifest are fully written, verified, and committed as a successful local compile run. A failed compile must not partially update entry states.
+- A changed source value gets a new `source_version_id` and a new `NEW` work row. The prior revision remains attached to the prior version and may be consulted as translation memory, but is not automatically current.
+- A material context change invalidates the review/approval gate for that current entry version. Keep the candidate, but send it back to `DRAFTED` for re-review.
+- A removed source record is archived, not deleted. It is excluded from new compilation, but all revisions and approvals remain queryable.
+
+Implement transitions in one application service using `BEGIN IMMEDIATE`, checking the expected prior state and writing `state_events` in the same transaction. Do not allow callers to update state columns directly.
+
+### 3.5 Delta engine behavior
+
+Every extraction is first recorded as a `PREPARING` snapshot. It becomes `COMPLETE` only when all required tables, relations, and text-field scans finish successfully and their counts/digests are committed. Delta comparison is permitted only between complete snapshots produced by compatible adapter profiles.
+
+Comparison key: stable `entry_id`.
+
+| Previous snapshot | Current snapshot | Delta result | Action |
+|---|---|---|---|
+| Absent | Present | `NEW` | Create registry/source version/work row; initialize `NEW` |
+| Present, same exact JP text | Present, same exact JP text | `UNCHANGED` | Reuse source version; update snapshot membership and context links |
+| Present, JP text differs | Present, JP text differs | `CHANGED` | Create source version and `NEW` work row; preserve old work/revisions |
+| Present | Absent from a complete compatible extraction | `REMOVED` | Mark old snapshot membership as absent and work as `ARCHIVED`; retain all history |
+
+Additional rules:
+
+- **Do not emit removals from an incomplete extraction.** Missing table, unsupported column, query timeout, schema mismatch, or partial traversal aborts snapshot finalization. No old entry is archived because of an extraction failure.
+- **Relation-only changes are separately reported.** If JP text is unchanged but unit links, skill-level mapping, or semantic context changes, the text delta remains `UNCHANGED` while `relation_sha256`/`context_sha256` changes. Entries whose meaning or ownership may have changed require re-review.
+- **Removed then reappeared:** keep the historical `ARCHIVED` work row. Reappearance is recorded in the new snapshot and requires an explicit reactivation rule; it must not silently overwrite the prior archive record.
+- **Source moved to a different table/key:** because the locator changed, it is a `REMOVED` old entry plus `NEW` new entry. Any cross-ID migration is an explicit, audited maintainer mapping—not a fuzzy automatic merge.
+- **Snapshot identity:** include Master DB SHA-256, source kind, schema fingerprint, adapter/profile ID, and extraction version. Do not assume a human-provided game version string uniquely identifies a DB.
+- **Delta reports:** include counts and entry-level detail for all four required statuses, plus relation/context changes, schema coverage, and skipped/unsupported fields.
+
+### 3.6 Coverage definitions
+
+Publish separate metrics; never report one ambiguous “coverage” percentage.
+
+1. **Entry coverage:** current extracted entry versions with a non-empty selected translation candidate / current extracted entry versions.
+2. **Reviewed coverage:** current entries in `REVIEWED`, `APPROVED`, or `COMPILED` / current extracted entries.
+3. **Approved coverage:** current entries in `APPROVED` or `COMPILED` / current extracted entries.
+4. **Compile coverage:** current entries actually emitted or already present identically in the baseline / current extracted entries.
+5. **Global-key coverage:** distinct exact JP keys with a resolved EN value / distinct current exact JP keys. Report conflicts and unassigned duplicate groups separately.
+
+Report both entry-level and unique-JP-key-level counts. A repeated source string can represent several source locations but only one global XUAT dictionary key.
+
+---
+
+## 4. XUAT Codec, Global Collision Resolution & Misora-Style Audit Engine
+
+### 4.1 Community repository ingestion
+
+Treat `D:\PriconneRe-TL` as an external read-only input during import/audit. Mimi must not modify it while scanning.
+
+Import sequence:
+
+1. Resolve and canonicalize the root path; reject a missing root, unsafe symlink traversal, or path escaping the configured root.
+2. Recursively enumerate `.txt` files in deterministic case-insensitive path order, while retaining their exact relative paths and case.
+3. Record a root fingerprint and, where available, the checked-out repository commit. Do not require Git metadata for indexing.
+4. Decode files according to the target repository's verified encoding convention. Record BOM, newline style, and decode errors. Do not guess through lossy replacement characters.
+5. Parse each entry using the verified XUAT parser/codec. Retain relative path, line number, raw line, decoded JP key, decoded EN value, and parse warnings.
+6. Detect malformed lines, repeated identical pairs, duplicate JP keys with distinct EN values, empty keys/values, suspicious directives, and tag/placeholder anomalies.
+7. Match community JP keys to Mimi's current and historical source values by **exact decoded string**. Hash first for indexing, then compare exact strings.
+8. Seed matching candidate translations as community-origin revisions in `DRAFTED`; attach import provenance. Report unmatched entries and ambiguous source matches without silently selecting a semantic owner.
+
+Fuzzy/normalized matches may be shown as suggestions only. They must not seed an approved translation or silently rewrite a source key. Exact matching is the safe default because runtime XUAT lookup is based on the actual key string.
+
+### 4.2 Round-trip codec policy
+
+The codec must be treated as a compatibility boundary with XUnity.AutoTranslator, not as ad hoc string formatting. Port/adapt Misora's text-encoding logic where appropriate, and compare behavior against the actual `TextHelper.cs` implementation and representative files from the target XUAT tree before claiming parity. A useful pinned upstream reference for the implementation review is [`TextHelper.cs` at commit `bf294dcb991dbad8b6ca69165be2ffc5f32483d2](https://github.com/bbepis/XUnity.AutoTranslator/blob/bf294dcb991dbad8b6ca69165be2ffc5f32483d2/src/XUnity.AutoTranslator.Plugin.Core/Utilities/TextHelper.cs); verify the exact revision bundled/used by the target game workflow before Stage 3 is signed off.
+
+That reference's writer (`Encode` / `EscapeNewlines`) applies these transformations:
+
+- `=` becomes `\=`;
+- literal backslash becomes `\\`;
+- LF becomes `\n` and CR becomes `\r`;
+- a consecutive `//` pair is written as `\/\/` (four output characters: backslash, slash, backslash, slash), not as two bare slashes;
+- other characters, including ordinary Unicode, are written as themselves.
+
+The corresponding reader also accepts `\uXXXX` escapes and legacy `%3D` as a backwards-compatible equals sign, although the writer above does not emit those forms. The reader treats an unescaped `//` as an inline-comment delimiter: before the key/value separator it rejects the line; after the separator it truncates the remainder as a comment. It splits on the first unescaped `=` and preserves unknown backslash escapes as a backslash plus the following character.
+
+**Important `//` edge case:** in the pinned implementation, the writer emits `\/\/`, while the reader's unknown-escape branch preserves each backslash before `/`. Therefore a naïve `ReadTranslationLineAndDecode(Encode(text))` identity assumption is not justified for strings containing `//`. Mimi must reproduce the target runtime's actual behavior in a golden test and determine whether another layer in the target deployment removes that escape marker. Until the end-to-end lookup behavior is proven lossless for a key/value containing `//`, emit a blocker (`XUAT_DOUBLE_SLASH_UNVERIFIED`) and do not compile that entry. Do not “fix” this by inventing a different slash encoding or by silently dropping the backslash.
+
+The compatibility test corpus must explicitly cover:
+
+- `=` and backslash escaping, independently and in combination;
+- LF and CR escaping, including CRLF file input;
+- `//` in the beginning, middle, and end of both key and value, plus the exact behavior of a trailing inline comment;
+- the reader's `\uXXXX` and `%3D` compatibility paths;
+- leading/trailing spaces, blank values, empty keys, Unicode, supplementary characters, and mixed CRLF/LF input;
+- literal escape-looking text such as the two characters `\n`, which must not be confused with an actual newline;
+- keys and values containing several reserved characters in combination.
+
+Codec implementation rules:
+
+- Use a single scanner/state machine or a faithful port of the reference helper; do not use a chain of unordered global replacements that can double-escape backslashes or escape generated escape sequences.
+- Implement writer and reader behavior as distinct, explicitly tested operations. Do not assume every writer escape has a symmetric inverse in the reader.
+- Preserve input text exactly at the internal source layer. Escaping happens only at the XUAT serialization boundary.
+- Write a deterministic encoding and newline convention matching the target repository's established practice; do not assume UTF-8 BOM or a newline style without checking its existing files.
+
+Required properties:
+
+```text
+reader(writer(text)) == text       # for the proven reversible character set
+parse(serialize(key, value)) == (key, value)  # same qualification; // is a dedicated blocker test
+serialize(parse(line)) == canonical_serialize(line)
+```
+
+The final property is canonical equivalence, not necessarily byte-for-byte reproduction of arbitrary legacy formatting. Golden files should assert exact expected bytes and exact target-runtime parse behavior. If the `//` case is not reversible in the target runtime, the safe behavior is to block those entries rather than claim universal round-trip support.
+
+### 4.3 Placeholder and markup integrity
+
+The deterministic validator must compare protected syntax in source and target before approval and again before compile.
+
+**Protected placeholders:** `{0}`, `{1}`, `%s`, `%d`, `{{A}}`, and any additional placeholder forms discovered in the game text. Use a tokenizer that preserves each exact token and count. For tokens whose order is semantically significant, require the same order; otherwise permit reordering only when the token class is explicitly declared reorderable. Default: exact multiset and order.
+
+**NGUI tags:** preserve color openers such as `[FFBB00]` and reset/close markers such as `[-]`. Validate pairing and nesting; do not treat every bracket expression as a color tag without a grammar.
+
+**Unity rich text:** parse and validate supported tags such as `<color=...>`, `</color>`, `<b>`, `</b>`, `<i>`, `</i>`, and any verified game-used tags. Enforce balanced nesting and preserve attributes exactly where required. Unknown markup is a warning or block according to the tag allowlist; do not strip it.
+
+**Directive rejection:** reject AI output that introduces XUAT regex directives (`r:` or `sr:`) in a directive position, especially at the beginning of a decoded key or serialized entry. Also flag suspicious directive-like prefixes in returned translation values for human inspection. The compiler must not create regex-based translation rules; Mimi supports literal keys only unless a separate, explicit future design is approved.
+
+The validator should emit stable finding codes such as `PLACEHOLDER_MISSING`, `PLACEHOLDER_EXTRA`, `NGUI_UNBALANCED`, `UNITY_TAG_MISMATCH`, `XUAT_DIRECTIVE_FORBIDDEN`, `XUAT_CODEC_ROUNDTRIP_FAILED`, and `UNTRANSLATED_IDENTICAL`.
+

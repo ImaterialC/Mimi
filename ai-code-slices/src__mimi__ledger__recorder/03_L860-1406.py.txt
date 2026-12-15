@@ -1,0 +1,547 @@
+            ae_cur = conn.execute(
+                """
+                INSERT INTO ledger_asset_events(
+                    event_id, observation_id, asset_id, asset_kind, event_kind, presence_state,
+                    category, category_tier, unit_id, display_label_policy,
+                    folder_path, file_path,
+                    mapping_status, migration_status, quality_status, runtime_status,
+                    provenance_status,
+                    original_author, original_translated_at,
+                    first_seen_in_repo_commit, first_seen_at, observed_import_at,
+                    last_content_change_commit, last_content_editor, last_content_changed_at,
+                    last_path_move_commit, last_path_moved_at,
+                    mimi_reviewed_by, mimi_reviewed_at, mimi_approved_by, mimi_approved_at,
+                    content_sha256, kind_payload_json
+                ) VALUES (
+                    ?, ?, ?, 'text', ?, 'PRESENT',
+                    ?, ?, ?, ?,
+                    ?, ?,
+                    ?, ?, ?, ?,
+                    ?,
+                    ?, ?,
+                    ?, ?, ?,
+                    ?, ?, ?,
+                    ?, ?,
+                    ?, ?, ?, ?,
+                    ?, ?
+                );
+                """,
+                (
+                    event_id,
+                    observation_id,
+                    asset_id,
+                    event_kind,
+                    cur_asset["category"],
+                    cur_asset["category_tier"],
+                    cur_asset["unit_id"],
+                    cur_asset["display_label_policy"],
+                    cur_asset["folder_path"],
+                    cur_asset["file_path"],
+                    cur_asset["mapping_status"],
+                    cur_asset["migration_status"],
+                    q_status,
+                    cur_asset["runtime_status"],
+                    cur_asset["provenance_status"],
+                    orig_author,
+                    orig_ts,
+                    first_commit,
+                    first_at,
+                    ts,
+                    last_content_commit,
+                    last_content_editor,
+                    last_content_at,
+                    last_move_commit,
+                    last_move_at,
+                    rev_by,
+                    rev_at,
+                    app_by,
+                    app_at,
+                    content_sha,
+                    json.dumps(
+                        kind_extra,
+                        sort_keys=True,
+                        separators=(",", ":"),
+                        ensure_ascii=True,
+                    ),
+                ),
+            )
+            assert ae_cur.lastrowid is not None
+            ae_id = int(ae_cur.lastrowid)
+            stats["assets_recorded"] += 1
+
+            if cur_asset["bindings"]:
+                conn.executemany(
+                    "INSERT INTO ledger_asset_bindings("
+                    "asset_event_id, entry_id, source_version_id, binding_role"
+                    ") VALUES (?, ?, ?, ?);",
+                    [(ae_id, eid, sv_id, role) for eid, sv_id, role in cur_asset["bindings"]],
+                )
+                stats["bindings_recorded"] += len(cur_asset["bindings"])
+
+            if cur_asset["occurrences"]:
+                occ_fps = cur_asset["occ_fps"]
+                conn.executemany(
+                    "INSERT INTO ledger_asset_occurrences("
+                    "asset_event_id, path, member, line, key_sha256, value_sha256, fingerprint_id"
+                    ") VALUES (?, ?, ?, ?, ?, ?, ?);",
+                    [
+                        (
+                            ae_id,
+                            path,
+                            member,
+                            line,
+                            ksha,
+                            vsha,
+                            occ_fps.get((path, member, line, ksha)),
+                        )
+                        for path, member, line, ksha, vsha in cur_asset["occurrences"]
+                    ],
+                )
+                stats["occurrences_recorded"] += len(cur_asset["occurrences"])
+
+        # Proven removals ONLY when scan_complete == 1.
+        if scan_complete == 1:
+            for asset_id, prior in sorted(prior_states.items()):
+                if prior["presence_state"] != "PRESENT":
+                    continue
+                if asset_id in observed_assets:
+                    continue
+                conn.execute(
+                    """
+                    INSERT INTO ledger_asset_events(
+                        event_id, observation_id, asset_id, asset_kind, event_kind, presence_state,
+                        category, category_tier, unit_id, display_label_policy,
+                        folder_path, file_path,
+                        mapping_status, migration_status, quality_status, runtime_status,
+                        provenance_status,
+                        original_author, original_translated_at,
+                        first_seen_in_repo_commit, first_seen_at, observed_import_at,
+                        last_content_change_commit, last_content_editor, last_content_changed_at,
+                        last_path_move_commit, last_path_moved_at,
+                        mimi_reviewed_by, mimi_reviewed_at, mimi_approved_by, mimi_approved_at,
+                        content_sha256, kind_payload_json
+                    ) VALUES (
+                        ?, ?, ?, 'text', 'REMOVED', 'REMOVED',
+                        ?, ?, ?, ?,
+                        ?, ?,
+                        ?, ?, ?, ?,
+                        ?,
+                        ?, ?,
+                        ?, ?, ?,
+                        ?, ?, ?,
+                        ?, ?,
+                        ?, ?, ?, ?,
+                        ?, ?
+                    );
+                    """,
+                    (
+                        event_id,
+                        observation_id,
+                        asset_id,
+                        prior["category"],
+                        prior["category_tier"],
+                        prior["unit_id"],
+                        prior["display_label_policy"],
+                        prior["folder_path"],
+                        prior["file_path"],
+                        prior["mapping_status"],
+                        prior["migration_status"],
+                        prior["quality_status"],
+                        prior["runtime_status"],
+                        prior["provenance_status"],
+                        prior["original_author"],
+                        prior["original_translated_at"],
+                        prior["first_seen_in_repo_commit"],
+                        prior["first_seen_at"],
+                        ts,
+                        prior["last_content_change_commit"],
+                        prior["last_content_editor"],
+                        prior["last_content_changed_at"],
+                        prior["last_path_move_commit"],
+                        prior["last_path_moved_at"],
+                        prior["mimi_reviewed_by"],
+                        prior["mimi_reviewed_at"],
+                        prior["mimi_approved_by"],
+                        prior["mimi_approved_at"],
+                        prior["content_sha256"],
+                        prior["kind_payload_json"],
+                    ),
+                )
+                stats["removals"] += 1
+                stats["assets_recorded"] += 1
+
+        conn.execute("COMMIT;")
+        return {
+            "event_id": event_id,
+            "observation_id": observation_id,
+            "snapshot_id": sid,
+            "tl_commit": resolved_commit,
+            "corpus_sha256": corpus_sha,
+            "scan_complete": bool(scan_complete),
+            "observed_at": ts,
+            **stats,
+        }
+    except Exception:
+        if conn.in_transaction:
+            conn.execute("ROLLBACK;")
+        raise
+
+
+def _validate_texture_item(item: Any, *, index: int) -> dict[str, Any]:
+    if not isinstance(item, dict):
+        raise WorkflowValidationError(
+            f"Texture record at index {index} must be a JSON object.",
+            error_code="TEXTURE_RECORD_INVALID",
+            detail={"index": index},
+        )
+    asset_id = item.get("asset_id")
+    if (
+        not isinstance(asset_id, str)
+        or not asset_id.startswith("texture:")
+        or len(asset_id) <= len("texture:")
+    ):
+        raise WorkflowValidationError(
+            f"Texture record[{index}] requires asset_id starting with 'texture:'.",
+            error_code="TEXTURE_RECORD_INVALID",
+            detail={"index": index, "asset_id": asset_id},
+        )
+    if item.get("asset_kind", "texture") != "texture":
+        raise WorkflowValidationError(
+            f"Texture record[{index}] must have asset_kind == 'texture'.",
+            error_code="TEXTURE_RECORD_INVALID",
+            detail={"index": index},
+        )
+    axes = item.get("status_axes")
+    if not isinstance(axes, dict):
+        raise WorkflowValidationError(
+            f"Texture record[{index}] requires status_axes object.",
+            error_code="TEXTURE_RECORD_INVALID",
+            detail={"index": index},
+        )
+    axis_checks = (
+        ("mapping_status", MAPPING_STATUSES),
+        ("migration_status", MIGRATION_STATUSES),
+        ("quality_status", QUALITY_STATUSES),
+        ("runtime_status", RUNTIME_STATUSES),
+        ("provenance_status", PROVENANCE_STATUSES),
+    )
+    for axis_name, allowed in axis_checks:
+        val = axes.get(axis_name)
+        if not isinstance(val, str) or val not in allowed:
+            raise WorkflowValidationError(
+                f"Texture record[{index}] has invalid {axis_name}: {val!r}.",
+                error_code="TEXTURE_RECORD_INVALID",
+                detail={"index": index, "axis": axis_name, "value": val},
+            )
+    kp = item.get("kind_payload")
+    if not isinstance(kp, dict):
+        raise WorkflowValidationError(
+            f"Texture record[{index}] requires kind_payload object.",
+            error_code="TEXTURE_RECORD_INVALID",
+            detail={"index": index},
+        )
+    file_sha = kp.get("file_sha256")
+    if not isinstance(file_sha, str) or _SHA256_64_RE.fullmatch(file_sha.lower()) is None:
+        raise WorkflowValidationError(
+            f"Texture record[{index}].kind_payload.file_sha256 must be 64-hex.",
+            error_code="TEXTURE_RECORD_INVALID",
+            detail={"index": index},
+        )
+    png_profile = kp.get("png_profile", "unknown")
+    if not isinstance(png_profile, str) or png_profile not in PNG_PROFILES:
+        raise WorkflowValidationError(
+            f"Texture record[{index}].kind_payload.png_profile invalid: {png_profile!r}.",
+            error_code="TEXTURE_RECORD_INVALID",
+            detail={"index": index},
+        )
+    strategy = kp.get("texture_hash_strategy")
+    orig_hash = kp.get("original_hash")
+    if not isinstance(strategy, str) or not strategy.strip():
+        raise WorkflowValidationError(
+            f"Texture record[{index}].kind_payload.texture_hash_strategy required.",
+            error_code="TEXTURE_RECORD_INVALID",
+            detail={"index": index},
+        )
+    if not isinstance(orig_hash, str) or not orig_hash.strip():
+        raise WorkflowValidationError(
+            f"Texture record[{index}].kind_payload.original_hash required.",
+            error_code="TEXTURE_RECORD_INVALID",
+            detail={"index": index},
+        )
+
+    prov = item.get("provenance") or {}
+    if not isinstance(prov, dict):
+        raise WorkflowValidationError(
+            f"Texture record[{index}].provenance must be an object.",
+            error_code="TEXTURE_RECORD_INVALID",
+            detail={"index": index},
+        )
+    orig_author = prov.get("original_author")
+    if not isinstance(orig_author, str) or not orig_author.strip():
+        orig_author = "unknown"
+    else:
+        orig_author = orig_author.strip()
+
+    unit_id = item.get("unit_id")
+    if unit_id is not None and type(unit_id) is not int:
+        raise WorkflowValidationError(
+            f"Texture record[{index}].unit_id must be integer or null.",
+            error_code="TEXTURE_RECORD_INVALID",
+            detail={"index": index},
+        )
+
+    file_path = item.get("file_path")
+    folder_path = item.get("folder_path")
+    if file_path is not None:
+        if not isinstance(file_path, str):
+            raise WorkflowValidationError(
+                f"Texture record[{index}].file_path must be string or null.",
+                error_code="TEXTURE_RECORD_INVALID",
+                detail={"index": index},
+            )
+        file_path = file_path.replace("\\", "/")
+    if folder_path is not None:
+        if not isinstance(folder_path, str):
+            raise WorkflowValidationError(
+                f"Texture record[{index}].folder_path must be string or null.",
+                error_code="TEXTURE_RECORD_INVALID",
+                detail={"index": index},
+            )
+        folder_path = folder_path.replace("\\", "/")
+    elif file_path is not None:
+        folder_path = _folder_for_path(file_path)
+
+    return {
+        "asset_id": asset_id,
+        "category": str(item.get("category") or "TEXTURE"),
+        "category_tier": str(item.get("category_tier") or "TEXTURES"),
+        "unit_id": unit_id,
+        "display_label_policy": item.get("display_label_policy"),
+        "folder_path": folder_path,
+        "file_path": file_path,
+        "status_axes": {name: str(axes[name]) for name, _ in axis_checks},
+        "original_author": orig_author,
+        "original_translated_at": prov.get("original_translated_at"),
+        "last_content_editor": prov.get("last_content_editor"),
+        "file_sha256": file_sha.lower(),
+        "kind_payload": {
+            "texture_hash_strategy": strategy.strip(),
+            "original_hash": orig_hash.strip(),
+            "variant": kp.get("variant"),
+            "file_sha256": file_sha.lower(),
+            "png_profile": png_profile,
+            "kyouka_asset_path": kp.get("kyouka_asset_path"),
+        },
+    }
+
+
+def import_texture_records(
+    conn: sqlite3.Connection,
+    *,
+    payload: bytes,
+    tl_commit: str | None = None,
+    observed_at: str | None = None,
+) -> dict[str, Any]:
+    """Import external `texture` ledger records into the append-only 0007 event log."""
+    validated_commit = validate_commit_sha(tl_commit)
+    if len(payload) > MAX_PAYLOAD_BYTES:
+        raise WorkflowValidationError(
+            "Texture payload exceeds 8 MiB.",
+            error_code="PAYLOAD_TOO_LARGE",
+            detail={"max_bytes": MAX_PAYLOAD_BYTES},
+        )
+    try:
+        raw_text = payload.decode("utf-8", errors="strict")
+        data = json.loads(
+            raw_text,
+            object_pairs_hook=_reject_pairs,
+            parse_constant=_reject_constant,
+        )
+    except (UnicodeDecodeError, json.JSONDecodeError, ValueError) as exc:
+        raise WorkflowValidationError(
+            f"Texture input is not strict UTF-8 JSON: {exc}",
+            error_code="TEXTURE_RECORD_INVALID",
+        ) from exc
+
+    assert_no_forbidden_jp_or_dialogue(data, serialized_json=raw_text, context="texture_import")
+
+    if isinstance(data, list):
+        items = data
+    elif isinstance(data, dict) and isinstance(data.get("textures"), list):
+        items = data["textures"]
+    elif isinstance(data, dict) and isinstance(data.get("assets"), list):
+        items = data["assets"]
+    else:
+        raise WorkflowValidationError(
+            "Texture input must be a JSON array or an object with a `textures`/`assets` array.",
+            error_code="TEXTURE_RECORD_INVALID",
+        )
+
+    validated = [_validate_texture_item(item, index=i) for i, item in enumerate(items)]
+    seen_ids: set[str] = set()
+    for rec in validated:
+        if rec["asset_id"] in seen_ids:
+            raise WorkflowValidationError(
+                f"Duplicate texture asset_id in import batch: {rec['asset_id']}",
+                error_code="TEXTURE_RECORD_DUPLICATE",
+                detail={"asset_id": rec["asset_id"]},
+            )
+        seen_ids.add(rec["asset_id"])
+
+    begin_immediate(conn, "ledger import-textures")
+    try:
+        ts = _resolve_monotonic_observed_at(conn, observed_at)
+        record_state_event(
+            conn,
+            entity_type="ledger_texture",
+            entity_id="texture_batch",
+            from_state=None,
+            to_state="IMPORTED",
+            actor="steward",
+            reason="TEXTURE_RECORDS_IMPORTED",
+            detail={"count": len(validated), "tl_commit": validated_commit},
+            created_at=ts,
+        )
+        ev_row = conn.execute("SELECT last_insert_rowid();").fetchone()
+        assert ev_row is not None
+        event_id = int(ev_row[0])
+
+        prior_states = _load_prior_asset_states(conn, asset_kind="texture")
+        imported = 0
+        content_edits = 0
+        path_moves = 0
+        unchanged_skipped = 0
+
+        for rec in sorted(validated, key=lambda r: r["asset_id"]):
+            asset_id = rec["asset_id"]
+            prior = prior_states.get(asset_id)
+            kp_json = json.dumps(
+                rec["kind_payload"], sort_keys=True, separators=(",", ":"), ensure_ascii=True
+            )
+            if prior is None:
+                event_kind = "TEXTURE_IMPORT"
+                orig_author = rec["original_author"]
+                orig_ts = rec["original_translated_at"]
+                first_commit = validated_commit
+                first_at = ts
+                last_content_commit = validated_commit
+                last_content_editor = rec["last_content_editor"]
+                last_content_at = ts
+                last_move_commit = None
+                last_move_at = None
+            else:
+                same = (
+                    prior["presence_state"] == "PRESENT"
+                    and prior["content_sha256"] == rec["file_sha256"]
+                    and prior["file_path"] == rec["file_path"]
+                    and prior["folder_path"] == rec["folder_path"]
+                    and prior["kind_payload_json"] == kp_json
+                    and prior["mapping_status"] == rec["status_axes"]["mapping_status"]
+                    and prior["migration_status"] == rec["status_axes"]["migration_status"]
+                    and prior["quality_status"] == rec["status_axes"]["quality_status"]
+                    and prior["runtime_status"] == rec["status_axes"]["runtime_status"]
+                    and prior["provenance_status"] == rec["status_axes"]["provenance_status"]
+                )
+                if same:
+                    unchanged_skipped += 1
+                    continue
+                orig_author = prior["original_author"]
+                orig_ts = prior["original_translated_at"]
+                first_commit = prior["first_seen_in_repo_commit"] or validated_commit
+                first_at = prior["first_seen_at"] or ts
+                last_content_commit = prior["last_content_change_commit"]
+                last_content_editor = prior["last_content_editor"]
+                last_content_at = prior["last_content_changed_at"]
+                last_move_commit = prior["last_path_move_commit"]
+                last_move_at = prior["last_path_moved_at"]
+
+                if rec["file_sha256"] != prior["content_sha256"]:
+                    event_kind = "CONTENT_EDIT"
+                    content_edits += 1
+                    last_content_commit = validated_commit
+                    last_content_editor = rec["last_content_editor"]
+                    last_content_at = ts
+                    if rec["file_path"] != prior["file_path"]:
+                        last_move_commit = validated_commit
+                        last_move_at = ts
+                elif rec["file_path"] != prior["file_path"]:
+                    event_kind = "PATH_MOVE"
+                    path_moves += 1
+                    last_move_commit = validated_commit
+                    last_move_at = ts
+                else:
+                    event_kind = "STATUS_UPDATE"
+
+            conn.execute(
+                """
+                INSERT INTO ledger_asset_events(
+                    event_id, observation_id, asset_id, asset_kind, event_kind, presence_state,
+                    category, category_tier, unit_id, display_label_policy,
+                    folder_path, file_path,
+                    mapping_status, migration_status, quality_status, runtime_status,
+                    provenance_status,
+                    original_author, original_translated_at,
+                    first_seen_in_repo_commit, first_seen_at, observed_import_at,
+                    last_content_change_commit, last_content_editor, last_content_changed_at,
+                    last_path_move_commit, last_path_moved_at,
+                    mimi_reviewed_by, mimi_reviewed_at, mimi_approved_by, mimi_approved_at,
+                    content_sha256, kind_payload_json
+                ) VALUES (
+                    ?, NULL, ?, 'texture', ?, 'PRESENT',
+                    ?, ?, ?, ?,
+                    ?, ?,
+                    ?, ?, ?, ?,
+                    ?,
+                    ?, ?,
+                    ?, ?, ?,
+                    ?, ?, ?,
+                    ?, ?,
+                    NULL, NULL, NULL, NULL,
+                    ?, ?
+                );
+                """,
+                (
+                    event_id,
+                    asset_id,
+                    event_kind,
+                    rec["category"],
+                    rec["category_tier"],
+                    rec["unit_id"],
+                    rec["display_label_policy"],
+                    rec["folder_path"],
+                    rec["file_path"],
+                    rec["status_axes"]["mapping_status"],
+                    rec["status_axes"]["migration_status"],
+                    rec["status_axes"]["quality_status"],
+                    rec["status_axes"]["runtime_status"],
+                    rec["status_axes"]["provenance_status"],
+                    orig_author,
+                    orig_ts,
+                    first_commit,
+                    first_at,
+                    ts,
+                    last_content_commit,
+                    last_content_editor,
+                    last_content_at,
+                    last_move_commit,
+                    last_move_at,
+                    rec["file_sha256"],
+                    kp_json,
+                ),
+            )
+            imported += 1
+
+        conn.execute("COMMIT;")
+        return {
+            "event_id": event_id,
+            "tl_commit": validated_commit,
+            "observed_at": ts,
+            "textures_imported": imported,
+            "content_edits": content_edits,
+            "path_moves": path_moves,
+            "unchanged_skipped": unchanged_skipped,
+        }
+    except Exception:
+        if conn.in_transaction:
+            conn.execute("ROLLBACK;")
+        raise

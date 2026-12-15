@@ -1,0 +1,238 @@
+# Strategic Development Plan: Mimi Translation Toolkit (`Mimi-Translation-Kit`)
+
+> [!IMPORTANT]
+> **Planning Phase Document (Pre-Code Freeze):** No production code or repository files have been written yet. Review the architectural trade-offs and open sign-off questions in **Section 8** before authorizing Stage 1 implementation.
+
+---
+
+## 1. Executive Summary & Architectural Philosophy
+
+### Core Architectural Thesis
+Localization pipelines for live-service Japanese RPGs rarely fail during initial extraction—they fail six months later during routine patch maintenance when schema additions, silent runtime string collisions, broken color tags, and copy-paste fatigue overwhelm a solo maintainer.
+
+**Mimi (`Mimi-Translation-Kit`)** is designed around four foundational engineering principles that eliminate those failure modes by construction:
+
+1. **Two-Layer Identity Separation (DB Occurrences vs. Canonical XUAT Translation Units):**
+   *Princess Connect! Re:Dive* stores ~100,000+ translatable field occurrences across dozens of relational tables, yet **XUnity.AutoTranslator (XUAT)** collapses every `.txt` file at runtime into a **single flat global dictionary keyed by exact Japanese string**. Mimi separates *where text lives in SQLite* (`source_occurrences`: `table + primary_key + column`) from *how text is translated and looked up at runtime* (`translation_units`: normalized SHA-256 of the exact XUAT Japanese key). This makes conflicting duplicate translations across files structurally impossible, deduplicates repetitive skill/mission phrasing so it is translated once, and preserves granular relational context per character.
+2. **Deterministic Python Core, Zero-Trust AI Boundary:**
+   Python 3.12 (stdlib-first, zero fragile web scrapers) owns 100% of SQLite relational traversal, schema anchor verification, ID generation, Delta diffing, XUAT escaping, tag/placeholder invariance checks, collision resolution, and file compilation. Web-based LLMs (Gemini Pro, ChatGPT, Qwen) act strictly as **stateless linguistic transforms** operating over compact, cryptographically bound JSON batch manifests (`30–80` items). Every AI response passes through a **7-Gate Deterministic Validator** before entering state; invalid items trigger automated 2–5 item micro-repair prompts rather than whole-batch rollbacks.
+3. **Fail-Closed Read/Write Boundaries:**
+   Upstream Master DB snapshots (`master_cdb_derived.db` / `master.db`) are opened via immutable read-only SQLite URIs with `PRAGMA query_only = ON`, bounded progress-handler timeouts, and pre/post file-fingerprint assertions. Internal state (`mimi_state.sqlite3`) uses ACID transactions with automatic pre-migration backups and append-only audit history; `REMOVED` game strings are retained indefinitely in archived translation memory (`active_ref_count = 0`) so returning seasonal events or Caravan rotations auto-restore with zero re-translation.
+4. **Low-Friction Solo Operations at \$0 API Cost:**
+   Maintaining patch parity across weekly/bi-weekly Cygames updates must take **minutes, not weekends**. Mimi automates clipboard staging (UTF-16LE Windows native clipboard without mojibake), dynamic substring-matched glossary injection (keeping prompt tokens lean), character-level diff hints for `CHANGED` skills, and deterministic canonical `.txt` routing so `PriconneRe-TL` Pull Requests contain clean, minimal diffs.
+
+---
+
+## 2. Proposed Repository Structure & Module Architecture
+
+### Concrete Repository Layout
+Designed as a modern `src/`-layout Python 3.12 package (`pyproject.toml`, strict typing via `mypy`/`pyright`, `ruff`, `pytest`), strictly separating public open-source code and synthetic fixtures from git-ignored local game data and state:
+
+```text
+Mimi-Translation-Kit/
+├── pyproject.toml                     # Python >=3.12, minimal deps (pydantic/typer/rich optional; core stdlib sqlite3)
+├── README.md
+├── .gitignore                         # Strictly blocks *.db, *.cdb, *.sqlite3, workspace/, local_data/
+├── configs/
+│   ├── schema_anchors.toml            # Expected Master DB table/column specs & slot regexes (adapted from Kyouka)
+│   ├── routing_rules.toml             # Canonical XUAT output path templates & UI length budgets per table.column
+│   └── style_guide.md                 # Frozen Priconne American-English localization rules & magnitude lexicon
+├── glossaries/                        # Versioned, public-safe terminology & romaji alias catalogs
+│   ├── character_aliases.json         # unit_id / chara_id -> canonical EN name, kana, romaji, speech persona notes
+│   ├── cygames_terms.json             # Buffs, debuffs, mechanics, guild names, landmarks
+│   └── skill_magnitudes.json          # Deterministic mapping: 小->Small, 中->Moderate, 大->Large, 特大->Massive
+├── src/
+│   └── mimi/
+│       ├── __init__.py
+│       ├── cli.py                     # CLI entrypoint (`mimi ...`) + `--format json` Kyouka contract
+│       ├── exit_codes.py              # Deterministic process exit codes (0, 2, 10, 11, 12, 20, 30)
+│       ├── config.py                  # Fail-closed TOML/JSON config loader & workspace path resolver
+│       ├── db/
+│       │   ├── master_reader.py       # Immutable RO SQLite connection, query_only, timeout guard, sidecar check
+│       │   ├── schema_probe.py        # PRAGMA table_info inspector, SHA-256 table anchor check, drift detector
+│       │   └── state_store.py         # ACID State SQLite manager, migrations, pre-flight backup, JSONL snapshots
+│       ├── extract/
+│       │   ├── graph_resolver.py      # Relational traversal: Unit->Profile/Comments/Room/Skill->Action/RF
+│       │   ├── story_meta.py          # Story titles, subtitles, summaries (non-bundle metadata)
+│       │   └── catalog_tables.py      # Phase C3 tables: items, equip, UE1/UE2, EX equip, furniture, caravan, emblems, quests, missions
+│       ├── delta/
+│       │   └── engine.py              # Snapshot diffing (NEW, UNCHANGED, CHANGED, REMOVED) & fuzzy prev-version linker
+│       ├── xuat/
+│       │   ├── codec.py               # Exact XUAT C#-parity encoder/decoder (=, \, \n, \r, //) + round-trip prover
+│       │   ├── token_guard.py         # Placeholder ({0}, %s, {{A}}), NGUI ([FFBB00], [-]), Unity (<color>) AST/multiset validator
+│       │   ├── audit_importer.py      # PriconneRe-TL tree scanner, legacy regex quarantine, collision/anomaly auditor
+│       │   └── compiler.py            # Canonical single-home file router & deterministic sorted XUAT .txt writer
+│       ├── workflow/
+│       │   ├── glossary_matcher.py    # Fast Aho-Corasick / trie substring matcher for batch-scoped glossary injection
+│       │   ├── batch_builder.py       # 30-80 item batch grouping, prompt pack generator (Gemini / ChatGPT / Qwen)
+│       │   ├── validator.py           # 7-Gate Deterministic Response Validator + micro-repair prompt generator
+│       │   └── clipboard_win.py       # Zero-mojibake Windows UTF-16LE clipboard & watchfolder helper
+│       └── security/
+│           └── repo_guard.py          # Pre-commit / CI guard blocking binary assets, DBs, and raw JP dumps
+├── tests/
+│   ├── fixtures/
+│   │   ├── synthetic_master.py        # Builds synthetic in-memory/temp Master DB matching exact Priconne relations
+│   │   └── synthetic_xuat_tree.py     # Builds synthetic PriconneRe-TL folder trees with edge-case escapes & collisions
+│   ├── test_ro_guardrails.py
+│   ├── test_relational_graph.py
+│   ├── test_delta_engine.py
+│   ├── test_xuat_codec_and_collisions.py
+│   └── test_batch_validator.py
+└── workspace/                         # GIT-IGNORED local runtime directory
+    ├── state/
+    │   ├── mimi_state.sqlite3         # Single source of truth State DB
+    │   ├── backups/                   # Automatic timestamped backups before ingest/sync
+    │   └── exports/                   # Deterministic JSONL state snapshots for disaster recovery & audit
+    ├── batches/                       # Active & archived AI prompt/response packs
+    └── build_out/                     # Staging output tree mirroring PriconneRe-TL/Translation/...
+```
+
+### End-to-End Architecture & Data Flow
+
+```mermaid
+flowchart TD
+    subgraph Upstream["Read-Only Inputs"]
+        KDB["Kyouka Master DB (master_cdb_derived.db)"]
+        PRTL["Existing PriconneRe-TL (.txt Tree)"]
+        GLOSS["Versioned Glossaries & Style Guide"]
+    end
+
+    subgraph Core["Mimi Deterministic Python Core"]
+        ROR["MasterReader (mode=ro&immutable=1)"]
+        REL["Relational Graph & C3 Extractor"]
+        AUD["XUAT Audit & Seed Importer"]
+        DELTA["Delta Engine (NEW / CHANGED / UNCHANGED / REMOVED)"]
+        STATE[("State DB (mimi_state.sqlite3) + JSONL Backup")]
+        BATCH["Scoped Batch & Prompt Builder (30-80 items)"]
+        VAL["7-Gate Deterministic Validator & Micro-Repair"]
+        COMP["Canonical Router & Collision-Free XUAT Compiler"]
+    end
+
+    subgraph HIL["Zero-Budget Multi-AI Loop (Web UIs)"]
+        GEM["1. Gemini Pro (Primary EN Draft)"]
+        GPT["2. ChatGPT (Linguistic & Tone QA)"]
+        QWEN["3. Qwen (Dispute / Edge-Case Tie-Breaker)"]
+    end
+
+    subgraph Output["Production Target"]
+        OUT["Validated XUAT .txt Tree (GitHub PR -> PriconneRe-TL)"]
+    end
+
+    KDB --> ROR --> REL --> DELTA --> STATE
+    PRTL --> AUD --> STATE
+    GLOSS --> BATCH
+    STATE --> BATCH
+    BATCH -->|"01_translate.md"| GEM
+    GEM -->|"JSON Array"| VAL
+    VAL -->|"02_qa.md"| GPT
+    GPT -->|"QA Verdicts JSON"| VAL
+    VAL -->|"03_tiebreak.md (Disputes Only)"| QWEN
+    QWEN -->|"Tie-Break JSON"| VAL
+    VAL -->|"All 7 Gates Pass -> APPROVED"| STATE
+    STATE -->|"Strictly APPROVED Units"| COMP --> OUT
+```
+
+### Proposed Module Summary (`[NEW]` Components)
+
+- #### `[NEW]` `src/mimi/db/master_reader.py` & `schema_probe.py`
+  Enforces immutable read-only SQLite URI construction (properly percent-encoding Windows drive paths and spaces), sets `PRAGMA query_only = ON`, attaches a `set_progress_handler` watchdog (aborting runaway queries exceeding step budget), verifies zero `-wal`/`-shm`/`-journal` sidecars before and after execution, and computes SHA-256 schema anchors per table against `configs/schema_anchors.toml`.
+- #### `[NEW]` `src/mimi/extract/graph_resolver.py`, `story_meta.py`, & `catalog_tables.py`
+  Performs strict foreign-key traversal (`unit_data` -> `unit_profile`, `unit_comments`, `room_unit_comments`, `unit_skill_data` -> `unit_skill_data_rf` -> `skill_data` -> `skill_action`, plus `chara_identity` / `story_data` / `story_detail` and Phase C3 non-story tables). Never slices numeric ID prefixes to guess ownership; builds an explicit ownership graph tracking multi-owner shared skills/actions.
+- #### `[NEW]` `src/mimi/db/state_store.py` & `src/mimi/delta/engine.py`
+  Manages the normalized two-layer State DB (`snapshots`, `source_occurrences`, `translation_units`, `unit_revisions`, `legacy_regex_quarantine`, `batches`, `batch_items`), pre-mutation atomic backups, deterministic JSONL export/restore, and patch-over-patch Delta computation.
+- #### `[NEW]` `src/mimi/xuat/codec.py`, `token_guard.py`, `audit_importer.py`, & `compiler.py`
+  Implements exact XUAT escape/unescape parity, placeholder/NGUI/Unity rich-text signature validation, `PriconneRe-TL` audit ingestion with conflict classification, and single-home canonical `.txt` emission.
+- #### `[NEW]` `src/mimi/workflow/batch_builder.py`, `glossary_matcher.py`, `validator.py`, & `clipboard_win.py`
+  Generates context-enriched 30–80 entry Markdown+JSON prompt packs, runs the 7-Gate Deterministic Validator, emits micro-repair prompts for partial failures, and handles UTF-16LE Windows clipboard I/O.
+
+---
+
+### CLI Contract & Kyouka Subprocess Integration Interface
+
+Mimi is 100% standalone via `python -m mimi` (or installed console script `mimi`), while providing a strict machine-consumable contract for **Kyouka-Asset-Explorer-Beta**:
+
+#### Core CLI Commands
+```powershell
+# 1. Sync a new read-only Master DB snapshot and compute Delta report
+mimi sync --master-db "D:\Kyouka\out\master_cdb_derived.db" --snapshot-tag "2026-12-08_jp_v10402" [--format json] [--non-interactive]
+
+# 2. Audit & optionally seed translation memory from local PriconneRe-TL checkout
+mimi audit-tl --tl-root "D:\Repos\PriconneRe-TL" [--import-clean] [--report-out "workspace/reports/audit.json"]
+
+# 3. Inspect coverage & Delta status by character, domain, or table
+mimi status [--unit 105801] [--domain skills|profile|c3|story_meta] [--delta NEW,CHANGED] [--format json]
+
+# 4. Generate 30-80 item translation / QA / repair batch packs
+mimi batch export --unit 105801 [--size 60] [--clipboard]
+mimi batch export --delta NEW,CHANGED --domain c3 [--size 60]
+mimi batch ingest --batch-id BATCH-20261208-001 [--from-clipboard | --file resp.json]
+mimi batch approve --batch-id BATCH-20261208-001 [--reviewer human]
+
+# 5. Compile strictly APPROVED entries into PriconneRe-TL directory tree
+mimi compile --out-dir "workspace/build_out" [--target-repo "D:\Repos\PriconneRe-TL"] [--dry-run] [--verify-roundtrip]
+```
+
+#### Kyouka Subprocess Contract Specification
+When Kyouka downloads and materializes a new `master_cdb_derived.db`, it invokes Mimi via `subprocess.run`:
+
+```python
+# Upstream Kyouka invocation pattern (Windows Python 3.12)
+cmd = [
+    mimi_python_exe, "-m", "mimi", "sync",
+    "--master-db", str(derived_db_path),
+    "--snapshot-tag", coneshell_version_hash,
+    "--state-dir", str(mimi_workspace_dir),
+    "--format", "json",
+    "--non-interactive",
+]
+```
+
+- **Stream Discipline:** `stdout` emits **exclusively** one valid UTF-8 JSON document conforming to `mimi.sync_report.v1`. All progress bars/logs are suppressed or routed strictly to `stderr`. `sys.stdout.reconfigure(encoding="utf-8")` is enforced at startup so Windows `cp1252`/`cp932` codepages never raise `UnicodeEncodeError`.
+- **Precondition Handshake:** Kyouka must finish closing and atomically renaming `master_cdb_derived.db` before spawning Mimi (required for SQLite `immutable=1` page safety).
+- **JSON Output Payload (`mimi.sync_report.v1`):**
+  ```json
+  {
+    "contract_version": "1.0",
+    "status": "ok",
+    "snapshot_tag": "2026-12-08_jp_v10402",
+    "master_db_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "schema_drift_warnings": [],
+    "occurrence_counts": {
+      "total_active": 94812,
+      "NEW": 142,
+      "CHANGED": 19,
+      "UNCHANGED": 94651,
+      "REMOVED": 8
+    },
+    "translation_unit_counts": {
+      "approved": 41205,
+      "pending_translation": 98,
+      "pending_qa": 14
+    },
+    "recommended_batches": 3
+  }
+  ```
+- **Deterministic Exit Codes:**
+  - `0`: Command succeeded cleanly.
+  - `2`: Invalid CLI flags or missing config.
+  - `10`: Master DB unreadable, failed read-only check, or sidecar/lock violation.
+  - `11`: Blocking schema anchor mismatch (required primary key or foreign key column missing).
+  - `20`: Validation or XUAT collision gate failure (during `ingest` / `compile`).
+  - `30`: State DB integrity check failure (fail-closed lock engaged).
+
+---
+
+## 3. Data Model, State Machine & Delta Engine Design
+
+### Architecture Choice: SQLite Primary + Deterministic JSONL Audit Snapshots
+
+| Criterion | Pure JSONL Files | Pure SQLite Only | **Recommended: SQLite Primary + JSONL Snapshots** |
+| :--- | :--- | :--- | :--- |
+| **ACID Crash Safety** | Weak (partial file writes risk corruption) | Strong (`WAL` + atomic transactions) | **Strong** (`WAL` + pre-sync file backup) |
+| **Relational Joins & Aggregations** | Slow in-memory full scans across 100k rows | Sub-50ms indexed SQL queries | **Sub-50ms indexed SQL queries** |
+| **Global XUAT Collision Enforcement** | Manual dict rebuild on every operation | Enforced by `PRIMARY KEY (jp_xuat_key_sha256)` | **Enforced by SQLite PK constraint** |
+| **Human Diffability & Disaster Recovery** | Native text diffs | Binary file (opaque to text diff) | **Best of both:** `mimi state export-jsonl` writes sorted, canonical line-per-unit `.jsonl` after every `sync` / `approve` |
+
+> [!TIP]
+> **Why SQLite Primary Wins:** Separating 100,000+ Master DB field occurrences from ~50,000 deduplicated XUAT strings requires many-to-one foreign-key joins, reference counting (`active_ref_count`), and multi-owner routing queries (`GROUP BY jp_key_sha256 HAVING COUNT(DISTINCT chara_id) > 1`). SQLite handles this natively with ACID constraints in `<100ms`, while periodic canonical JSONL exports provide plain-text recoverability without binary lock-in.
+

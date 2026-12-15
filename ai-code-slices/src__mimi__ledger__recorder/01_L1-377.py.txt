@@ -1,0 +1,377 @@
+"""Append-only event-time ledger recording for text corpora and external texture assets."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import sqlite3
+import subprocess
+from collections import defaultdict
+from datetime import datetime
+from pathlib import Path, PurePosixPath
+from typing import Any
+
+from mimi.config import reject_link_components
+from mimi.exit_codes import CliUsageError, WorkflowValidationError
+from mimi.ledger.hygiene import RAW_JP_PATTERN, assert_no_forbidden_jp_or_dialogue
+from mimi.state.db import begin_immediate
+from mimi.state.transitions import record_state_event, utc_now_iso
+from mimi.workflow.glossary_matcher import load_workflow_configs, routing_for
+from mimi.workflow.validator import MAX_PAYLOAD_BYTES, _reject_constant, _reject_pairs
+from mimi.xuat.indexer import resolve_complete_snapshot
+from mimi.xuat.lookup_forms import compute_whitespace_forms
+from mimi.xuat.scanner import scan_tl_root
+
+_ISO_UTC_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
+_SHA1_40_RE = re.compile(r"^[0-9a-f]{40}$")
+_SHA256_64_RE = re.compile(r"^[0-9a-f]{64}$")
+
+MAPPING_STATUSES = frozenset(
+    {"EXACT_UNIQUE", "EXACT_SHARED", "CANDIDATE_AMBIGUOUS", "UNRESOLVED", "OUT_OF_PROFILE"}
+)
+MIGRATION_STATUSES = frozenset(
+    {
+        "LEGACY_ANCHORED",
+        "HOLD",
+        "ELIGIBLE",
+        "STAGED",
+        "PARITY_VERIFIED",
+        "MERGED",
+        "DEPLOYED_VERIFIED",
+        "RECONCILED",
+        "ROLLED_BACK",
+    }
+)
+QUALITY_STATUSES = frozenset(
+    {"UNAUDITED", "NEEDS_REVIEW", "MECHANIC_AUDIT_REQUIRED", "PASS", "FLAGGED"}
+)
+RUNTIME_STATUSES = frozenset(
+    {"NOT_TESTED", "OFFLINE_PARITY_PASS", "IN_GAME_PASS", "FAIL", "INDETERMINATE"}
+)
+PROVENANCE_STATUSES = frozenset(
+    {
+        "UNVERIFIED_LEGACY",
+        "OBSERVED_PROVIDER_UNAUTHENTICATED",
+        "GIT_COMMIT_ATTRIBUTED",
+        "HUMAN_ATTESTED",
+        "AUTHENTICATED_OFFICIAL",
+    }
+)
+PNG_PROFILES = frozenset({"original", "compressed", "unknown"})
+
+
+def validate_iso_utc(value: str, *, error_code: str = "LEDGER_INVALID_TIMESTAMP") -> str:
+    """Validate strict `YYYY-MM-DDTHH:MM:SSZ` UTC timestamp format."""
+    if not isinstance(value, str) or _ISO_UTC_RE.fullmatch(value) is None:
+        raise CliUsageError(
+            f"Invalid UTC timestamp (expected YYYY-MM-DDTHH:MM:SSZ): {value!r}",
+            error_code=error_code,
+            detail={"timestamp": value},
+        )
+    try:
+        datetime.strptime(value, "%Y-%m-%dT%H:%M:%SZ")
+    except ValueError as exc:
+        raise CliUsageError(
+            f"Invalid calendar UTC timestamp: {value!r}",
+            error_code=error_code,
+            detail={"timestamp": value},
+        ) from exc
+    return value
+
+
+def validate_commit_sha(value: str | None) -> str | None:
+    if value is None:
+        return None
+    cleaned = value.strip().lower()
+    if _SHA1_40_RE.fullmatch(cleaned) is None:
+        raise CliUsageError(
+            f"Invalid 40-hex Git commit SHA: {value!r}",
+            error_code="INVALID_TL_COMMIT",
+            detail={"tl_commit": value},
+        )
+    return cleaned
+
+
+def _resolve_git_head(tl_root: Path) -> str | None:
+    try:
+        proc = subprocess.run(
+            ["git", "-C", str(tl_root), "rev-parse", "HEAD"],
+            capture_output=True,
+            text=True,
+            timeout=5,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if proc.returncode != 0:
+        return None
+    candidate = proc.stdout.strip().lower()
+    return candidate if _SHA1_40_RE.fullmatch(candidate) else None
+
+
+def _resolve_monotonic_observed_at(conn: sqlite3.Connection, observed_at: str | None) -> str:
+    row = conn.execute("SELECT MAX(created_at) FROM state_events;").fetchone()
+    max_existing = str(row[0]) if row and row[0] is not None else None
+    if observed_at is not None:
+        ts = validate_iso_utc(observed_at)
+        if max_existing is not None and ts < max_existing:
+            raise CliUsageError(
+                f"Observed timestamp `{ts}` precedes existing event history (`{max_existing}`).",
+                error_code="LEDGER_NON_MONOTONIC_TIMESTAMP",
+                detail={"observed_at": ts, "max_existing_created_at": max_existing},
+            )
+        return ts
+    now = utc_now_iso()
+    if max_existing is not None and now < max_existing:
+        raise CliUsageError(
+            f"System clock `{now}` precedes existing event history (`{max_existing}`).",
+            error_code="LEDGER_NON_MONOTONIC_TIMESTAMP",
+            detail={"system_utc": now, "max_existing_created_at": max_existing},
+        )
+    return now
+
+
+def _manifest_sha256(files: list[dict[str, Any]], key: str) -> str:
+    pairs = sorted((str(f["rel_path"]), str(f[key])) for f in files)
+    raw = json.dumps(pairs, separators=(",", ":"), ensure_ascii=True).encode("ascii")
+    return hashlib.sha256(raw).hexdigest()
+
+
+def _category_tier_for(
+    *,
+    source_table: str | None,
+    field_path: str | None,
+    folder_path: str | None,
+) -> str:
+    if source_table == "skill_action" and field_path == "level_up_disp":
+        return "SKILL_DISPLAY"
+    if source_table in ("skill_data", "skill_action"):
+        return "SKILL_MECHANIC"
+    if source_table == "unit_comments" or (
+        folder_path is not None and folder_path.casefold().startswith("home screen")
+    ):
+        return "HOMESCREEN_BIRTHDAY"
+    if source_table in (
+        "room_unit_comments",
+        "chara_story_status",
+        "story_detail",
+        "dear_story_detail",
+        "event_story_detail",
+        "seven_story_data",
+        "tower_story_detail",
+        "character_love_rankup_text",
+    ):
+        return "BOND_ROOM_STORY"
+    if source_table in ("unit_data", "unit_profile", "unit_background") or (
+        folder_path is not None and folder_path.casefold().startswith("character")
+    ):
+        return "UNIT_PROFILE_CHARACTER"
+    return "MENU_UI_GLOBAL"
+
+
+def _ascii_policy_label(
+    unit_id: int | None,
+    units_map: dict[int, tuple[str | None, str]],
+) -> str | None:
+    """Resolve an immutable, ASCII-safe display label (never raw JP or observed_display)."""
+    if unit_id is None:
+        return None
+    info = units_map.get(unit_id)
+    if info is not None:
+        unit_name_en, folder_slug = info
+        for candidate in (unit_name_en, folder_slug):
+            if (
+                candidate
+                and candidate.strip()
+                and candidate.isascii()
+                and RAW_JP_PATTERN.search(candidate) is None
+            ):
+                return candidate.strip()
+    return f"unit_{unit_id}"
+
+
+def _content_sha256_for_occurrences(
+    occurrences: list[tuple[str, str, int | None, str | None, str | None]],
+) -> str | None:
+    if not occurrences:
+        return None
+    pairs = sorted((occ[3] or "", occ[4] or "") for occ in occurrences)
+    raw = json.dumps(pairs, separators=(",", ":"), ensure_ascii=True).encode("ascii")
+    return hashlib.sha256(raw).hexdigest()
+
+
+def _split_rel_member(rel_path: str) -> tuple[str, str]:
+    if "!/" in rel_path:
+        outer, member = rel_path.split("!/", 1)
+        return outer, member
+    return rel_path, ""
+
+
+def _folder_for_path(path: str | None) -> str | None:
+    if not path:
+        return None
+    parent = str(PurePosixPath(path).parent)
+    return "." if parent in ("", ".") else parent
+
+
+def _load_prior_asset_states(
+    conn: sqlite3.Connection,
+    *,
+    asset_kind: str,
+) -> dict[str, dict[str, Any]]:
+    rows = conn.execute(
+        """
+        WITH ranked AS (
+            SELECT
+                asset_event_id,
+                event_id,
+                asset_id,
+                event_kind,
+                presence_state,
+                category,
+                category_tier,
+                unit_id,
+                display_label_policy,
+                folder_path,
+                file_path,
+                mapping_status,
+                migration_status,
+                quality_status,
+                runtime_status,
+                provenance_status,
+                original_author,
+                original_translated_at,
+                first_seen_in_repo_commit,
+                first_seen_at,
+                observed_import_at,
+                last_content_change_commit,
+                last_content_editor,
+                last_content_changed_at,
+                last_path_move_commit,
+                last_path_moved_at,
+                mimi_reviewed_by,
+                mimi_reviewed_at,
+                mimi_approved_by,
+                mimi_approved_at,
+                content_sha256,
+                kind_payload_json,
+                ROW_NUMBER() OVER (
+                    PARTITION BY asset_id
+                    ORDER BY event_id DESC, asset_event_id DESC
+                ) AS rn
+            FROM ledger_asset_events
+            WHERE asset_kind = ?
+        )
+        SELECT
+            asset_event_id, event_id, asset_id, event_kind, presence_state,
+            category, category_tier, unit_id, display_label_policy,
+            folder_path, file_path,
+            mapping_status, migration_status, quality_status, runtime_status, provenance_status,
+            original_author, original_translated_at, first_seen_in_repo_commit, first_seen_at,
+            observed_import_at, last_content_change_commit, last_content_editor,
+            last_content_changed_at, last_path_move_commit, last_path_moved_at,
+            mimi_reviewed_by, mimi_reviewed_at, mimi_approved_by, mimi_approved_at,
+            content_sha256, kind_payload_json
+        FROM ranked
+        WHERE rn = 1;
+        """,
+        (asset_kind,),
+    ).fetchall()
+
+    prior: dict[str, dict[str, Any]] = {}
+    event_ids: list[int] = []
+    id_to_asset: dict[int, str] = {}
+    for row in rows:
+        ae_id = int(row[0])
+        asset_id = str(row[2])
+        event_ids.append(ae_id)
+        id_to_asset[ae_id] = asset_id
+        prior[asset_id] = {
+            "asset_event_id": ae_id,
+            "event_id": int(row[1]),
+            "asset_id": asset_id,
+            "event_kind": str(row[3]),
+            "presence_state": str(row[4]),
+            "category": str(row[5]),
+            "category_tier": str(row[6]),
+            "unit_id": row[7],
+            "display_label_policy": row[8],
+            "folder_path": row[9],
+            "file_path": row[10],
+            "mapping_status": str(row[11]),
+            "migration_status": str(row[12]),
+            "quality_status": str(row[13]),
+            "runtime_status": str(row[14]),
+            "provenance_status": str(row[15]),
+            "original_author": str(row[16]),
+            "original_translated_at": row[17],
+            "first_seen_in_repo_commit": row[18],
+            "first_seen_at": row[19],
+            "observed_import_at": row[20],
+            "last_content_change_commit": row[21],
+            "last_content_editor": row[22],
+            "last_content_changed_at": row[23],
+            "last_path_move_commit": row[24],
+            "last_path_moved_at": row[25],
+            "mimi_reviewed_by": row[26],
+            "mimi_reviewed_at": row[27],
+            "mimi_approved_by": row[28],
+            "mimi_approved_at": row[29],
+            "content_sha256": row[30],
+            "kind_payload_json": str(row[31]),
+            "bindings": [],
+            "occurrences": [],
+        }
+
+    if not event_ids:
+        return prior
+
+    # Batch fetch prior bindings & occurrences in chunks of 900 to respect SQLite variable cap.
+    for start in range(0, len(event_ids), 900):
+        chunk = event_ids[start : start + 900]
+        placeholders = ",".join("?" for _ in chunk)
+        for ae_id, eid, sv_id, role in conn.execute(
+            f"SELECT asset_event_id, entry_id, source_version_id, binding_role "
+            f"FROM ledger_asset_bindings WHERE asset_event_id IN ({placeholders}) "
+            f"ORDER BY entry_id, source_version_id, binding_role;",
+            chunk,
+        ):
+            prior[id_to_asset[int(ae_id)]]["bindings"].append((str(eid), int(sv_id), str(role)))
+        for ae_id, path, member, line, ksha, vsha in conn.execute(
+            f"SELECT asset_event_id, path, member, line, key_sha256, value_sha256 "
+            f"FROM ledger_asset_occurrences WHERE asset_event_id IN ({placeholders}) "
+            f"ORDER BY path, member, COALESCE(line, 0), COALESCE(key_sha256, '');",
+            chunk,
+        ):
+            prior[id_to_asset[int(ae_id)]]["occurrences"].append(
+                (str(path), str(member), line, ksha, vsha)
+            )
+    return prior
+
+
+def _insert_fingerprint(
+    conn: sqlite3.Connection,
+    *,
+    corpus_sha256: str,
+    path: str,
+    member: str,
+    layer: str,
+    sha256: str,
+    observed_at: str,
+) -> int:
+    conn.execute(
+        "INSERT OR IGNORE INTO legacy_corpus_fingerprints("
+        "corpus_sha256, path, member, layer, sha256, observed_at"
+        ") VALUES (?, ?, ?, ?, ?, ?);",
+        (corpus_sha256, path, member, layer, sha256, observed_at),
+    )
+    row = conn.execute(
+        "SELECT fingerprint_id FROM legacy_corpus_fingerprints "
+        "WHERE corpus_sha256=? AND path=? AND member=? AND layer=?;",
+        (corpus_sha256, path, member, layer),
+    ).fetchone()
+    assert row is not None
+    return int(row[0])
+
+

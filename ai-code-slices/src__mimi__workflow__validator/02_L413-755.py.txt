@@ -1,0 +1,343 @@
+def _compare_counters(source: Counter, target: Counter) -> bool:
+    source = Counter(source)
+    target = Counter(target)
+    values = {
+        value
+        for value, kind in source.keys() | target.keys()
+        if kind in {"multiplier", "count", "multiplier_or_count"}
+    }
+    for value in values:
+        s_count, s_mult, s_any = (
+            source[(value, kind)] for kind in ("count", "multiplier", "multiplier_or_count")
+        )
+        t_count, t_mult, t_any = (
+            target[(value, kind)] for kind in ("count", "multiplier", "multiplier_or_count")
+        )
+        if s_count + s_mult + s_any != t_count + t_mult + t_any:
+            return False
+        if s_count > t_count + t_any or s_mult > t_mult + t_any:
+            return False
+        if t_count > s_count + s_any or t_mult > s_mult + s_any:
+            return False
+        for kind in ("count", "multiplier", "multiplier_or_count"):
+            source.pop((value, kind), None)
+            target.pop((value, kind), None)
+    return source == target
+
+
+def _gate4(text: str, config: dict[str, Any]) -> list[str]:
+    allow = config.get("gate4_allowlist", {})
+    allowed_points = {
+        int(v, 16) if isinstance(v, str) else int(v) for v in allow.get("codepoints", [])
+    }
+    allowed_tokens = set(allow.get("tokens", []))
+    script_ranges = (
+        (0x3040, 0x30FF),
+        (0x31F0, 0x31FF),
+        (0x3400, 0x4DBF),
+        (0x4E00, 0x9FFF),
+        (0xF900, 0xFAFF),
+        (0x20000, 0x2FA1F),
+        (0x30000, 0x323AF),
+        (0xFF66, 0xFF9F),
+        (0x1AFF0, 0x1B16F),
+    )
+    allowed_spans = [
+        (match.start(), match.end())
+        for token in allowed_tokens
+        if token
+        for match in re.finditer(re.escape(token), text)
+    ]
+    failures: list[str] = []
+    for index, char in enumerate(text):
+        cp = ord(char)
+        blocked = any(start <= cp <= end for start, end in _BLOCKED_RANGES)
+        is_punctuation_symbol = unicodedata.category(char)[0] in {"P", "S"}
+        token_exempt = any(begin <= index < end for begin, end in allowed_spans)
+        exempt = (cp in allowed_points and is_punctuation_symbol) or (
+            token_exempt and is_punctuation_symbol
+        )
+        if (
+            blocked
+            and exempt
+            and not any(start <= cp <= end for start, end in script_ranges)
+            and cp != 0xFFFD
+        ):
+            blocked = False
+        if blocked:
+            failures.append(f"G4_BLOCKED_CODEPOINT:U+{cp:04X}")
+    return failures
+
+
+def validate_candidate(
+    *,
+    entry_id: str,
+    source_key_text: str,
+    translation: str,
+    source_table: str,
+    field_path: str,
+    routing_scope: str,
+    configs: dict[str, dict[str, Any]],
+    waiver_gates: set[str] | None = None,
+    ui_context: dict[str, str] | None = None,
+) -> CandidateResult:
+    """Run deterministic gates 2-7 on one current source/translation pair."""
+    waiver_gates = waiver_gates or set()
+    errors: list[str] = []
+    warnings: list[str] = []
+    rules = configs["routing_rules"]
+    glossary = configs["glossary"]
+    resolved = routing_for(rules, source_table, field_path, routing_scope)
+    route = resolved
+
+    tag_result = validate_tags_and_placeholders(source_key_text, translation)
+    if not tag_result.ok:
+        errors.extend(f"G2_{item}" for item in tag_result.errors)
+    if any(
+        re.fullmatch(r"<br\s*/?>", match.group(0), re.I) is None
+        for match in re.finditer(r"</?br(?:[ \t]+[^<>]*|=[^<>]*)?[ \t]*/?>", translation, re.I)
+    ):
+        errors.append("G2_BR_ATTRIBUTES_FORBIDDEN")
+    if _UNITY.sub("", translation) != translation:
+        # Dedicated validation rejects malformed closes and self-closing paired tags.
+        for match in _UNITY.finditer(translation):
+            name = match.group("name").lower()
+            if (match.group("close") and (match.group("attrs") or match.group("slash"))) or (
+                not match.group("close")
+                and match.group("slash")
+                and name not in {"quad", "sprite", "br", "page"}
+            ):
+                errors.append("G2_INVALID_UNITY_TAG_FORM")
+                break
+    if _tag_attribute_signature(source_key_text) != _tag_attribute_signature(translation):
+        errors.append("G2_UNITY_ATTRIBUTE_MISMATCH")
+    if _check_braces(translation):
+        errors.append("G2_STRAY_BRACE")
+
+    if not translation.strip():
+        errors.append("G3_EMPTY_TRANSLATION")
+    for char in translation:
+        cp = ord(char)
+        cat = unicodedata.category(char)
+        if (
+            0xD800 <= cp <= 0xDFFF
+            or cat in {"Cc", "Cf"}
+            and char not in "\n\t"
+            or cp in (0x2028, 0x2029)
+        ):
+            errors.append(f"G3_UNSAFE_TEXT:translation:U+{cp:04X}")
+            break
+    try:
+        encode_xuat_line(source_key_text, translation)
+    except Exception as exc:
+        errors.append(f"G3_XUAT_CODEC:{getattr(exc, 'error_code', type(exc).__name__)}")
+
+    errors.extend(_gate4(translation, rules))
+
+    numeric_policy = str(route.get("numeric_policy", "WARN")).upper()
+    source_nums = _numeric_multiset(source_key_text, glossary)
+    target_nums = _numeric_multiset(translation, glossary)
+    if not _compare_counters(source_nums, target_nums):
+        code = "G5_NUMERIC_OR_UNIT_MISMATCH"
+        normalized_source = _normalize_digits(source_key_text)
+        single_target = (
+            source_table in {"skill_data", "skill_action"}
+            and re.search(r"(?<!\d)1\s*(?:\u30ad\u30e3\u30e9|\u4f53)", normalized_source)
+            is not None
+        )
+        source_without_single_target = Counter(source_nums)
+        single_key = (Decimal(1), "dimensionless")
+        if single_target and source_without_single_target[single_key]:
+            source_without_single_target[single_key] -= 1
+            if not source_without_single_target[single_key]:
+                del source_without_single_target[single_key]
+
+        def nonordinal(numbers):
+            return Counter({k: v for k, v in numbers.items() if k[1] != "ordinal"})
+
+        target_nonordinal = nonordinal(target_nums)
+        ordinal_only_mismatch = _compare_counters(nonordinal(source_nums), target_nonordinal)
+        single_target_omission = single_target and _compare_counters(
+            nonordinal(source_without_single_target), target_nonordinal
+        )
+        if numeric_policy == "FAIL" and not (single_target_omission or ordinal_only_mismatch):
+            errors.append(code)
+        else:
+            warnings.append(code)
+
+    magnitude_policy = str(route.get("magnitude_policy", "WARN")).upper()
+    source_tiers: Counter[str] = Counter()
+    magnitude_candidates: list[tuple[int, int, int, str]] = []
+    tier_exclusions: list[tuple[int, int]] = []
+    tier_allowances: list[tuple[int, int]] = []
+    for tier_index, tier in enumerate(glossary.get("magnitude_tiers", [])):
+        for compound in tier.get("excluded_jp_compounds", []):
+            if not str(compound):
+                continue
+            for match in re.finditer(re.escape(str(compound)), source_key_text):
+                tier_exclusions.append((match.start(), match.end()))
+        phrases = tier.get("source_jp", [])
+        if isinstance(phrases, str):
+            phrases = [phrases]
+        phrases = [*phrases, *tier.get("allowed_jp_compounds", [])]
+        for phrase in phrases:
+            phrase = str(phrase)
+            if not phrase:
+                continue
+            for match in re.finditer(re.escape(phrase), source_key_text):
+                magnitude_candidates.append(
+                    (match.start(), match.end(), tier_index, str(tier.get("tier", "")))
+                )
+                if phrase in tier.get("allowed_jp_compounds", []):
+                    tier_allowances.append((match.start(), match.end()))
+    used_magnitude_spans: list[tuple[int, int]] = []
+    for start, end, _tier_index, tier_name in sorted(
+        magnitude_candidates, key=lambda item: (-(item[1] - item[0]), item[0], item[2])
+    ):
+        if any(start < span_end and end > span_start for span_start, span_end in tier_exclusions):
+            continue
+        if any(start < old_end and end > old_start for old_start, old_end in used_magnitude_spans):
+            continue
+        source_tiers[tier_name] += 1
+        used_magnitude_spans.append((start, end))
+    markers = glossary.get("magnitude_markers", [])
+    covered_spans = used_magnitude_spans + tier_exclusions + tier_allowances
+    has_uncovered_marker = any(
+        not any(
+            match.start() < span_end and match.end() > span_start
+            for span_start, span_end in covered_spans
+        )
+        for marker in markers
+        for match in re.finditer(re.escape(str(marker)), source_key_text)
+    )
+    if has_uncovered_marker:
+        warnings.append("G5_UNKNOWN_MAGNITUDE_COMPOUND")
+    target_folded = re.sub(
+        r"\s+",
+        " ",
+        _NGUI_MARKUP.sub(" ", _PLACEHOLDER.sub(" ", _UNITY.sub(" ", translation))),
+    ).casefold()
+    target_tiers: Counter[str] = Counter()
+    target_candidates: list[tuple[int, int, int, str]] = []
+    for tier_index, tier in enumerate(glossary.get("magnitude_tiers", [])):
+        for target in tier.get("target_en", []):
+            pattern = rf"(?<![A-Za-z0-9]){re.escape(str(target))}(?![A-Za-z0-9])"
+            target_candidates.extend(
+                (match.start(), match.end(), tier_index, str(tier.get("tier", "")))
+                for match in re.finditer(pattern, target_folded, re.I)
+            )
+    used_target_spans: list[tuple[int, int]] = []
+    for start, end, _tier_index, tier_name in sorted(
+        target_candidates, key=lambda item: (-(item[1] - item[0]), item[0], item[2])
+    ):
+        if any(start < old_end and end > old_start for old_start, old_end in used_target_spans):
+            continue
+        target_tiers[tier_name] += 1
+        used_target_spans.append((start, end))
+    if source_tiers != target_tiers:
+        if magnitude_policy == "FAIL":
+            errors.append("G5_MAGNITUDE_TIER_MISMATCH")
+        else:
+            warnings.append("G5_MAGNITUDE_TIER_MISMATCH")
+
+    raw_budget = (
+        route["min_ui_char_budget"]
+        if "min_ui_char_budget" in route
+        else rules.get("default_min_ui_char_budget", 120)
+    )
+    budget = require_positive_int(raw_budget, field_name="min_ui_char_budget")
+    has_field_route = source_table in rules.get("tables", {}) or any(
+        rule.get("source_table") == source_table and rule.get("field_path") in {field_path, "*"}
+        for rule in rules.get("rules", [])
+    )
+    if not has_field_route:
+        warnings.append("G6_UI_BUDGET_ROUTE_UNMAPPED")
+    if visible_len(translation) > budget:
+        evidence = route.get("ui_evidence")
+        if (
+            isinstance(evidence, dict)
+            and evidence.get("verified") is True
+            and type(evidence.get("limit")) is int
+            and evidence["limit"] == budget
+            and ui_context is not None
+            and all(ui_context.get(k) == evidence.get(k) for k in UI_CONTEXT_FIELDS)
+            and all(
+                isinstance(evidence.get(k), str) and evidence[k].strip()
+                for k in UI_EVIDENCE_FIELDS
+                if k not in ("limit", "verified")
+            )
+        ):
+            errors.append(f"G6_UI_BUDGET_EXCEEDED:{visible_len(translation)}>{budget}")
+        else:
+            warnings.extend(["BUDGET_NOT_TESTED", "LEGACY_HEURISTIC"])
+    if source_table in ("skill_data", "skill_action"):
+        warnings.append("MECHANIC_AUDIT_REQUIRED")
+
+    for term in terms_present(source_key_text, glossary):
+        target_terms = [term.get("target_en", []), term.get("accepted_targets", [])]
+        target_terms = [
+            target
+            for value in target_terms
+            for target in (value if isinstance(value, list) else [value])
+        ]
+        found = any(
+            re.search(
+                rf"(?<![A-Za-z0-9]){re.escape(str(target).casefold())}"
+                + (r"s?" if term.get("allow_plural") else "")
+                + r"(?![A-Za-z0-9])",
+                target_folded,
+                re.I,
+            )
+            for target in target_terms
+        )
+        if term.get("locked") and not found:
+            errors.append("G7_LOCKED_GLOSSARY_MISSING:" + str(term.get("source_jp", "")))
+        elif not term.get("locked"):
+            warnings.append("G7_ADVISORY_GLOSSARY_TERM")
+
+    waived_errors: list[str] = []
+    for error in list(errors):
+        gate = error[:2]
+        if gate in waiver_gates and gate in {"G5", "G6", "G7"}:
+            warnings.append("WAIVED_" + error)
+            errors.remove(error)
+            waived_errors.append(error)
+    return CandidateResult(
+        entry_id=entry_id,
+        ok=not errors,
+        errors=errors,
+        warnings=warnings,
+        report={
+            "entry_id": entry_id,
+            "errors": errors,
+            "warnings": warnings,
+            "waived": waived_errors,
+            "validator_policy_sha256": validator_policy_sha256(configs),
+        },
+    )
+
+
+def validate_response(
+    payload: str | bytes,
+    expected_ids: set[str],
+    contexts: dict[str, dict[str, Any]],
+    configs: dict[str, dict[str, Any]],
+) -> list[CandidateResult]:
+    """Parse the full payload first, then apply Gates 2-7 per entry."""
+    items = parse_json_payload(payload, expected_ids=expected_ids)
+    results: list[CandidateResult] = []
+    for item in items:
+        context = contexts[item["entry_id"]]
+        results.append(
+            validate_candidate(
+                entry_id=item["entry_id"],
+                source_key_text=str(context["source_key_text"]),
+                translation=item["translation"],
+                source_table=str(context["source_table"]),
+                field_path=str(context["field_path"]),
+                routing_scope=str(context["routing_scope"]),
+                ui_context=context.get("ui_context"),
+                configs=configs,
+            )
+        )
+    return results

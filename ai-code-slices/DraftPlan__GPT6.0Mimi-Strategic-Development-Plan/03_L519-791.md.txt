@@ -1,0 +1,273 @@
+### 4.4 Global XUAT key-space collision trap
+
+This is a release-blocking property, not a folder-layout concern.
+
+XUAT recursively loads `.txt` files into one runtime dictionary. Therefore, the compiler must build one global mapping across:
+
+- every existing `.txt` file in the `PriconneRe-TL` baseline tree;
+- every candidate output `.txt` file;
+- every file in the staged output directory.
+
+For each exact decoded JP key, collect all EN values, file paths, line numbers, Mimi entry IDs, and approval provenance.
+
+Resolution policy:
+
+| Global key group | Compiler action |
+|---|---|
+| Same JP key + same exact EN value in several entries | Emit one canonical mapping only; consolidate under `Translation/Shared/<category-or-domain>/...` and record all source entry IDs in the manifest |
+| Same JP key + different EN values | Hard-block the entire compile; write a conflict report; require maintainer adjudication |
+| Existing baseline JP key already maps to same EN value | Treat as already satisfied; avoid adding another redundant mapping; record baseline satisfaction in the manifest/report |
+| Existing baseline key conflicts with proposed EN value | Hard-block; do not overwrite or “prefer newest” automatically |
+| Same visible text but different Unicode code-point sequences | Treat as distinct runtime keys; emit a normalization advisory only; never normalize the key automatically |
+| Same source key exists in separate character/category folders | Still a global collision group; folder separation does not make it safe |
+
+**Conflict report minimum fields:** exact JP key (internal/local report only), a safe display or escaped representation, all conflicting EN values, source entry IDs, unit/category relations, source table/record/field provenance, baseline and staged paths, revisions, reviewer/approver, and a suggested manual resolution path.
+
+No compiler option should allow `--force` to select one EN translation from a conflicting group. A maintainer must resolve the translation data itself, create a single approved EN value, and rerun the full global audit.
+
+### 4.5 Output layout and safe publication
+
+Use folders for human review and PR navigation only:
+
+```text
+Translation/
+├─ Characters/
+│  └─ <unit_id>_<safe_alias>/
+│     ├─ Profile.txt
+│     ├─ Homescreen.txt
+│     ├─ Guildhouse.txt
+│     └─ Skills.txt
+├─ Shared/
+│  ├─ Skills/
+│  ├─ Items/
+│  └─ General/
+└─ PhaseC3/
+   ├─ Equipment/
+   ├─ Furniture/
+   ├─ Quests/
+   └─ Missions/
+```
+
+A generated entry is routed to a unit folder only when it has one unambiguous unit owner and its JP key is globally unique to that output. Shared/multi-owner keys are emitted once under `Shared/`. A collision report may recommend a shared location, but it must not choose a translation value.
+
+Compiler safety:
+
+- Default to `--dry-run`; actual output goes to a new staging directory under Mimi's work directory.
+- Write all files to a temporary build tree, verify hashes and parse them back, write the manifest, then atomically publish the completed directory.
+- Never delete or overwrite arbitrary pre-existing files. Only clean files listed in a previous Mimi manifest and only under an explicitly selected Mimi-owned staging directory.
+- Never write into the live `PriconneRe-TL` tree as part of a normal compile. The maintainer copies/branches the validated `.txt` result into a production worktree and reviews the Git diff.
+- The compiler rechecks current source version, state, reviewer policy, approval, placeholder/tag validity, codec round-trip, and global key-space immediately before writing.
+
+### 4.6 Misora-style audit reports
+
+Provide separate audit commands/reports so a single failure does not hide unrelated findings:
+
+1. **Community import report:** files scanned, entries parsed, decoding failures, malformed lines, duplicate pairs, duplicate JP keys, conflicting EN values, unmatched keys, and exact-match seed counts.
+2. **Translation lint report:** empty translations, identical JP/EN, whitespace-only output, unexpected control characters, placeholder mismatch, NGUI/Unity tag mismatch, suspicious regex/directive prefix, newline anomalies, and repeated EN output for unrelated JP sources.
+3. **Global key report:** every JP key with more than one mapping across the recursive tree, separated into identical duplicate pairs and true conflicts.
+4. **State integrity report:** snapshot completeness, orphan revisions, broken foreign keys, missing source versions, stale context approvals, invalid transitions, and backup status.
+5. **Coverage report:** entry-based and unique-key-based metrics defined in Section 3.6, grouped by category, unit/form, source table, and lifecycle state.
+
+Each finding has a stable code, severity (`INFO`, `WARN`, `ERROR`, `BLOCKER`), a provenance reference, and an explicit resolution state. Reports are deterministic for the same input tree and State DB.
+
+---
+
+## 5. Zero-Budget Multi-AI & Antigravity Execution Workflow
+
+### 5.1 Division of labor
+
+| Participant | Responsibility | Prohibited responsibility |
+|---|---|---|
+| Mimi deterministic code | Extraction, IDs, deltas, state, batching, JSON validation, syntax/tag checks, collision detection, escaping, compilation | Judging translation nuance autonomously |
+| Gemini Pro | Primary JP-to-natural-American-English translation, preserving voice and context | Approving entries or changing source IDs/status |
+| ChatGPT | Primary independent QA: accuracy, grammar, character voice, mechanics, lore, consistency | Editing State DB or declaring a batch compiled |
+| Qwen | Secondary independent QA and terminology/linguistic edge-case cross-check | Bypassing deterministic checks or silently replacing approved text |
+| Maintainer | Adjudicate disagreements, approve revisions, trigger compile, review PR | Treating AI consensus as a substitute for release validation |
+| Antigravity | Local implementation execution, tests, refactoring, code review support | Translation/QA through unofficial API or ToS-violating browser automation |
+
+All AI interaction uses official web/app interfaces and available subscription/free quotas. Mimi must not store login cookies, scrape authenticated browser sessions, call undocumented endpoints, or automate app UI. If a quota is exhausted, the batch remains pending; the system does not fall back to a paid API.
+
+### 5.2 Batch planning
+
+Default batch target: **30–80 entries per `(unit_id, category)`**, with deterministic exceptions:
+
+- Prefer a target of about 50 entries; hard maximum 80 entries.
+- Do not pad small categories to reach 30. A bucket with fewer than 30 entries remains one smaller batch.
+- Split larger buckets deterministically by stable `entry_id` or documented source order into chunks no larger than 80.
+- Also enforce a configurable serialized-payload byte/character budget so a few unusually long strings cannot create an oversized prompt. Entry-count ceiling is never exceeded.
+- Shared entries are assigned once to `SHARED:<category>` and include all related units in context; they are not repeated in each unit's batch.
+- Record the exact snapshot, source hashes, context hashes, glossary version, alias version, prompt version, and ordered membership in `batches`/`batch_items`.
+
+This makes a batch reproducible. If the Master DB updates after a pack is exported, Mimi can detect whether the batch still refers to current source/context versions before importing a response.
+
+### 5.3 Prompt-pack contents
+
+Each batch export creates a folder containing:
+
+```text
+batches/<batch_id>/
+├─ batch.json          # Machine-readable source entries and immutable manifest
+├─ translate.prompt.md # Human-readable Gemini instructions and compact context
+├─ review.prompt.md    # ChatGPT/Qwen review instructions
+├─ response.template.json
+└─ manifest.sha256
+```
+
+Each entry should include only useful context:
+
+- `entry_id`, `source_table`, `record_key`, `field_path`, category, and unit/form ID;
+- exact JP source text and protected-token inventory;
+- relational context (e.g. skill/action/RF level links, linked forms, home/guildhouse field meaning);
+- relevant character alias/voice context and a small filtered glossary excerpt;
+- existing community translation candidate and provenance, when available;
+- explicit instructions to preserve placeholders, NGUI tags, Unity tags, punctuation intent, and XUAT syntax.
+
+Do not include whole Master DB table dumps or an unfiltered glossary in every prompt. Context should be targeted and versioned. Do not include unrelated Story dialogue or private reference data.
+
+### 5.4 Strict response contract
+
+The only accepted payload is a JSON array of exact objects:
+
+```json
+[
+  {
+    "entry_id": "<exact Mimi entry ID>",
+    "translation": "<translation or reviewer-proposed revision>",
+    "review_note": "<empty for translator; PASS or ISSUE: ... for reviewer>"
+  }
+]
+```
+
+Rules:
+
+- No Markdown fences, commentary, leading/trailing prose, or extra object properties.
+- Every requested `entry_id` appears exactly once; no unknown IDs and no duplicates.
+- `translation` and `review_note` are strings. No `null`, numbers, nested objects, NaN, or trailing commas.
+- Reject duplicate JSON object keys during parsing.
+- The response set must match batch membership exactly. Partial imports are rejected by default; the agent can be asked to regenerate the missing/invalid response.
+- Translator response: `review_note` should be empty. Its candidate becomes a revision only after deterministic validation.
+- Reviewer response: if accepted, `translation` must be identical to the candidate and `review_note` must be `PASS`. If not accepted, `review_note` begins `ISSUE:` and `translation` contains the proposed correction. A reviewer never writes directly over the translation candidate.
+- Preserve the raw response file and its hash for audit. Parsing and validation are all-or-nothing for the batch; no partial state mutation on error.
+
+Use a strict parser with duplicate-key detection, UTF-8 decoding errors treated as failures, exact schema checks, exact membership checks, and deterministic text validation. If import fails, report the specific entry IDs and finding codes; leave the original batch open and State DB unchanged.
+
+### 5.5 Operational loop
+
+1. Run extraction and delta against the latest Master DB. Inspect schema and delta reports before generating work.
+2. Run community import/audit on the current `PriconneRe-TL` checkout when updating translation memory.
+3. Build immutable batches by category and unit/form. Review the prompt pack locally before sending it to Gemini.
+4. Paste the batch prompt/content into Gemini Pro through its official interface. Save the returned JSON array as a local response file.
+5. Run `batch import --agent gemini --role translate`. Mimi validates IDs, JSON, placeholders, tags, directives, control characters, and source/context freshness. Valid outputs become `DRAFTED` revisions.
+6. Export the candidate set to ChatGPT for independent QA, using the review prompt and the same exact source/context/glossary. Import the result as a review event.
+7. Repeat with Qwen as the second reviewer. Reviewers work independently where practical; do not show one reviewer's conclusion to the other before independent review.
+8. Any `ISSUE`, proposed correction, reviewer disagreement, tag concern, lore ambiguity, or context mismatch remains unresolved until the maintainer adjudicates it. Importing review JSON never approves the entry.
+9. After required review passes, use Mimi's approval view/report to compare source, selected EN, community memory, reviewer notes, and unresolved findings. The maintainer explicitly approves the selected revision.
+10. Compile only approved current revisions; inspect the global conflict report and generated diff. Publish a Draft PR containing only validated `.txt` files.
+
+**Quota fallback:** keep work in `DRAFTED` or pending-review state. Smaller batches can be used for constrained app interfaces, but never weaken validation or invent a paid API fallback.
+
+### 5.6 Antigravity, Git worktrees, and CI workflow
+
+Use Antigravity as a scoped local coding executor, not as an unbounded autonomous developer.
+
+- Each stage begins with a reviewed `/plan` describing files in scope, public interfaces, acceptance tests, forbidden changes, and explicit non-goals.
+- Create one feature branch/worktree per bounded feature or stage, e.g. `feature/stage-1-readonly-adapter`; keep the primary worktree clean for integration.
+- Give Antigravity one coherent task at a time. Ask it to add tests before implementation when a codec, state transition, DB safety, or delta rule is involved.
+- Require it to report changed files, tests run, test results, and any unverified assumptions. Review diffs manually; no blanket acceptance of generated code.
+- Do not let multiple agents edit the same State DB schema, transition service, codec, or compiler module concurrently. Those are high-coupling files.
+- Use GitHub Draft PRs for code review only. They are not translation queues.
+- Run CI on Python 3.12 for `windows-latest` and `ubuntu-latest`. CI uses synthetic fixtures only and needs no secrets, game files, or paid APIs.
+- CI gates: unit/integration tests; lint/type checks if adopted; repository hygiene scan; deterministic fixture output; no binary asset extensions; no leaked private paths; no non-ASCII JP dialogue literals in synthetic fixture source files (use ASCII `\\uXXXX` escapes).
+- Keep private `Kyouka-Reference/sample/` validation as a manually triggered/local-only test. Record sanitized results (schema fingerprint, row counts, pass/fail) but never upload the database, CDB, binary, or extracted copyrighted dialogue as a CI artifact.
+
+---
+
+## 6. Phased Implementation Roadmap & 3-Character In-Game Pilot
+
+Implementation advances only when the stage's automated tests and exit criteria pass. Do not build the full pipeline in one Antigravity task.
+
+### Stage 1 — Repository foundation and read-only Master DB contract
+
+**Scope**
+
+- Create the Python package, CLI skeleton, stable JSON result envelope, exit codes, config loading, path safety, and repository hygiene checks.
+- Port/freeze Kyouka's entry ID algorithm and verified table anchors after code/license inspection.
+- Implement the sole Master DB connection factory with immutable read-only URI, `PRAGMA query_only = ON`, bounded progress handler, and no-write verification.
+- Implement schema fingerprinting and explicit `derived-v1` profile validation. Add `master-v1` only after separately testing that input shape.
+- Implement synthetic fixture generator with relation tables and declared PKs.
+
+**Definition of Done**
+
+- `db inspect` works against synthetic supported and unsupported schemas on Windows and Ubuntu.
+- Input opens only through `file:...?...mode=ro&immutable=1`; `query_only` is verified on every connection.
+- A bounded `set_progress_handler` interrupts pathological queries and returns a controlled error.
+- Tests prove that query attempts to write fail; input SHA-256/size/mtime and sidecar inventory are unchanged before and after inspect/extraction tests.
+- Missing required table/PK/column/relation anchor fails closed with a useful compatibility report.
+- `entry_id` test vectors match the frozen Kyouka algorithm exactly.
+- Repo hygiene CI blocks committed binary asset extensions and test fixtures containing literal JP dialogue.
+
+**Exit criteria:** Stage 1 is complete only when the connection factory and ID contract are stable and both OS CI jobs pass. No production extraction command is allowed to bypass this guard.
+
+### Stage 2 — Relation-driven extraction, State DB, snapshots, and Delta
+
+**Scope**
+
+- Implement explicit adapters for `unit_data`, Profile, Homescreen, Guildhouse, Skills, Skill Effects, RF Skill Variants, Story metadata, and the initial non-Story Phase C3 allowlist.
+- Implement relational traversal and many-to-many unit links, including costume/special forms, shared skill/action records, and RF level replacements.
+- Add State DB schema/migrations, integrity checks, append-only source versions, snapshot finalization, entry work rows, transition events, and delta reports.
+- Add coverage reporting by source table/category/unit and distinct global key.
+
+**Definition of Done**
+
+- Synthetic fixtures prove exact grouping and provenance through every supported relation path.
+- A shared skill/action source entry is created once and linked to multiple units; no guessed owner or duplicate translation work item is created.
+- Costume variants remain distinct `unit_data` unit/form records.
+- RF replacement tests prove the correct level/replacement row and provenance are selected.
+- Snapshot tests cover `NEW`, `UNCHANGED`, `CHANGED`, and `REMOVED`, including a failed/incomplete scan that must not mark anything `REMOVED`.
+- Relation-only changes produce a context/relation finding without falsely claiming JP text changed.
+- State DB integrity, rollback, migration, and corruption-detection tests pass. A corrupt DB is preserved/quarantined and never replaced with an empty DB.
+- Private Kyouka fixtures are used locally to verify table anchors, row counts, relation joins, and non-mutation; no private files or dialogue are committed.
+
+**Exit criteria:** two snapshots can be compared reliably, current source versions are traceable, and all required extraction domains have explicit verified adapters or are clearly marked unsupported. No AI workflow begins until extraction/delta behavior is trustworthy.
+
+### Stage 3 — XUAT codec, community ingestion, and audit engine
+
+**Scope**
+
+- Port/adapt Misora XUAT index, cleanup/audit, tag parsing, text encoding, and path-safety modules.
+- Verify the `TextHelper.cs` codec contract using a pinned reference and representative target-repository files.
+- Implement recursive community import, exact decoded-key matcher, translation-memory candidate seeding, tag/placeholder checks, anomaly reports, and global-key indexing.
+
+**Definition of Done**
+
+- Golden round-trip tests cover `=`, backslash, newline, carriage return, `//`, Unicode, literal escape sequences, CRLF/LF, and malformed lines.
+- Import scans the entire test tree deterministically and preserves path/line provenance.
+- Exact source-key matches seed `DRAFTED` candidates only; fuzzy matches remain advisory.
+- Duplicate identical JP/EN pairs and conflicting EN values are separately reported.
+- NGUI and Unity rich-text checks identify missing, extra, malformed, and unbalanced tags.
+- `r:`/`sr:` directive injection is rejected under the defined literal-key policy.
+- Community audit does not modify `PriconneRe-TL` files.
+
+**Exit criteria:** codec golden tests pass on Windows and Ubuntu; audit results are deterministic; a maintainer can explain every seed candidate's origin. No compiler is released before this stage passes.
+
+### Stage 4 — Batch workflow, strict JSON validation, and review gates
+
+**Scope**
+
+- Implement category/unit/shared batch planning with 30–80 target sizing and payload cap.
+- Export immutable prompt packs and response templates.
+- Implement strict JSON ingestion, deterministic placeholder/tag validation, stale-batch detection, translation revisions, review events, reviewer policy, and explicit human approval transitions.
+- Generate review queues and unresolved-issue reports.
+
+**Definition of Done**
+
+- Batch membership is stable for the same snapshot/config; each entry occurs once in a batch plan.
+- Batch manifest pins snapshot, source/context hashes, prompt version, glossary/alias versions, and ordered entry IDs.
+- Tests reject malformed JSON, Markdown fences, extra properties, duplicate JSON keys, unknown IDs, duplicate IDs, missing IDs, non-string fields, stale source versions, and changed context.
+- Placeholder/tag/directive validation rejects unsafe outputs before State DB mutation.
+- Reviewer PASS/ISSUE responses are stored independently; disagreement does not automatically overwrite the candidate.
+- Only explicit maintainer approval can produce `APPROVED`; no model output or community import can do so.
+- Batch import is all-or-nothing and idempotent for the same response hash.
+
+**Exit criteria:** a complete manual Gemini → ChatGPT → Qwen → maintainer approval loop works with synthetic entries and has an auditable record of every transition. No XUAT release compilation is permitted until Stage 5.
+

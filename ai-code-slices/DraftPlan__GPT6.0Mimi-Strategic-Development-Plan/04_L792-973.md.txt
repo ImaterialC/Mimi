@@ -1,0 +1,182 @@
+### Stage 5 — Global-key compiler, Kyouka subprocess integration, and in-game pilot
+
+**Scope**
+
+- Implement compile eligibility, global recursive key-space collision resolution, deterministic folder layout, staged XUAT emission, parse-back verification, compile manifests, and conflict reports.
+- Finalize Kyouka subprocess contract and Windows process handling.
+- Run the three-character pilot with private local data and a controlled in-game test environment.
+- Add operator docs and release checklist.
+
+**Definition of Done**
+
+- Compiler includes only current-source `APPROVED` candidates with matching reviewed context and passing validators.
+- A true global conflict blocks compilation with a report that identifies every mapping and provenance.
+- Identical JP+EN duplicates consolidate to one emitted key under `Shared/`; baseline-identical mappings are not redundantly emitted.
+- Staged files parse back to the same key/value pairs; output hashes match the manifest; failed compile leaves prior output/state untouched.
+- Kyouka invokes Mimi as a subprocess and receives a stable JSON envelope; no direct package import or DB mutation is needed.
+- The pilot passes all criteria below; only then may the extraction/category scope be expanded.
+
+**Exit criteria:** pilot passed, two Master DB snapshots have been delta-tested, the production-target global collision audit is clean for the release scope, and the PR contains only approved XUAT `.txt` output plus any explicitly accepted text-only metadata. No DB, CDB, unity bundle, signature, state DB, prompt pack, or raw dialogue enters `PriconneRe-TL`.
+
+### 6.1 Three-character pilot design
+
+Choose the three pilot unit/form records by **relationship coverage**, not by arbitrary popularity:
+
+1. **Pilot A — baseline form:** a normal `unit_data` record with Profile, Homescreen, and/or Guildhouse text.
+2. **Pilot B — distinct costume/special form:** a second `unit_data` form, ideally of the same broader character as A, proving that variants remain separate source contexts and output scopes.
+3. **Pilot C — relational edge case:** a unit whose skill/action data is shared with another unit or has RF level replacement/variant paths, proving that the adapter and shared-key workflow do not duplicate ownership.
+
+The selected IDs are chosen only after inspecting the private DB relation graph. The plan deliberately does not invent game unit IDs or assume which characters expose a particular relation.
+
+**Pilot corpus:** limit the first release to the selected units' supported profile/home/guildhouse/skill/skill-effect/RF text plus a small, explicit slice of non-Story Phase C3 entries. Include Story metadata only where an allowlisted metadata field is involved; do not include Story dialogue.
+
+**Pilot acceptance checklist**
+
+- [ ] All extracted records have stable `entry_id`, source table/PK/field provenance, and a traceable relational path.
+- [ ] A and B remain distinct unit/form identities; a shared skill/action row is one translation item with multiple unit links.
+- [ ] Every extracted entry is either deliberately excluded with a report reason or has a current work status.
+- [ ] Existing XUAT translations seed candidates with exact source matches and import provenance.
+- [ ] Every AI response passes strict JSON, source/context freshness, placeholder, NGUI, Unity, and codec checks.
+- [ ] ChatGPT and Qwen review findings are reconciled; maintainer approval is explicit.
+- [ ] The global baseline + staged key scan has zero unresolved conflicting JP-to-EN mappings.
+- [ ] Compiled `.txt` files load in the intended XUAT test environment without malformed lines, key overwrite, placeholder damage, or formatting loss.
+- [ ] In-game spot checks confirm correct character/form placement, skill meaning/mechanics, voice/tone, and visible tag/color behavior.
+- [ ] A second Master DB snapshot produces correct `UNCHANGED`, `NEW`, `CHANGED`, and `REMOVED` behavior in a controlled fixture/update comparison; removed entries retain history.
+- [ ] A clean Git diff shows only intended release text files. No source DB, private data, binaries, or Mimi internal state is present.
+
+**Scale gate:** do not scale beyond the pilot until all checklist items pass, the private integration results are recorded, and the maintainer signs off on the adapter profiles and global collision report. After the pilot, add new categories in bounded increments rather than enabling every possible string column.
+
+### 6.2 CI versus private verification
+
+| Test class | CI (Windows + Ubuntu) | Private local verification |
+|---|---|---|
+| SQLite connection mode, query-only, progress handler | Synthetic DB | Real Master DB non-mutation check |
+| Schema/PK/profile validation | Synthetic schemas and drift fixtures | Kyouka derived DB and, separately, `master.db` if supported |
+| Relation grouping and RF replacement | Synthetic relation graphs | Verify actual relation graph and counts |
+| State, delta, migration, corruption | Synthetic State DBs | Backup and integrity checks on local State DB copy |
+| XUAT codec, parser, tags | Synthetic keys/values with ASCII escapes | Golden files from actual target XUAT tree |
+| Community indexing and collisions | Synthetic nested `.txt` trees | Full local `PriconneRe-TL` audit |
+| In-game behavior | Not available to CI | Controlled local game/XUAT test |
+| Repository hygiene | Full CI enforcement | Manual review before push/PR |
+
+Private tests must emit sanitized summaries, not copyrighted source text. Test fixture source files in the public repository should encode sample Japanese-like strings using ASCII `\\uXXXX` escapes or generated code points.
+
+---
+
+## 7. Risk Register, Hidden Traps & Concrete Mitigations
+
+| Risk / failure mode | Why it is dangerous | Concrete mitigation and release gate |
+|---|---|---|
+| **1. Master DB schema drift** | A column or PK change can silently shift extraction or produce incomplete snapshots and false removals | Fingerprint required tables, columns, PKs, and relation anchors; explicit versioned profiles; fail before snapshot finalization; test both supported DB shapes separately |
+| **2. Incorrect unit grouping by numeric ID/prefix** | Costume variants, special forms, and shared skill records can be assigned to the wrong character or duplicated | Derive associations only from verified relations; retain `unit_data` form identity; many-to-many link table; synthetic tests for shared and variant cases |
+| **3. Shared skill/action/RF records duplicated per unit** | Duplicate translation work creates competing translations for one global Japanese key | One source entry per source locator; multiple `entry_unit_links`; assign multi-owner records to one `SHARED` batch scope; include all owners as context |
+| **4. `unit_skill_data_rf` precedence misunderstood** | Wrong level/replacement text may be translated or an obsolete variant may be compiled | Encode actual join and precedence in adapter profile; preserve relation path and level metadata; private fixture verification and synthetic replacement cases; reject unresolved ambiguity |
+| **5. `immutable=1` misunderstood or sidecar present** | An immutable connection can ignore concurrent journal activity; a changing input could yield a misleading snapshot | Require preflight absence of `-wal`/`-shm`; reject active/ambiguous sidecars; use immutable read-only URI and query-only; bounded progress handler; compare file metadata/hash before/after; document that the input must be a closed stable snapshot |
+| **6. XUAT escaping order or `//` behavior wrong** | Keys can be truncated, parsed as comments, split on `=`, or altered on round-trip | Port the reference codec; pin its revision; golden byte-level tests for every reserved character and combinations; parse-back every staged file; do not approximate comment handling |
+| **7. Placeholder or rich-text tag corruption by AI** | Runtime formatting breaks, code substitutions fail, or game UI displays malformed text | Token inventory and count/order checks; NGUI and Unity parser; validator runs at import, review, and compile; any unknown token/tag blocks until reviewed |
+| **8. Global JP key collision across folders** | XUAT silently overwrites one English value with another despite separate directories | Build one recursive key index for baseline + staging; same pair consolidates to one `Shared` output; conflicting values hard-block compile; no force/last-write-wins option |
+| **9. Community translation is stale or semantically ambiguous** | Old, context-specific, or conflicting community values can seed the wrong form/skill | Exact string match only for automatic seeding; keep source path/line/repo revision; seed as `DRAFTED`, never approved; ambiguous multi-entry mappings require review; fuzzy match is advisory |
+| **10. LLM returns malformed JSON, changed IDs, or hallucinated markup** | Batch corruption, wrong-entry mapping, and unsafe XUAT output | Strict JSON parser with duplicate-key detection; exact expected-ID set; all-or-nothing import; deterministic placeholder/tag/codec checks; preserve raw response and reject invalid batches |
+| **11. State DB or config corruption gets overwritten** | Translation memory and approval history can be permanently lost | Integrity check on open; explicit schema migrations; atomic config writes; on parse/corruption failure preserve `.corrupt.<timestamp>.bak` and stop; require explicit recovery; never silently initialize a fresh ledger at an existing path |
+| **12. Incomplete extraction marked as removals** | Query timeout or unsupported schema can archive valid translations | Snapshot `PREPARING` until every required table and relation query passes; compare only complete snapshots; failed run records diagnostics but cannot alter removal state |
+| **13. Approved text survives a changed JP source/context** | The old translation may be inaccurate or refer to a different skill level/form | Revision binds to `source_version_id`; approval binds to `context_sha256`; changed source makes a new `NEW` work row; material context change reopens review |
+| **14. Output path traversal or accidental repository overwrite** | Generated files could escape the staging root or overwrite hand-maintained XUAT files | Canonical path containment checks; reject unsafe symlinks; compile only into a Mimi-owned new staging directory; no direct write into production tree; only clean manifest-owned files |
+| **15. Private game data leaks into public repo/CI** | Copyrighted or sensitive game data becomes part of public Git history/artifacts | Synthetic CI fixtures only; ASCII `\\uXXXX` escapes; extension and content hygiene checks; private test outputs sanitized; scan PR diff and Actions artifacts |
+| **16. Free AI quotas become an operational bottleneck** | The translation queue stalls or someone is tempted to use prohibited API automation | Persist work locally; keep batches small/configurable; resumable batch states; quota exhaustion leaves work pending; no API key requirement or browser scraping |
+| **17. Reuse modules drift from their upstream repositories** | A copied helper can become incompatible or lose important fixes | Record upstream path/revision/license; add port tests; keep the fork isolated; periodically compare only when a concrete bug or compatibility need exists |
+| **18. “Coverage” is overstated by duplicate JP keys** | Entry counts and runtime dictionary key counts can diverge materially | Publish entry coverage and unique-key coverage separately; report duplicate groups, conflicts, archived entries, and baseline-satisfied keys explicitly |
+
+The release blockers with highest severity are: read-only input safety, complete snapshot guarantees, shared-record grouping, codec parity, placeholder/tag validation, global key collision detection, and State DB fail-closed behavior. These should receive tests before expanding extraction breadth.
+
+---
+
+## 8. Critical Design Trade-Offs & Decisions to Lock Before Stage 1
+
+### 8.1 Recommended decisions
+
+| Decision fork | Recommendation | Reason / consequence |
+|---|---|---|
+| Canonical state: SQLite vs JSONL/JSON | **SQLite canonical; JSON only for interchange/config/reporting** | Transactional state, indexes, foreign keys, append-only history, and standard-library support |
+| Directly depend on Kyouka/Misora packages vs port modules | **Port small modules into Mimi with attribution and tests** | Independent deployment and stable CLI; avoids sibling-repo path coupling and version lockstep |
+| Entry ID include text vs source locator | **Source locator only: table + canonical PK + field path** | Text changes become versions/deltas rather than new unrelated identities; compatible with Kyouka export semantics |
+| Group by IDs/prefix vs relations | **Verified SQLite relations only** | Correct costume/form, shared-skill, and RF semantics |
+| Duplicate entry per unit vs one shared identity | **One entry plus many-to-many unit links; one Shared batch for multi-owner text** | Prevents duplicate translation candidates and global key ambiguity |
+| Snapshot deletion vs archive | **Archive; never delete translation memory** | Preserves review and translation history across JP removals/reintroductions |
+| Reuse approved translation after source change | **No automatic carry-forward** | Translation revision is tied to exact JP source version; old revision is only memory/suggestion |
+| Reuse after relation-context change | **Require re-review when semantic context fingerprint changes** | Same text can mean something different in a new skill/form relation |
+| AI batch size | **Target 30–80, default near 50, hard max 80 plus payload cap** | Balances context with copy-paste friction; small groups remain small |
+| AI reviewers | **Gemini translator; ChatGPT + Qwen independent QA; human approval** | Separation of language work and release authority; quotas can pause but not bypass gates |
+| Reviewer quota fallback | **No approval promotion until configured review policy passes** | Prevents process drift when one free quota is unavailable |
+| Codec strategy | **Faithful port of verified TextHelper-compatible behavior with golden tests** | Avoids locally invented escaping rules and runtime parser mismatch |
+| Regex directives | **Reject `r:`/`sr:` literal-rule injection** | Mimi's supported output is literal key/value mapping only |
+| Collision policy | **Global exact-key audit; identical pair consolidated, conflicting EN hard-blocks** | Folder structure does not partition the runtime dictionary |
+| Unicode normalization | **Do not normalize source keys for matching or compilation** | Runtime key equality must remain exact; normalization can change the lookup key |
+| Compiler write location | **New staging directory outside production repo** | Prevents accidental overwrite; enables deterministic diff and review |
+| Output to production repo | **Maintainer-controlled copy/branch and Draft PR** | Mimi generates release artifacts but does not mutate the translation repository automatically |
+| Master DB support | **Implement `derived-v1` first; add `master-v1` as a separate verified adapter** | Kyouka's derived DB has known anchors and provenance; separate adapters reduce schema guesswork |
+| Runtime dependencies | **Python standard library only in core; test tools may be dev dependencies** | Zero-cost, simple Windows deployment, fewer supply-chain and install issues |
+| Future GUI | **Defer until CLI and subprocess contract are stable** | Avoids duplicate business logic and premature UI maintenance |
+
+### 8.2 Exact sign-off checklist before Stage 1 code
+
+The Stage 1 owner should not begin production implementation until the maintainer has explicitly accepted each item below. Record the answers as short ADRs in `docs/adr/`.
+
+**Repository and reuse**
+
+- [ ] Confirm target repository name, default branch, license, Python packaging convention, and branch/worktree naming.
+- [ ] Inspect actual Kyouka module source, tests, and license/attribution requirements for every module proposed for reuse.
+- [ ] Inspect actual Misora module source, tests, and license/attribution requirements for every module proposed for reuse.
+- [ ] Freeze the `entry_id` canonical encoding/hash test vectors from Kyouka `translation_export.py`.
+- [ ] Confirm whether Kyouka will call Mimi by `py -3.12 -m mimi` and agree on JSON contract version and exit codes.
+
+**Master DB and extraction**
+
+- [ ] Approve `derived-v1` as the first supported adapter and define the acceptance evidence required before adding `master-v1`.
+- [ ] Confirm the exact verified table/PK anchor list and required relation edges for unit, profile, home, guildhouse, skill, action, RF, Story metadata, and Phase C3 domains.
+- [ ] Approve the extraction field allowlist and explicitly exclude Story dialogue/scripts and non-text binary content.
+- [ ] Confirm the shared-entry policy: one source identity, many-to-many unit links, `SHARED:<category>` batch scope for multiple owners.
+- [ ] Approve the Master DB preflight rule: closed stable snapshot, no `-wal`/`-shm`, immutable read-only URI, query-only, progress handler, and before/after integrity checks.
+
+**State and Delta**
+
+- [ ] Approve SQLite as the sole canonical State DB and JSON as interchange only.
+- [ ] Approve stable source locator identity and separate source-version/context hashes.
+- [ ] Approve `NEW -> DRAFTED -> REVIEWED -> APPROVED -> COMPILED` plus non-destructive `ARCHIVED` handling.
+- [ ] Approve that source changes never inherit approval automatically and material relation/context changes trigger re-review.
+- [ ] Approve fail-closed corruption behavior, `.corrupt.<timestamp>.bak` preservation, migration policy, and manual recovery ownership.
+
+**XUAT and localization quality**
+
+- [ ] Identify and pin the exact `TextHelper.cs` reference revision and representative target XUAT golden files.
+- [ ] Confirm exact `//` behavior, output encoding/BOM, newline convention, and parser rules from the real target repository.
+- [ ] Approve the protected placeholder grammar and NGUI/Unity tag allowlist.
+- [ ] Approve a literal-key-only policy that rejects unsupported `r:`/`sr:` directives.
+- [ ] Approve global conflict behavior: identical JP+EN consolidates; conflicting EN blocks all compilation until adjudicated.
+- [ ] Confirm which existing community translations may seed Mimi and that imported content always remains a candidate until independently reviewed.
+
+**AI workflow and release authority**
+
+- [ ] Approve the exact JSON response schema and all-or-nothing batch import behavior.
+- [ ] Approve target batch sizing and payload cap.
+- [ ] Confirm Gemini Pro as translator, ChatGPT and Qwen as reviewers, and what happens when a reviewer quota is unavailable.
+- [ ] Confirm that only the maintainer can transition an entry to `APPROVED` and trigger production compilation.
+- [ ] Confirm manual official app/web interaction only; no paid APIs, cookies, reverse-engineered wrappers, or automated browser submissions.
+
+**Pilot, CI, and repository hygiene**
+
+- [ ] Name the private local owner of Kyouka-Reference fixture access and in-game pilot verification.
+- [ ] Approve the three pilot unit/form records after relation inspection: baseline form, distinct costume/special form, and shared-skill/RF edge case.
+- [ ] Confirm `PriconneRe-TL` remains read-only during import and that Mimi writes only to an isolated staging directory.
+- [ ] Approve Windows + Ubuntu Python 3.12 CI with synthetic fixtures only.
+- [ ] Approve binary/copyright hygiene gates and explicitly prohibit committing Master DBs, CDBs, Unity bundles, signatures, raw JP dialogue, State DBs, or private test outputs.
+- [ ] Confirm the exact Stage 5 in-game/XUAT acceptance environment and the person responsible for final pass/fail.
+
+### 8.3 Stage 1 go/no-go rule
+
+**Go** only when the repository/reuse licenses, derived DB schema profile, entry ID vectors, read-only contract, State DB strategy, and test-hygiene rules are signed off.
+
+**No-go** if the exact XUAT codec reference or relation behavior is being guessed, if the `master.db`/derived DB provenance is unclear, or if the project expects to begin with broad “extract all strings” logic. Those decisions are cheaper to settle before State DB data and translation batches exist.
+
+---
+
+**Recommended first implementation unit:** Stage 1 read-only connection factory + schema fingerprint + frozen `entry_id` test vectors. This is the foundation that every later module relies on, and it is small enough to validate before any translation data is written.

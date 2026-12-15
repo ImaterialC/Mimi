@@ -1,0 +1,403 @@
+"""Read-only PriconneRe-TL indexer, auditor, and conservative seeder (ADR-0006, ADR-0008)."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import sqlite3
+from collections import defaultdict
+from dataclasses import dataclass, replace
+from pathlib import Path
+from typing import Any
+
+from mimi.exit_codes import (
+    CliUsageError,
+    StateDBBusyError,
+    XuatCodecError,
+)
+from mimi.state.db import is_busy_error
+from mimi.state.transitions import (
+    create_revision,
+    record_state_event,
+    transition_work_state,
+    utc_now_iso,
+)
+from mimi.xuat.codec import (
+    encode_xuat_segment,
+    validate_xuat_literal_pair,
+)
+from mimi.xuat.lookup_forms import WhitespaceForms, compute_whitespace_forms
+from mimi.xuat.regex_rules import (
+    CompiledExternalRegex,
+    compile_external_regex_rule,
+    evaluate_external_regexes_detailed,
+    parse_scope_json,
+)
+from mimi.xuat.scanner import IndexSummary, scan_tl_root
+from mimi.xuat.scanner import fingerprint_tl_root as fingerprint_tl_root
+from mimi.xuat.tags import validate_tags_and_placeholders
+
+_INDEX_WRITE_CACHE_KIB = 128 * 1024
+
+
+@dataclass(frozen=True)
+class SeedSummary:
+    """Structured result from conservative Stage 3 PRICONNERE_SEED seeding."""
+
+    snapshot_id: int
+    dry_run: bool
+    eligible_entries: int
+    matched_exact: int
+    seeded_drafted: int
+    skipped_already_translated: int
+    skipped_ambiguous: int
+    skipped_codec_hazard: int
+    skipped_tag_mismatch: int
+    skipped_collision: int
+    warnings: list[dict[str, Any]]
+    skipped_mechanical: int = 0
+    regex_unverifiable_count: int = 0
+    regex_timeout_count: int = 0
+    seed_run_id: int | None = None
+    reviewed_count: int = 0
+    flagged_count: int = 0
+
+    def to_summary_dict(self) -> dict[str, Any]:
+        return {
+            "snapshot_id": self.snapshot_id,
+            "dry_run": self.dry_run,
+            "eligible_entries": self.eligible_entries,
+            "matched_exact": self.matched_exact,
+            "seeded_drafted": self.seeded_drafted,
+            "skipped_already_translated": self.skipped_already_translated,
+            "skipped_ambiguous": self.skipped_ambiguous,
+            "skipped_codec_hazard": self.skipped_codec_hazard,
+            "skipped_tag_mismatch": self.skipped_tag_mismatch,
+            "skipped_collision": self.skipped_collision,
+            "skipped_mechanical": self.skipped_mechanical,
+            "regex_unverifiable_count": self.regex_unverifiable_count,
+            "regex_timeout_count": self.regex_timeout_count,
+            "warning_count": len(self.warnings),
+            "seed_run_id": self.seed_run_id,
+            "reviewed_count": self.reviewed_count,
+            "flagged_count": self.flagged_count,
+        }
+
+
+@dataclass(frozen=True)
+class _UnmanagedExternalKey:
+    rel_path: str
+    line_no: int
+    decoded_key: str
+    decoded_value: str
+    has_percent3d_hazard: bool
+    has_encoding_hazard: bool
+    scope_json: str | None
+    forms: WhitespaceForms
+
+
+@dataclass(frozen=True)
+class _ActiveMimiEntry:
+    entry_id: str
+    key_text: str
+    target_text: str
+    forms: WhitespaceForms
+
+
+@dataclass(frozen=True)
+class _PlannedSeed:
+    entry_id: str
+    source_version_id: int
+    key_text: str
+    target_text: str
+    source_rel: str
+    source_line: int
+    forms: WhitespaceForms
+
+
+def resolve_complete_snapshot(
+    conn: sqlite3.Connection,
+    snapshot_id: int | None,
+    *,
+    action_label: str = "supported",
+) -> int:
+    """Resolve explicit or active COMPLETE snapshot_id, failing closed otherwise."""
+    if snapshot_id is not None:
+        row = conn.execute(
+            "SELECT snapshot_id, status FROM master_snapshots WHERE snapshot_id = ?;",
+            (snapshot_id,),
+        ).fetchone()
+        if row is None:
+            raise CliUsageError(
+                f"Snapshot {snapshot_id} does not exist.",
+                error_code="SNAPSHOT_NOT_FOUND",
+                detail={"snapshot_id": snapshot_id},
+            )
+        if str(row[1]) != "COMPLETE":
+            raise CliUsageError(
+                f"Snapshot {snapshot_id} has status `{row[1]}`; only COMPLETE snapshots "
+                f"are {action_label}.",
+                error_code="SNAPSHOT_NOT_COMPLETE",
+                detail={"snapshot_id": snapshot_id, "status": str(row[1])},
+            )
+        return int(row[0])
+
+    row = conn.execute("SELECT snapshot_id FROM v_current_snapshot;").fetchone()
+    if row is None:
+        raise CliUsageError(
+            "No COMPLETE snapshot exists in State DB (run `mimi ingest` first).",
+            error_code="NO_COMPLETE_SNAPSHOT",
+        )
+    return int(row[0])
+
+
+def index_tl_root(
+    conn: sqlite3.Connection,
+    tl_root: str | Path,
+    *,
+    root_kind: str = "priconnere_tl",
+    allow_empty: bool = False,
+) -> IndexSummary:
+    """Scan *tl_root* read-only and atomically index all XUAT keys & regex rules into State DB."""
+    scan = scan_tl_root(tl_root, root_kind=root_kind, allow_empty=allow_empty)
+    parsed_files = scan.files
+    report = scan.summary
+    total_keys = report.keys_indexed
+    total_regex = report.regex_lines
+    anomalies = report.anomalies
+    now_utc = utc_now_iso()
+    prior_cache_size = int(conn.execute("PRAGMA cache_size;").fetchone()[0])
+    conn.execute(f"PRAGMA cache_size = -{_INDEX_WRITE_CACHE_KIB};")
+    try:
+        conn.execute("BEGIN IMMEDIATE;")
+        conn.execute("DELETE FROM external_files WHERE root_kind = ?;", (root_kind,))
+        for pf in parsed_files:
+            cur = conn.execute(
+                "INSERT INTO external_files("
+                "root_kind, rel_path, file_sha256, line_count, indexed_at, "
+                "encoding_hazards_json"
+                ") VALUES (?, ?, ?, ?, ?, ?);",
+                (
+                    root_kind,
+                    pf["rel_path"],
+                    pf["file_sha256"],
+                    pf["line_count"],
+                    now_utc,
+                    json.dumps(pf["encoding_hazards"], ensure_ascii=True, separators=(",", ":")),
+                ),
+            )
+            if cur.lastrowid is None:
+                raise RuntimeError("Failed to insert external_files row.")
+            file_id = int(cur.lastrowid)
+            if pf["entries"]:
+                conn.executemany(
+                    "INSERT INTO external_keys("
+                    "file_id, line_no, raw_key, decoded_key, decoded_value, key_sha256, "
+                    "form_exact, form_trimmed, form_ws_collapsed, form_trimmed_ws_collapsed, "
+                    "managed_status, owner_tag, has_percent3d_hazard, scope_json, "
+                    "has_encoding_hazard"
+                    ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);",
+                    [
+                        (
+                            file_id,
+                            e["line_no"],
+                            e["raw_key"],
+                            e["decoded_key"],
+                            e["decoded_value"],
+                            e["key_sha256"],
+                            e["form_exact"],
+                            e["form_trimmed"],
+                            e["form_ws_collapsed"],
+                            e["form_trimmed_ws_collapsed"],
+                            e["managed_status"],
+                            e["owner_tag"],
+                            e["has_percent3d_hazard"],
+                            e["scope_json"],
+                            e["has_encoding_hazard"],
+                        )
+                        for e in pf["entries"]
+                    ],
+                )
+            if pf["regex_rules"]:
+                conn.executemany(
+                    "INSERT INTO external_regex_rules("
+                    "file_id, line_no, rule_kind, raw_key, decoded_key, decoded_value, "
+                    "managed_status, owner_tag, scope_json, has_encoding_hazard"
+                    ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);",
+                    [
+                        (
+                            file_id,
+                            r["line_no"],
+                            r["rule_kind"],
+                            r["raw_key"],
+                            r["decoded_key"],
+                            r["decoded_value"],
+                            r["managed_status"],
+                            r["owner_tag"],
+                            r["scope_json"],
+                            r["has_encoding_hazard"],
+                        )
+                        for r in pf["regex_rules"]
+                    ],
+                )
+
+        record_state_event(
+            conn,
+            entity_type="external_index",
+            entity_id=root_kind,
+            from_state=None,
+            to_state="INDEXED",
+            actor="xuat_indexer",
+            reason="TL_ROOT_INDEXED",
+            detail={
+                "files_indexed": len(parsed_files),
+                "keys_indexed": total_keys,
+                "regex_lines": total_regex,
+                "anomaly_count": len(anomalies),
+                "encoding_hazard_count": sum(len(pf["encoding_hazards"]) for pf in parsed_files),
+            },
+            created_at=now_utc,
+        )
+        conn.execute("COMMIT;")
+    except sqlite3.OperationalError as exc:
+        if conn.in_transaction:
+            conn.execute("ROLLBACK;")
+        if is_busy_error(exc):
+            raise StateDBBusyError(f"State DB locked during index-tl: {exc}") from exc
+        raise
+    except Exception:
+        if conn.in_transaction:
+            conn.execute("ROLLBACK;")
+        raise
+    finally:
+        conn.execute(f"PRAGMA cache_size = {prior_cache_size};")
+
+    return report
+
+
+def _load_unmanaged_external_keys(
+    conn: sqlite3.Connection, *, root_kind: str | None = None
+) -> list[_UnmanagedExternalKey]:
+    rows = conn.execute(
+        """
+        SELECT
+            ef.rel_path,
+            ek.line_no,
+            ek.decoded_key,
+            ek.decoded_value,
+            ek.has_percent3d_hazard,
+            ek.has_encoding_hazard,
+            ek.scope_json,
+            ek.form_exact,
+            ek.form_trimmed,
+            ek.form_ws_collapsed,
+            ek.form_trimmed_ws_collapsed
+        FROM external_keys AS ek
+        JOIN external_files AS ef
+            ON ef.file_id = ek.file_id
+        WHERE ek.managed_status = 'UNMANAGED'
+          AND (? IS NULL OR ef.root_kind = ?)
+        ORDER BY ef.rel_path ASC, ek.line_no ASC;
+        """,
+        (root_kind, root_kind),
+    ).fetchall()
+    return [
+        _UnmanagedExternalKey(
+            rel_path=str(row[0]),
+            line_no=int(row[1]),
+            decoded_key=str(row[2]),
+            decoded_value=str(row[3]),
+            has_percent3d_hazard=bool(row[4]),
+            has_encoding_hazard=bool(row[5]),
+            scope_json=str(row[6]) if row[6] is not None else None,
+            forms=WhitespaceForms(
+                exact=str(row[7]),
+                trimmed=str(row[8]),
+                ws_collapsed=str(row[9]),
+                trimmed_ws_collapsed=str(row[10]),
+            ),
+        )
+        for row in rows
+    ]
+
+
+def _load_unmanaged_regex_rules(
+    conn: sqlite3.Connection, *, root_kind: str | None = None
+) -> list[CompiledExternalRegex]:
+    rows = conn.execute(
+        """
+        SELECT
+            er.rule_id,
+            ef.rel_path,
+            er.line_no,
+            er.rule_kind,
+            er.decoded_key,
+            er.decoded_value,
+            er.scope_json,
+            er.has_encoding_hazard
+        FROM external_regex_rules AS er
+        JOIN external_files AS ef
+            ON ef.file_id = er.file_id
+        WHERE er.managed_status = 'UNMANAGED'
+          AND (? IS NULL OR ef.root_kind = ?)
+        ORDER BY ef.rel_path ASC, er.line_no ASC, er.rule_id ASC;
+        """,
+        (root_kind, root_kind),
+    ).fetchall()
+    return [
+        compile_external_regex_rule(
+            rule_id=int(row[0]),
+            rel_path=str(row[1]),
+            line_no=int(row[2]),
+            rule_kind=str(row[3]),
+            decoded_key=str(row[4]),
+            decoded_value=str(row[5]),
+            scope_json=str(row[6]) if row[6] is not None else None,
+            has_encoding_hazard=bool(row[7]),
+        )
+        for row in rows
+    ]
+
+
+def _load_existing_active_mimi_entries(
+    conn: sqlite3.Connection,
+    snapshot_id: int,
+) -> list[_ActiveMimiEntry]:
+    rows = conn.execute(
+        """
+        SELECT
+            e.entry_id,
+            sv.key_text,
+            r.target_text
+        FROM snapshot_entries AS se
+        JOIN entries AS e
+            ON e.entry_id = se.entry_id
+        JOIN source_versions AS sv
+            ON sv.source_version_id = se.source_version_id
+           AND sv.entry_id = se.entry_id
+        JOIN entry_work AS ew
+            ON ew.entry_id = se.entry_id
+           AND ew.source_version_id = se.source_version_id
+        JOIN revisions AS r
+            ON r.revision_id = ew.selected_revision_id
+           AND r.entry_id = ew.entry_id
+           AND r.source_version_id = ew.source_version_id
+        WHERE se.snapshot_id = ?
+          AND e.presence = 'ACTIVE'
+          AND e.compile_policy != 'EXCLUDE'
+          AND ew.workflow_state IN ('DRAFTED', 'REVIEWED', 'APPROVED')
+        ORDER BY e.entry_id ASC;
+        """,
+        (snapshot_id,),
+    ).fetchall()
+    return [
+        _ActiveMimiEntry(
+            entry_id=str(row[0]),
+            key_text=str(row[1]),
+            target_text=str(row[2]),
+            forms=compute_whitespace_forms(str(row[1])),
+        )
+        for row in rows
+    ]
+
+

@@ -1,0 +1,300 @@
+def finish_batch_artifacts(staged: list[tuple[Path, Path]]) -> None:
+    """Replace staged artifacts only after the caller commits the database transaction."""
+    try:
+        _replace_staged(staged)
+    finally:
+        for tmp, _path in staged:
+            tmp.unlink(missing_ok=True)
+
+
+def import_batch(
+    conn: sqlite3.Connection,
+    *,
+    batch_id: int,
+    payload: str | bytes,
+    origin: str,
+    retry: bool,
+    config: dict[str, dict[str, Any]],
+    workspace: Path,
+    waiver_gates: set[str] | None = None,
+    waiver_reason: str | None = None,
+) -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, Any]]:
+    """Validate and atomically import a complete batch or its failed subset."""
+    origin = origin.lower()
+    if origin not in {"ai", "human"}:
+        raise CliUsageError("origin must be ai or human", error_code="BATCH_ORIGIN_INVALID")
+    waiver_gates = waiver_gates or set()
+    if waiver_gates and (
+        origin != "human"
+        or not waiver_reason
+        or not waiver_reason.strip()
+        or not waiver_gates <= {"G5", "G6", "G7"}
+    ):
+        raise CliUsageError(
+            "Only human imports may waive G5-G7 with a nonblank reason.",
+            error_code="VALIDATION_WAIVER_INVALID",
+        )
+    now = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    warnings: list[dict[str, Any]] = []
+    failed: list[dict[str, Any]] = []
+    passed: list[dict[str, Any]] = []
+    staged: list[tuple[Path, Path]] = []
+    begin_immediate(conn, "batch import")
+    try:
+        batch = conn.execute(
+            "SELECT snapshot_id,status,retry_count,snapshot_generation FROM batches "
+            "WHERE batch_id=?",
+            (batch_id,),
+        ).fetchone()
+        if batch is None or batch[1] not in {"OPEN", "REPAIR_NEEDED"}:
+            raise CliUsageError("Batch is not importable.", error_code="BATCH_NOT_IMPORTABLE")
+        if not conn.execute(
+            "SELECT 1 FROM v_current_snapshot WHERE snapshot_id=? AND generation=?",
+            (batch[0], batch[3]),
+        ).fetchone():
+            conn.execute(
+                "UPDATE batches SET status='CANCELLED',updated_at=? WHERE batch_id=?",
+                (now, batch_id),
+            )
+            conn.execute(
+                "UPDATE batch_items SET status='SKIPPED' WHERE batch_id=? "
+                "AND status IN ('PENDING','FAILED')",
+                (batch_id,),
+            )
+            from mimi.state.transitions import record_state_event
+
+            record_state_event(
+                conn,
+                entity_type="batch",
+                entity_id=str(batch_id),
+                from_state=str(batch[1]),
+                to_state="CANCELLED",
+                actor="system",
+                reason="BATCH_SNAPSHOT_SUPERSEDED",
+            )
+            conn.execute("COMMIT")
+            raise CliUsageError(
+                "Batch snapshot was superseded and has been cancelled.",
+                error_code="BATCH_SNAPSHOT_SUPERSEDED",
+            )
+        if retry and batch[1] != "REPAIR_NEEDED":
+            raise CliUsageError(
+                "--retry requires a REPAIR_NEEDED batch.", error_code="RETRY_FLAG_INVALID"
+            )
+        if origin == "ai" and batch[1] == "REPAIR_NEEDED":
+            if int(batch[2]) >= 2:
+                raise WorkflowValidationError(
+                    "AI repair retry cap reached; resolve remaining items as human.",
+                    error_code="RETRY_CAP_EXCEEDED",
+                )
+            if not retry:
+                raise CliUsageError(
+                    "AI repair import requires --retry.", error_code="RETRY_FLAG_REQUIRED"
+                )
+        rows = conn.execute(
+            (
+                "SELECT bi.entry_id,bi.source_version_id,bi.context_sha256,bi"
+                ".status,\n                      se.context_sha256,sv.key_text"
+                ",e.source_table,e.field_path,se.routing_scope,\n             "
+                "         e.presence,e.compile_policy,ew.workflow_state\n     "
+                "          FROM batch_items bi JOIN batches b ON b.batch_id=b"
+                "i.batch_id\n               JOIN snapshot_entries se ON se.sna"
+                "pshot_id=b.snapshot_id AND se.entry_id=bi.entry_id\n         "
+                "        AND se.source_version_id=bi.source_version_id\n      "
+                "         JOIN source_versions sv ON sv.entry_id=bi.entry_id "
+                "AND sv.source_version_id=bi.source_version_id\n              "
+                " JOIN entries e ON e.entry_id=bi.entry_id\n               LEF"
+                "T JOIN entry_work ew ON ew.entry_id=bi.entry_id AND ew.sourc"
+                "e_version_id=bi.source_version_id\n               WHERE bi.ba"
+                "tch_id=? ORDER BY bi.item_order"
+            ),
+            (batch_id,),
+        ).fetchall()
+        eligible = [r for r in rows if r[3] in ({"PENDING"} if batch[1] == "OPEN" else {"FAILED"})]
+        if batch[1] == "OPEN" and origin == "human":
+            eligible = [r for r in rows if r[3] == "PENDING"]
+        expected = {str(r[0]) for r in eligible}
+        items = parse_json_payload(payload, expected_ids=expected)
+        by_id = {str(item["entry_id"]): item for item in items}
+        for r in eligible:
+            (
+                eid,
+                sv,
+                pin_ctx,
+                item_status,
+                current_ctx,
+                key,
+                table,
+                field,
+                scope,
+                presence,
+                policy,
+                state,
+            ) = r
+            if pin_ctx != current_ctx:
+                raise WorkflowValidationError("Batch pin is stale.", error_code="BATCH_PIN_STALE")
+            if presence != "ACTIVE" or policy == "EXCLUDE" or state in {"REVIEWED", "APPROVED"}:
+                conn.execute(
+                    "UPDATE batch_items SET status='SKIPPED' WHERE batch_id=? AND entry_id=?",
+                    (batch_id, eid),
+                )
+                warnings.append(
+                    {
+                        "code": "BATCH_ITEM_BECAME_INELIGIBLE",
+                        "message": "Entry skipped after out-of-band state change.",
+                        "detail": {"entry_id": eid},
+                    }
+                )
+                continue
+            item = by_id[str(eid)]
+            outcome = validate_candidate(
+                entry_id=str(eid),
+                source_key_text=str(key),
+                translation=item["translation"],
+                source_table=str(table),
+                field_path=str(field),
+                routing_scope=str(scope),
+                configs=config,
+                waiver_gates=waiver_gates if origin == "human" else set(),
+            )
+            report = json.dumps(
+                outcome.report,
+                sort_keys=True,
+                separators=(",", ":"),
+                ensure_ascii=True,
+                allow_nan=False,
+            )
+            revision = create_revision(
+                conn,
+                entry_id=str(eid),
+                source_version_id=int(sv),
+                target_text=item["translation"],
+                origin="HUMAN" if origin == "human" else "AI_DRAFT",
+                validator_verdict="PASS" if outcome.ok else "FAIL",
+                validator_report_json=report,
+                validator_policy_sha256=outcome.report["validator_policy_sha256"],
+                agent_role="HUMAN" if origin == "human" else "GEMINI",
+            )
+            if outcome.ok:
+                conn.execute(
+                    (
+                        "UPDATE batch_items SET status='PASSED',revision_id=?,validat"
+                        "ion_report_json=? WHERE batch_id=? AND entry_id=?"
+                    ),
+                    (revision, report, batch_id, eid),
+                )
+                transition_work_state(
+                    conn,
+                    entry_id=str(eid),
+                    source_version_id=int(sv),
+                    to_state="DRAFTED",
+                    actor=origin,
+                    reason="BATCH_IMPORT_PASS",
+                    selected_revision_id=revision,
+                    context_sha256=str(current_ctx),
+                    detail={
+                        "waiver_reason": waiver_reason if outcome.report.get("waived") else None
+                    },
+                )
+                if origin == "human" and outcome.report.get("waived"):
+                    conn.execute(
+                        "INSERT INTO review_events(entry_id,source_version_id,revision_id,"
+                        "reviewer_role,decision,note,created_at) "
+                        "VALUES(?,?,?,'HUMAN','PASS',?,?)",
+                        (eid, sv, revision, waiver_reason, now),
+                    )
+                passed.append({"entry_id": eid, "revision_id": revision})
+            else:
+                conn.execute(
+                    (
+                        "UPDATE batch_items SET status='FAILED',revision_id=?,validat"
+                        "ion_report_json=? WHERE batch_id=? AND entry_id=?"
+                    ),
+                    (revision, report, batch_id, eid),
+                )
+                if (origin == "ai" and int(batch[2]) == 1) or (
+                    origin == "human" and batch[1] == "REPAIR_NEEDED" and int(batch[2]) == 2
+                ):
+                    transition_work_state(
+                        conn,
+                        entry_id=str(eid),
+                        source_version_id=int(sv),
+                        to_state="FLAGGED",
+                        actor=origin,
+                        reason="BATCH_RETRY_CAP_EXHAUSTED",
+                        selected_revision_id=revision,
+                        context_sha256=str(current_ctx),
+                    )
+                failed.append({"entry_id": eid, "revision_id": revision, "errors": outcome.errors})
+        retry_count = int(batch[2]) + (1 if origin == "ai" and batch[1] == "REPAIR_NEEDED" else 0)
+        pending = int(
+            conn.execute(
+                "SELECT COUNT(*) FROM batch_items WHERE batch_id=? "
+                "AND status IN ('PENDING','FAILED')",
+                (batch_id,),
+            ).fetchone()[0]
+        )
+        status = "IMPORTED" if pending == 0 else "REPAIR_NEEDED"
+        conn.execute(
+            "UPDATE batches SET status=?,retry_count=?,updated_at=? WHERE batch_id=?",
+            (status, retry_count, now, batch_id),
+        )
+        artifacts: dict[str, Any] = {}
+        if failed and origin == "ai" and retry_count < 2:
+            artifact_dir = reject_link_components(workspace / "batches" / str(batch_id))
+            repair_path = artifact_dir / "repair_prompt.md"
+            staged.append(_write_after_commit(repair_path, render_repair_prompt(failed)))
+            artifacts["repair_prompt"] = str(repair_path)
+        elif failed:
+            warnings.append(
+                {
+                    "code": "HUMAN_RESOLUTION_REQUIRED",
+                    "message": (
+                        "Failed items require manual human resolution; "
+                        "no AI repair prompt was created."
+                    ),
+                    "detail": {"batch_id": batch_id, "origin": origin},
+                }
+            )
+        conn.execute("COMMIT")
+        try:
+            finish_batch_artifacts(staged)
+        except OSError as exc:
+            warnings.append(
+                {
+                    "code": "BATCH_ARTIFACT_REPLACE_FAILED",
+                    "message": (
+                        "Batch database updates committed; regenerate artifacts with batch status."
+                    ),
+                    "detail": {"error": str(exc)},
+                }
+            )
+    except Exception:
+        if conn.in_transaction:
+            conn.execute("ROLLBACK")
+        for tmp, _ in staged:
+            tmp.unlink(missing_ok=True)
+        raise
+    summary = {
+        "batch_id": batch_id,
+        "status": status,
+        "retry_count": retry_count,
+        "passed": passed,
+        "failed": failed,
+        "pending_or_failed": pending,
+    }
+    if failed:
+        raise WorkflowValidationError(
+            "Some batch items failed deterministic validation.",
+            error_code="BATCH_PARTIAL_VALIDATION_FAILED",
+            summary=summary,
+            warnings=warnings,
+            artifacts=artifacts,
+        )
+    return summary, warnings, artifacts
+
+
+def unicodedata_category_control(char: str) -> bool:
+    import unicodedata
+
+    return unicodedata.category(char) in {"Cc", "Cs", "Cf"}
