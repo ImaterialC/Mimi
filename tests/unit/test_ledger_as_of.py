@@ -8,16 +8,19 @@ from pathlib import Path
 
 import pytest
 
+from mimi.delta.engine import ingest_master_snapshot
 from mimi.exit_codes import CliUsageError, WorkflowValidationError
 from mimi.ledger.exporter import export_ledger_as_of
 from mimi.ledger.recorder import import_texture_records, record_ledger_observation
 from mimi.state.db import init_state_db, open_state_db
+from mimi.state.transitions import create_revision, transition_work_state
+from tests.fixtures.synthetic_master import build_stage2_derived_db
 
 SHA1_A = "a" * 40
 SHA1_B = "b" * 40
 
 
-def _observe(conn, root: Path | None, *, when: str, commit: str = SHA1_A):
+def _observe(conn, root: Path | None, *, when: str | None, commit: str = SHA1_A):
     return record_ledger_observation(
         conn, tl_root=root, tl_commit=commit, no_git=True, observed_at=when
     )
@@ -323,3 +326,90 @@ def test_text_ledger_ambiguous_multi_path_move_is_not_attributed(tmp_path: Path)
     assert before["asset_id"] == after["asset_id"]
     assert after["kind_payload"]["move_attribution"] == "AMBIGUOUS"
     assert after["provenance"]["last_path_move_commit"] is None
+
+
+def test_approved_text_path_move_preserves_approval_and_quality_at_both_cutoffs(
+    tmp_path: Path,
+):
+    db = tmp_path / "state.sqlite3"
+    init_state_db(db)
+    master = build_stage2_derived_db(tmp_path / "master.db")
+    root = tmp_path / "tl"
+    root.mkdir()
+    conn = open_state_db(db, require_latest_schema=True)
+    try:
+        snapshot = ingest_master_snapshot(conn, master)
+        entry_id, source_version_id, context_sha256, key_text = conn.execute(
+            "SELECT se.entry_id,se.source_version_id,se.context_sha256,sv.key_text "
+            "FROM snapshot_entries se JOIN entries e USING(entry_id) "
+            "JOIN source_versions sv ON sv.entry_id=se.entry_id "
+            "AND sv.source_version_id=se.source_version_id "
+            "WHERE se.snapshot_id=? AND e.source_table='unit_profile' "
+            "AND e.field_path='age' LIMIT 1",
+            (snapshot.snapshot_id,),
+        ).fetchone()
+        _tl_file(root, "a.txt", f"{key_text}=translated\n")
+        policy_sha = "f" * 64
+        revision_id = create_revision(
+            conn,
+            entry_id=entry_id,
+            source_version_id=source_version_id,
+            target_text="Age value",
+            origin="HUMAN",
+            validator_verdict="PASS",
+            validator_policy_sha256=policy_sha,
+            created_at="2026-12-15T00:00:00Z",
+        )
+        transition_work_state(
+            conn,
+            entry_id=entry_id,
+            source_version_id=source_version_id,
+            to_state="REVIEWED",
+            actor="human",
+            reason="synthetic review",
+            selected_revision_id=revision_id,
+            context_sha256=context_sha256,
+            now_utc="2026-12-15T00:00:00Z",
+        )
+        transition_work_state(
+            conn,
+            entry_id=entry_id,
+            source_version_id=source_version_id,
+            to_state="APPROVED",
+            actor="human",
+            reason="synthetic approval",
+            selected_revision_id=revision_id,
+            expected_context_sha256=context_sha256,
+            expected_policy_sha256=policy_sha,
+            approved_by="maintainer",
+            approved_at="2026-12-15T00:00:01Z",
+            now_utc="2026-12-15T00:00:01Z",
+        )
+        first = _observe(conn, root, when=None)
+        (root / "a.txt").replace(root / "moved.txt")
+        second = _observe(conn, root, when=None, commit=SHA1_B)
+        assert second["path_moves"] == 1
+    finally:
+        conn.close()
+
+    before_path = tmp_path / "before-move.json"
+    after_path = tmp_path / "after-move.json"
+    export_ledger_as_of(db, before_path, as_of_event_id=first["event_id"])
+    export_ledger_as_of(db, after_path, as_of_event_id=second["event_id"])
+    asset_id = f"text:entry:{entry_id}"
+    before = next(
+        asset for asset in json.loads(before_path.read_text(encoding="ascii"))["assets"]
+        if asset["asset_id"] == asset_id
+    )
+    after = next(
+        asset for asset in json.loads(after_path.read_text(encoding="ascii"))["assets"]
+        if asset["asset_id"] == asset_id
+    )
+    for asset in (before, after):
+        assert asset["status_axes"]["quality_status"] == "PASS"
+        assert asset["provenance"]["mimi_approved_by"] == "maintainer"
+        assert asset["provenance"]["mimi_approved_at"] == "2026-12-15T00:00:01Z"
+    assert before["provenance"]["last_content_change_commit"] == SHA1_A
+    assert after["provenance"]["last_content_change_commit"] == SHA1_A
+    assert before["provenance"]["last_path_move_commit"] is None
+    assert after["provenance"]["last_path_move_commit"] == SHA1_B
