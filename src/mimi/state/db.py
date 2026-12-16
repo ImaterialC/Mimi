@@ -6,6 +6,8 @@ import importlib.resources
 import os
 import sqlite3
 import stat
+from collections.abc import Iterator
+from contextlib import closing, contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -23,7 +25,7 @@ DEFAULT_BUSY_TIMEOUT_MS = 5_000
 BUSY_TIMEOUT_ENV_VAR = "MIMI_STATE_BUSY_TIMEOUT_MS"
 STATE_SIDECAR_SUFFIXES = ("-wal", "-shm", "-journal")
 FOUNDATION_SCHEMA_VERSION = "0001"
-LATEST_SCHEMA_VERSION = "0006"
+LATEST_SCHEMA_VERSION = "0007"
 SQLITE_HEADER_MAGIC = b"SQLite format 3\x00"
 WAL_HEADER_LEN = 32
 WAL_HEADER_MAGICS = (b"\x37\x7f\x06\x82", b"\x37\x7f\x06\x83")
@@ -542,6 +544,62 @@ def open_state_db(
                 "quarantined_files": [str(p) for p in quarantined],
             },
         ) from exc
+
+
+def _checkpoint_stamp(path: Path) -> list[tuple[int, int, int] | None]:
+    stamp: list[tuple[int, int, int] | None] = []
+    for suffix in ("-wal", "-journal", "-shm", ""):
+        file_path = reject_link_components(Path(f"{path}{suffix}"))
+        try:
+            st = file_path.stat()
+        except FileNotFoundError:
+            if not suffix:
+                raise CliUsageError(
+                    "State DB is missing.", error_code="AUDIT_STATE_MISSING"
+                ) from None
+            stamp.append(None)
+            continue
+        if not file_path.is_file() or (suffix in ("-wal", "-journal") and st.st_size):
+            raise CliUsageError(
+                "Read-only checkpoint requires a quiescent State DB. Close writers first. "
+                "WAL or journal may contain committed data.",
+                error_code="AUDIT_UNSAFE_SIDECAR",
+            )
+        stamp.append((st.st_ino, st.st_size, st.st_mtime_ns))
+    return stamp
+
+
+@contextmanager
+def open_state_readonly_checkpoint(db_path: str | Path) -> Iterator[sqlite3.Connection]:
+    """Open a quiescent State DB strictly via `?mode=ro&immutable=1` + `PRAGMA query_only=ON`."""
+    path = reject_link_components(Path(db_path))
+    before = _checkpoint_stamp(path)
+    try:
+        with closing(
+            sqlite3.connect(
+                path.resolve(strict=True).as_uri() + "?mode=ro&immutable=1",
+                uri=True,
+                isolation_level=None,
+            )
+        ) as conn:
+            conn.execute("PRAGMA query_only=ON")
+            conn.execute("BEGIN")
+            if conn.execute(
+                "SELECT value FROM schema_meta WHERE key='schema_version'"
+            ).fetchone() != (LATEST_SCHEMA_VERSION,):
+                raise CliUsageError(
+                    "Upgrade State DB separately.", error_code="STATE_DB_MIGRATION_REQUIRED"
+                )
+            yield conn
+    except sqlite3.DatabaseError as exc:
+        raise CliUsageError(
+            "Cannot read checkpointed State DB.", error_code="AUDIT_STATE_INVALID"
+        ) from exc
+    if before != _checkpoint_stamp(path):
+        raise CliUsageError(
+            "State DB changed during read-only access.",
+            error_code="AUDIT_STATE_CHANGED",
+        )
 
 
 def _split_sql_statements(sql: str) -> list[str]:

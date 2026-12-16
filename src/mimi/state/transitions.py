@@ -404,6 +404,12 @@ def transition_work_state(
         event_detail["source_version_id"] = source_version_id
         if next_rev_id is not None:
             event_detail["selected_revision_id"] = next_rev_id
+        if to_state == "REVIEWED":
+            event_detail["reviewed_by"] = actor
+            event_detail["reviewed_at"] = ts
+        elif to_state == "APPROVED" and approved_by is not None:
+            event_detail["approved_by"] = approved_by.strip()
+            event_detail["approved_at"] = approved_at_value
 
         record_state_event(
             conn,

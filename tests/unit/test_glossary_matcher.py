@@ -11,6 +11,7 @@ import pytest
 
 from mimi.exit_codes import CorruptConfigError
 from mimi.workflow.glossary_matcher import (
+    UI_EVIDENCE_FIELDS,
     load_workflow_configs,
     routing_for,
     terms_present,
@@ -112,3 +113,74 @@ def test_f02b_budget_rejects_non_exact_or_non_positive_int(
         validator_policy_sha256(cfg)
     with pytest.raises(CorruptConfigError):
         routing_for(cfg["routing_rules"], "tips", "text", "GLOBAL")
+
+
+@pytest.mark.parametrize(
+    "evidence",
+    [None, [], "bad", {"unknown": "x"}, {"verified": 1}, {"limit": True}, {"build": 1}],
+)
+@pytest.mark.parametrize("location", ["table", "rule"])
+@pytest.mark.parametrize("entrypoint", ["digest", "routing"])
+def test_ui_evidence_schema_fails_closed_at_policy_entrypoints(evidence, location, entrypoint):
+    cfg = load_workflow_configs()
+    rules = cfg["routing_rules"]
+    if location == "table":
+        rules["tables"]["tips"]["ui_evidence"] = evidence
+    else:
+        rules["rules"][0]["ui_evidence"] = evidence
+    with pytest.raises(CorruptConfigError) as exc_info:
+        if entrypoint == "digest":
+            validator_policy_sha256(cfg)
+        else:
+            routing_for(rules, "tips", "text", "GLOBAL")
+    assert exc_info.value.error_code == "WORKFLOW_CONFIG_SCHEMA_INVALID"
+
+
+@pytest.mark.parametrize(
+    "evidence",
+    [None, [], {"other": "x"}, {"verified": "yes"}, {"limit": 180.0}, {"component": False}],
+)
+@pytest.mark.parametrize("location", ["table", "rule"])
+def test_workflow_config_loader_rejects_malformed_ui_evidence(tmp_path: Path, evidence, location):
+    source = Path(__file__).resolve().parents[2] / "config"
+    for filename in ("routing_rules.json", "glossary.json", "aliases.json"):
+        shutil.copyfile(source / filename, tmp_path / filename)
+    raw = json.loads((tmp_path / "routing_rules.json").read_text(encoding="ascii"))
+    if location == "table":
+        raw["tables"]["tips"]["ui_evidence"] = evidence
+    else:
+        raw["rules"][0]["ui_evidence"] = evidence
+    (tmp_path / "routing_rules.json").write_text(json.dumps(raw), encoding="ascii")
+    with pytest.raises(CorruptConfigError) as exc_info:
+        load_workflow_configs(tmp_path)
+    assert exc_info.value.error_code == "WORKFLOW_CONFIG_SCHEMA_INVALID"
+
+
+def test_verified_table_ui_evidence_is_stripped_and_budget_remains_untested():
+    from mimi.workflow.validator import validate_candidate
+
+    cfg = load_workflow_configs()
+    rules = cfg["routing_rules"]
+    budget = rules["tables"]["tips"]["min_ui_char_budget"]
+    rules["tables"]["tips"]["ui_evidence"] = {
+        "build": "build-1", "component": "tips", "font": "font-1", "scale": "100%",
+        "resolution": "1920x1080", "resizer_state": "default", "effective_version": "v1",
+        "evidence_ref": "evidence-1", "reviewer": "reviewer-1", "verified": True,
+        "limit": budget,
+    }
+    route = routing_for(rules, "tips", "text", "GLOBAL")
+    assert "ui_evidence" not in route
+    result = validate_candidate(
+        entry_id="synthetic", source_key_text="plain", translation="x" * (budget + 1),
+        source_table="tips", field_path="text", routing_scope="GLOBAL", configs=cfg,
+    )
+    assert "BUDGET_NOT_TESTED" in result.warnings
+    assert "LEGACY_HEURISTIC" in result.warnings
+    assert not any(error.startswith("G6_UI_BUDGET_EXCEEDED") for error in result.errors)
+
+
+def test_ui_evidence_fields_are_explicit_and_stable():
+    assert set(UI_EVIDENCE_FIELDS) == {
+        "build", "component", "font", "scale", "resolution", "resizer_state",
+        "effective_version", "evidence_ref", "reviewer", "verified", "limit",
+    }

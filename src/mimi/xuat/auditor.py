@@ -2,71 +2,15 @@
 
 import hashlib
 import json
-import sqlite3
 from collections import Counter, defaultdict
-from contextlib import closing, contextmanager
-from pathlib import Path
 
-from mimi.config import reject_link_components
-from mimi.exit_codes import CliUsageError
-from mimi.state.db import LATEST_SCHEMA_VERSION
+from mimi.state.db import open_state_readonly_checkpoint
 from mimi.xuat.indexer import resolve_complete_snapshot
 from mimi.xuat.lookup_forms import compute_whitespace_forms
 from mimi.xuat.regex_rules import compile_external_regex_rule, evaluate_external_regexes_detailed
 from mimi.xuat.scanner import scan_tl_root
 
-
-def _checkpoint(path):
-    stamp = []
-    for suffix in ("-wal", "-journal", "-shm", ""):
-        file = reject_link_components(Path(str(path) + suffix))
-        try:
-            st = file.stat()
-        except FileNotFoundError:
-            if not suffix:
-                raise CliUsageError(
-                    "State DB is missing.", error_code="AUDIT_STATE_MISSING"
-                ) from None
-            stamp.append(None)
-            continue
-        if not file.is_file() or (suffix in ("-wal", "-journal") and st.st_size):
-            raise CliUsageError(
-                "Audit needs a checkpointed State DB. Close writers first. "
-                "WAL or journal may contain committed data.",
-                error_code="AUDIT_UNSAFE_SIDECAR",
-            )
-        stamp.append((st.st_ino, st.st_size, st.st_mtime_ns))
-    return stamp
-
-
-@contextmanager
-def audit_connection(db):
-    """Only read quiescent checkpoints. Ordinary SQLite mode=ro may create WAL sidecars."""
-    path = reject_link_components(Path(db))
-    before = _checkpoint(path)
-    try:
-        with closing(
-            sqlite3.connect(
-                path.resolve(strict=True).as_uri() + "?mode=ro&immutable=1",
-                uri=True,
-                isolation_level=None,
-            )
-        ) as conn:
-            conn.execute("PRAGMA query_only=ON")
-            conn.execute("BEGIN")
-            if conn.execute(
-                "SELECT value FROM schema_meta WHERE key='schema_version'"
-            ).fetchone() != (LATEST_SCHEMA_VERSION,):
-                raise CliUsageError(
-                    "Upgrade State DB separately.", error_code="STATE_DB_MIGRATION_REQUIRED"
-                )
-            yield conn
-    except sqlite3.DatabaseError as exc:
-        raise CliUsageError(
-            "Cannot read checkpointed State DB.", error_code="AUDIT_STATE_INVALID"
-        ) from exc
-    if before != _checkpoint(path):
-        raise CliUsageError("State DB changed during audit.", error_code="AUDIT_STATE_CHANGED")
+audit_connection = open_state_readonly_checkpoint
 
 
 def _manifest(files, key):

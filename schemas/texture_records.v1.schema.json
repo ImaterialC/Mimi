@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ImaterialC/Leave-it-to-Mimi/schemas/texture_records.v1.schema.json",
+  "title": "Mimi External Texture Records Input v1",
+  "oneOf": [
+    {
+      "type": "array",
+      "items": { "$ref": "#/$defs/textureRecord" }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["textures"],
+      "properties": {
+        "textures": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/textureRecord" }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "textureRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["asset_id", "status_axes", "kind_payload"],
+      "properties": {
+        "asset_id": { "type": "string", "pattern": "^texture:.+$" },
+        "asset_kind": { "type": "string", "const": "texture" },
+        "category": { "type": "string", "minLength": 1 },
+        "category_tier": { "type": "string", "minLength": 1 },
+        "unit_id": { "type": ["integer", "null"] },
+        "display_label_policy": { "type": ["string", "null"] },
+        "folder_path": { "type": ["string", "null"] },
+        "file_path": { "type": ["string", "null"] },
+        "status_axes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mapping_status",
+            "migration_status",
+            "quality_status",
+            "runtime_status",
+            "provenance_status"
+          ],
+          "properties": {
+            "mapping_status": {
+              "type": "string",
+              "enum": [
+                "EXACT_UNIQUE",
+                "EXACT_SHARED",
+                "CANDIDATE_AMBIGUOUS",
+                "UNRESOLVED",
+                "OUT_OF_PROFILE"
+              ]
+            },
+            "migration_status": {
+              "type": "string",
+              "enum": [
+                "LEGACY_ANCHORED",
+                "HOLD",
+                "ELIGIBLE",
+                "STAGED",
+                "PARITY_VERIFIED",
+                "MERGED",
+                "DEPLOYED_VERIFIED",
+                "RECONCILED",
+                "ROLLED_BACK"
+              ]
+            },
+            "quality_status": {
+              "type": "string",
+              "enum": [
+                "UNAUDITED",
+                "NEEDS_REVIEW",
+                "MECHANIC_AUDIT_REQUIRED",
+                "PASS",
+                "FLAGGED"
+              ]
+            },
+            "runtime_status": {
+              "type": "string",
+              "enum": [
+                "NOT_TESTED",
+                "OFFLINE_PARITY_PASS",
+                "IN_GAME_PASS",
+                "FAIL",
+                "INDETERMINATE"
+              ]
+            },
+            "provenance_status": {
+              "type": "string",
+              "enum": [
+                "UNVERIFIED_LEGACY",
+                "OBSERVED_PROVIDER_UNAUTHENTICATED",
+                "GIT_COMMIT_ATTRIBUTED",
+                "HUMAN_ATTESTED",
+                "AUTHENTICATED_OFFICIAL"
+              ]
+            }
+          }
+        },
+        "provenance": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "original_author": { "type": "string" },
+            "original_translated_at": { "type": ["string", "null"] },
+            "last_content_editor": { "type": ["string", "null"] }
+          }
+        },
+        "kind_payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["texture_hash_strategy", "original_hash", "file_sha256"],
+          "properties": {
+            "texture_hash_strategy": { "type": "string", "minLength": 1 },
+            "original_hash": { "type": "string", "minLength": 1 },
+            "variant": { "type": ["string", "null"] },
+            "file_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+            "png_profile": { "type": "string", "enum": ["original", "compressed", "unknown"] },
+            "kyouka_asset_path": { "type": ["string", "null"] }
+          }
+        }
+      }
+    }
+  }
+}

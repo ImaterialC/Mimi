@@ -464,6 +464,90 @@ def _build_parser() -> _MimiArgumentParser:
     p.add_argument("--tl-root", type=Path)
     p.set_defaults(handler=_cmd_tl_seed, command_label="tl seed")
 
+    docs_parser = subparsers.add_parser(
+        "docs",
+        command_label="docs",
+        help="Fail-closed folder orientation `.md` generation and release.yml verification.",
+    )
+    _add_shared_flags(docs_parser, is_root=False)
+    docs_sub = docs_parser.add_subparsers(dest="docs_command")
+    p = docs_sub.add_parser(
+        "verify-release",
+        command_label="docs verify-release",
+        help="Verify read-only that PriconneRe-TL release.yml excludes `.md` notes from ZIPs.",
+    )
+    _add_shared_flags(p, is_root=False)
+    p.add_argument("--tl-root", type=Path)
+    p.add_argument("--release-workflow", type=Path)
+    p.add_argument("--note-filename", default="README.md")
+    p.add_argument("--companion-filename")
+    p.add_argument("--target-path", action="append", dest="target_paths")
+    p.set_defaults(handler=_cmd_docs_verify_release, command_label="docs verify-release")
+
+    p = docs_sub.add_parser(
+        "generate",
+        command_label="docs generate",
+        help="Generate or update fail-closed folder orientation `.md` notes.",
+    )
+    _add_shared_flags(p, is_root=False)
+    p.add_argument("--tl-root", type=Path, required=True)
+    p.add_argument("--output-dir", type=Path, required=True)
+    p.add_argument("--mode", choices=("single-marker", "companion"), default="single-marker")
+    p.add_argument("--note-filename", default="README.md")
+    p.add_argument("--companion-filename", default="NOTES.md")
+    p.add_argument("--as-of-event-id", type=int)
+    p.add_argument("--release-workflow", type=Path)
+    p.add_argument("--require-release-exclusion", action="store_true")
+    p.add_argument("--dry-run", action="store_true")
+    p.set_defaults(handler=_cmd_docs_generate, command_label="docs generate")
+
+    ledger_parser = subparsers.add_parser(
+        "ledger",
+        command_label="ledger",
+        help="Event-time reproducible multi-asset (`text | texture`) ledger commands.",
+    )
+    _add_shared_flags(ledger_parser, is_root=False)
+    ledger_sub = ledger_parser.add_subparsers(dest="ledger_command")
+    p = ledger_sub.add_parser(
+        "record",
+        command_label="ledger record",
+        help="Record an immutable delta corpus/snapshot observation into the event ledger.",
+    )
+    _add_shared_flags(p, is_root=False)
+    p.add_argument("--tl-root", type=Path)
+    p.add_argument("--snapshot-id", type=int)
+    p.add_argument("--tl-commit")
+    p.add_argument("--editor")
+    p.add_argument("--observed-at")
+    p.add_argument("--configured-output", type=Path)
+    p.add_argument("--no-git", action="store_true")
+    p.set_defaults(handler=_cmd_ledger_record, command_label="ledger record")
+
+    p = ledger_sub.add_parser(
+        "import-textures",
+        command_label="ledger import-textures",
+        help="Import validated external `texture` records into the append-only event ledger.",
+    )
+    _add_shared_flags(p, is_root=False)
+    p.add_argument("--input", type=Path, required=True)
+    p.add_argument("--tl-commit")
+    p.add_argument("--observed-at")
+    p.set_defaults(handler=_cmd_ledger_import_textures, command_label="ledger import-textures")
+
+    p = ledger_sub.add_parser(
+        "export",
+        command_label="ledger export",
+        help="Export a deterministic `as-of` HTML-ready JSON ledger in quiescent query-only mode.",
+    )
+    _add_shared_flags(p, is_root=False)
+    p.add_argument("--output", type=Path, required=True)
+    cutoff_group = p.add_mutually_exclusive_group()
+    cutoff_group.add_argument("--as-of-event-id", type=int)
+    cutoff_group.add_argument("--as-of-utc")
+    p.add_argument("--asset-kind", choices=("all", "text", "texture"), default="all")
+    p.add_argument("--require-snapshot", action="store_true")
+    p.set_defaults(handler=_cmd_ledger_export, command_label="ledger export")
+
     return parser
 
 
@@ -618,6 +702,14 @@ def _cmd_status(
             ),
             "review_events": int(conn.execute("SELECT COUNT(*) FROM review_events").fetchone()[0]),
             "compiled_rows": int(conn.execute("SELECT COUNT(*) FROM v_compiled").fetchone()[0]),
+        }
+        summary["ledger"] = {
+            "observations": int(
+                conn.execute("SELECT COUNT(*) FROM ledger_corpus_observations").fetchone()[0]
+            ),
+            "asset_events": int(
+                conn.execute("SELECT COUNT(*) FROM ledger_asset_events").fetchone()[0]
+            ),
         }
     finally:
         conn.close()
@@ -1231,6 +1323,100 @@ def _cmd_tl_seed(args: argparse.Namespace):
         conn.close()
 
 
+def _cmd_docs_verify_release(args: argparse.Namespace):
+    from mimi.docs.release_check import verify_release_md_exclusion
+
+    summary = verify_release_md_exclusion(
+        tl_root=args.tl_root,
+        release_workflow=args.release_workflow,
+        note_filename=args.note_filename,
+        companion_filename=args.companion_filename,
+        target_paths=args.target_paths,
+        raise_on_failure=True,
+    )
+    return summary, [], {"release_workflow": summary["workflow_path"]}
+
+
+def _cmd_docs_generate(args: argparse.Namespace):
+    from mimi.docs.folder_notes import generate_folder_docs
+
+    state_db_path = _resolve_state_db_path(args)
+    use_db = (
+        state_db_path
+        if (args.state_db is not None or args.as_of_event_id is not None or state_db_path.exists())
+        else None
+    )
+    return generate_folder_docs(
+        tl_root=args.tl_root,
+        output_dir=args.output_dir,
+        mode=args.mode,
+        note_filename=args.note_filename,
+        companion_filename=args.companion_filename,
+        state_db_path=use_db,
+        as_of_event_id=args.as_of_event_id,
+        release_workflow=args.release_workflow,
+        require_release_exclusion=bool(args.require_release_exclusion),
+        dry_run=bool(args.dry_run),
+    )
+
+
+def _cmd_ledger_record(args: argparse.Namespace):
+    from mimi.ledger.recorder import record_ledger_observation
+
+    state_db_path = reject_link_components(_resolve_state_db_path(args))
+    quarantine_dir = Path(args.workspace) / "quarantine"
+    conn = _workflow_db(args)
+    try:
+        summary = record_ledger_observation(
+            conn,
+            tl_root=args.tl_root,
+            snapshot_id=args.snapshot_id,
+            tl_commit=args.tl_commit,
+            editor=args.editor,
+            observed_at=args.observed_at,
+            configured_output=args.configured_output,
+            no_git=bool(args.no_git),
+            config_dir=args.config_dir,
+            quarantine_dir=quarantine_dir,
+        )
+        return summary, [], {"state_db": str(state_db_path)}
+    finally:
+        conn.close()
+
+
+def _cmd_ledger_import_textures(args: argparse.Namespace):
+    from mimi.ledger.recorder import import_texture_records
+
+    state_db_path = reject_link_components(_resolve_state_db_path(args))
+    payload = _read_workflow_input(args.input)
+    conn = _workflow_db(args)
+    try:
+        summary = import_texture_records(
+            conn,
+            payload=payload,
+            tl_commit=args.tl_commit,
+            observed_at=args.observed_at,
+        )
+        return summary, [], {"state_db": str(state_db_path)}
+    finally:
+        conn.close()
+
+
+def _cmd_ledger_export(args: argparse.Namespace):
+    from mimi.ledger.exporter import export_ledger_as_of
+
+    state_db_path = reject_link_components(_resolve_state_db_path(args))
+    summary = export_ledger_as_of(
+        state_db_path,
+        args.output,
+        as_of_event_id=args.as_of_event_id,
+        as_of_utc=args.as_of_utc,
+        asset_kind=args.asset_kind,
+        require_snapshot=bool(args.require_snapshot),
+    )
+    return summary, [], {"state_db": str(state_db_path), "ledger": summary["output_path"]}
+
+
 def _detect_command_label(argv: list[str]) -> str:
     value_options = {
         "--workspace",
@@ -1244,6 +1430,20 @@ def _detect_command_label(argv: list[str]) -> str:
         "--profile",
         "--profile-config",
         "--master-db",
+        "--output",
+        "--output-dir",
+        "--input",
+        "--release-workflow",
+        "--note-filename",
+        "--companion-filename",
+        "--mode",
+        "--target-path",
+        "--as-of-event-id",
+        "--as-of-utc",
+        "--tl-commit",
+        "--editor",
+        "--observed-at",
+        "--asset-kind",
     }
     tokens: list[str] = []
     skip_value = False
@@ -1260,7 +1460,10 @@ def _detect_command_label(argv: list[str]) -> str:
             tokens.append(token)
     if not tokens:
         return "mimi"
-    if tokens[0] in {"db", "batch", "review", "entry", "tl", "snapshot"} and len(tokens) >= 2:
+    if (
+        tokens[0] in {"db", "batch", "review", "entry", "tl", "snapshot", "docs", "ledger"}
+        and len(tokens) >= 2
+    ):
         return f"{tokens[0]} {tokens[1]}"
     return tokens[0]
 
