@@ -351,7 +351,7 @@ def test_readonly_audit_layers_and_wal(tmp_path):
         writer.commit()
         assert Path(str(db) + "-wal").stat().st_size > 0
         before = _files(tmp_path)
-        with pytest.raises(CliUsageError, match="checkpointed"):
+        with pytest.raises(CliUsageError, match="quiescent State DB"):
             audit(db, tl)
         assert before == _files(tmp_path)
     before = _files(tmp_path)

@@ -489,19 +489,18 @@ def test_f02b_ui_evidence_limit_rejects_bool_float_and_str(configs, bad_limit):
             "effective_version",
         )
     }
-    result = validate_candidate(
-        entry_id="skill",
-        source_key_text="plain",
-        translation="X" * 181,
-        source_table="skill_action",
-        field_path="description",
-        routing_scope="SINGLE_UNIT",
-        configs=configs,
-        ui_context=context,
-    )
-    assert result.ok
-    assert not any(err.startswith("G6_UI_BUDGET_EXCEEDED") for err in result.errors)
-    assert {"BUDGET_NOT_TESTED", "LEGACY_HEURISTIC"} <= set(result.warnings)
+    with pytest.raises(CorruptConfigError) as exc_info:
+        validate_candidate(
+            entry_id="skill",
+            source_key_text="plain",
+            translation="X" * 181,
+            source_table="skill_action",
+            field_path="description",
+            routing_scope="SINGLE_UNIT",
+            configs=configs,
+            ui_context=context,
+        )
+    assert exc_info.value.error_code == "WORKFLOW_CONFIG_SCHEMA_INVALID"
 
 
 @pytest.mark.parametrize("bad_budget", [True, 180.0, 180.5, "180", 0, -1])

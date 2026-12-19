@@ -51,6 +51,11 @@ EXPECTED_TABLES = {
     "global_key_overrides",
     "compile_runs",
     "compile_items",
+    "ledger_corpus_observations",
+    "ledger_observation_files",
+    "ledger_asset_events",
+    "ledger_asset_bindings",
+    "ledger_asset_occurrences",
 }
 
 
@@ -61,7 +66,7 @@ def test_init_and_open_state_db_stage3_schema(tmp_path: Path) -> None:
     assert info["journal_mode"] == "wal"
     assert info["foreign_keys"] is True
     assert info["schema_version"] == LATEST_SCHEMA_VERSION
-    assert info["migrations_applied"] == ["0001", "0002", "0003", "0004", "0005", "0006"]
+    assert info["migrations_applied"] == ["0001", "0002", "0003", "0004", "0005", "0006", "0007"]
 
     conn = open_state_db(db_path, full_integrity_check=True, require_latest_schema=True)
     try:
@@ -80,7 +85,7 @@ def test_init_and_open_state_db_stage3_schema(tmp_path: Path) -> None:
                 "SELECT version FROM schema_migrations ORDER BY version ASC;"
             ).fetchall()
         ]
-        assert applied == ["0001", "0002", "0003", "0004", "0005", "0006"]
+        assert applied == ["0001", "0002", "0003", "0004", "0005", "0006", "0007"]
 
         conn.execute(
             "INSERT INTO master_snapshots"
@@ -206,8 +211,8 @@ def test_upgrade_stage1_0001_and_stage2_0002_db_to_stage3_0004(tmp_path: Path) -
 
     upgraded1 = init_state_db(db_0001)
     assert upgraded1["created"] is False
-    assert upgraded1["schema_version"] == "0006"
-    assert upgraded1["migrations_applied"] == ["0002", "0003", "0004", "0005", "0006"]
+    assert upgraded1["schema_version"] == "0007"
+    assert upgraded1["migrations_applied"] == ["0002", "0003", "0004", "0005", "0006", "0007"]
 
     conn_check = open_state_db(db_0001, full_integrity_check=True, require_latest_schema=True)
     try:
@@ -218,7 +223,7 @@ def test_upgrade_stage1_0001_and_stage2_0002_db_to_stage3_0004(tmp_path: Path) -
                 "SELECT version FROM schema_migrations ORDER BY version ASC;"
             ).fetchall()
         ]
-        assert applied == ["0001", "0002", "0003", "0004", "0005", "0006"]
+        assert applied == ["0001", "0002", "0003", "0004", "0005", "0006", "0007"]
     finally:
         conn_check.close()
 
@@ -249,8 +254,8 @@ def test_upgrade_stage1_0001_and_stage2_0002_db_to_stage3_0004(tmp_path: Path) -
         conn3.close()
 
     upgraded3 = init_state_db(db_0003)
-    assert upgraded3["schema_version"] == "0006"
-    assert upgraded3["migrations_applied"] == ["0004", "0005", "0006"]
+    assert upgraded3["schema_version"] == "0007"
+    assert upgraded3["migrations_applied"] == ["0004", "0005", "0006", "0007"]
     conn_check3 = open_state_db(db_0003, full_integrity_check=True, require_latest_schema=True)
     try:
         assert conn_check3.execute("PRAGMA foreign_key_check;").fetchall() == []
@@ -281,8 +286,8 @@ def test_upgrade_stage1_0001_and_stage2_0002_db_to_stage3_0004(tmp_path: Path) -
     assert outdated2.value.error_code == "STATE_DB_MIGRATION_REQUIRED"
 
     upgraded2 = init_state_db(db_0002)
-    assert upgraded2["schema_version"] == "0006"
-    assert upgraded2["migrations_applied"] == ["0003", "0004", "0005", "0006"]
+    assert upgraded2["schema_version"] == "0007"
+    assert upgraded2["migrations_applied"] == ["0003", "0004", "0005", "0006", "0007"]
 
     # Verify composite UNIQUE(root_kind, rel_path) and ON DELETE CASCADE on external_regex_rules
     conn_u2 = open_state_db(db_0002, full_integrity_check=True, require_latest_schema=True)
@@ -311,7 +316,7 @@ def test_upgrade_stage1_0001_and_stage2_0002_db_to_stage3_0004(tmp_path: Path) -
         conn_u2.close()
 
 
-def test_upgrade_exact_0004_to_0006_is_additive_and_fk_clean(tmp_path: Path) -> None:
+def test_upgrade_exact_0004_to_0007_is_additive_and_fk_clean(tmp_path: Path) -> None:
     migrations = importlib.resources.files("mimi.state.migrations")
     path = tmp_path / "exact_0004.sqlite3"
     conn = sqlite3.connect(path)
@@ -333,16 +338,115 @@ def test_upgrade_exact_0004_to_0006_is_additive_and_fk_clean(tmp_path: Path) -> 
         conn.close()
 
     result = init_state_db(path)
-    assert result["schema_version"] == "0006"
-    assert result["migrations_applied"] == ["0005", "0006"]
+    assert result["schema_version"] == "0007"
+    assert result["migrations_applied"] == ["0005", "0006", "0007"]
     checked = open_state_db(path, full_integrity_check=True, require_latest_schema=True)
     try:
         assert checked.execute("PRAGMA foreign_key_check").fetchall() == []
         assert checked.execute(
             "SELECT value FROM schema_meta WHERE key='schema_version'"
-        ).fetchone() == ("0006",)
+        ).fetchone() == ("0007",)
     finally:
         checked.close()
+
+
+@pytest.mark.parametrize("prior_version", ["0001", "0002", "0003", "0004", "0005", "0006"])
+def test_upgrade_each_prior_schema_to_0007_is_integral_and_append_only(
+    tmp_path: Path, prior_version: str
+) -> None:
+    migrations = importlib.resources.files("mimi.state.migrations")
+    versions = [f"{number:04d}" for number in range(1, int(prior_version) + 1)]
+    path = tmp_path / f"upgrade_{prior_version}.sqlite3"
+    conn = sqlite3.connect(path)
+    try:
+        for version in versions:
+            migration = next(item for item in migrations.iterdir() if item.name.startswith(version))
+            conn.executescript(migration.read_text(encoding="utf-8"))
+            if version == "0001":
+                conn.execute(
+                    "CREATE TABLE schema_migrations("
+                    "version TEXT PRIMARY KEY, applied_at TEXT NOT NULL)"
+                )
+            conn.execute(
+                "INSERT INTO schema_migrations(version, applied_at) VALUES (?, ?)",
+                (version, "2026-12-14T00:00:00Z"),
+            )
+        conn.execute(
+            "INSERT INTO schema_meta(key, value) VALUES ('schema_version', ?)",
+            (prior_version,),
+        )
+        conn.commit()
+    finally:
+        conn.close()
+
+    upgraded = init_state_db(path)
+    assert upgraded["schema_version"] == "0007"
+    conn = open_state_db(path, full_integrity_check=True, require_latest_schema=True)
+    try:
+        assert conn.execute("PRAGMA integrity_check").fetchall() == [("ok",)]
+        assert conn.execute("PRAGMA foreign_key_check").fetchall() == []
+        tables = [
+            "state_events",
+            "legacy_corpus_fingerprints",
+            "ledger_corpus_observations",
+            "ledger_observation_files",
+            "ledger_asset_events",
+            "ledger_asset_bindings",
+            "ledger_asset_occurrences",
+        ]
+        for table in tables:
+            for operation in ("UPDATE", "DELETE"):
+                rows = conn.execute(
+                    "SELECT sql FROM sqlite_master WHERE type='trigger' AND tbl_name=? "
+                    "AND upper(sql) LIKE ?",
+                    (table, f"%BEFORE {operation}%"),
+                ).fetchall()
+                assert rows, f"missing BEFORE {operation} append-only trigger on {table}"
+                assert all("RAISE(ABORT" in row[0].upper() for row in rows)
+
+        conn.execute(
+            "INSERT INTO state_events(entity_type,entity_id,to_state,actor,reason,created_at) "
+            "VALUES('test','event-1','RECORDED','test','append-only-check','2026-12-15T00:00:00Z')"
+        )
+        event_id = conn.execute("SELECT last_insert_rowid()").fetchone()[0]
+        conn.execute(
+            "INSERT INTO legacy_corpus_fingerprints("
+            "corpus_sha256,path,member,layer,sha256,observed_at) "
+            "VALUES(?, 'a.txt', '', 'CHECKOUT', ?, '2026-12-15T00:00:00Z')",
+            ("a" * 64, "b" * 64),
+        )
+        conn.execute(
+            "INSERT INTO ledger_corpus_observations(event_id,corpus_sha256,"
+            "decoded_manifest_sha256,scan_complete,observed_at) VALUES(?,?,?,1,?)",
+            (event_id, "c" * 64, "d" * 64, "2026-12-15T00:00:00Z"),
+        )
+        row_ids = {
+            "state_events": ("event_id", event_id),
+            "legacy_corpus_fingerprints": ("fingerprint_id", 0),
+            "ledger_corpus_observations": (
+                "observation_id",
+                conn.execute(
+                    "SELECT MAX(observation_id) FROM ledger_corpus_observations"
+                ).fetchone()[0],
+            ),
+        }
+        fingerprint_id = conn.execute(
+            "SELECT fingerprint_id FROM legacy_corpus_fingerprints "
+            "WHERE corpus_sha256=?",
+            ("a" * 64,),
+        ).fetchone()[0]
+        row_ids["legacy_corpus_fingerprints"] = ("fingerprint_id", fingerprint_id)
+        for table, (pk, row_id) in row_ids.items():
+            for operation in ("UPDATE", "DELETE"):
+                statement = (
+                    f"UPDATE {table} SET {pk}={pk} WHERE {pk}=?"
+                    if operation == "UPDATE"
+                    else f"DELETE FROM {table} WHERE {pk}=?"
+                )
+                with pytest.raises(sqlite3.IntegrityError):
+                    conn.execute(statement, (row_id,))
+    finally:
+        conn.close()
 
 
 def test_v_compiled_requires_all_current_approval_pins_and_latest_ok_compile(

@@ -1,0 +1,273 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ImaterialC/Leave-it-to-Mimi/schemas/html_ledger.v1.schema.json",
+  "title": "Mimi HTML-Ready Multi-Asset Ledger Export v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ledger_contract_version",
+    "as_of_event_id",
+    "as_of_utc",
+    "tl_commit",
+    "db_snapshot_ref",
+    "assets"
+  ],
+  "properties": {
+    "ledger_contract_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "as_of_event_id": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "as_of_utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "tl_commit": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "db_snapshot_ref": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": [
+        "snapshot_id",
+        "active_generation",
+        "adapter_profile",
+        "db_version",
+        "db_sha256",
+        "provenance_status"
+      ],
+      "properties": {
+        "snapshot_id": { "type": "integer", "minimum": 1 },
+        "active_generation": { "type": ["integer", "null"], "minimum": 0 },
+        "adapter_profile": { "type": "string", "minLength": 1 },
+        "db_version": { "type": ["string", "null"] },
+        "db_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "provenance_status": { "$ref": "#/$defs/provenanceStatus" }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "asset_id",
+          "asset_kind",
+          "presence_state",
+          "category",
+          "category_tier",
+          "unit_id",
+          "display_label_policy",
+          "folder_path",
+          "file_path",
+          "status_axes",
+          "provenance",
+          "kind_payload"
+        ],
+        "properties": {
+          "asset_id": { "type": "string", "pattern": "^(text:(entry|tl):.+|texture:.+)$" },
+          "asset_kind": { "type": "string", "enum": ["text", "texture"] },
+          "presence_state": { "type": "string", "enum": ["PRESENT", "REMOVED"] },
+          "category": { "type": "string", "minLength": 1 },
+          "category_tier": { "type": "string", "minLength": 1 },
+          "unit_id": { "type": ["integer", "null"] },
+          "display_label_policy": { "type": ["string", "null"] },
+          "folder_path": { "type": ["string", "null"] },
+          "file_path": { "type": ["string", "null"] },
+          "status_axes": { "$ref": "#/$defs/statusAxes" },
+          "provenance": { "$ref": "#/$defs/provenance" },
+          "kind_payload": { "type": "object" }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "asset_kind": { "const": "text" } } },
+            "then": { "properties": { "kind_payload": { "$ref": "#/$defs/textKindPayload" } } }
+          },
+          {
+            "if": { "properties": { "asset_kind": { "const": "texture" } } },
+            "then": { "properties": { "kind_payload": { "$ref": "#/$defs/textureKindPayload" } } }
+          }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "provenanceStatus": {
+      "type": "string",
+      "enum": [
+        "UNVERIFIED_LEGACY",
+        "OBSERVED_PROVIDER_UNAUTHENTICATED",
+        "GIT_COMMIT_ATTRIBUTED",
+        "HUMAN_ATTESTED",
+        "AUTHENTICATED_OFFICIAL"
+      ]
+    },
+    "statusAxes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mapping_status",
+        "migration_status",
+        "quality_status",
+        "runtime_status",
+        "provenance_status"
+      ],
+      "properties": {
+        "mapping_status": {
+          "type": "string",
+          "enum": [
+            "EXACT_UNIQUE",
+            "EXACT_SHARED",
+            "CANDIDATE_AMBIGUOUS",
+            "UNRESOLVED",
+            "OUT_OF_PROFILE"
+          ]
+        },
+        "migration_status": {
+          "type": "string",
+          "enum": [
+            "LEGACY_ANCHORED",
+            "HOLD",
+            "ELIGIBLE",
+            "STAGED",
+            "PARITY_VERIFIED",
+            "MERGED",
+            "DEPLOYED_VERIFIED",
+            "RECONCILED",
+            "ROLLED_BACK"
+          ]
+        },
+        "quality_status": {
+          "type": "string",
+          "enum": [
+            "UNAUDITED",
+            "NEEDS_REVIEW",
+            "MECHANIC_AUDIT_REQUIRED",
+            "PASS",
+            "FLAGGED"
+          ]
+        },
+        "runtime_status": {
+          "type": "string",
+          "enum": [
+            "NOT_TESTED",
+            "OFFLINE_PARITY_PASS",
+            "IN_GAME_PASS",
+            "FAIL",
+            "INDETERMINATE"
+          ]
+        },
+        "provenance_status": { "$ref": "#/$defs/provenanceStatus" }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "original_author",
+        "original_translated_at",
+        "first_seen_in_repo_commit",
+        "first_seen_at",
+        "observed_import_at",
+        "last_content_change_commit",
+        "last_content_editor",
+        "last_content_changed_at",
+        "last_path_move_commit",
+        "last_path_moved_at",
+        "mimi_reviewed_by",
+        "mimi_reviewed_at",
+        "mimi_approved_by",
+        "mimi_approved_at"
+      ],
+      "properties": {
+        "original_author": { "type": "string", "minLength": 1 },
+        "original_translated_at": { "type": ["string", "null"] },
+        "first_seen_in_repo_commit": { "type": ["string", "null"], "pattern": "^[0-9a-f]{40}$" },
+        "first_seen_at": { "type": ["string", "null"] },
+        "observed_import_at": { "type": ["string", "null"] },
+        "last_content_change_commit": { "type": ["string", "null"], "pattern": "^[0-9a-f]{40}$" },
+        "last_content_editor": { "type": ["string", "null"] },
+        "last_content_changed_at": { "type": ["string", "null"] },
+        "last_path_move_commit": { "type": ["string", "null"], "pattern": "^[0-9a-f]{40}$" },
+        "last_path_moved_at": { "type": ["string", "null"] },
+        "mimi_reviewed_by": { "type": ["string", "null"] },
+        "mimi_reviewed_at": { "type": ["string", "null"] },
+        "mimi_approved_by": { "type": ["string", "null"] },
+        "mimi_approved_at": { "type": ["string", "null"] }
+      }
+    },
+    "textKindPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_bindings", "occurrence_refs", "content_sha256"],
+      "properties": {
+        "source_bindings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["entry_id", "source_version_id", "binding_role"],
+            "properties": {
+              "entry_id": { "type": "string", "minLength": 1 },
+              "source_version_id": { "type": "integer", "minimum": 1 },
+              "binding_role": {
+                "type": "string",
+                "enum": [
+                  "DB_ENTRY",
+                  "EXACT_UNIQUE",
+                  "EXACT_SHARED",
+                  "CANDIDATE_AMBIGUOUS",
+                  "REGEX_FALLBACK",
+                  "SPLITTER_CANDIDATE"
+                ]
+              }
+            }
+          }
+        },
+        "occurrence_refs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["path", "member", "line", "key_sha256", "value_sha256"],
+            "properties": {
+              "path": { "type": "string", "minLength": 1 },
+              "member": { "type": ["string", "null"] },
+              "line": { "type": ["integer", "null"], "minimum": 1 },
+              "key_sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+              "value_sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" }
+            }
+          }
+        },
+        "content_sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+        "source_table": { "type": "string" },
+        "field_path": { "type": "string" },
+        "move_attribution": { "type": "string", "enum": ["AMBIGUOUS"] }
+      }
+    },
+    "textureKindPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "texture_hash_strategy",
+        "original_hash",
+        "variant",
+        "file_sha256",
+        "png_profile",
+        "kyouka_asset_path"
+      ],
+      "properties": {
+        "texture_hash_strategy": { "type": "string", "minLength": 1 },
+        "original_hash": { "type": "string", "minLength": 1 },
+        "variant": { "type": ["string", "null"] },
+        "file_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "png_profile": { "type": "string", "enum": ["original", "compressed", "unknown"] },
+        "kyouka_asset_path": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

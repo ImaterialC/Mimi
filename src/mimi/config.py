@@ -85,6 +85,31 @@ def ensure_within_root(path: Path, root: Path) -> Path:
     return safe_target
 
 
+def write_atomic_bytes(path: Path, data: bytes) -> None:
+    """Atomically write raw bytes via sibling temp file + fsync + os.replace."""
+    safe_path = reject_link_components(path)
+    safe_path.parent.mkdir(parents=True, exist_ok=True)
+
+    fd, raw_tmp = tempfile.mkstemp(
+        prefix=f".{safe_path.name}.",
+        suffix=".tmp",
+        dir=str(safe_path.parent),
+    )
+    tmp_path = Path(raw_tmp)
+    try:
+        with os.fdopen(fd, "wb") as handle:
+            handle.write(data)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(tmp_path, safe_path)
+    except Exception:
+        try:
+            tmp_path.unlink(missing_ok=True)
+        except OSError:
+            pass
+        raise
+
+
 def write_atomic_text(
     path: Path,
     content: str,

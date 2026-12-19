@@ -16,7 +16,7 @@ py -3.12 -m mimi --json check-codec --workspace "D:\Leave-it-to-Mimi\workspace"
 ```
 
 ## Subcommands (Stages 1–3)
-- `mimi init [--workspace <dir>] [--state-db <path>]` — Initialize or migrate State DB (`0001 through 0006`) and workspace directories.
+- `mimi init [--workspace <dir>] [--state-db <path>]` — Initialize or migrate State DB (`0001 through 0007`) and workspace directories.
 - `mimi db inspect --master-db <path> [--profile derived-v1|master-v1] [--quick-check]` — Read-only structural verification and dynamic slot inspection.
 - `mimi ingest --master-db <path> [--profile derived-v1|master-v1] [--allow-mass-removal] [--quick-check]` — Lease-coordinated, two-transaction `PREPARING -> COMPLETE` extraction and Delta publication.
 - `mimi export-jsonl --output <path> [--snapshot-id <id>]` — Deterministic atomic UTF-8 JSONL export from a `COMPLETE` snapshot (refuses overwriting open State DB or SQLite sidecars).
@@ -107,6 +107,33 @@ a rule with `ui_evidence.verified=true`, a matching numeric `limit`, and nonblan
 for `build`, `component`, `font`, `scale`, `resolution`, `resizer_state`, `reviewer`,
 `evidence_ref` and `effective_version`. Output naming and folder metadata do not affect the
 validator digest.
+
+## M2 Steward Documentation and Ledger Commands (schema 0007)
+
+Aligned with the `Prepare -> Audit -> Reconcile` steward flow (`ADR-0011`, `ADR-0015`):
+
+```text
+mimi docs verify-release [--tl-root DIR] [--release-workflow PATH] [--note-filename NAME] [--companion-filename NAME] [--target-path REL ...]
+mimi docs generate --tl-root DIR --output-dir DIR [--mode single-marker|companion] [--note-filename NAME] [--companion-filename NAME] [--as-of-event-id ID] [--release-workflow PATH] [--require-release-exclusion] [--dry-run]
+mimi ledger record [--tl-root DIR] [--snapshot-id ID] [--tl-commit SHA40] [--editor NAME] [--observed-at UTC] [--configured-output PATH] [--no-git]
+mimi ledger import-textures --input PATH [--tl-commit SHA40] [--observed-at UTC]
+mimi ledger export --output PATH [--as-of-event-id ID | --as-of-utc UTC] [--asset-kind all|text|texture] [--require-snapshot]
+```
+
+### Folder orientation `.md` notes and `release.yml` verification (`DR-05`)
+
+- `mimi docs verify-release` (`Audit`) parses `PriconneRe-TL/.github/workflows/release.yml` strictly read-only, distinguishing 7-Zip recursive `-xr!` from root-anchored `-x!` flags and verifying that every archive packaging invocation excludes target `.md` note paths. Missing exclusions fail closed with Exit `7` (`RELEASE_MD_EXCLUSION_MISSING`, `RELEASE_PACK_MISSING_EXCLUDES`, `RELEASE_WORKFLOW_UNVERIFIABLE`).
+- `mimi docs generate` (`Prepare / Reconcile`) supports `single-marker` (`<!-- mimi:generated:end -->`) and `companion` (Mimi-owned `README.md` + untouched human-owned `NOTES.md`) modes using binary-safe atomic writes (`write_atomic_bytes`). Existing notes fail closed (Exit `7`) on UTF-8 BOM (`FOLDER_DOC_UNSUPPORTED_BOM`), NUL bytes (`FOLDER_DOC_FORBIDDEN_BYTES`), bare CR (`FOLDER_DOC_BARE_CR`), invalid UTF-8 (`FOLDER_DOC_INVALID_UTF8`), missing/duplicate/malformed markers (`FOLDER_DOC_MARKER_MISSING`, `FOLDER_DOC_MARKER_AMBIGUOUS`, `FOLDER_DOC_MARKER_MALFORMED`), or generated-zone drift (`FOLDER_DOC_STRUCTURAL_DRIFT`, normalizing CRLF only in the generated header for Windows `core.autocrlf=true` compatibility while preserving human-authored tails strictly byte-for-byte).
+- Writing inside `--tl-root` (or passing `--require-release-exclusion`) enforces `release.yml` `.md` exclusion fail-closed (Exit `7`). Staging outside `--tl-root` emits a structured warning when `release.yml` does not exclude `.md`.
+
+### `as-of` event-time HTML-ready JSON ledger (`DR-06`, `DR-09`)
+
+- Schema `0007` enforces append-only triggers across all `state_events`, `legacy_corpus_fingerprints`, and `ledger_*` tables, keeping `0006`'s `legacy_decisions` strictly sparse.
+- `mimi ledger record` (`Reconcile`) records delta-only `text` asset events, file-level `ledger_observation_files`, lossless many-to-many `ledger_asset_bindings` and `ledger_asset_occurrences`, frozen single-owner `unit_id` (NULL for shared/global) and ASCII-safe `display_label_policy`, and strict provenance separation (`original_author = "unknown"` when unproven; `last_content_change_commit` vs. `last_path_move_commit` vs. `LINE_SHIFT` vs. ambiguous duplicate moves vs. complete-scan-only `REMOVED`). Backdated `--observed-at` timestamps earlier than existing history fail closed with Exit `2` (`LEDGER_NON_MONOTONIC_TIMESTAMP`).
+- `mimi ledger import-textures` (`Reconcile`) validates external texture records against `schemas/texture_records.v1.schema.json` and records append-only `asset_kind = "texture"` events with the same content-vs-move provenance separation.
+- `mimi ledger export` (`Audit / Reconcile`) opens the State DB strictly in quiescent query-only mode (`AUDIT_UNSAFE_SIDECAR` Exit `2` on non-empty WAL/journal), never reads mutable operational tables (`active_snapshot`, `entry_work`, `entries.presence`, `units`, `external_files`), replays full `entry_work` event history up to the cutoff (`PATH_MOVE`-safe), and writes deterministic ASCII JSON conforming to `schemas/html_ledger.v1.schema.json`.
+- `--as-of-event-id` and `--as-of-utc` are mutually exclusive; every export emits both `as_of_event_id` and its immutable `as_of_utc`. `--as-of-utc` fails closed on timestamps at or after the current in-progress UTC second (`LEDGER_CUTOFF_NOT_FINALIZED`, Exit `2`) or non-monotonic history (`LEDGER_NON_MONOTONIC_HISTORY`, Exit `6`).
+- Both generated `.md` notes and exported ledger JSON pass an allowlisted `DR-09` guard rejecting raw and `\uXXXX`-escaped JP/CJK codepoints and forbidden dialogue fields (`DR09_FORBIDDEN_PAYLOAD`, Exit `7`).
 
 ## Stage 4A Workflow Commands
 
