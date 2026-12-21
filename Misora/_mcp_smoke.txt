@@ -1,1 +1,0 @@
-Misora Option B Web MCP smoke check (safe to delete).
