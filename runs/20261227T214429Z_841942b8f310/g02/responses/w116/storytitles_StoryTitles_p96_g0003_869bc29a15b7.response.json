@@ -1,0 +1,206 @@
+{
+  "workpack_id": "storytitles_StoryTitles_p96_g0003_869bc29a15b7",
+  "binding_sha256": "869bc29a15b73e6ec49b1d79e1f98450afa8d588694cffd2c9111dff17f914db",
+  "translations": [
+    {
+      "entry_id": "a40d239c96289c777c1b424555f33b451197159c3f1022e470e1dfa30a8c5500",
+      "en": "A Fun Place We Can Only Visit Now"
+    },
+    {
+      "entry_id": "5b9631621618141f3081017cbc44704cd80351c96878cd2485fc8b91cd455737",
+      "en": "What Exactly Is the Tower of [[G_F_1133]]?"
+    },
+    {
+      "entry_id": "9794003ead3e092e68307a5c408b3c267a0dab3bf3b4db0c3d5ff9626c58a5a9",
+      "en": "It's a Favor Just from Me, Okay?"
+    },
+    {
+      "entry_id": "522faccc8d42a5218fe7d9c9021da2fc418c3326f9a225b13cfb1a9763b49fa0",
+      "en": "Something I Want to Confirm"
+    },
+    {
+      "entry_id": "cc2583b396712b870ea24e7e4ebe6c7191aaa51a1e6f5fcb5fb41b9abad7cb26",
+      "en": "For the Sake of a Happy Ending"
+    },
+    {
+      "entry_id": "b5b096f4b81766e6ff2f712dee545e2872bd229f918ed6049bbc7b0341e5eefd",
+      "en": "Nii-san's Dream and Mine"
+    },
+    {
+      "entry_id": "5c10e5bb67162022fddcfec41e51096998c4aed6926f35e39335540b6069fae3",
+      "en": "Together Toward the Top Floor"
+    },
+    {
+      "entry_id": "ce9360ab6be1514d509f1ead9271dd4942820b6c25f449322839937ac9c4ebbb",
+      "en": "[[G_M_2002]]☆Paradise"
+    },
+    {
+      "entry_id": "aab32078d27a281c66f62bb5a482da0b4ac22ae4284978dfef588239b74f42ff",
+      "en": "Guardian of the Tower of [[G_F_1133]]"
+    },
+    {
+      "entry_id": "e71ef2dcf6267520f4c2d13873b7a9c44827e3554e6f1ee900d498d8ec2c6261",
+      "en": "The Utopia at the Summit"
+    },
+    {
+      "entry_id": "cab76a1df9a6681e76e14098d25e2fc30c46dc0ac973c3d5d86e8f1f74d056d7",
+      "en": "Those Who Bear Witness"
+    },
+    {
+      "entry_id": "ac33f8dd8c58d09deb2d4e3501d765d1e21a05ce6a6b8a94b511bbb7ddfd6ec2",
+      "en": "End Vision\\n-War of the Vision Dragons-"
+    },
+    {
+      "entry_id": "5c7ffc68768e043acde2ef8f1ee16e744aab679415bcabbff2a5c87e559a54de",
+      "en": "End Vision\n-War of the Vision Dragons-"
+    },
+    {
+      "entry_id": "b4d729f2b01d597aae0699a581a64b73bea154826d7c4c56cbc116876b61471d",
+      "en": "A Journey of Memories Over a Mysterious Book"
+    },
+    {
+      "entry_id": "99a1c4325a1daefcac49cb5b71fb7fb680fd1b16d9364b0be0d9576c03de8d1b",
+      "en": "Delivery to Backstage"
+    },
+    {
+      "entry_id": "47e26a2428c83ff8ceb8bd17cdb92622737f42557af9507dfd1a6c2ace8cdfe0",
+      "en": "Bonds as Unbreakable as Iron"
+    },
+    {
+      "entry_id": "6ccf2c0e1a70d30d193135d386413361bc2ffbf87bde7406f85a5f960ca678c0",
+      "en": "Gangsters and a Mysterious Delivery"
+    },
+    {
+      "entry_id": "29b3ee5764d1c5e58f12a40d76742616242c1498fa993471ee88a1a2031f3c3c",
+      "en": "One Day's World Domination Meeting"
+    },
+    {
+      "entry_id": "d377cd5135fbf28be04a081f119110277f244d05f248c6650e5e64f28676e8a4",
+      "en": "Something Priceless"
+    },
+    {
+      "entry_id": "16dec7790fd149329613fc4cbe81dedda4a205b21de77b45cac5c5608e8f10c8",
+      "en": "[[G_M_2004]]'s Crepe Treat"
+    },
+    {
+      "entry_id": "ca9c35a332b99cd901bee61fc8ae45d1cfbf540aa384c112150486202a750d05",
+      "en": "A Peaceful, Soothing Place"
+    },
+    {
+      "entry_id": "90ef7e9f591564f0d2a7011cbf856bbef15b84db9aee4e60a1206383b89d72f6",
+      "en": "A Slapstick Delivery Route"
+    },
+    {
+      "entry_id": "ac80d47f56495f74c6b704e037f2ce36e7beb8fb20c97620c66a1f3c4e6168e1",
+      "en": "A Lively Dress-Up Party"
+    },
+    {
+      "entry_id": "57ddfe324bbec5d3fd44d9c55dc7f52b327bf1d33ace3cf64523257d3eb3fe6c",
+      "en": "Heart-Pounding Belongings Check"
+    },
+    {
+      "entry_id": "680dad63cf087a65ae4a009d6d4fc5e7134e7fda8013a886c3597e1233d7278f",
+      "en": "In Search of the Unseen Twilight City"
+    },
+    {
+      "entry_id": "13ec7d79630ad46afb11d3c5a91b5c6b0e45207c0a50ba155d4919fd0fa99d00",
+      "en": "Destination: The Friendship Club"
+    },
+    {
+      "entry_id": "2d9952071eded792a1e918862219c69da0daad92b164a624b821e890319b22aa",
+      "en": "A Lap Pillow to Cure Delivery Fatigue"
+    },
+    {
+      "entry_id": "f05c7a5c05f6137beeebc86ce0ff10692bd8869d769e2638fc1f455f05beb557",
+      "en": "Lyrical Memories"
+    },
+    {
+      "entry_id": "9ae2c872d6cf2e840a1888a5a4e8a6c068a4d6a8b7aa98975d86528e101b3963",
+      "en": "My Home, Always Full of Smiles"
+    },
+    {
+      "entry_id": "846646b149c142d99e8d89de2c37190fe75f17e32c0a924608c58f8c2f9736e2",
+      "en": "Memorial Anniversary"
+    },
+    {
+      "entry_id": "c5040e960dc0f24c34a179760b9434a0c558b2c07341cffb76bf19e97e129dbc",
+      "en": "The Secret Plan Begins"
+    },
+    {
+      "entry_id": "c3933b8a594604cabd29749643b3dda0276e6fe613a6f1e52b1ab77e4da395b7",
+      "en": "A Ball Among Close Friends"
+    },
+    {
+      "entry_id": "a5642cd49093de1ab1e65680aac3abb204437ff21d0d6dd8dccf3476a1a919cd",
+      "en": "Big Boss of the Distant Future"
+    },
+    {
+      "entry_id": "cfb1882304435db8debf05bbd0b47b67479215be1152a360521c174c570776fc",
+      "en": "The Loner Elf and Her Merry Friends"
+    },
+    {
+      "entry_id": "07777ec2b26f4178867a7dacc91288f9236f7ee97de2aa789a099d58e4d3257b",
+      "en": "Those Beloved Summer Days"
+    },
+    {
+      "entry_id": "2785e5e08cf3f3c01e1cccfaaf9b41fc72633c3b90e401bc0947a091a9f3ad8b",
+      "en": "A Passionate Cheer for You"
+    },
+    {
+      "entry_id": "2e95f9f5bee2e1c6f354675298c24b23742655a3c904b6955b60baedf707ec69",
+      "en": "The Back-Alley Doctor and Strange Patients"
+    },
+    {
+      "entry_id": "83ab3ac06dc8e1b984e5dd200b7852a703b465eebf7c58dd7a6bc7dcd8a25bb6",
+      "en": "The Magical Girls' Strange Day"
+    },
+    {
+      "entry_id": "8427472e69d6c801d7622d0da8309bf77d12b69b55031b0780b730062c030e32",
+      "en": "Sata Andagi of Happiness"
+    },
+    {
+      "entry_id": "e34aac66810997e489f73a2792fec0575f179ab9a1f237021d773ebcdab9eabc",
+      "en": "One Bite Sample, Full of Happiness"
+    },
+    {
+      "entry_id": "0aff69c820ed73250e5ca7a604ddb46d5f92da723958c89717a08e66af604378",
+      "en": "Fortune Smiles on Those Who Never Give Up"
+    },
+    {
+      "entry_id": "2b81189a9cbb80af19a0f4542486e3d1b95b370bbd349960afd296ddbb8d3ddd",
+      "en": "The Decisive Fishing Showdown"
+    },
+    {
+      "entry_id": "4d64dc77aa75458b8c596fd7e6d02b75d7a81f9ed81d711d2ce7268cb7a5363d",
+      "en": "Savoring the Bonds That Connect Us"
+    },
+    {
+      "entry_id": "f101d3a1d713ae94b6fbf7e7ff2f295dec68b9628dfa15ba199959b8fbb0b8e2",
+      "en": "Aiming for the Best Two Days"
+    },
+    {
+      "entry_id": "97d040ec288aea627fca1c2a67426584ae530412fc2c6193ba6ce4989e63648a",
+      "en": "Full Bellies, Full Hearts"
+    },
+    {
+      "entry_id": "a1fe6261e87fd90bb02f4ca2fca677222367e5ed405c7f787cfd8e7d3786e039",
+      "en": "For the Greatest Festival"
+    },
+    {
+      "entry_id": "f22e08299d0edb1f489b50acf83cf471afa8fd991386ef3e6cef990079a3d943",
+      "en": "Four Years of \"Thank You\""
+    },
+    {
+      "entry_id": "c8cdceba74a1a17bfb22a184183b4c7cd52ebe39281ab424148d2dbec15c251f",
+      "en": "[[G_F_1023]]'s Resolve for the Anniversary"
+    },
+    {
+      "entry_id": "c906326db7912d28eceb128c332373cc7153518e49ddb90a0de7944a60e90add",
+      "en": "Hints for the Gift Lie in Our Bonds"
+    },
+    {
+      "entry_id": "2c203b593c92dc8748bd8e9c18e13500e2419be2f4c332d8e25d80aea2492546",
+      "en": "A Dead-End Sales Strategy"
+    }
+  ]
+}

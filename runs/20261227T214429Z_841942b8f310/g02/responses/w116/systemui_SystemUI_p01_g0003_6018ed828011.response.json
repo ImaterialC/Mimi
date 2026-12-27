@@ -1,0 +1,206 @@
+{
+  "workpack_id": "systemui_SystemUI_p01_g0003_6018ed828011",
+  "binding_sha256": "6018ed828011dc7ae3574c34dbb7c43c76507f5cf535903113ca6464378afeb0",
+  "translations": [
+    {
+      "entry_id": "180fc2f278a8ded3af51fd11adfc38381979243e505a836a12f94a93a7805ec7",
+      "en": "Your Adventure is complete! We brought back treasure too, so hurry and come see♪"
+    },
+    {
+      "entry_id": "d67a993e759d374b2065709a65de761821ab45738322505934c7e8f997b5e3b0",
+      "en": "The Repeat Departure you set for your Adventure is done! Can't wait to check out the treasure♪"
+    },
+    {
+      "entry_id": "6baf7ce1224abbe090f797ee267658301f9ee8fc4079d27c4d9b7bd9d4839b60",
+      "en": "Your Adventure is complete. Don't forget to check your rewards, [[G_M_2002]]♪"
+    },
+    {
+      "entry_id": "a9d86470a098a52b4ff88a91d06b019a4658871d25610462742d25292a785745",
+      "en": "The Repeat Departure you set for your Adventure is finished. We picked up all sorts of things, so be sure to check them all♪"
+    },
+    {
+      "entry_id": "b0df0091922179bb7c79b1f7e2ba7b687d60032726cf97400ad051786a8a716f",
+      "en": "The Adventure is complete. There are rewards too, so I'd like you to check them."
+    },
+    {
+      "entry_id": "0a163b336fe3e5295ccf59c55dec1b4648b76ebb7471b7de8058d7a6f00b6138",
+      "en": "The Repeat Departure you set for your Adventure has finished. There are quite a lot of rewards... Could you help me check them?"
+    },
+    {
+      "entry_id": "05365af7803b0adab457a819c3acb90bb775a95373f4edc315156853bba2ccb0",
+      "en": "Adventure, complete! I brought back treasure too, so praise me, Nii-chan♪"
+    },
+    {
+      "entry_id": "f556f5207a186d6f5a48e7ce1d6dbf622bb07b087d7bff6dfc94aa67f02240bc",
+      "en": "That Repeat... Departure? thing you set for the Adventure is finished! I found tons of treasure, so come see too, Nii-chan♪"
+    },
+    {
+      "entry_id": "895f06745bdca19fbaec82af524d0bda27fa0ce002bac8d2c12de2d6eeef35bc",
+      "en": "I wrapped up the Adventure! I don't really know much about treasure and all that, so mind taking a look with me?"
+    },
+    {
+      "entry_id": "f3636f6d6e31ccb17e8e8b7c4a592ae167d1def47c25dc5e2629810ccd7c4a39",
+      "en": "That Repeat Departure you set for the Adventure is all done! Let's hurry and split the treasure with everyone♪"
+    },
+    {
+      "entry_id": "fa73cc60914dc07d5a4103d7c8c519ae63aefab7c9df9223cf07524d4fad8d42",
+      "en": "Your Adventure is complete, Onii-chan! I want you to see the treasure [[G_F_1044]] picked up~♪"
+    },
+    {
+      "entry_id": "3a6a38892f4a0144630a79e1d24c84a699a129d56d4842777407cd47910a913b",
+      "en": "The Repeat Departure you set for your Adventure is finished. It's amazing treasure, Onii-chan~♪"
+    },
+    {
+      "entry_id": "895193972e781a3f9f95dc0c493892b4ba3bf88b9d640ab370950eccbe2e13ac",
+      "en": "The Adventure is all done! I got treasure, y'know, but [[G_F_1118]] wants pudding way more than that~!"
+    },
+    {
+      "entry_id": "9a148e362b34eff0d6541f414f16af3842223c86aa37c1f0bf6ac3db445d7c70",
+      "en": "The Repeat Departure you set for the Adventure is finished, y'know! I'm gonna sell off all this treasure and buy up all the pudding~♪"
+    },
+    {
+      "entry_id": "98188a31edb856d7d1cadbcf53e72df42158ad0e33b76bb4edf70c8f14a9f3b6",
+      "en": "Your Adventure is complete. Rewards? Isn't the greatest reward of all having cute little me return safely♪"
+    },
+    {
+      "entry_id": "c506eb933cc9deb88301c10cf59113a0dbadcc1e9770bf62eb2ae82d85b98787",
+      "en": "The Repeat Departure you set for your Adventure is done. Surrounded by lavish rewards... I really am gorgeous, aren't I♪"
+    },
+    {
+      "entry_id": "3f7ecc78ad168fbc754a7a6056baecf89d38ffa2f22b78e36c3febc88149f03f",
+      "en": "The Adventure is complete! Gaze in awe upon the forbidden rewards obtained through the guidance of fate!"
+    },
+    {
+      "entry_id": "3499b7d4b9ae9d1c929dc35e6a4547933c94967619be130d7007de3329c3eddb",
+      "en": "The Repeat Departure set for the Adventure... The ring of Ouroboros has closed. Come, gaze upon your rewards!"
+    },
+    {
+      "entry_id": "cc3b628f68392a7fb6f59e0ee1d5ddc90477fce69336050857a0f257c28d792f",
+      "en": "The Adventure's all done~♪ We've got proper rewards waitin', so hurry on over and take a look, okay~?"
+    },
+    {
+      "entry_id": "921cb5dcc1663da1bfc98d9ada1b4e59dc163301dce9ddb4b72ad87d5753ec64",
+      "en": "The Repeat Departure you set up for the Adventure is all finished~. Don't forget to come check your rewards, [[G_M_2005]]~♪"
+    },
+    {
+      "entry_id": "23cfdc95db043f9ca3b07e553c213b71fa35c52372ba50023093b9bc104be33f",
+      "en": "The Adventure is wrapped up—zip, snap, easy-peasy! Onii-chan, please check the rewards we got, okay?"
+    },
+    {
+      "entry_id": "f91238955573811547e0ca25076269b1650ee071e1458f619635367832d41278",
+      "en": "The Repeat Departure you set for your Adventure is done! A little sister out walking hits treasure! Please look at the rewards!"
+    },
+    {
+      "entry_id": "69dc7794eff822ebdc39d3e96dadde4d08b84f74cbc1f96b84e5c6c89bbf8150",
+      "en": "Adventure complete~! I got some treasure too, so make sure you come look, okay? Kiraan☆"
+    },
+    {
+      "entry_id": "91917387755001d8771bd9de832f515351f4e69346edc802ccddbb1c1cb9cb75",
+      "en": "The Repeat Departure you set for your Adventure is all done~! With my psychic powers, getting treasure was a breeze... zzz♪"
+    },
+    {
+      "entry_id": "64134ac6a3f8839fdafd3ecb25005f7c5798787a2043ca0cf37e609c04aabfa0",
+      "en": "The Adventure is finished~! I snagged some solid treasure too, so I'm counting on you to appraise it♪"
+    },
+    {
+      "entry_id": "fbcb5a984e83931c0d7f04b13ce65a4aa19f13febba5e2db37b95a24134410f7",
+      "en": "The Repeat Departure you set for your Adventure is finished~! Loot-checking time... Truly a moment of pure bliss♪"
+    },
+    {
+      "entry_id": "81402a1fec300f219f1dc225ff8617078fe1eafb06e5e265ff3ae86832bc0c26",
+      "en": "The Adventure is complete. [[G_M_2006]], please examine the pieces of evidence—ahem, the treasure we obtained♪"
+    },
+    {
+      "entry_id": "1eaf851dd7e6755cafdbff49ad462b4191fee1992fbee100853dea83c873c506",
+      "en": "The Repeat Departure you set for the Adventure is finished. We got the treasure, so case closed♪"
+    },
+    {
+      "entry_id": "d8abc2d0c1044060defb2828852143a2c570de14f085cbe0b010a9d6bef054c2",
+      "en": "The Adventure is over~. We brought back plenty of souvenirs, so let's all share them nicely~♪"
+    },
+    {
+      "entry_id": "783e3550da36e335ad589218ad4d32b74a34b3f76dc7512877cdd064cc015b76",
+      "en": "The Repeat Departure you set for the Adventure is finished~. It was fun like a field trip, and we got loads of souvenirs too~♪"
+    },
+    {
+      "entry_id": "32961e445ab23090e97dc32ef42586d66b04e79d67f45285febd3d80330aec12",
+      "en": "Adventure's done! We scored treasure too, so I'm totally hyped♪ Check it out when you get a sec!"
+    },
+    {
+      "entry_id": "8643718904b7000feaee9ce890d62e025193e91d4cfd482423aaa744b8caf432",
+      "en": "Your Repeat Departure for the Adventure is all wrapped up~! Looks like we've got, like, a whole bunch of re-wards too~!"
+    },
+    {
+      "entry_id": "05628fb6c3ab2147ad50d01c25dcf1d0395f5dc888f9cf9ffc65d28295a10bb5",
+      "en": "The Adventure is all done~! I picked up some interesting stuff too, and I want you to see it, y'know~♪"
+    },
+    {
+      "entry_id": "bc6674eb3206ddc89bf8dbb34b319236ac4d6873e0cd54173d2d678ed69e21b8",
+      "en": "The Repeat Departure you set for the Adventure is finished, ya know~! Everyone worked hard, so make sure to check it, okay~?"
+    },
+    {
+      "entry_id": "5e851b0356536c116266e3184871ed6610c9bbe319bd114433fa9e0084e32fb0",
+      "en": "The Adventure ended safely. We got some treasure too, and I'd love for you to take a look♪"
+    },
+    {
+      "entry_id": "6ff79820f5f716ceea0ca9be1b8414ca1b94032dcab90e0c5f25a20543d73af0",
+      "en": "The Repeat Departure you set for the Adventure is finished. Repetition is important for studying and reviewing too, you know? Don't forget♪"
+    },
+    {
+      "entry_id": "f96eeef9a791b016c02af0aa71cc5b4a3ccc83a0902afd97e6e61139e2844cb5",
+      "en": "The Adventure is all done! [[G_F_1117]] worked super hard finding treasure, so come see~♪"
+    },
+    {
+      "entry_id": "386d0dca7abd2c59d0f7e564c469e596e4298f805c896a41b0625a3e7f384301",
+      "en": "The Adventure's... ree-peet dee-par-ture? is done! I want you to see the treasure [[G_F_1117]] picked up♪"
+    },
+    {
+      "entry_id": "1331b4c358979c578a91b2c9471e483aea89cc5405c834dd85aabc42c0b0b0fa",
+      "en": "Th-The Adventure is finished... We found some treasure too, so please check it, Onii-chan...♪"
+    },
+    {
+      "entry_id": "389e08a82b7650f9fbafdd2c7548cbcd6ad764b7904643cca9fc43675bf6b153",
+      "en": "Th-The Repeat Departure for the Adventure is finished... [[G_F_1073]] tried her best searching for treasure too... Onii-chan♪"
+    },
+    {
+      "entry_id": "3e705203fea9eadf0a94fd972b5003cec2e8e1b591d436b939fa644bfd77de02",
+      "en": "The Adventure is over! Once you finish checking the treasure, wanna try playing a new board game?"
+    },
+    {
+      "entry_id": "2d30ad1506aad677244ca90706587052881e12d2df2e1116022d7ccd3bf7501d",
+      "en": "The Repeat Departure for the Adventure is over! We found some pretty interesting stuff, so why don't you come take a look too?"
+    },
+    {
+      "entry_id": "495f9c457b30936919f3914495a189de6da348a1dcef3b1661c9eaf63ea64a33",
+      "en": "The Adventure's all done! Come on, come on, let's check the treasure together, Onii-chan♪"
+    },
+    {
+      "entry_id": "a898cbb2bc6428aa80bbbedad32266eb99d08b9dd73448e14c7185792cb1d0be",
+      "en": "The Repeat Departure for the Adventure is done! I worked hard together with [[G_M_2015]], so look forward to the treasure♪"
+    },
+    {
+      "entry_id": "0d1ea8561a79cdc6d53ac7a06af2cfdaebcbbb0446d2771b9ca7d42f70115428",
+      "en": "The Adventure is finished~. Though I did trip over the treasure and fall on the way back..."
+    },
+    {
+      "entry_id": "e4a16c4b40189ab40fece16aaa9f1b34e8d078f0098fc5d12109a00265c27b76",
+      "en": "The Repeat Departure for the Adventure is finished~. I worked hard with everyone, so please check your rewards, okay?"
+    },
+    {
+      "entry_id": "eb74522d732b0de39d285a74ecc2436c0c7fb037e60d8005d17e2c02dc055823",
+      "en": "Adventure, complete... Man, that was exhausting~. I brought back the treasure too, so let me sleep already..."
+    },
+    {
+      "entry_id": "48afbb00b4a3e8675002d8991d2627bed29dfe7b819f18531ddeca3abd5d06b9",
+      "en": "The Repeat Departure for the Adventure is over~... I'm completely wiped out, so hurry up and check your rewards, okay~?"
+    },
+    {
+      "entry_id": "702073f2781494c6b0beb279f3ccca180e3d0c47527e6cf6bfe0c97c3c97d6ef",
+      "en": "I've finished the Adventure... Putting the treasure aside, now I can stay right by your side... Heehee♪"
+    },
+    {
+      "entry_id": "a456cf5fd3a877dfa2a66c765e34bd6b9ba8ae4a9f079ff483e01a25604a9b5a",
+      "en": "I've finished the Repeat Departure for the Adventure... I even got a gift for you too... Heehee♪"
+    }
+  ]
+}
