@@ -1,0 +1,206 @@
+{
+  "workpack_id": "minigames_quiz_Minigames_Quiz_p132_g0002_cec62570a3bb",
+  "binding_sha256": "cec62570a3bb9da4f4100fca75046c0e5660c7750d16d81037c324c192ecdd9d",
+  "translations": [
+    {
+      "entry_id": "5beab68562107b6351973e46cdc0a5ec140c7db66a4e3916facf31660230c892",
+      "en": "Zero points?! What is that supposed to mean!?\nSeriously, that's almost impressive!\nEven with your eyes closed,\nyou could've gotten at least one point!"
+    },
+    {
+      "entry_id": "589937a0c1ba1eb62bc2c7faf88fb28e46b69fda4f9b0ebc279ff3319b8f4970",
+      "en": "Oh dear... I'm sorry, but that's a zero.\nMaybe those questions were a little too hard...\n...Well, these things happen!\nDon't let it get you down!"
+    },
+    {
+      "entry_id": "8292d2b3c72bff5072129ec2bcefb1386a4d46fd70605acc57f66a6a2c112b5d",
+      "en": "Even if those questions were really tough,\na zero is a little sad...\nBut look at it another way!\nYou've got nothing but room to grow!"
+    },
+    {
+      "entry_id": "3c3d98215d1fbb883b0c03ca50676b3268f66d2a8ae0e8d5cab375cc0e87928c",
+      "en": "Zero points, huh... Sorry...\nI can't think of anything comforting to say!\n...Well, there's always next time,\nso shake it off!"
+    },
+    {
+      "entry_id": "691f0d7a18cb46165fae1cae8213efb27fa7328c6ee7a6f1c6bdc13a76449a28",
+      "en": "OK!"
+    },
+    {
+      "entry_id": "96f153a367733a1797314617a13dae8f67b9ce12b49c2feca487d59db328dfd7",
+      "en": "That's right!"
+    },
+    {
+      "entry_id": "0ce4e65687df1b43fe2fe64984ea316ce6ac4d7240ace7362185597408c16a72",
+      "en": "Good!"
+    },
+    {
+      "entry_id": "f7ed55fdb24da66856f5a0732ff528bf454f0d8b27f8926d2c2eda0ccf3e118b",
+      "en": "Seriously!?"
+    },
+    {
+      "entry_id": "4498ea89218f624809ee5c5debc7ec886f84d1cd55500253d2ef34fffb220bc6",
+      "en": "Ohh!"
+    },
+    {
+      "entry_id": "820879aa7aff73c9d71f7b4f2f896a0e5cf60ab610d63c1a3179a08b47bf2f2a",
+      "en": "Keep it up!"
+    },
+    {
+      "entry_id": "442b3d3323662ed6558cd6be7f79fb3de99b5dc1c83c2d1fd7f2ae49bb0039f7",
+      "en": "We'd better hurry up a little!"
+    },
+    {
+      "entry_id": "a4176dab07776ddadc4a7853a34d1c5ee4ccde7665b86731412d0b9c24abe716",
+      "en": "That's incredible!"
+    },
+    {
+      "entry_id": "f60f6b3a803d01fa562d865e80b03a3508ca88a742afd291e0cb8fea98848f9c",
+      "en": "Easy!"
+    },
+    {
+      "entry_id": "9bc416e6d12a551f04e49b8eb469c491ec00d3fe4a442c12c987a2c32090d004",
+      "en": "Time for a rematch!"
+    },
+    {
+      "entry_id": "69a0e9947166ef77cf4fb0007eebc509518f06369b80cbd3d3f934486d8e0e02",
+      "en": "All right!"
+    },
+    {
+      "entry_id": "48f56da0cffcfefdde86bacc665acfdd90d479e9e494ccdad83f5ba961bb1187",
+      "en": "Not yet!"
+    },
+    {
+      "entry_id": "9d3f10f72ef354216c071ccfc599b7da843e25f4b239789a3ae0bc863683e9e1",
+      "en": "Buzzer!"
+    },
+    {
+      "entry_id": "79d7597b1aabfe74ca4bb3427ae5f5770013c6a9786dc66b9ae66e7e334c9efa",
+      "en": "Nooo!"
+    },
+    {
+      "entry_id": "b81544a9fe38e1299f01608aaffd911bbd17ff55d8604a74e3bfdf2204fa8d83",
+      "en": "Oh dear...!"
+    },
+    {
+      "entry_id": "e896369e4c00808030440da38c6a213503eee6e74bc3152febc4634cc07acdf3",
+      "en": "Don't rush!"
+    },
+    {
+      "entry_id": "94d926a2a31e6137086677b1f4df13ce80b6f88e72e4567224f398594c84bd4f",
+      "en": "Take it slow!"
+    },
+    {
+      "entry_id": "0a253d860eb97b8deb9b37cc488d15af9035eaa69a96bd6114705bcb4d1a1e15",
+      "en": "Take a deep breath!"
+    },
+    {
+      "entry_id": "b1f11e33131e025252128a778c1218b53f9f6127b52204984f7d5e73ccbfde8b",
+      "en": "You're too slow...!"
+    },
+    {
+      "entry_id": "f65b75708a26c920e61488131a75b86e57bc662ca2e5ce10b534f243ac21ce7c",
+      "en": "That's tough!"
+    },
+    {
+      "entry_id": "6c6609010f390233579fe98b2b6e6827af931aadaccecee403d5d297ce67b689",
+      "en": "Did you forget?"
+    },
+    {
+      "entry_id": "bdd99f2d7abb43addb325de8217f4682928a31168af8373f2d10ec00adc59a6c",
+      "en": "You'll get it next time!"
+    },
+    {
+      "entry_id": "0c2abc05f15bc417035a80961302b4bf2d270eae427df4cf2ccbd0d92b8ab400",
+      "en": "Last push!"
+    },
+    {
+      "entry_id": "a4c3fc94dc8e860deb18193675a163817b954c59788f4e82c00093703dee0f3f",
+      "en": "We're almost done!"
+    },
+    {
+      "entry_id": "2268046c148a1a4791e944bbfa3b69ba35911ed08b5aa5abb63dc92b5d46e8fa",
+      "en": "There you go! Well done!\nYou've got the basics down pat!\nNext, go ahead and try some harder questions!"
+    },
+    {
+      "entry_id": "bcb47ebb09ea872832da02160c1d9af62bfe7953540d24cb2902d0de9df0a0a0",
+      "en": "Hey, you! It's like your pen just won't stop moving!\nGeez, that's seriously impressive.\nHere's a gold star for you!"
+    },
+    {
+      "entry_id": "2d9ed0bbf487b2006bef1610b549b83a0cd06659c628b27add18b07137a4c0ab",
+      "en": "That's an amazing score...!\nYou said you weren't studying,\nbut you're actually working super hard, aren't you!?"
+    },
+    {
+      "entry_id": "3f7793edec751c0ad61e31a1a872ff9b7bcb593b05404bf05953abf7abf7dc8b",
+      "en": "Your hard work is paying off!\nAs your teacher, I'm proud of you~♪"
+    },
+    {
+      "entry_id": "9a15062d0b1c19c1713e749ee713f2f62f7582f74e888a1f2d6de4fbdf8b9e9e",
+      "en": "Okay! That's enough!\nIf you do any better,\nI won't have anything left to teach you!"
+    },
+    {
+      "entry_id": "11166c370cb47e1136caafd2b0937785ec641ffe7f7e6836d28cb69261afaeac",
+      "en": "I thought you'd picked some hard questions,\nbut you're getting so many right...!\nThere's still a higher level...\nNext, let's try the hardest ones!"
+    },
+    {
+      "entry_id": "7f41bbcdcaf2ef6ebf3e4077ceac658fc84b2219818c8da4230d5659fa00c484",
+      "en": "I knew you were amazing, but you're perfect at studying too...?\nEveryone's going to fall for you—\nW-Wait, n-no, forget I said that!!"
+    },
+    {
+      "entry_id": "67cf56673a00387eb10b86f67180018e1d1cb310140a67fe2110c4d727ef6da1",
+      "en": "Even these super-hard questions would stump me...\nHehe, all I can do is praise you!\nExcellent work!"
+    },
+    {
+      "entry_id": "de207efdd982ca391db387a6713e8906fd4c7a8d64d2c5991ef04b31478f94c2",
+      "en": "I'm not blushing or anything!\nIt's not like I like smart people...\nOr think you're cool...\n...I don't!"
+    },
+    {
+      "entry_id": "6dde84ae634f1f97640233bb3c7505d00055cb0232449873f7ed46aac263606f",
+      "en": "Your speed and accuracy are both perfect...\nNo complaints, that's full marks!\nAre you going to become someone incredible in the future?!"
+    },
+    {
+      "entry_id": "d126e4b51ec2a1258191b71e15fee6cfae4e514fa953faf0a4e07cb376e50441",
+      "en": "Ooh~ You're getting so many right!\nLet's aim for an even higher score!"
+    },
+    {
+      "entry_id": "20f38e6d1bc0f4958e48aae0dfa2002e123b30b2eb4c88fb414c5eae8c8d0e3a",
+      "en": "Yeah, that's a great result!\nLooks like you've been studying properly.\nGood, good! ♪"
+    },
+    {
+      "entry_id": "61ec5057b12a60eb41c7b4b3eaf5196a7d69cbea502bd8f30a2a77faeab120b1",
+      "en": "Huh, you got such a good score and you're still not satisfied?\nWhat's with that ambition...?\nI like it!"
+    },
+    {
+      "entry_id": "63f424d9054008b681e22a648746ed382e9477439ad0fb04c81ee59eff61d94f",
+      "en": "Your speed and number of correct answers are looking good!\nHey, how about we aim for the top?"
+    },
+    {
+      "entry_id": "d0169b6c456ee14a99734f4068b72d42c3a4f8e63d20b1c27b39a302f025a06c",
+      "en": "You can answer so smoothly even at this difficulty...\nYou're really something special...!"
+    },
+    {
+      "entry_id": "0d5fd17fabcab9c5740ecf2f4cf5f8dda14b87babaf556ab283d65ddf7ca3ad8",
+      "en": "When you get this many answers right,\nstudying must be fun, huh? ♪\nNow then, let's keep going~!"
+    },
+    {
+      "entry_id": "afd667fa20243a7066dd00093ae33dce4414165e13dca06005bb71bcab9fea4d",
+      "en": "Hey, this score isn't just a fluke, is it...?\nYou're this good—\nthat's impressive!"
+    },
+    {
+      "entry_id": "6e9b4bdf09ec2ffb3608cc94c79d74a5f0dbc74608f6b09efdf02113f4ec7703",
+      "en": "Amazing! That's a really good result!\nThese tough questions are no match for you, huh?"
+    },
+    {
+      "entry_id": "40d89f4655830e409deb2e30d620d145b9be0855eeffb882f7e356b7447a4db1",
+      "en": "Could you have scored higher than me...?\nI-I'd better follow your example\nand study too...!"
+    },
+    {
+      "entry_id": "52f3051befa84d83ae62720338616dbbe353597a4e8bbebdf2369019b4db8a33",
+      "en": "Yeah, that's a pretty good score!\nBut you can still do better, right?\nAll right, next!"
+    },
+    {
+      "entry_id": "144e4f66b6da4b5a9462ca31183a38079d69495525e1d626d429b1b558b7a377",
+      "en": "That's an excellent score,\nbut I know you can do even better!\nCome on, let's study hard!"
+    },
+    {
+      "entry_id": "ed463596ea1c0cc35312eb973fd3b68843af9f70cc871506e7f18fad8fc8b70f",
+      "en": "Yeah, looking good!\nLet's keep this up and gradually\nincrease your correct answers!"
+    }
+  ]
+}
