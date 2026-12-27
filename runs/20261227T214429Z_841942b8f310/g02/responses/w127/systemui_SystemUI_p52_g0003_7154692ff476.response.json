@@ -1,0 +1,206 @@
+{
+  "workpack_id": "systemui_SystemUI_p52_g0003_7154692ff476",
+  "binding_sha256": "7154692ff4760d78d36dc936a199f5d71aaf0f5352713c88e3600a91174c711b",
+  "translations": [
+    {
+      "entry_id": "9b37bbdfdecd4a3e0e594df17b8046a4c80a46896106e0884d701bb91aefa90d",
+      "en": "I'm so happy♪"
+    },
+    {
+      "entry_id": "b03876ca94e038fab5bfde1c2b72e0214b9481071367e765d8fc56680358cbc7",
+      "en": "My comrade!"
+    },
+    {
+      "entry_id": "17b49df60163e38e9cb5ffa435a90fc3db5350349e39395688838edd3be636da",
+      "en": "Making great progress~♪"
+    },
+    {
+      "entry_id": "6d28a607ce17da17569505632e430b3e9d8ea319463dac704ab44f05ec749894",
+      "en": "Well done♪"
+    },
+    {
+      "entry_id": "1c64214242292ca67e69fde20ea421030586b8bf272a7cc127a8db0e9f39ea32",
+      "en": "I shan't lose/I won't lose"
+    },
+    {
+      "entry_id": "57ed1472afb58e96522f1ba616a00839f98184d33de3cda4ffcca4a3249bba86",
+      "en": "Peak efficiency"
+    },
+    {
+      "entry_id": "6605c602c4ee452bded73096e3b20da96cb9225a1e8bc766c08253ee0cab5b77",
+      "en": "It's a secret"
+    },
+    {
+      "entry_id": "faaef0b7e0b99843359116cff9a8e15e25f7e5cc68a09fc65b0bebc8f1df8bde",
+      "en": "On stage!"
+    },
+    {
+      "entry_id": "dde6ee198df1f4e73f7dbe2d915f2b2b521c99ee2fdca02cdb713d64a2e7bff4",
+      "en": "Do your best!!"
+    },
+    {
+      "entry_id": "d6b0fd4435ff99b93310ee82b52304be74338fca0fa9eb31a3cb4734fec3ddc2",
+      "en": "Event Special Episode"
+    },
+    {
+      "entry_id": "73897dcc04663350271000978bfc15c6b52d8dac05e184403b0ab4c75cf1e76d",
+      "en": "The Special Episode for the event\n\"Misato Summer Yell! Midsummer Nine Chasing Dreams\" has been unlocked."
+    },
+    {
+      "entry_id": "c9be1be96b6ec7deabe86869bd1120a0ce5667d86647e8d03b35bc60e74ef134",
+      "en": "You can also view special stories\nfrom Extra Stories."
+    },
+    {
+      "entry_id": "2a22ff3605e3b78396916cc5e932eeb018b3d76095a575b9369663be463ea8a6",
+      "en": "To Story"
+    },
+    {
+      "entry_id": "21bfcfbaa47c8fb48ee25ebb26b87bc8a3e41578ecd253f8c1327f5055949732",
+      "en": "Read the ending of the event \"Happy Change Angels\"\nto unlock a special episode."
+    },
+    {
+      "entry_id": "c9cce1c44b96710c4b03c9454d00ecd5c66b291e584d514f100c2d8b387e5b90",
+      "en": "You received a letter from Raffi\nin the event \"Happy Change Angels\"!"
+    },
+    {
+      "entry_id": "5a699684a723b29fd527a4179e19942f35c2637b85b3e1d97411ce0a9b811e00",
+      "en": "The Special Episode for \"New Year Gourmet Princess! Maidens Betting on a Single Throw\"\nhas been unlocked."
+    },
+    {
+      "entry_id": "ef6929dc400de0f33657599d08ede995e670def2c25634d1730834dfc2c59cc9",
+      "en": "The Special Episode for the event \"Cinderella Lesson: Glamorous Days\nTaste Like Apples\" has been unlocked."
+    },
+    {
+      "entry_id": "e92684c2e638e86cb7d88a5349554b4e64330a2ef4f7712a3b6927523d6192ff",
+      "en": "You can view special stories\nfrom Extra Stories."
+    },
+    {
+      "entry_id": "901c111b5fbdb14f18185382f12d2949dcb475308943e78f2ff859ad94c487ab",
+      "en": "Minigame Story Unlocked"
+    },
+    {
+      "entry_id": "d07b5f50916c14279b7acf843e877ce09689e7c48b70e4c3848dd696cf8e27fa",
+      "en": "A new story has been unlocked in the minigame\n\"Fierce Battle! Shiritori Dragons\""
+    },
+    {
+      "entry_id": "9418e37500ff557cf07b6b468185157a3ebedd210f84adbf3d2ad1cedb791d40",
+      "en": "To view it, you must purchase\n\"Fierce Battle! Shiritori Dragons\" at Everyone's Game Table\nand play EXTRA"
+    },
+    {
+      "entry_id": "912fe497d577484d59e6c2eaf1e7ea497ca3597252ecc26172837394d25311b6",
+      "en": "Comment Added from [[G_F_1057]]"
+    },
+    {
+      "entry_id": "5fdfb7845f16ef6a10456772abd9f0cb9aa7bc5e9e96b52ef32125fd05df7ff8",
+      "en": "Feedback comments from [[G_F_1057:sensei]] have been added\nto \"Summer Vacation Picture Diary\"."
+    },
+    {
+      "entry_id": "ddbfec22ca187c9b8c63bc35b1e49eaaa9af4601d995978d2d338342339ee9d6",
+      "en": "You can view the feedback comments by switching\nfrom the \"Summer Vacation Picture Diary\" cover."
+    },
+    {
+      "entry_id": "dad12723e0ca0aefa1dbf09908596aecff3fcff1bb59ee028cec55c7ff105a51",
+      "en": "To Event"
+    },
+    {
+      "entry_id": "b68edb78418e3ddc8178927409ae7d321c19a0a86df4aff20a0dd8f8d62782d2",
+      "en": "Group Photo Added"
+    },
+    {
+      "entry_id": "818b00b149328bd74629df6c93d4fe481c304a5f6992ce24f231519b0ee10e56",
+      "en": "A group photo has been added to\n\"Osechi Party with Everyone\"."
+    },
+    {
+      "entry_id": "9337f1e8074d08bb365b38e61487e159b0dca67e9c647140f72f0f959958096d",
+      "en": "The Special Episode for the event \"Episode of Pirates:\nThe Cursed Treasure of Pirate Island\" has been unlocked."
+    },
+    {
+      "entry_id": "d8613f0583f25364393ab22f8f3b48d2e6fca1b871c173a2903d2c6a97cfb21d",
+      "en": "The Special Episode for the event \"Maho-Maho Miracle Journey!\nThe Traveling Girl and the Great Tree at World's End\" has been unlocked."
+    },
+    {
+      "entry_id": "0f231cb5e4ad95691bc26cffb37245e6d505c0d8262025ebcb01bc9c416fca56",
+      "en": "Rerun Story Event"
+    },
+    {
+      "entry_id": "2aa31e09e99775908dd5297acd05c0e29dffbd644785c536364bf614b7092c49",
+      "en": "Clan Battle"
+    },
+    {
+      "entry_id": "96ce05f86f86947b9092156dea6035e1edebdf93d716eda8dfde117017aa3279",
+      "en": "Abyss Raid"
+    },
+    {
+      "entry_id": "d7d592d57103fec15216a033e16141ffac1723c7e6f89ebb80f6751747b53cb2",
+      "en": "[[G_F_1126]] & [[G_F_1044]] \"Birthday Story\""
+    },
+    {
+      "entry_id": "d512de65916f63ef822e3487a36b7d41cf2bbab7f094d38f7cc7e2801b2af896",
+      "en": "[[G_F_1069]] and [[G_F_1069]]'s Desk cannot be placed at the same time."
+    },
+    {
+      "entry_id": "19441d4e68df1510e2a362119c305954057b0afefe132c052d56663e24bc2d43",
+      "en": "[[G_F_1025]] and [[G_F_1101]]'s Slumbering Solflower cannot be placed at the same time."
+    },
+    {
+      "entry_id": "dddc06fef9a3288ed04ed75d5fdbf7b9f55f686a1f1fff7caced3554657eaa1d",
+      "en": "Master Shop"
+    },
+    {
+      "entry_id": "13a24260ab633bcdd8cd15ff3ebb6209c06b23e0671bf5f34aacfe60795f57db",
+      "en": "Connect Shop"
+    },
+    {
+      "entry_id": "67bb1f005d7c8415c0751d419b6a9a4c3f87289e585f5eade9cf5adf41970d77",
+      "en": "Reminiscence Battlefield"
+    },
+    {
+      "entry_id": "6d4381ab250113dee00f0e694a77d8fcf98803330b1eb08eee2f9c1bc2e13a6a",
+      "en": "EX Equipment Shop (Special Equipment)"
+    },
+    {
+      "entry_id": "54c0030ae14e3d6c7dc238a617e4941bf2743869090f15717e99e2e587327d98",
+      "en": "About Linking with Cygames ID"
+    },
+    {
+      "entry_id": "eeea0f7fdaf58878b04f8e62c838aec8fb92f7334641735ed10544bd8bc45a80",
+      "en": "To Cygames ID"
+    },
+    {
+      "entry_id": "be1b29edd6a7a621d7d92dfc338d7c94a902df9c6ebcabda873868cb62a733a7",
+      "en": "Player Survey Underway!"
+    },
+    {
+      "entry_id": "fff2fc434f9c41927a81cb930edbce8edc1e5450e9c1bf44a54b3fc73837ef60",
+      "en": "To Survey"
+    },
+    {
+      "entry_id": "996b22cc8222eb7365c2c9a207bb6f95c0c800565aa841618b8bc04857de3095",
+      "en": "Livestream Notice"
+    },
+    {
+      "entry_id": "cae645bdee0b4f32f86b7bd6099ff566ac0dd6e69c548a32ab1a16b5a0342837",
+      "en": "To Stream Page"
+    },
+    {
+      "entry_id": "dfb2998ebd83db580df8bbaad5b8a1b636a458cc07dd06ce4c02b4023531f34a",
+      "en": "Priconne Channel Re:Dive ~Year-End SP Broadcast~ Notice"
+    },
+    {
+      "entry_id": "b41b4fd85b4d33756e29daa2a0f16b21ecd0cbbbbafc2c5b8c1385bf31e5975c",
+      "en": "To Official Channel"
+    },
+    {
+      "entry_id": "0eb2d38004abdb4ce38e7b0c75bda8795297d157ba533c9df5fed9afeb104761",
+      "en": "Collab Merchandise Sale Notice"
+    },
+    {
+      "entry_id": "1638057dddebc4df3483661e3683a5cc96e04b03597425faebb56493fc5c1e8c",
+      "en": "See Details"
+    },
+    {
+      "entry_id": "745f29101eaf0bbf73cd23633d9cace0ea438960e6f74d8bc0d3a0695ee08342",
+      "en": "Priconne Fes 2026 Notice"
+    }
+  ]
+}

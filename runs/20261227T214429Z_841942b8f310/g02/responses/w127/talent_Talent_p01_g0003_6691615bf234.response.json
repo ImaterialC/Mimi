@@ -1,0 +1,202 @@
+{
+  "workpack_id": "talent_Talent_p01_g0003_6691615bf234",
+  "binding_sha256": "6691615bf23474754a9474b584cfa3ae1c52f147c9d8ab6b6d43a433150f8be2",
+  "translations": [
+    {
+      "entry_id": "8e6a6b93080770fff571e7068790a36c998901e91c4b353c16fa8c84e7e9bcd1",
+      "en": "Fire"
+    },
+    {
+      "entry_id": "20ee79e1e57741a7c9c804bccf8bca67799c619c58535e6cd6bc34f777f190f1",
+      "en": "Water"
+    },
+    {
+      "entry_id": "6650146e2d08f797e18869177f4adb27690c84048adf3e2411c3177b4f19e008",
+      "en": "Wind"
+    },
+    {
+      "entry_id": "c0d8b7d0568cdf70aa858b0a60ae60bfe8c88ae63ca573717f935bed5999b86f",
+      "en": "Light"
+    },
+    {
+      "entry_id": "c4a9694b151fb01467908078a7a770b63d5159c524257a8156538bbc06ed90d1",
+      "en": "Dark"
+    },
+    {
+      "entry_id": "6fdc50149f7f0f0fece568a9d3a40d8ff3eb1bd4c5966d05985c294c3e047194",
+      "en": "Deep Zone Monster"
+    },
+    {
+      "entry_id": "812ffe4b28da5f2a79fc9c5f98e8010f7f00f404cc55d8bcaa4fcf33b8e2ab35",
+      "en": "Inflict Burn"
+    },
+    {
+      "entry_id": "68a8f429cdd17add2c4797c01be35f0a1ddf01c6c4fc1471fad850f66db22173",
+      "en": "At the start of battle, inflicts Burn on all characters."
+    },
+    {
+      "entry_id": "cfcdc8940a01e50bc880cc34af5df87bd38d9852d18f41ec8ba240bed64bcece",
+      "en": "Physical Defense Down"
+    },
+    {
+      "entry_id": "e7159746f34cb28e1c0c6ac7bda1340cffcd0133c843b285b49483fad7319bc3",
+      "en": "At the start of battle, greatly reduces the Physical Defense of all characters."
+    },
+    {
+      "entry_id": "25d543d55b675a56b3d78b21267a2881ab2f90dc78207054e077d7c4c07f0339",
+      "en": "At the start of battle, massively reduces the HP Recovery of all characters."
+    },
+    {
+      "entry_id": "d50cdfe2775e8f61a61cf29671ad0595bc7d537171992b109911b191238a4de0",
+      "en": "During battle, the \"Counter Barrier\" effect activates."
+    },
+    {
+      "entry_id": "39112ef6e5f9b824b57d6598d7195698dda30b152d7307d2ac3e6dfa598f9dda",
+      "en": "Counter Barrier"
+    },
+    {
+      "entry_id": "6e3c6f5c776a4bf722e529bb919e7b0990cddc47e0d9627c55b1ec38e9613c27",
+      "en": "At the start of battle, grants all monsters 5 Counter Barriers that deal 10,000 damage to attacking characters."
+    },
+    {
+      "entry_id": "246c878fa3df75edbc1292957966b49b896d881bb07a3358add9d7863a2c5969",
+      "en": "Action Speed Up"
+    },
+    {
+      "entry_id": "16c22f90777ed4f1e822e74b019d75c6e17c9887a80c84ec424e2ed913c8ee77",
+      "en": "At the start of battle, greatly increases the Action Speed of all monsters."
+    },
+    {
+      "entry_id": "9abdcde489c013b97534206ae350a71cbab20c4121769be7748ab2d2d9363eeb",
+      "en": "During battle, the \"Immunity to All Status Ailments, Buff Removal, and Action Speed Down\" and \"Magic Attack Down\" effects activate."
+    },
+    {
+      "entry_id": "0e235bd8c6858356b000ba0663ca16b9df3ff2dc521d762d06360a8ebaf6c8d8",
+      "en": "Immunity to Status Ailments, Buff Removal, and Speed Down"
+    },
+    {
+      "entry_id": "255eee072b9c68c8b8792cf1aa1e04d95688b0c701743f2dfe46ae64b8406445",
+      "en": "All monsters become immune to all status ailments, stat buff removal, and Action Speed Down."
+    },
+    {
+      "entry_id": "83132e47368e544ad0c28622e0a9499020560ae7b8f086023cd2178ae96ad072",
+      "en": "Magic Attack Down"
+    },
+    {
+      "entry_id": "5bcec042dc7b792440532723a9861c26f7165f84fe9fdbd36c5d63a599bc018e",
+      "en": "At the start of battle, extremely reduces the Magic Attack of all characters."
+    },
+    {
+      "entry_id": "8b8e8b414288f79b71141d50aed236ca8fd9a929625bbeabf5de95c5472ac7bb",
+      "en": "Max HP Down"
+    },
+    {
+      "entry_id": "5010eed3180ea70613fa57badef366f1003d2d039e3851697e19be15dd5d9313",
+      "en": "At the start of battle, reduces the Max HP of all characters by 30%."
+    },
+    {
+      "entry_id": "701cf72cf12597e6fc132148c045fd8269d2c8fc465022dc6ee1221ea377c8fb",
+      "en": "During battle, the \"Damage Cut\" and \"Burn DoT Up\" effects activate."
+    },
+    {
+      "entry_id": "83a619a5edb58a8f6ed236c742594257e2385f00360b8a15dc4ab6c03f436e9e",
+      "en": "At the start of battle, all monsters gain\n50% Damage Cut."
+    },
+    {
+      "entry_id": "c4a561397d86e38efedf39d9da663aa316e0329966a5e53ca14100150ea913ab",
+      "en": "Burn DoT Up"
+    },
+    {
+      "entry_id": "8519132133f8df2f0a39b32d340d4553336a753876875738d76da552e075eeb9",
+      "en": "At the start of battle, increases the Burn damage over time taken by all monsters."
+    },
+    {
+      "entry_id": "88f8d3f46328d1f6b753d602c5c531c48a43e270a4226d4cb6019d4b90af8384",
+      "en": "At the start of battle, grants all monsters slight TP Regen."
+    },
+    {
+      "entry_id": "57d87b302fbbc5b58c1a285857e1b8298992a308dcf33a1deaf189eb71005516",
+      "en": "During battle, the \"Physical Damage Cut\" effect activates."
+    },
+    {
+      "entry_id": "94783f7c10b69abdbd2bb3fcff919cc9e739a1ddde9fac147540088b6aa5c392",
+      "en": "At the start of battle, greatly reduces the HP Recovery of all characters."
+    },
+    {
+      "entry_id": "e56b8c596f1f9a8a639817cd8b63cc4765f686f3d6b84af531f90c51e28b86e7",
+      "en": "Physical & Magic Critical Down"
+    },
+    {
+      "entry_id": "675959f399b6e59677762ee629272333a37238d88e80ca6aafe337afb8a3f0b8",
+      "en": "At the start of battle, greatly reduces the Physical and Magic Critical of all characters."
+    },
+    {
+      "entry_id": "1d1f95ca71a14f89ab1024467f80f3828786d20532ed328338b4cf54659f009f",
+      "en": "During battle, the \"Magic Defense Down\" effect activates."
+    },
+    {
+      "entry_id": "70d706ed81930290f1b56cc606be3149d303f702aabf61a5b4dfb1072eab8b5f",
+      "en": "Magic Defense Down"
+    },
+    {
+      "entry_id": "6c53c273a5fd94958a19e811ede13a70f53d8654fbd9f4bdf88e0ee87b281ed6",
+      "en": "At the start of battle, massively reduces the Magic Defense of all characters."
+    },
+    {
+      "entry_id": "556840b185d79d57e7fe2c23c87bf4716d7dd748548777e8ea814a5be46f5313",
+      "en": "During battle, the \"Physical Defense (Unreducible) Massive Up\" and \"Magic Defense (Unreducible) Massive Up\" effects activate."
+    },
+    {
+      "entry_id": "631fcf45c799319e23332536bffaf6e5ab74038bf538ed05124cea1c2b1cfd34",
+      "en": "Physical Defense (Unreducible) Massive Up"
+    },
+    {
+      "entry_id": "ee458ec9bbbc9f53a4feb7870d81d1c170362714c9777bd503e4ba408a2d0637",
+      "en": "Magic Defense (Unreducible) Massive Up"
+    },
+    {
+      "entry_id": "80e5dc0249f624daf92a1e6351481992d879f86c630c4393b1292eef3866f51a",
+      "en": "During battle, the \"TP Regen\" effect activates."
+    },
+    {
+      "entry_id": "5daa38a48f043226e92a8eb26bd1e6ea94315a1d5f0417e89415159016221ee1",
+      "en": "At the start of battle, moderately reduces the HP Recovery of all characters."
+    },
+    {
+      "entry_id": "71a6780dd07fc7997327a6d88ad42aa394940df46170f91984f3277e7df569ae",
+      "en": "At the start of battle, massively reduces the TP Boost of all characters."
+    },
+    {
+      "entry_id": "78baf726d233bd947edbbe5d032c1392fa9a01e71460ad1b2d1916a663d1ceb6",
+      "en": "Action Speed Down"
+    },
+    {
+      "entry_id": "0cd1cbaecfa53c159f53a035e989e6a4e341425b787666eea6b5a6c0ff90e9d8",
+      "en": "At the start of battle, greatly reduces the Action Speed of all characters."
+    },
+    {
+      "entry_id": "00bb41e0a40c08aee2958517445acb07b94275d8b092d16555cd1bdc3fd295ae",
+      "en": "Physical Attack Down"
+    },
+    {
+      "entry_id": "163588430e2484aa5ceb06f14046915ecf43bf590c2c55af6b0077d6256431a8",
+      "en": "At the start of battle, greatly reduces the Physical Attack of all characters."
+    },
+    {
+      "entry_id": "d4e62f9aabc05c29841fc0f7266aed87c1e2a4b8a70327a076861798270a6ecf",
+      "en": "At the start of battle, greatly reduces the Magic Attack of all characters."
+    },
+    {
+      "entry_id": "5508ce3a2f9aef39cbf7a518a874c13b84b4534e1e60293a0b991de51ca64d2f",
+      "en": "During battle, the \"Physical Critical Damage Down\", \"Magic Critical Damage Down\", and \"Magic Critical Damage Up\" effects activate."
+    },
+    {
+      "entry_id": "6f751cb5e07b3a9895792dc38e3503ac22c6bab983bc528fb492a8f4c0cb8746",
+      "en": "Physical Critical Damage Down"
+    },
+    {
+      "entry_id": "2ce72b787135f30cbc863272477ba05702f99d49b53d5623e146b8aa39f68900",
+      "en": "At the start of battle, extremely reduces the Physical Critical Damage of all characters."
+    }
+  ]
+}
