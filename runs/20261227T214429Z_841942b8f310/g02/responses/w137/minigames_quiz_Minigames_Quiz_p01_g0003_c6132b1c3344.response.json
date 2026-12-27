@@ -1,0 +1,206 @@
+{
+  "workpack_id": "minigames_quiz_Minigames_Quiz_p01_g0003_c6132b1c3344",
+  "binding_sha256": "c6132b1c334460a5accaa8dd02751f2c68d9ed8ae72bb53c1d904de0c5651256",
+  "translations": [
+    {
+      "entry_id": "a0c52378774295b484c8c1ae631f019a95db5b3c579aa829683ccb4732912213",
+      "en": "Battle & Sports"
+    },
+    {
+      "entry_id": "55509c14c2fa5e21e3c9d20282fcd950285db47fbcce5a112c0762e3b5bb22fa",
+      "en": "Words & Stories"
+    },
+    {
+      "entry_id": "bf26b60eebd1bbbbb8b6633bba9e91d3272f4cb2ab03f94ff84ba40c2fd9be1a",
+      "en": "Culture & Trivia"
+    },
+    {
+      "entry_id": "73567afc9d6a14e9ed849b7483a0249e12a91bab07ce4def5c1a458e6b112bd1",
+      "en": "Science, Geography & Math"
+    },
+    {
+      "entry_id": "736123dec12aa745f66da38c8b25b09059d0d0d75666495ba23e6f005ff9d375",
+      "en": "Food & Lifestyle"
+    },
+    {
+      "entry_id": "399fa6309862b8da496ff4565e6fdda4a798dbe866401e4fe67f68bcc27e4181",
+      "en": "People & Creatures"
+    },
+    {
+      "entry_id": "16edad83eed1fde5006b4fe1baf1749246dbfb186c004fe9017ead11b17140d0",
+      "en": "What is this called?"
+    },
+    {
+      "entry_id": "b841b35c27710733c8a0918261297e837e3e09363ac749bf9a0a49a51ddff420",
+      "en": "A catchphrase of [[G_F_1118]] that also appears in the name of her Union Burst."
+    },
+    {
+      "entry_id": "75081cac72407ee91c9e30239e38bdeb8ab89bf1bd0961d35f50dc802ee716f9",
+      "en": "An obstacle race held twice a year. Predict which of the four runners will finish first!"
+    },
+    {
+      "entry_id": "0fd38bc2f4ba5bc38782383d990f3fbd827c0b698879ed918485f7db142881a5",
+      "en": "The Union Burst of [[G_F_1040]] (★6). Her swordsmanship is like a raging storm."
+    },
+    {
+      "entry_id": "f2c80ac3bda32dd99c9122584ee271338cac2a26f4d8039962dfccb4a689c9d1",
+      "en": "The Union Burst of Maho (★6). Is the Maho Maho Kingdom here to stay?"
+    },
+    {
+      "entry_id": "b772051e4513903156726182030012769cf42f29db7ca0369bb758272abcf889",
+      "en": "The Union Burst of [[G_F_1099]] (★6). A dazzling shooting star that lights up the night sky."
+    },
+    {
+      "entry_id": "fdbe27089875a2c4f4177ee5e62a0d11ab5dca31a3f368fb9dd6a1d190b1d7fd",
+      "en": "The Union Burst of [[G_F_1094]] (★6). A one-of-a-kind magical radiance."
+    },
+    {
+      "entry_id": "9739057bfc1f9b27676f63bb52c527cf166d4a6b2f8b39ba01b0bb7e1362dae0",
+      "en": "The Union Burst of [[G_F_1066]]. A magical cage that captures evildoers."
+    },
+    {
+      "entry_id": "4b681250c549973a88ca89d530690e84953fbfd3901f16f0ed23a45b294f6b9d",
+      "en": "The Union Burst of [[G_F_1057]] (★6). A captivating whirlwind that ensnares even enemies."
+    },
+    {
+      "entry_id": "35ce93240cde1cce3e7d83b2ece58772615a41d151386d6489dd885a0b3a5dbb",
+      "en": "The Union Burst of [[G_F_1117]] (★6). Kick off a hopping revolution!"
+    },
+    {
+      "entry_id": "3a8b1f965b2fb8e7ab7b83a0ff48f7261e18c6fcb0917577f5ef11480d0bec99",
+      "en": "The Union Burst of [[G_F_1126]] (★6). A spear of judgment that cleaves the sky."
+    },
+    {
+      "entry_id": "6d67fe2e836d8db33d33f190a4a50fe783c87d1d45b6ab9d6e983a0d235fdc09",
+      "en": "The Union Burst of [[G_F_1078]] (★6). The phoenix's wings bring about the end."
+    },
+    {
+      "entry_id": "91f5a63bdc41ecceeb4ed7cc429e396f15d6b83e82e1f3d60d6fb2f8d21fca06",
+      "en": "The Union Burst of [[G_F_1107]] (★6). A bond-forged strike unleashed with a partner."
+    },
+    {
+      "entry_id": "2aadfb32d3c16bce759cbd892bbd87ef0870beac7057eca0257b3457e86aa91d",
+      "en": "The Union Burst of [[G_F_1003]] (★6). A blue microcosm that swallows everything."
+    },
+    {
+      "entry_id": "b238ce8c984f6e591fdaf6af068806dad9e1a5f00b47f3c793cd67a3a2e7cb41",
+      "en": "The Union Burst of [[G_F_1115]] (★6). A sharp torrent of water that pierces enemies."
+    },
+    {
+      "entry_id": "6ba2fdf7d46738b4f8052170b7108a4afdc9d2e0f533d07dd186d7e86fc128b7",
+      "en": "The Union Burst of [[G_F_1119]]. Behold, □□□□□!"
+    },
+    {
+      "entry_id": "1fb0f6d7047295694210d8a6d699a14716ac7124485f3d0c1977b4a23758c022",
+      "en": "The Union Burst of [[G_F_1032]]. The banquet begins! Numbers □□□□□!"
+    },
+    {
+      "entry_id": "cd98858195644d899cee6329ef3447389dd39ee762b2064b5c4a19e71cffe929",
+      "en": "A route used to descend from a mountain when plans change."
+    },
+    {
+      "entry_id": "9bf8cec3062faa4286a9e4766307fda497d766dda9909dfc5913f272098e26f4",
+      "en": "Metal spikes attached to boots for walking on snow or ice while mountaineering."
+    },
+    {
+      "entry_id": "0e8b7c56f02edd0a8847bd6a2038313781f842691bed88a94f7f6132f727125e",
+      "en": "An outdoor activity in which you walk with light gear while enjoying nature and scenery."
+    },
+    {
+      "entry_id": "f5e2b6b23252ba67f560ea6f84433acc64065643e07319aa7146fa95be3813ea",
+      "en": "A mountaineering style in which you climb with the summit as your goal."
+    },
+    {
+      "entry_id": "ec0d72e173cff6d08aab76ab8472b4c708b0286b0cce7d59774f482e3c2c815e",
+      "en": "A swimming stroke in which both arms move together and both legs kick together, resembling a certain creature."
+    },
+    {
+      "entry_id": "70c118c41efa46c499f349249e77eac3702942ce31a3770057095316354432cd",
+      "en": "A winter sport known as chess on ice for its high level of strategy."
+    },
+    {
+      "entry_id": "35db82919517bc608c7835008f2548a5c8930d2a60488eda4b9eaebc83c74ee0",
+      "en": "A track and field event with 10 disciplines, in which competitors vie for the highest combined score. Its name includes a word meaning ten."
+    },
+    {
+      "entry_id": "fd2ea55de20f8df277204554bf28f44d9a6a88b4adad42fbe7cc55352b612339",
+      "en": "A judo throw in which you slip underneath your opponent and kick them backward. The resulting posture resembles a certain kanji."
+    },
+    {
+      "entry_id": "94777cb1619a8bf04e1ca6d92443c461c5be94817026c953dc37d23208d100e8",
+      "en": "One of the calls in baseball. If this is called three times, the batter strikes out."
+    },
+    {
+      "entry_id": "1dda1eefcd6d6fe274fcfea3a0390b6a64c39fbda1a9779cf807dfeb289f6ce1",
+      "en": "A soccer rule designed to prevent players from waiting near the opposing goal."
+    },
+    {
+      "entry_id": "1a93cf1418b6fc95a19f9991fa14d06f74862de13f856f90dcd74c83395dc4a7",
+      "en": "A basketball play in which a player catches a pass in midair and shoots without landing."
+    },
+    {
+      "entry_id": "3652fbadc8031c26bb40ad0f47825845978b9515e365afe1a7dda877a4926768",
+      "en": "In ball sports, a decisive hit that clinches victory."
+    },
+    {
+      "entry_id": "650aa921284295eec92727b7830e01d316c740d228697610b93c5f1e38f3263f",
+      "en": "A term for an athlete or musician who is left-handed."
+    },
+    {
+      "entry_id": "02f6dbdaa4de9670262d1ca5d9c342f528b95c9975686bbf3513a8067d4e7b95",
+      "en": "In track and field or swimming, starting from a position with the upper body bent low."
+    },
+    {
+      "entry_id": "61e5b82a2cd047fc27f5c5b998eb0ef1fb2da3ab540e4686f60c8ffbc1653db0",
+      "en": "The official name for the takeoff board used in events such as the vault."
+    },
+    {
+      "entry_id": "a425f134c3ce99bc6d4aba5ca6287773bd2b3257b59b644d05e3936261e6aa06",
+      "en": "In swimming, kicking both legs together forcefully instead of alternating them, like a certain animal's swimming style."
+    },
+    {
+      "entry_id": "119db68390b45b4c96c9cb517c2f9f901f82b1e7e64afaaf7ccd66968ec2591b",
+      "en": "The Union Burst of [[G_F_1100]] (★6). A flurry of flaming punches."
+    },
+    {
+      "entry_id": "91d0033479586e00dd5e8905cf259353262367057859ec826b925866644aaae2",
+      "en": "A disappearing pitch used by [[G_F_1099]], the pitcher in the minigame [[G_F_1111]]'s Home Run Drill."
+    },
+    {
+      "entry_id": "d6b84be15f554d60b0af987492c7d296aca0b74c23f7787fd30e8ea8fa24e50d",
+      "en": "A magical pitch that bursts into flames, used by [[G_F_1068]] in the minigame [[G_F_1111]]'s Home Run Drill."
+    },
+    {
+      "entry_id": "4db9d05d4e38868303c95254febbad3d32040b08fa2e7f0932e546524575a8c0",
+      "en": "The role assigned to helper [[G_F_1049]] in the minigame [[G_F_1111]]'s Home Run Drill."
+    },
+    {
+      "entry_id": "09fe6f4bec71db6d62b848a6dd4af7ee7c5c7bd8e1f2bbd912ad5e99ebf16fe4",
+      "en": "The role assigned to helper [[G_F_1068]] in the minigame [[G_F_1111]]'s Home Run Drill."
+    },
+    {
+      "entry_id": "357fc235c8d07654ee68b556b2403650c3e97bd5dcf6a6315eaefc8e6272c47a",
+      "en": "A sport that tests both mental and physical strength, alternating between chess and another sport."
+    },
+    {
+      "entry_id": "5ad7d71d4861440b2fe510d36ea147db86ca39482600c4172d649eedb62d0693",
+      "en": "In tennis, table tennis, and similar sports, a match won without the opponent scoring a single point. A shutout."
+    },
+    {
+      "entry_id": "7f73bf74f9ade304c566995fbba2a8dfb8facd3ad3b62143ca42446e411d5c7d",
+      "en": "A plastic shield attached to an American football helmet's facemask to protect the eyes."
+    },
+    {
+      "entry_id": "b539d214ec0c2165bbcb28f86b146afe4d4e8c66abfdd386cc363a459f6bbeb5",
+      "en": "One of four divisions of a basketball or American football game. Also called a period."
+    },
+    {
+      "entry_id": "80955d827ab452302f25342997d07097387c558fe031f7e1efcdc7e987a7fbfb",
+      "en": "A type of thrill ride that gives riders the thrill of a sudden vertical drop from a great height."
+    },
+    {
+      "entry_id": "71d5171c59c5fd2bb063131787a4eaccbe07bc28e17ba3932c0a26d71222e90f",
+      "en": "A pro wrestling move in which the wrestler performs a backflip from the corner and lands in a body press. Its trajectory traces an arc like the moon."
+    }
+  ]
+}
