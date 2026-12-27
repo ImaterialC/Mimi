@@ -1,0 +1,206 @@
+{
+  "workpack_id": "minigames_quiz_Minigames_Quiz_p72_g0002_ff49872d497e",
+  "binding_sha256": "ff49872d497e2e137928318ab4824b17b780616a8ca7335f59c9bf164877b74f",
+  "translations": [
+    {
+      "entry_id": "eeeb7d92ff3982486d84ff2d579eb11d11fe76100562c53ea35ffb0c819d6639",
+      "en": "How many is the smallest prime number?"
+    },
+    {
+      "entry_id": "8424ec2efbadedfb4bf7000e7e5ac2d5de077f6a86486f97de64849df51e491a",
+      "en": "25 kilometers"
+    },
+    {
+      "entry_id": "99ab5e3b3bfaf7b3413ca9394bc9273de737724dc4cf6121ee97bc110e7c3f68",
+      "en": "15 kilometers"
+    },
+    {
+      "entry_id": "e1b4e6f80c0f70c4fd82156b0bf03b01589457b4546a07a33756429b280b8560",
+      "en": "20 kilometers"
+    },
+    {
+      "entry_id": "8554bd48a94b5e87a50d5d3ff56f051ad08695b64b339a4033e394c0150bd043",
+      "en": "33 kilometers"
+    },
+    {
+      "entry_id": "6fc327642143008df145e4320430a61e2d59a72dee4ebb4533d678c18bcab7c7",
+      "en": "How far does a car traveling at 100 km/h go in 15 minutes?"
+    },
+    {
+      "entry_id": "9458e9d5f12c830eaded1257286364bfe50312623d04aff47d059fb3f93ad7f2",
+      "en": "Cold front"
+    },
+    {
+      "entry_id": "bb205028014f7a34858ab5bdebb1524c7ed2fa4e2b75d04257329ec154e18546",
+      "en": "Dotted line"
+    },
+    {
+      "entry_id": "8dbf3071e13b16540866b45d9d797e1f13efe0d99df63d6b9a40629129a84767",
+      "en": "Electric wire"
+    },
+    {
+      "entry_id": "fcfd48282448d2016ddc587594a8716bdfd41c486267fc1143aba45d31556f9c",
+      "en": "Wireless"
+    },
+    {
+      "entry_id": "2d4494255e41df7a4b011bcf22760adc1dedd22d8aebff21e8b0e4fd3bd96b3b",
+      "en": "What is the part where the boundary between a warm air mass and a cold air mass meets the ground called?"
+    },
+    {
+      "entry_id": "b045adc17e71467950d9875f69e87a9578c5dd860ad0560ccfa55aab0928b123",
+      "en": "Aluminum"
+    },
+    {
+      "entry_id": "c44d1a7d9bf0114995fea466f8390b126370a1ea72b897ad9cef1e323bfcfbad",
+      "en": "Nickel"
+    },
+    {
+      "entry_id": "dcedf5cb34d48f0f27690707f47a36f33efd73ab0be1c79635a2572868d46a8f",
+      "en": "Titanium"
+    },
+    {
+      "entry_id": "3cb99963220fc2b3545d4d8f71aa5be42fa9657b8ea6145caa0746726da04935",
+      "en": "What is the main material in the strong alloy duralumin?"
+    },
+    {
+      "entry_id": "c48984abc29d223104d995221a3d309b47d16fed51f0f5b1feaa1778f560af37",
+      "en": "Planet"
+    },
+    {
+      "entry_id": "1229c04293969f6764df9c820d608e96022e2400d65a202e7bea05b0716be527",
+      "en": "Star"
+    },
+    {
+      "entry_id": "358a53aba19541c209982b230ce17d997d61516c406225ed83b8ba09eec4c218",
+      "en": "Satellite"
+    },
+    {
+      "entry_id": "17cc216840a6a98b4d061a8bbdfc4af54e14bde527a6166714fe31183563ce53",
+      "en": "Supernova"
+    },
+    {
+      "entry_id": "00df7741bd9b383b07fdd9096acf82441cf6d344b959f374e57d22ee19e1c974",
+      "en": "Which of these is Earth?"
+    },
+    {
+      "entry_id": "890b9991a67c95c006042158b03fa37bd17be2b7afb48290a2a05270db03a3c6",
+      "en": "Seasons"
+    },
+    {
+      "entry_id": "f05de36aeff39203af30804be859e0a39bb771c70d4dff0c1bce1018b987e93e",
+      "en": "Day and night"
+    },
+    {
+      "entry_id": "8c0793afc8f44fae06486f654ea92e1ae64ef1f1479609da23dfeb93d8906ff9",
+      "en": "Time"
+    },
+    {
+      "entry_id": "bcdfa6a18fa4a6a6008a46b35c2ec35e43386ec3b885096c3f8ed00782eaa2e4",
+      "en": "Date"
+    },
+    {
+      "entry_id": "5d3693e5a8b5e558122110852a791e5f845a2ede3755dbaf2c84ec77b2ed2d35",
+      "en": "Which of these differs between the Northern and Southern Hemispheres?"
+    },
+    {
+      "entry_id": "c17ec376f770097b38a8f2e6d8c31c42efe71ae2fff107ae4c27b66a1d2048b1",
+      "en": "Fuse"
+    },
+    {
+      "entry_id": "27bf389c61f53836af9ff256ec480fc9730c1ba85dedb86ad3e36ef993838add",
+      "en": "Muse"
+    },
+    {
+      "entry_id": "d8ccf6ce2e678607814851be8e7c414ecae3fb093bdcfd4def6f8581aff48cb4",
+      "en": "Crown"
+    },
+    {
+      "entry_id": "654bb25f4ec820d5a3d8a2c9f30ee27435c6e243b167cf39eb01644f3e88f4be",
+      "en": "Shoes"
+    },
+    {
+      "entry_id": "508f09f6e555d6b3700e9341162330379f9e75f082dc7a7ac1abbb1fd0bd7b0b",
+      "en": "What device is installed in an electrical circuit to protect equipment from fires and other hazards?"
+    },
+    {
+      "entry_id": "dc12b6c59049c8914064c78cc385545f662efac507c3e41a5997034b9c2c9f73",
+      "en": "In Japan's phrase \"the seven colors of the rainbow,\" what is the middle color?"
+    },
+    {
+      "entry_id": "ef4091776c8f9e1683775aed0975d0afd9c14a4a7ecf3dffa8ebce8db68e7473",
+      "en": "Newton"
+    },
+    {
+      "entry_id": "2464efa18cc39f73e69f919d1ccdb2c2a64a2ef00b50b0ca2da1f9f66bb0f24f",
+      "en": "Pascal"
+    },
+    {
+      "entry_id": "780ab376c65539097da4a55d7eccdf1729d9d8d473a4bd7ca8ac93a99ea2ac6a",
+      "en": "Torr"
+    },
+    {
+      "entry_id": "6db44c1d6f92c4de8ec0039372c387509afccfd26fab9184dccf438ddda4787d",
+      "en": "Joule"
+    },
+    {
+      "entry_id": "2e62017b9bfd6eb2096f23a2d178c070c07c474ce149d61bac9d93086d78253a",
+      "en": "What is the unit of force that produces an acceleration of 1 meter per second squared in a 1 kg object?"
+    },
+    {
+      "entry_id": "5d8195a4343811a512c05a13802b188aa1282a5c4d2d1063929f656d23ac47a7",
+      "en": "Integral"
+    },
+    {
+      "entry_id": "ffd2900134c0654100b8d0799e93a9b70cdf716b14caaae8853935be2564679c",
+      "en": "Factorial"
+    },
+    {
+      "entry_id": "65826f54de8a9fc8f5430ca8465ac45ec9d21f901da346bc6f1b786cc68c0812",
+      "en": "Combination"
+    },
+    {
+      "entry_id": "dc0f421fc59fa1fd4734e94bfd2bfd95cb30f564e16399348c94ea980a962ebe",
+      "en": "Intersection"
+    },
+    {
+      "entry_id": "cda0215a7b94704c4b73bedd64acd5085501b6ee9046342b3379e67ca806ecd2",
+      "en": "What is the S-shaped symbol used for integration in mathematics called?"
+    },
+    {
+      "entry_id": "334991a569c4d4c32f19dd548f7a34cddc9435dac490d8b4bcdb000cd547531e",
+      "en": "One"
+    },
+    {
+      "entry_id": "8aba3adeeb02d02b0079a41643fe3436b51506ec251d57c3c5737704a2371868",
+      "en": "Four"
+    },
+    {
+      "entry_id": "9189e2162f94d9cdd2b6c66fe47bc254b5d72fe7b6bf838c3f657ad93290964b",
+      "en": "Sixteen"
+    },
+    {
+      "entry_id": "4ebd08b08c88e7ed9dc363455a0d3b23c39c251fe9514aa47754979ae44b6784",
+      "en": "How many tropics are shown on a globe?"
+    },
+    {
+      "entry_id": "fe6db25eb73bc6d4f1724e7c0e024b49b7d19a220d13d9fc808556eee5d2ae3e",
+      "en": "All the same"
+    },
+    {
+      "entry_id": "2b2c4953c6ed42ea3190dad0f37385eca60100694b60ad07cd31b050d0582730",
+      "en": "If [[G_F_1024]], [[G_F_1003]], and [[G_F_1028]] jump from a 2-meter cliff, ignoring air resistance, who will land first?"
+    },
+    {
+      "entry_id": "f66c596a5affc7ae78f52d1676cbb72f0b18e952e12cdcfab2cc573284a5b812",
+      "en": "Oedo"
+    },
+    {
+      "entry_id": "dbac2e98b136f49a87b0ace3cbbaac65a70feeb8d2d2d0f9808ccbcba40ca02d",
+      "en": "What is the name of the fishing port town where all the seawater once drained away?"
+    },
+    {
+      "entry_id": "d001dcd2ab9341d2aeccc0375866e32f20f4d7a858622491598634ebfab53069",
+      "en": "Elpis Island"
+    }
+  ]
+}
