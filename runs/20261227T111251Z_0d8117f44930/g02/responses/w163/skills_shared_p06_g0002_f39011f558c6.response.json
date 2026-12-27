@@ -1,0 +1,92 @@
+{
+  "workpack_id": "skills_shared_p06_g0002_f39011f558c6",
+  "binding_sha256": "f39011f558c67f47981202ce6050ce4e84d4a563fd834940f30b25579f71bd37",
+  "translations": [
+    {
+      "id": "sk_ce7d91a3c012",
+      "clause_en": [
+        "Increases own Max HP by {1}."
+      ]
+    },
+    {
+      "id": "sk_715bd5521429",
+      "clause_en": [
+        "Deals {1} M.DMG to enemies in range.",
+        "Temporarily renders enemies in range unable to act."
+      ]
+    },
+    {
+      "id": "sk_4606e2120402",
+      "clause_en": [
+        "Increases P.ATK of allies in range by {1}.",
+        "Deals {2} P.DMG to 1 enemy."
+      ]
+    },
+    {
+      "id": "sk_6438875151b4",
+      "clause_en": [
+        "Deals {1} M.DMG to enemies in range.",
+        "Increases M.ATK of allies in range by {2}."
+      ]
+    },
+    {
+      "id": "sk_304f83883409",
+      "clause_en": [
+        "Deals {1} P.DMG to 1 enemy.",
+        "Increases own P.ATK by {2}.",
+        "Restores own TP by {3}."
+      ]
+    },
+    {
+      "id": "sk_744ec516e14c",
+      "clause_en": [
+        "Increases own P.ATK by {1}.",
+        "Increases own P.CRIT by 100.",
+        "Restores own TP by {2}."
+      ]
+    },
+    {
+      "id": "sk_7757f3b62f5b",
+      "clause_en": [
+        "Deals {1} P.DMG to 1 enemy.",
+        "Increases own P.ATK by {2}.",
+        "Increases own P.CRIT by 100."
+      ]
+    },
+    {
+      "id": "sk_eda0766711e9",
+      "clause_en": [
+        "Increases P.ATK of allies in range by {1}.",
+        "Increases P.CRIT of allies in range by 50."
+      ]
+    },
+    {
+      "id": "sk_09d03f00fee0",
+      "clause_en": [
+        "Restores all allies' TP by {1}.",
+        "Increases all allies' P.ATK by {2}."
+      ]
+    },
+    {
+      "id": "sk_3d63839a1b84",
+      "clause_en": [
+        "Deals {1} P.DMG to 1 enemy.",
+        "Reduces 1 enemy's P.DEF by {2}.",
+        "Increases own P.ATK by {3}."
+      ]
+    },
+    {
+      "id": "sk_9a135a5bc5e5",
+      "clause_en": [
+        "Restores 1 ally's TP by {1}.",
+        "Increases M.ATK of allies in range by {2}."
+      ]
+    },
+    {
+      "id": "sk_a8b124a0f23a",
+      "clause_en": [
+        "Grants self Flight."
+      ]
+    }
+  ]
+}
