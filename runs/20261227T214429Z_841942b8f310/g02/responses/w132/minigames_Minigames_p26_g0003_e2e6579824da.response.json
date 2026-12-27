@@ -1,0 +1,206 @@
+{
+  "workpack_id": "minigames_Minigames_p26_g0003_e2e6579824da",
+  "binding_sha256": "e2e6579824dad94f7a98f0b8e0b671899a4e1ee6e753942cc992c9b35f34f3c7",
+  "translations": [
+    {
+      "entry_id": "de7d25ebb9151bbf75b5b0b45eed7c34ade4db29de8a96b6cebd734208abdeee",
+      "en": "A monster that appears all over Landosol. Its armor-like appearance reflects how tough and troublesome an enemy it is."
+    },
+    {
+      "entry_id": "8de51606d7ba9934392e2653ff9878bb771062e81ebc30717576bbec622c1564",
+      "en": "A general term that usually refers to woodwind instruments. They can be divided into recorders and transverse flutes."
+    },
+    {
+      "entry_id": "8f0aa82dd4e82f32bdcc2410c89ca0e4bee3e8ab9658ad368d39eee3d3bb1bd7",
+      "en": "A type of woodwind instrument. Please don’t use it to play pretend sword fights."
+    },
+    {
+      "entry_id": "8e81e61fc4ddef12ca70f31e7e83f2071f1f9a466492029b9028390106b2bb71",
+      "en": "One category of musical instruments. Sound is produced by blowing air in and making the air inside the tube vibrate."
+    },
+    {
+      "entry_id": "a818d8ef9a101fd588581d863325e785df1e7a4069a513e8ba5cf135a047fadf",
+      "en": "A flute held upright while being played, such as a recorder or clarinet."
+    },
+    {
+      "entry_id": "22acff5efc14c9db08444726a27584c78207d77c8363062c8e51021f35762262",
+      "en": "A collection of printed text or illustrations bound together as a volume."
+    },
+    {
+      "entry_id": "1e22bf054b78a0f418efe35151bd964019315c6a013ba98bff5a792363c5a8ac",
+      "en": "A writing tool used to record words or pictures."
+    },
+    {
+      "entry_id": "4ce8482ff929fd40b2b68230a36f1c546d4a91d9cb65b291e0b8e47412df1b0c",
+      "en": "A fictional story. Genres range widely, including romance, history, and mystery."
+    },
+    {
+      "entry_id": "385d39c2ffa42e1dd4f5dc658c776901671deda6bd6201747a991021a504bc1b",
+      "en": "The English word for “book.”"
+    },
+    {
+      "entry_id": "003911436c5f04639bc22617b75d29d3e2be10ec135a0d2203b5d1bd0cf90d7e",
+      "en": "Is it a book? Or is it a wand?"
+    },
+    {
+      "entry_id": "e1163de09e39ceb539ace630cb6e7a5e735963a5020e89de43e6529f5ee90e3a",
+      "en": "A type of fish. Delicious as sashimi and well known for processed products such as bonito flakes."
+    },
+    {
+      "entry_id": "8a2d60f978961e7111d3d2527ea137af75ecbc3c10a9fcf8fc169abd642f5939",
+      "en": "A large, delicious, premium fish. When you think of sushi, this is the one."
+    },
+    {
+      "entry_id": "26b746a068a1db3ee48f357cb9505b867fdc3a9c647b2e4798b0c832f258c40d",
+      "en": "The English word for “fish.”"
+    },
+    {
+      "entry_id": "7db3088895b3c9b63ca367e83b8bc5af76d272cfb2a3b5154db87ea7e0582fae",
+      "en": "Another word for “fish.”"
+    },
+    {
+      "entry_id": "cb17a589feaca071380de7c2af8b134fd0dc4f64906b9da77ca80eb20f62d064",
+      "en": "A tree."
+    },
+    {
+      "entry_id": "c600fc39151cf33dee72d78e9f86d4e319bf9a1bde1728860469783465cd2974",
+      "en": "For reasons no one knows, this is the day Santa Claus gives out presents."
+    },
+    {
+      "entry_id": "09b0877bcc4c12e09c63957dd7eda30543d484e9188a44e7fb13745e7715f148",
+      "en": "A conifer used as a Christmas tree. Large ones can grow up to 40 meters tall."
+    },
+    {
+      "entry_id": "6358e6de30483203723004523d92ae38a309dce59c2660e42cc3e1cfe0520c68",
+      "en": "A festive song sung at Christmas."
+    },
+    {
+      "entry_id": "7869f80923deb5ca8ebbe881642d79206216b37463f88d76426d19592ab1776f",
+      "en": "A tale of a Christmas Eve miracle that happened to [[G_F_1090]] and the Sarendia Orphanage."
+    },
+    {
+      "entry_id": "6f6a6be1125e6abf0368877d6c72a319fe0f04d2b05616bc670ee14bab27cf42",
+      "en": "A confection made by boiling down sugar and other ingredients until it hardens."
+    },
+    {
+      "entry_id": "77bc16260449d9a329788fb744c0d58a3e329c771765beeff2a7bc454a03bdd4",
+      "en": "The English word for “candy.”"
+    },
+    {
+      "entry_id": "a359fdc21743225af910cdb55b0f122afb87134e7baa90c1627e047096200fa1",
+      "en": "A piece of candy on a stick."
+    },
+    {
+      "entry_id": "a485daadd4feae4a2023f76c2083d1108631b14fe6d742f4c6b3ce54380245b0",
+      "en": "It looks cool just to hold."
+    },
+    {
+      "entry_id": "3604857647c4edb0d0e3530ebf22881ef1667fbb7c207b354ffcbbbc927a6369",
+      "en": "A blunt weapon with a metal head. Getting hit by one really hurts."
+    },
+    {
+      "entry_id": "b6ec43e9017464b7242825bdfda406dbdaed1eb67c76425463603d9fe06a57a7",
+      "en": "A toy with a soft, accordion-like head. It makes a comical sound when used to hit something."
+    },
+    {
+      "entry_id": "680f6cab1fc0532e34ba1764777831b65e2ea2c51ebe95725b9212d875551f8f",
+      "en": "A small hammer. Swing it, and all sorts of things might pop out... or maybe not."
+    },
+    {
+      "entry_id": "a13fc8ba01b7be18fd3e4ea41f008904c938e6e9b16c026ba101aca9663ffafc",
+      "en": "[[G_F_1058]]’s weapon. Its attacks are vicious, despite being delivered with such adorable movements."
+    },
+    {
+      "entry_id": "0df6e80213c5d836770d72be4934718c86397fb0257134f9785c5973a71197c5",
+      "en": "A celestial body that shines in the night sky."
+    },
+    {
+      "entry_id": "6a646a1ed79684ea4af86c3f59ec04ecb775671c37887131a27244097b09c33e",
+      "en": "A polygon with five vertices and five sides."
+    },
+    {
+      "entry_id": "ed27b39ce2ace89760438e062450eca7e6bf9ed0ca1370450c50a50e1d561b08",
+      "en": "The English word for “star.”"
+    },
+    {
+      "entry_id": "d7e98e70d90d11bef855c5fdfd82a183984455eb4a7f8a13531f755d61b0f67d",
+      "en": "A surface, point, line, solid, or collection of such things."
+    },
+    {
+      "entry_id": "df05573f7193326519a9996308759369589ffe96f9ed5d34bcc27d557f63b56a",
+      "en": "A star-shaped marine creature. Not suitable for eating."
+    },
+    {
+      "entry_id": "b80ded3e70fab865e6f668716e5a69535dc4d24dc0bbd793d6f55715596714cc",
+      "en": "One way to describe something that is shining."
+    },
+    {
+      "entry_id": "46e8f8d17f73a46b17d5636aa18079faa514146f16ec49c65c7ae2c8774aa548",
+      "en": "You’d never know unless you saw it from the sky."
+    },
+    {
+      "entry_id": "80414515c344785cdfab151863177728ddf2c0d0f625b8057d1c25f17983d14e",
+      "en": "An accessory worn on the head."
+    },
+    {
+      "entry_id": "455d46f1ab462b635917b5b416893fde640d80fb18409bb8580f624e4c8009f8",
+      "en": "The English word for “hat.”"
+    },
+    {
+      "entry_id": "5978a5c23bc0326df53a971cf9d153790b49c131f15a930dfc2d2258f40542a8",
+      "en": "One particular type of hat."
+    },
+    {
+      "entry_id": "57d3ceb8769acaab34f460aafeda485e7f475a94b113bf1887487404be00ec77",
+      "en": "A container for holding drinks and other liquids."
+    },
+    {
+      "entry_id": "23b910e4042a71bcc136a548386ff12f287b91ca4aa7f040e9ccf0615de7527d",
+      "en": "A bitter drink. An acquired taste for adults."
+    },
+    {
+      "entry_id": "6f7bfca0c8176b0540b7e9c645210e5e4159401889c6650cbd8c48127947c8d3",
+      "en": "One particular type of cup."
+    },
+    {
+      "entry_id": "6ecc47f317f9f419551aa7762b0547db33fa88f6404ca19514e5479b4f783901",
+      "en": "An animal that goes “woof, woof.”"
+    },
+    {
+      "entry_id": "247acb1bc0212dd463b4092fd2ede08401383d77ffaa4b50cb4e06d2a8e0211b",
+      "en": "The English word for “dog.”"
+    },
+    {
+      "entry_id": "ad0eef061042b374fe414406ec2d5d57f023887a4c9098ca00b3abdb7a3c4982",
+      "en": "A relative of the dog. The power of the wild!"
+    },
+    {
+      "entry_id": "9fe607638f09cff00dd17abe1e4cc0d1aa922d60e4ecf450b22d0f1addb50080",
+      "en": "Another relative of the dog. The power of the wild!"
+    },
+    {
+      "entry_id": "cbae73da82245bfa0489fb6027a25127913154a40d51232b2495a4ba344d4a16",
+      "en": "Another name for “dog.”"
+    },
+    {
+      "entry_id": "7dc09a6a222e30aad08899ad97947cc58aa1f31b317292f9e8892b1971c4658f",
+      "en": "A piece of fluttering fabric."
+    },
+    {
+      "entry_id": "efadf1754e68a31d43754391a23ad202b46ceb471940fc990ba8eb1a922d3795",
+      "en": "The English word for “flag.”"
+    },
+    {
+      "entry_id": "a3c56d1b52f6e3de13e936661c65ebda561291b4713e89a9c4da7e491ce13b32",
+      "en": "A wonderful sweet treat. Deliciously sugary."
+    },
+    {
+      "entry_id": "64f393f0367ba2bb990373aa78c7e662e5413c25d8263212b80aa6bd843bd441",
+      "en": "A wonderful food."
+    },
+    {
+      "entry_id": "1dc675b0a738285ae634592e925b90b19225c83d6a803af8533314f7015d5651",
+      "en": "Perfect as a gift."
+    }
+  ]
+}

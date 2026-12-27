@@ -1,0 +1,202 @@
+{
+  "workpack_id": "minigames_Minigames_p21_g0003_46e6f66bc778",
+  "binding_sha256": "46e6f66bc778789d4c3fa745c44e32a2794e5f750e8f83c5362b902686f88dd9",
+  "translations": [
+    {
+      "entry_id": "dc4915e6e9e8b9b1f650fae3a487a4ae53b03a930c8a288387fa1adf9850f635",
+      "en": "Earn 30 Parts from [[G_F_1102]]."
+    },
+    {
+      "entry_id": "2494afc3e3262a29614c6a1c1cadcf404a9d277dab57cfe55b6776e0d7845ec7",
+      "en": "Earn 35 Parts from [[G_F_1102]]."
+    },
+    {
+      "entry_id": "13d2cc0b9274b2820186ced26d2312bcdb16e99f8b62b1b78f032e9779d4ea06",
+      "en": "Earn 40 Parts from [[G_F_1102]]."
+    },
+    {
+      "entry_id": "4be045639b2e1dcfe32898527d1f59466ec1cdf3257f8427acd1c4b5b6680520",
+      "en": "Earn 45 Parts from [[G_F_1102]]."
+    },
+    {
+      "entry_id": "5573075022d1ee05b6408b4f42b23e25d4708ecdcc88368e188a036314cef1a6",
+      "en": "Earn 50 Parts from [[G_F_1102]]."
+    },
+    {
+      "entry_id": "399379ae0d9ddd89a5e8ea0e677e6274c2f90a6afa7078b64e3ae3d0c259b6f0",
+      "en": "Earn 800 Battle Points (repeatable)."
+    },
+    {
+      "entry_id": "2a7c83e40d4d428f7a3ef21dea4f1763d3b98eb1530fe65057091f0e327c62e3",
+      "en": "Clear Stage 14."
+    },
+    {
+      "entry_id": "9831c8a12646a103b8fbb5ef5a08b0f0adbd10b5bc643245be4ff5134e586439",
+      "en": "Clear Stage 50."
+    },
+    {
+      "entry_id": "02baed506f76af635462c2f79a01979d99e311873195da278071253d083d662a",
+      "en": "Slightly increases Attack and Attack Speed."
+    },
+    {
+      "entry_id": "42468f540e96ff911440751a7f06432239881693bb85f3ee244bf0586459b0c2",
+      "en": "Increases Attack by 15% and Attack Speed by 10%."
+    },
+    {
+      "entry_id": "81a4cd17967dc81183a44587f542f45336a7d67f061ba45bce59bdc09fc7e9d9",
+      "en": "Slightly increases Max HP and Attack Speed."
+    },
+    {
+      "entry_id": "751d1f434849da020399acc5e712e6307c0f7b0385e196561fadad4d2e3dab70",
+      "en": "Increases Max HP by 15% and Attack Speed by 10%."
+    },
+    {
+      "entry_id": "b728f4e2d569fa9facd6a39ee8e146811284c6543217042191eb7bea1f494fcd",
+      "en": "Slightly reduces enemy movement speed and Attack Speed."
+    },
+    {
+      "entry_id": "446f04d4ff9a46e10a15cd0f45f3ad6400004c989c07042133cead10212a6673",
+      "en": "Reduces enemy movement speed and Attack Speed by 15% for 3 seconds at the start of battle."
+    },
+    {
+      "entry_id": "ed2c8ed87ae84f0a3136253b499dca6a8909735d00147f30f764010300ef496e",
+      "en": "Moderately increases Max HP."
+    },
+    {
+      "entry_id": "99a0eb61b1472741828d4b205e1a6e40980931ffdfd92702632278cfc1f604a7",
+      "en": "Increases Max HP by 25%."
+    },
+    {
+      "entry_id": "390ffc193298c5b41289ad8bec7c27942037d88d0140fe6d93fee363bb145b70",
+      "en": "Moderately reduces enemy movement speed."
+    },
+    {
+      "entry_id": "1f890715508b55b973a9eb4d0fbec463a2ce813925e0b015c83c7506bd8e98c5",
+      "en": "Reduces enemy movement speed by 25% for 3 seconds at the start of battle."
+    },
+    {
+      "entry_id": "1e1024b4daec72d77ee3bcf1a827452c0af31ffa35bd1dda3d3f61cdb5cb4125",
+      "en": "Greatly increases the cost limit."
+    },
+    {
+      "entry_id": "b76f3119c3c262398431b2a35090767deb738fd746e470255a9735faf9fa6f8a",
+      "en": "Increases the cost limit by 50%."
+    },
+    {
+      "entry_id": "915e779b471b7b39b50f1e26406eac586f0c6b442d2444fc6e9d02f27f37e281",
+      "en": "Moderately increases movement speed."
+    },
+    {
+      "entry_id": "f5ce7c4d2a11e51fe22eccd584d5c1331125ae903d472e1107c4ecfba1768d0d",
+      "en": "Increases movement speed by 25%."
+    },
+    {
+      "entry_id": "bffc4044803e76eb4e3fe5755acf7d9ca08dae80f815ca5a5e4e5cfddf6ce5e6",
+      "en": "Slightly increases Attack and movement speed."
+    },
+    {
+      "entry_id": "cac11e7d4ed8a29ce495cd9640d6e6bc8d8760dd847f4829740a8fc8fe1d5c94",
+      "en": "Increases Attack by 15% and movement speed by 10%."
+    },
+    {
+      "entry_id": "ef26a562c3b2c0a65fe313c80b09f72024906f97d690b05fd430312602379aa0",
+      "en": "Slightly increases Max HP and movement speed."
+    },
+    {
+      "entry_id": "57b13d7b61cc9b7a1c0ac048bbcbdcc54c4907f4c4c2d1829ef6f5bc465004a3",
+      "en": "Increases Max HP by 15% and movement speed by 10%."
+    },
+    {
+      "entry_id": "f98bf1c2acd15d40394bd16af51f06b8819f6d6fe2a033e5d09a43587d953490",
+      "en": "Slightly increases the cost limit and movement speed."
+    },
+    {
+      "entry_id": "c12c69f854ccd534e906748e83de28c06b3b2c22c9fc8069f879e0ac66b24d7d",
+      "en": "Increases the cost limit by 25% and movement speed by 10%."
+    },
+    {
+      "entry_id": "33476af1499ebeb4b7fa2573822893f5460c21c92557a1cb732771b51dc247bf",
+      "en": "Increases Attack by 10% and Attack Speed by 15% for 3 seconds from the start of battle."
+    },
+    {
+      "entry_id": "95e9aa933d83a1bbb4050513335eed3e441f538bb5c50bb665610495df0f12ff",
+      "en": "Moderately increases Attack."
+    },
+    {
+      "entry_id": "e4ed9e7f4e6c1ab0a1bd964ae64da462d728f8ed1635b4a65c5d8b7885347bd1",
+      "en": "Increases Attack by 25% for 3 seconds from the start of battle."
+    },
+    {
+      "entry_id": "2e32bbc60fc89f7c3e84238653a1a93f8ea84e42d5dcae63e18f69e1a0c7ecf9",
+      "en": "Increases Attack Speed and Attack."
+    },
+    {
+      "entry_id": "88cb006ae27834d3d00e9f43644e726745676cb95b7beba8d0cfa08fb41fc269",
+      "en": "Increases Attack Speed by 10% for 3 seconds from the start of battle, then increases Attack by 25%."
+    },
+    {
+      "entry_id": "2d4af5c4d525bd165af75fac7b5ec97b6ae0e7f8a826683259b95158a98a45fb",
+      "en": "Reduces own Attack Speed and enemy Attack."
+    },
+    {
+      "entry_id": "fb48e2b0f061d44a284369138a0c6123d5eccc53854cae0696d0840c5a4dedd9",
+      "en": "Reduces own Attack Speed by 10% for 3 seconds from the start of battle, then reduces enemy Attack by 25%."
+    },
+    {
+      "entry_id": "9a158c402d3014717840a3afc65bc2d4818e7ccbd8e6d80a4830259b79ff7421",
+      "en": "Slightly increases the cost limit and HP."
+    },
+    {
+      "entry_id": "fe8e6019b25e82493d47f1aab4214fe0303c8460a8025845387641e6e90668f2",
+      "en": "Increases the cost limit by 25% and HP by 15%."
+    },
+    {
+      "entry_id": "803f0a99529431315a53a91e5f6cd84d6646d53e5d7d6f8775fe40342c0d9182",
+      "en": "Slightly reduces the opponent's Attack and Attack Speed."
+    },
+    {
+      "entry_id": "692d4baa2d06ecdc2a3492ee83bc28fea4bffc6a87cf91c6b2930c88f98f5891",
+      "en": "Reduces enemy Attack and Attack Speed by 10%."
+    },
+    {
+      "entry_id": "11150c0c5812f7d94c0ec655bd0dbcb40fb6326a89bf28965578e4ad286141b8",
+      "en": "Greatly reduces the opponent's movement speed."
+    },
+    {
+      "entry_id": "c5cafdee50c647e4c6b27098cdb88774d3446feb93eae74b5ca1ced662de2ecc",
+      "en": "Reduces enemy movement speed by 50% for 1.5 seconds at the start of battle."
+    },
+    {
+      "entry_id": "9df1b78b93138e0a04722141ce5ee7c2d684c9376d409435011a34cd2dc335fd",
+      "en": "Attacks enemies with flying slashes."
+    },
+    {
+      "entry_id": "d05a1553dae62fa95685e18b4337946ddb6ad5e0ec7d8daadd52c6dcb53942ab",
+      "en": "Activates when remaining HP reaches 50% or lower. Fires slashes for 3 seconds, dealing heavy damage."
+    },
+    {
+      "entry_id": "155c27d9b3205b8d216b735f10bef97ca4968fd2e4b68384f02f70869fd482ef",
+      "en": "Spike Brothers knock enemies back."
+    },
+    {
+      "entry_id": "97c9daed74207158c947156571b0230be85904665f858731daea1a12e26eb604",
+      "en": "Activates when remaining HP reaches 70% or lower. Spike Brothers appear; when they collide with enemies, they deal minor damage and knock them back."
+    },
+    {
+      "entry_id": "db7ef630f2a3e92b86c93522cc6c2323a5c2dc4dbedf9ac4f8f457c5c3633226",
+      "en": "Seals enemy movement and attacks for 1 second."
+    },
+    {
+      "entry_id": "a7717a55e2313a93a3def912ccccffa975ed6266d4e88bcba516cae6cbec23e1",
+      "en": "Activates 3 seconds after the start of battle. Seals enemy movement and attacks for 1 second."
+    },
+    {
+      "entry_id": "87277fb3e79cdfdd9f2f18243cb97a5260d7596748d7a25a9362821c33c1502d",
+      "en": "Increases Max HP."
+    },
+    {
+      "entry_id": "d45d063ef43d0a5b0b596933bc89520c44cd0b8308383bfdac3f478e2b9a06ff",
+      "en": "Increases Max HP by 15%."
+    }
+  ]
+}
