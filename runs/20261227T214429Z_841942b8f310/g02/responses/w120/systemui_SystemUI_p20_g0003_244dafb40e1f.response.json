@@ -1,0 +1,206 @@
+{
+  "workpack_id": "systemui_SystemUI_p20_g0003_244dafb40e1f",
+  "binding_sha256": "244dafb40e1f217e7dc69de7940bc467000f8d1ab590d4351e1c73c856158a63",
+  "translations": [
+    {
+      "entry_id": "6fbf0a2a94cfe9a3edb419f476e388c933586f13fd43ceb73ee4546f9c49b401",
+      "en": "The repeated departures you set in Adventure are complete. I've done all that work, so I'm taking a break for a while."
+    },
+    {
+      "entry_id": "f6d730c207deda1258be3c740b0fb01d467150d0101475f35de08f69470608f3",
+      "en": "My Stamina is fully recovered! Let's go spread happiness together with Santa Pecorine~♪"
+    },
+    {
+      "entry_id": "a21eb507da77ebdfb690198a41e6583d3f612c9a6ffad521e9c082c1527d67bc",
+      "en": "The Guildhouse Skip Tickets are full! Let's finish our work early and enjoy the Christmas party☆"
+    },
+    {
+      "entry_id": "cf306f9d43af29293e0a6373ed6ad0c1ba3ef7b9e6da0a5bdf36bba4f181cb43",
+      "en": "The Guildhouse Stamina is full! We've had turkey, so we're full of energy. Let's do this☆"
+    },
+    {
+      "entry_id": "7d68ca1f9982feba7295da2ffa05ab63ff939ef7b73f55a3d05a06c05d23e327",
+      "en": "The Guildhouse EXP Potions are full! I'll grow stronger with these and protect everyone's happy Christmas!"
+    },
+    {
+      "entry_id": "eb5f5586de07af20a7d70ed52544f52baa48c302b73b06adcf5bd4ede082504d",
+      "en": "The Guildhouse Mana is full~! Shall we go buy Christmas presents with it?"
+    },
+    {
+      "entry_id": "f34089da57502dbb770d5b57e897977b3e24fed5ce70d327fec255ebb27cecba",
+      "en": "All the items waiting to be claimed in the Guildhouse are full! They won't all fit in my stocking, so come collect them☆"
+    },
+    {
+      "entry_id": "b541281436b458e4f345738672e3a0cefaf69fe463c821be23773ca7fccb5201",
+      "en": "Your Stamina is fully recovered! No way am I letting this momentum stop! Let's run all the way through Christmas~!"
+    },
+    {
+      "entry_id": "1c84fba53c3b233e6f6cdb801d95e3cabccd50f7e422d14475824855c14b2c26",
+      "en": "It seems the Guildhouse Skip Tickets are full. Let's use them generously♪"
+    },
+    {
+      "entry_id": "e14eb8a0a31c8e9a6b73ce9bc9c394119b9a4e8bce1dfb3b6c8ced87ad2104ec",
+      "en": "The Guildhouse Stamina is full! With this much, setting up and taking down the event will be a breeze~♪"
+    },
+    {
+      "entry_id": "7e5e359ddbf9d5adb09c9ff6de60a22c23ebfd31fc005c3c9621cb4dddb5f974",
+      "en": "The Guildhouse EXP Potions have reached their limit. Since we have the chance... would you pour me a glass?"
+    },
+    {
+      "entry_id": "bf6c43f21001b84f4fbfed8b49a830c8f9b666933834bcb69e545e6bd3453ee1",
+      "en": "Darling, the Guildhouse Mana is full. We'll collect every last bit! Every last Mana!"
+    },
+    {
+      "entry_id": "05c7276290b7794cd7cf8a2e6b511e16566b11f6f4d475d93ab797c270874240",
+      "en": "All the items waiting to be claimed in the Guildhouse are full! It really feels like a party~♪"
+    },
+    {
+      "entry_id": "93661c54f47a1a7b5f0bb1cfd6f65985248f26f9df6e32a455b807f77d6c1295",
+      "en": "Fwooo! Your Stamina is fully recovered, Onii-san! We have to go adventuring and show off how amazing I am!"
+    },
+    {
+      "entry_id": "c2dd5acd6b32a6f9d77b6a9ef6e6033a9413c483351cc5a42b981154f0b86e2b",
+      "en": "The Guildhouse Skip Tickets are full! Let's rake in the rewards efficiently with these tickets!"
+    },
+    {
+      "entry_id": "82181f48d4b0ad8e04588470618a7fff0edf332f7333c4faefbb3c5a76f90aa8",
+      "en": "The Guildhouse Stamina is full! Now's the time for special training...! Let's go run laps in the field!"
+    },
+    {
+      "entry_id": "1863d06183b14b9da43bb98b5288488446fef8f7e4ca3373718caf095443ead3",
+      "en": "The Guildhouse EXP Potions are full! I'm gonna chug these down and get seriously strong!"
+    },
+    {
+      "entry_id": "a1bc0e87fe7ecb7156ca4a3049680c8c0aded76a370bc781e3db83332107fb1a",
+      "en": "The Guildhouse Mana is full! With this much, maybe I can go on a shopping spree at the stalls... Let's go now!"
+    },
+    {
+      "entry_id": "c84c2792f0262eaf35e20428dfc8c0b71fbed519e04c3a476d0cce83b67fc3c2",
+      "en": "All the items waiting to be claimed in the Guildhouse are full! Let's use these to enjoy the New Year to the fullest!"
+    },
+    {
+      "entry_id": "799db44bff89a47851b18a79407dd8af940bc755044020e6fc90e92d50eb400c",
+      "en": "My Stamina is fully recovered! I'm bursting with energy, so let's go to the first shrine visit of the year~!"
+    },
+    {
+      "entry_id": "4e1b50d8428f36f2a466cc33614bf11350db311473193721402a99240bcc277c",
+      "en": "I hear the Guildhouse Skip Tickets are full! I wonder if the New Year's cards have arrived too? Let's go check!"
+    },
+    {
+      "entry_id": "f53c2ce69078613977f311423e95ee2e3f8fb4ca387186ba2cbd8bc7941c8589",
+      "en": "The Guildhouse Stamina is full~! Let's eat some New Year's food and keep going!"
+    },
+    {
+      "entry_id": "ea4bf1de67850b7376b6bf018b4d68c6927b0493d86df22c3c35e2689aaef442",
+      "en": "The Guildhouse EXP Potions are full~! I'll get stronger with these and stay healthy this year too!"
+    },
+    {
+      "entry_id": "c44b4dbfc7092ffd3c7d45366cbde8c995b758266d88e1a4130aef99aa9cfcf7",
+      "en": "Looks like the Guildhouse Mana is full! Let's dash off to the New Year's sale! Hurry, hurry~!"
+    },
+    {
+      "entry_id": "ec765c315bb93815181c9bf7efdddf78c20970d188d5a0727f6c5bb2ec272ce4",
+      "en": "The Guildhouse items waiting to be claimed are full~! Let's collect them and give the Guildhouse a big year-end cleaning!"
+    },
+    {
+      "entry_id": "e5a016b4b22c0ff2b6fc98e4e53f9651ddf846fa19651b8b816390bc90de8e82",
+      "en": "Your Stamina is fully recovered. What should we play next? Fukuwarai? Karuta? Hehe, I think I'd have fun doing anything with you."
+    },
+    {
+      "entry_id": "1893c05b46c42f8b05ba1758ba0716681eb26aec589d457bbe9244229a61b759",
+      "en": "The Guildhouse Skip Tickets are full. It's a busy time of year, so I'll hold on to them for you."
+    },
+    {
+      "entry_id": "ad119239bd40ffb70039d8ced07d471f251f7f73ed49adbe0d92e8efb969008d",
+      "en": "The Guildhouse Stamina is full. It'd be a shame to spend New Year's just sleeping. Why don't we go out for a bit? Together..."
+    },
+    {
+      "entry_id": "605fb276835574b6fc2591da0e2c1fd53cc35afd1cd5d68389dd6fd4848f8bce",
+      "en": "The Guildhouse EXP Potions are full. I need to train so my powers of observation can grow even sharper this year."
+    },
+    {
+      "entry_id": "9743704b480d8cace7fc8d5421744294887dc6dcd073fea5796326d1b0f8ed6a",
+      "en": "It seems the Guildhouse Mana is full. Let's be glad to receive so much of this precious bounty from the earth again this year."
+    },
+    {
+      "entry_id": "64f3feadaca06170e1f1a9983c891b89dd58628c3c06e84e63dd19e41c67286f",
+      "en": "All the items waiting to be claimed in the Guildhouse are full, so come by and see me. Let's relax together."
+    },
+    {
+      "entry_id": "ca738d914fa9ff65d58198613d886c0fa542b93f8362f3927d47e0bf7f38bbcf",
+      "en": "Your Stamina is fully recovered. Now we can set out for a whole new world! Ehehe, I'm so excited~♪"
+    },
+    {
+      "entry_id": "daf0a811abc9a1e8a5d9f4bc14b6edaba185aa8a2c6681efb8c2d14726ff00e1",
+      "en": "Looks like the Guildhouse Skip Tickets are full. Let's zip through the places we already know!"
+    },
+    {
+      "entry_id": "823cf69d370a29b748919750ca689127968c781722e3a0f02b50bead48419bcf",
+      "en": "They say the Guildhouse Stamina is full! Now I can do lots of training, [[G_M_2002]]♪"
+    },
+    {
+      "entry_id": "dbd2f7a62f4573b871b867d7e15eef187235ea7c798d5961406607dba8c36cc4",
+      "en": "The Guildhouse EXP Potions are full. I can get even stronger with these... I'm fired up!"
+    },
+    {
+      "entry_id": "c7a3ce4710925b1bf8d88768091b3aa8b810ca1e83a8be818840fc1d48416550",
+      "en": "The Guildhouse Mana is full. We have this much, so how about a BBQ? ...For training, of course!"
+    },
+    {
+      "entry_id": "3a449a33b8864f753620be2babd316ac7dde11c51704910320f6bbea5cd1f523",
+      "en": "Whoa! The items waiting to be claimed in the Guildhouse are full! We have to tidy up before we set off!"
+    },
+    {
+      "entry_id": "32084add3a85cd8b36971b81a9312fe5519f08569d64006dab2006e5b34286a0",
+      "en": "Your Stamina is fully recovered. I can feel strength welling up inside me... All right! Now that I'm full of energy, let's head out on an adventure to a new world!"
+    },
+    {
+      "entry_id": "be271fb74dabd31fcc64a38dcc9d7f5918bbbf1d22fd2082f8c1bb530a3cb832",
+      "en": "Looks like the Guildhouse Skip Tickets have piled up. They'll surely come in handy on our future adventures. Don't forget to bring them."
+    },
+    {
+      "entry_id": "87c1ab22cee35b7bbd23b8470c9af2e642ea6f870763fd6da5995c37250fc71e",
+      "en": "The Guildhouse Stamina is full. Now we don't have to worry about running out of steam. Come on, let's continue our training!"
+    },
+    {
+      "entry_id": "d38a6326c4f263cc9613d179f5fe38ee133d3c28651766127c07d628c4a0ab05",
+      "en": "The Guildhouse EXP Potions are full. Maybe I can use these as nourishment to grow strong enough to wield astral power."
+    },
+    {
+      "entry_id": "e0b23d4ef935d87087e419b19cb648176458cb65de511165300a60f475c16feb",
+      "en": "Looks like the Guildhouse Mana is full. Let's use it to restock supplies for our next adventure."
+    },
+    {
+      "entry_id": "19ce04191cc28ef82e57ce6f8de95c348d44c652458542f8aafc4fdd8d36c187",
+      "en": "The Guildhouse items are full. Let's tidy them up so there's room for the next shipment. You help too!"
+    },
+    {
+      "entry_id": "bccf58cdcfab9db413666f047296ee6d14fd5c8f0223437ac74e6284898b1066",
+      "en": "Looks like your Stamina is fully recovered. I'm all ready, too! I can set out on an adventure anytime."
+    },
+    {
+      "entry_id": "60fd744027b0e71024b0bf36dcb0aa8871904914f33d7435a6ad6df7a14ccd32",
+      "en": "[[G_M_2002]], the Guildhouse Skip Tickets are full. Isn't it amazing that you can keep moving forward while saving your energy...?"
+    },
+    {
+      "entry_id": "9451b762cd91bd8c2ae3dfff5b7147d30cbc5f7540e7a1a2cab4aaa89f4bd05b",
+      "en": "The Guildhouse Stamina is full...! With this much, I can feel confident during training. Maybe I'll give it my all...?"
+    },
+    {
+      "entry_id": "ab43894d1f44511311f29ddaff33eabb578a6ce6b55b42f07573b77c8f98adea",
+      "en": "The Guildhouse EXP Potions are full. I need to get even stronger and help everyone!"
+    },
+    {
+      "entry_id": "1accf742bdd27d05e9a494326331d08ff90a895905e13572b86822eb5b45a7d8",
+      "en": "Whoa! The Guildhouse Mana is full...! I know we shouldn't spend it carelessly, but... how about some sweets?"
+    },
+    {
+      "entry_id": "4a526466e9b01dd2201a7c47bc0bed437a4de913c2c67768692c8850c22d57d6",
+      "en": "[[G_M_2002]], the Guildhouse items are full. Let's take good care of all of them. Um... together with me..."
+    },
+    {
+      "entry_id": "7e8ab23c1b54213c15b31df205fdd8647cfea11c69f656a6139c6d4589dc1734",
+      "en": "[[G_M_2002]]'s Stamina is fully recovered. I'm glad you're full of energy, [[G_M_2002]]. Hehe."
+    }
+  ]
+}
