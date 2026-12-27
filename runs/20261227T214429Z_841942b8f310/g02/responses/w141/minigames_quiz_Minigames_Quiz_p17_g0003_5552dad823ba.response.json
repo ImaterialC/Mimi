@@ -1,0 +1,206 @@
+{
+  "workpack_id": "minigames_quiz_Minigames_Quiz_p17_g0003_5552dad823ba",
+  "binding_sha256": "5552dad823ba5f09b3fbd0407af98bdf034d5816e7ee2ae7c6a9da1894f5e4cb",
+  "translations": [
+    {
+      "entry_id": "2120cd8cc543b8a17fb46ac48170c3c3691c2d6c7b338359f036cba780b515f4",
+      "en": "A dessert featuring pudding at the center, surrounded by an assortment of sweets."
+    },
+    {
+      "entry_id": "5c24ee795250c5cf71fbbd8868855a9cf4128a9305ac77c4fcb935aaced27ba4",
+      "en": "What is the one missing ingredient in nanakusa-gayu? The list includes seri, nazuna, gogyo, hakobera, [[G_F_1085]], and suzushiro."
+    },
+    {
+      "entry_id": "fc4d8cc80b434aabfca99649752902f73efe2c9728a1fe53622908b56bdbff77",
+      "en": "The \"five major nutrients\" are fats, carbohydrates, vitamins, minerals, and what?"
+    },
+    {
+      "entry_id": "503d3167bc3a29a9e8025ae0e2799831f4be4b6aa574891eddfa3ba419acad6b",
+      "en": "A spice nicknamed the \"Queen of Spices\" and \"King of Fragrance.\" It's essential for curry and chai."
+    },
+    {
+      "entry_id": "cce182e45ff4b5734605fd5a17b4f9a21de3f57091671b1f0ddbf439f1fd94bc",
+      "en": "Chicken tempura."
+    },
+    {
+      "entry_id": "86e53c24fb571f4c1c585f9e8124569cc80669846d0e34f001e2397c49fbf4db",
+      "en": "A term often seen on shampoos and cosmetics in recent years, meaning \"plant-derived.\" It's somewhat different from \"organic.\""
+    },
+    {
+      "entry_id": "96033cf61c922c8108d1604df8462d362277274b6b7cb18e584c62ce952f6e74",
+      "en": "A hairstyle in which the hair is shaved very short, to about 2 millimeters."
+    },
+    {
+      "entry_id": "656b4f4717f753d326ac99458fbc38470b2851392e13bbd728908749e3b14703",
+      "en": "A hairstyle sharply divided into two sections: one with long hair and one cut very short."
+    },
+    {
+      "entry_id": "7622c6494b03903c778eb676ec59c2afa725b10600a6348b12dcc120434b9bc5",
+      "en": "An exercise performed on a mat that strengthens the core and improves bodily function. It has some similarities to yoga but is a different discipline."
+    },
+    {
+      "entry_id": "5f483adce323c4e92d663a426d9008606ca296d37389d90c3c8628260083b32f",
+      "en": "A Western cooking technique in which the flavorful browned bits stuck to the bottom of a pan after searing meat are loosened with wine and used to season the dish."
+    },
+    {
+      "entry_id": "a6c9c145e7a71c7ffcb987978be498a0bff25f1d12db9369068dc882f54e0cd7",
+      "en": "What is the third of the three major umami components essential to Japanese cuisine, along with inosinic acid and guanylic acid?"
+    },
+    {
+      "entry_id": "fd01fde5970f84230a215f8d15e7a6815cc344674b93214775f99c6f9a0ea6bf",
+      "en": "A substance commonly obtained from coffee that helps keep you awake."
+    },
+    {
+      "entry_id": "71b3c93f36765c34d2ae61151e9d8c93e9da7a824bea7ddc494731067a195d05",
+      "en": "The cheese commonly meant by \"grated cheese,\" often used to flavor pasta and other dishes."
+    },
+    {
+      "entry_id": "78be4beafcebabba6e659bc5d397eb1ef4f136e2d26911674d7779b1f05e189d",
+      "en": "If \"sweet\" is the taste of sweetness and \"sour\" is the taste of acidity, what is the taste of salt?"
+    },
+    {
+      "entry_id": "b13e01e91151bd447d1c3f30e65059310f32e2b31b39577d89e4010b9b9d286f",
+      "en": "A type of spice. What is another way to read \"kashō\"?"
+    },
+    {
+      "entry_id": "87d83b2928f5c4fb43e4a8b97dc8e38528976c492e5a7c08d32e2060ef3c122b",
+      "en": "A type of cake decorated with piped chestnut cream."
+    },
+    {
+      "entry_id": "365896dbb8f7383d38671e99834018fce85759a67e8960efdf6a937266b07606",
+      "en": "A bed size between \"single\" and \"double.\""
+    },
+    {
+      "entry_id": "595489c528c74a9aac7ccb54c1d464fba23d538123ef80c3379d00dba55b2d5a",
+      "en": "A drink made by diluting lemon juice with sugar, syrup, honey, or similar sweeteners."
+    },
+    {
+      "entry_id": "bc2684c27a3a5e1a419f018fe1688df938dda9eef7c1c4a5cc7765b2754d66e3",
+      "en": "A type of bathroom that generally combines a bathtub, toilet, and sink."
+    },
+    {
+      "entry_id": "53367668a2bbd61d821ef55dd4654a3652c3e43c33087e03bb5623da294ac4de",
+      "en": "A feature of a home often confused with a balcony, but unlike a balcony, it has no roof overhead and is open to the sky."
+    },
+    {
+      "entry_id": "bbdd8ebe554b80088ec0c06bf5f8906f3328dc9d90e3705fcb5addf2d8be5d17",
+      "en": "For edible seafood such as tuna, what is the opposite of \"wild-caught\"?"
+    },
+    {
+      "entry_id": "3160a1ef65b4712bb1bd9d967eddfda0cb55fe1cb277f72385fcf1798a72aa97",
+      "en": "A health practice aimed at eliminating waste and toxins from the body. Methods vary, including diet, exercise, and massage."
+    },
+    {
+      "entry_id": "305ce86014b5b021afcf4920569dabf81aaa48dc1f3ec266b87cf57f7c6e6a7b",
+      "en": "The practice of drying futons or laundry in direct sunlight. The sun's UV rays help kill germs and prevent bacteria from multiplying."
+    },
+    {
+      "entry_id": "01a1b0e83f1e97406b61d2ee2ddfe1999379d5448c01dcbd288d4579803726e0",
+      "en": "Thread konjac, ball konjac, sashimi konjac. What ingredient fits all three?"
+    },
+    {
+      "entry_id": "90700c83a94d985f0d8072a9b397f5d6bd68ebd5465ee58847aa7f2590020748",
+      "en": "What is the full term abbreviated as \"metabo\"?"
+    },
+    {
+      "entry_id": "e974e366d8060e570cdff653c75783166cec0291d6f130f435b94251c62619ef",
+      "en": "The act of a bride throwing her bouquet toward the female guests at a wedding."
+    },
+    {
+      "entry_id": "f57df555cb850422763fc717649c6759ef815e741932d937e5a4032a8b192813",
+      "en": "A cut of beef from the back between the ribs and the loin, often favored for steaks."
+    },
+    {
+      "entry_id": "964b5b94af1662d36e8f8330048c7961be3a37b33b0fbed0a0ed59f0d1b02935",
+      "en": "A collective term for table knives, forks, spoons, and similar utensils."
+    },
+    {
+      "entry_id": "40088ed55490a8c41005dd6a89dff0d27ecbf611d581f81babfe2c80bdbb001b",
+      "en": "An abbreviation referring to \"quality of life.\""
+    },
+    {
+      "entry_id": "c8c770513791060ad16d86654093ede564cad06f9c187715f3988450846f31bb",
+      "en": "A Western-style sauce made by reducing brown sauce and flavoring it with stock, wine, and other ingredients."
+    },
+    {
+      "entry_id": "5ce84fbc92c519e3ccc7c2b609bcd2a79f2d27eeccd2ac26d0a78ab41e34740f",
+      "en": "A Western-style sauce made by heating and mixing flour and butter, thinning it with milk, and seasoning it."
+    },
+    {
+      "entry_id": "a2a938fabf489515c384540cd792438ca2290aae7231043c5b72020f18595db9",
+      "en": "How is this guild's name written in kanji?"
+    },
+    {
+      "entry_id": "e1212c494d71e2a44ceadce7c04b908c38acb6ca1f22178aaf89e306f01c1328",
+      "en": "The customary greeting when beginning a meal."
+    },
+    {
+      "entry_id": "30ed16e4a75faf3259bb9a2aada2b2b38460176308f06021ea1d5547327309f3",
+      "en": "The customary greeting after finishing a meal."
+    },
+    {
+      "entry_id": "6824fc9bb1c0ee420b9e1bcec8a6fd34261cd8a4a4647f315620c16ad2f40395",
+      "en": "What is it called when vegetables such as daikon are peeled into long, thin strips?"
+    },
+    {
+      "entry_id": "ca5b103e6a46d0c20bba52e6162aa102eb344b49ccce14b7f5507acb99cb09e3",
+      "en": "What green vegetable is used in the curry known as \"saag curry\"?"
+    },
+    {
+      "entry_id": "96aff8c6a5d4a43aa3ddcd5b1c7d89313080ca3120e0ce232c0c482fe60b98a7",
+      "en": "What food is the Yellow Ranger from a sentai team famous for loving?"
+    },
+    {
+      "entry_id": "454669623a3f85c794167377d1d355cbb7f180d59c53680128841a2a6c4db1da",
+      "en": "The grounds of a university, also familiar from phrases like \"_____ life.\" What are they called?"
+    },
+    {
+      "entry_id": "955fb3d0a27f456e6471f6cc585e9d42a043c2c4bd63054d1c389be12647aa7e",
+      "en": "A store selling household goods where all items cost 100 yen. What's the common abbreviation for this type of store?"
+    },
+    {
+      "entry_id": "e74682c5cfb0de8cba2fd89ee7a04b5edd2a21dad8c71e795bcac1c5b4df546b",
+      "en": "The dish made in [[G_F_1065]]'s character story. It is also a very popular way to prepare bitter melon."
+    },
+    {
+      "entry_id": "165f2b12c76785d75098db1ba85ba04f3af0bb8d704f0b77b9e5be030a242f73",
+      "en": "What are they eating in this scene?"
+    },
+    {
+      "entry_id": "64b395854441d3b5c02b22480ed09e4823a1f657783064e6e37a3349fa285eda",
+      "en": "According to Maho, this is the land where she was born. It's not on any map, but apparently it really exists..."
+    },
+    {
+      "entry_id": "4411b8e4711bcf7cefba78075f35a6532581d898a1c2cb3d80245cd154f4bf57",
+      "en": "What kind of dish does [[G_F_1023]] go out to buy ingredients for in this story?"
+    },
+    {
+      "entry_id": "f05d791d06ca26aae42b53d45639f837140de6c2e26167af265253e30bdf749c",
+      "en": "A habit of shampooing every morning right after waking up. What is it commonly called?"
+    },
+    {
+      "entry_id": "42c2944ef5581e9af2f07077a52a38d63c414a34dba927a9ba4ce7fefdb05204",
+      "en": "What kind of work does [[G_F_1082]], who can see through things with her spiritual powers, usually do for a living?"
+    },
+    {
+      "entry_id": "aa020796e44e5ee3833be0b101c17dc6d8f7a2aa0720daef5350f90e5e7d7e7d",
+      "en": "The period from January 1 to January 3, during the New Year holidays."
+    },
+    {
+      "entry_id": "75dbe03c23329163d496d9a80cccde2c6d23baff27caec2caa7d25415b432dd7",
+      "en": "An item used to buy various goods in the shop. It's obtained by playing dungeons."
+    },
+    {
+      "entry_id": "f3d90564ba8bd68dcb901216f513b70704fe90c73149f5c7b9d68f6827387e0e",
+      "en": "An item that increases your Bond Points with a character."
+    },
+    {
+      "entry_id": "643852256bf15e43ff7096c65c41d1acff69c1f06d51d4c1d293dc5a28d5cba6",
+      "en": "What kind of eatery does [[G_F_1030]] run? (It sells a certain Western-style confection.)"
+    },
+    {
+      "entry_id": "631a4ce2961da297351be8c5b00042c4800e37ea1e761f4424abec56333ea3da",
+      "en": "In simmered dishes, what is the lid called that is placed directly on top of the ingredients inside the pot, rather than over the pot's rim?"
+    }
+  ]
+}
