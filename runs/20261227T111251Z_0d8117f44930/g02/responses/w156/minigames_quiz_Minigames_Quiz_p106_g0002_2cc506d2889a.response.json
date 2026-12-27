@@ -1,0 +1,194 @@
+{
+  "workpack_id": "minigames_quiz_Minigames_Quiz_p106_g0002_2cc506d2889a",
+  "binding_sha256": "2cc506d2889ac049420070053318ea70ee8aa9a4cf7cf95501eff5309ad7f7ff",
+  "translations": [
+    {
+      "entry_id": "87b619d87032475722285e0f7684e96d5ed61284b314d0fb0fa7b9c8624a09b1",
+      "en": "Pole"
+    },
+    {
+      "entry_id": "11642dc86256b45fc9fae79a1d899591349b06253f80719452654f2760bf5936",
+      "en": "Pork"
+    },
+    {
+      "entry_id": "27c310f571bd612356ccc109183edd8f13e794e19cad9a5496715ba52e6c5f14",
+      "en": "Post"
+    },
+    {
+      "entry_id": "4e640240e4c7ecef27f1a728fd9e6ca4bae0dd855c0228ac777c42bb7afdf78f",
+      "en": "Obelisk"
+    },
+    {
+      "entry_id": "e845da7822d0297764effb55f40480dfb55d35ef19d64ce31f03c667cf4c50b9",
+      "en": "What do you call the pole used by pole vaulters?"
+    },
+    {
+      "entry_id": "e350454840c7c71d371e6e591860113cd6f1955a53783165df13d55e6f5a0245",
+      "en": "Doctor's stoppage"
+    },
+    {
+      "entry_id": "a047ca5ecfe6cd616f7a70c04378f754618211690bae56bcdbdf8ae5dd94307d",
+      "en": "Mister stop"
+    },
+    {
+      "entry_id": "b3d78fc4636d7ffb50053447c4eddd4e4597ff6eafaa1f73c95a1f2e5dfb9104",
+      "en": "Bus stop"
+    },
+    {
+      "entry_id": "55cb7082dbb77f7649b9aa491d092cfc119e19d8275d168280c3d3c855fd798e",
+      "en": "One-stop"
+    },
+    {
+      "entry_id": "b51de17ba69321d19df460484d9e7d42be2370a459dd5c80823ce7b12bdb0a4d",
+      "en": "In a sports match, what kind of \"stop\" is it when a doctor ends the match because of an injury?"
+    },
+    {
+      "entry_id": "99102f7ae93c859cb4a055bbc0a5ede04bc4fdfabe3a2276a6bddc0a89762004",
+      "en": "Brown"
+    },
+    {
+      "entry_id": "7e884df4481aacd94664eef02b49b3aa4a03f15eb95fd2ef945e65c51c8b306b",
+      "en": "Which of these can be found on a golf course?"
+    },
+    {
+      "entry_id": "f6f14247e27daecd27c29572dd63eab99cc89225b6132c026145e16cad50e7a8",
+      "en": "No-side"
+    },
+    {
+      "entry_id": "ffb9b687ed6ce7c8f9b82fd2195f6d71d512977f512edf41e5dac4822af4aacc",
+      "en": "Offside"
+    },
+    {
+      "entry_id": "4a925a736bfb1d2d8e55f98839b25514ab801208286ee689083e4c910e1906a4",
+      "en": "Red card"
+    },
+    {
+      "entry_id": "b13a7d1fde71d0807ad90e26b4ef0395664c9761d5a377783f3ec31eb7aee9a4",
+      "en": "Corner kick"
+    },
+    {
+      "entry_id": "169fe6916b05754dc0a33290286787313d5c96fb34dc9f7c4830fefa6f3d8af7",
+      "en": "Which of these is NOT a soccer term?"
+    },
+    {
+      "entry_id": "d8f0310c2476fead81ab8cff14a8868076bbe9726c05340f868673647a9bef49",
+      "en": "Receive"
+    },
+    {
+      "entry_id": "756c9394a86a4d7cc44e140d2f0dff3e3db621e261ff38cedb0f36f69b2ee2a4",
+      "en": "Spike"
+    },
+    {
+      "entry_id": "3a8f64ea4f38c5c74eb9c372240d03d4e94cef09d3c1166cbcfed987757134a2",
+      "en": "Attack"
+    },
+    {
+      "entry_id": "f8e3dafe737b13b5e49b32e79732635f75e302b2ad98bcbe6c6f975ee86d9ea0",
+      "en": "Block"
+    },
+    {
+      "entry_id": "3daa31695b61eab5138dc6f92b057816b0791e81948cf7ce7f11652a377c6e5a",
+      "en": "In volleyball, what do you call receiving a serve?"
+    },
+    {
+      "entry_id": "dee591f911098f79f72b2381618e80d90b98a8db6660e07d9c44ec4fd68dfa22",
+      "en": "Table tennis"
+    },
+    {
+      "entry_id": "543560384406e08ffd4329f87266272ad81271d1a3ff2d94dddfc54e1def5c00",
+      "en": "Tennis"
+    },
+    {
+      "entry_id": "a6de56d1f81571024e96a9a1c08e830996d96099faf81c5de46e21595c10bb3c",
+      "en": "Which sport is played over the largest area?"
+    },
+    {
+      "entry_id": "eb51b561f33d73dfab84d1f72e33ada67875604bcee6e65fbff6de4096d6049a",
+      "en": "Double dribble"
+    },
+    {
+      "entry_id": "bf2b0f3955c6967169c05c0fbd30028837e93ebfd7d51afc53fd65e0ae922230",
+      "en": "Single dribble"
+    },
+    {
+      "entry_id": "6a4cbb3fe2fba9e94beea946dbfd937b9a49643f8633f13213fdc31aa4053336",
+      "en": "Triple dribble"
+    },
+    {
+      "entry_id": "ef16ad3dbaf9027c0c95b1639690c3ef1a224690e5b375428c1ca6d2493333e5",
+      "en": "Zero dribble"
+    },
+    {
+      "entry_id": "a1770c448a629bbdaa31446617c597da711563a6efcc22768ad308b654d7f1f9",
+      "en": "In basketball, what is it called when you stop dribbling, hold the ball, and then start dribbling again?"
+    },
+    {
+      "entry_id": "b1cab44a51de9cbf9ae525837f5a644e62ce12526c2cda493522df995abdcf5b",
+      "en": "Softball"
+    },
+    {
+      "entry_id": "44f5d9aeb6e665832676e7f7419f72e9f34cc46ae1502c0440a6c7fc9190f659",
+      "en": "Which of these sports uses an oval ball?"
+    },
+    {
+      "entry_id": "856ca19fc82d55e322774a65a65d44bb6b0bcab43082dafe61f3335b1743d899",
+      "en": "Which of these characters occupies a middle position in the party?"
+    },
+    {
+      "entry_id": "5c42f71ac6601e164bf80e47b2fd18102b690919fba8ecf44b734aa8fe98d0a7",
+      "en": "Which of these characters has a physical attribute?"
+    },
+    {
+      "entry_id": "8841c5e421dae262b7755752b4a2f1651490b1ff201706f5cd4f6cab339f84c9",
+      "en": "Power"
+    },
+    {
+      "entry_id": "69d08eb76170c621658ff3381a1ea342e232c7e9f7dbb8583d5c88ae06ce16e2",
+      "en": "Speed"
+    },
+    {
+      "entry_id": "18bc44974b0ba486e4d86586d935ceff5aa8c4266b0cec78e7aabceee602c8f7",
+      "en": "Stamina"
+    },
+    {
+      "entry_id": "d8afd86ff04639914b588156cec9005c9c99a9c89e7a5787d3be70a183a9e50a",
+      "en": "Guts"
+    },
+    {
+      "entry_id": "22dad425da3ddae441ffd37843acec2137d06ec1bdcb9efdef1c1022d62e48c7",
+      "en": "Which of these is NOT a character stat in the minigame \"Dash Through Summer! Ultimate Beach Flags\"?"
+    },
+    {
+      "entry_id": "c40ba99333a289fc16dc6cb3401a964660708e05472f267f02d2c967f99df9a4",
+      "en": "Which of these is a Dungeon boss?"
+    },
+    {
+      "entry_id": "4e236dcd4b100a3cbc657bd01224dfb5ca1f519a7c3ef84d94d0acdd12bbd08d",
+      "en": "Union Burst"
+    },
+    {
+      "entry_id": "0dd0fefa180b4c33496d61f0c5d748bbad46604f7519ecb9db3ac3330ce895f5",
+      "en": "Skill 1"
+    },
+    {
+      "entry_id": "1a62b607988af3815aac34fb96d83f5a3ab85f1049ddbbee2ffd47dbbfba8997",
+      "en": "Position"
+    },
+    {
+      "entry_id": "efa89727510b02e64ccae8890b954ad7476b80600873d6a5063352cf9439eebe",
+      "en": "EX Skill"
+    },
+    {
+      "entry_id": "6093a79ff7c83c4ce1eec12e43e3f6269a743f15123ed5fbf7270bac424863f8",
+      "en": "Which effect changes when [[G_F_1028]] reaches 6-star Talent Bloom?"
+    },
+    {
+      "entry_id": "17e128158fe1661115d32c9a76970897612615b19f93184474e22ad893f9acae",
+      "en": "3 hits"
+    },
+    {
+      "entry_id": "aabcc2b871fb6edc7709661b544f8ae60c27571bb29e2e343db4b028a1526499",
+      "en": "In pro baseball, how many hits in a single game earn a three-hit award (猛打賞)?"
+    }
+  ]
+}

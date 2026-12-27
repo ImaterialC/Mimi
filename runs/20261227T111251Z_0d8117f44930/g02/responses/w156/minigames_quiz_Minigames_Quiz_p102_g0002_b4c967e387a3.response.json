@@ -1,0 +1,198 @@
+{
+  "workpack_id": "minigames_quiz_Minigames_Quiz_p102_g0002_b4c967e387a3",
+  "binding_sha256": "b4c967e387a3e5d636d493e41bd6d9d2c58b92a42bcb24fd33bcfe9f00424d1f",
+  "translations": [
+    {
+      "entry_id": "a83312807a4cd3a84bbe1225b9bff53a90f2bb94d25db02813a4ca671630a607",
+      "en": "Which of these describes a style where the top is tucked into the trousers?"
+    },
+    {
+      "entry_id": "5aa4b54b2ee967be571a8b04c6ab5dd7cfd4641b103aa8a2558122043ff7f44e",
+      "en": "10 people"
+    },
+    {
+      "entry_id": "e1f89b33434c82408e46506a226240f0c228f6bccc07824daee110499baebd5c",
+      "en": "100 people"
+    },
+    {
+      "entry_id": "e6d95f605406f8cdaf46674f861538d0befe438b01ff66dd9e84908ecc07e509",
+      "en": "20 people"
+    },
+    {
+      "entry_id": "30c7646758a6e0cbe4efe48939967c4461141e8e93507018fefa5b5816e3a276",
+      "en": "In rakugo, how many audience members or more does \"tsu-banare\" refer to?"
+    },
+    {
+      "entry_id": "6d1612f45787814b5561c6fdc49ed9ebccdaffe3b4fd359737abad04ed428de0",
+      "en": "Caesar cipher"
+    },
+    {
+      "entry_id": "48020bdfdd9c1e3eb6c8ad08a5523189d5e5a16e592d452ba573fb4d3633194b",
+      "en": "Alexander cipher"
+    },
+    {
+      "entry_id": "f00fe1a3ac5d91b37bac0333952e206f944c62b1ad42e9659f2d472a6c938ab9",
+      "en": "Karl cipher"
+    },
+    {
+      "entry_id": "8da8d9b0f95a5cfcf5bc742c5feadabf0a890c84174dfbaf8565b4a6aa8c233c",
+      "en": "Mimosa cipher"
+    },
+    {
+      "entry_id": "940a0c458c7554f446b4b7d25f9d04197d9064bfe82cd0f0c5eeaef99948ef08",
+      "en": "What do you call a cipher that shifts letters according to a set rule?"
+    },
+    {
+      "entry_id": "22181bba331c563f4827b2eb15daedd0ffe25dca8f2ccc36c478617447bfe71c",
+      "en": "Velvet"
+    },
+    {
+      "entry_id": "0534b3e9c4f4177570342191c0ce46b18dbbae70e485b46c63a26f302f327966",
+      "en": "Guinea pig"
+    },
+    {
+      "entry_id": "7497590878c25dcc0b4b462d2fd20c9f36ccdb2202372791722950e2375ea662",
+      "en": "Peridot"
+    },
+    {
+      "entry_id": "713e275b1e5e50d5a1b4c99f976a1be2ef2cdc57135a393f57a343a6eec07a30",
+      "en": "Vermouth"
+    },
+    {
+      "entry_id": "2c1d066699f79f01845743771e17ca282e4323fbece28983bac7881ef87c6231",
+      "en": "What fabric, also called velvet, is used for formal dresses?"
+    },
+    {
+      "entry_id": "9b0960311347af16781b81f103fd957cc6b4aa36435dc91464632fe3809caac4",
+      "en": "Wedge sole"
+    },
+    {
+      "entry_id": "64a6694632f3a95b4db3d5412f350eaed20a3b41d92b04caccb75018a7c451ed",
+      "en": "Pumps"
+    },
+    {
+      "entry_id": "3760bab79fbdee514046a9b92f559e591972cce510145d1d9eee1b09648af12d",
+      "en": "Mules"
+    },
+    {
+      "entry_id": "66f812b3ca7e6afab750d1ee32f5c82cc2efa7c23c6e2ea33dab555bede89ef1",
+      "en": "Booties"
+    },
+    {
+      "entry_id": "cc5d3720fba19049894ee83db2d120b5d509b2429326b0d25c135753db10889d",
+      "en": "Which of these shoes has no large recessed section in its sole?"
+    },
+    {
+      "entry_id": "138b453425ca9ea89787ba9962ab6a4dcee92dcd2e70fbe78851235483577b70",
+      "en": "As morning changes"
+    },
+    {
+      "entry_id": "080eeb50b375e4adfeb7a2b22f3cbb801b3d1d1b521e28c936d63009f062b2c7",
+      "en": "When morning comes"
+    },
+    {
+      "entry_id": "aad27e2f96a1e41cbb4b450f3bfdddf6c4a246a1c07f969bab2874115d5315f4",
+      "en": "When morning arrives"
+    },
+    {
+      "entry_id": "56e818c00cfe835b8665a5ba67761eabd59445f9ad3011994f0104cf7682cfd8",
+      "en": "When morning comes again"
+    },
+    {
+      "entry_id": "1b567663ea53e4a3290c32d5f61314b91cc770abecbf352409738503cbaba5a6",
+      "en": "In the ending song \"Secret Star\" from \"Twinkle Summer Game: Three Feelings Sparkling by the Sea,\" which word fills the blank in the lyric?\n\"As the night melts away, '?'\""
+    },
+    {
+      "entry_id": "532c4839a8fab2035aeafe89aa3251b0c35364fef917aca982af66ee8dd0e91e",
+      "en": "Sunlight"
+    },
+    {
+      "entry_id": "532849d8c9e6aef9753d893bb44050bb3d7476e395f9980415e2333bcd86a655",
+      "en": "The sun"
+    },
+    {
+      "entry_id": "a40d879ba5c6ab4e6dfc174096f730f691ea13a1eb0218bcfaa3b73e3e88f3c7",
+      "en": "In the ending song \"Waku Waku SUMMER TIME!\" from \"Little Summer Memories: A Little Happiness Found by the Shore,\" which word appears in the blank?\n\"That sparkling '?'—we've been waiting to see it all this time.\""
+    },
+    {
+      "entry_id": "a8e3d949d37f06042133567a7b39ce816fd5d269184b0ff69e6a6539453c8819",
+      "en": "Which of these monsters does not appear in Adventure events?"
+    },
+    {
+      "entry_id": "d413c6e1cefb9e1aab355f94496daf615fd3b9625d4daf8909a83386cc72b300",
+      "en": "Critical"
+    },
+    {
+      "entry_id": "d38b01ed85f68613689182b9c924239fe96211f7474065e2c6d7c1a736806f73",
+      "en": "Theory"
+    },
+    {
+      "entry_id": "bc55c4a423da9a062b507f28f4db77d542d1367c9dc5ed9693bcaae5f51cf458",
+      "en": "Spiral"
+    },
+    {
+      "entry_id": "200811169ae3b58dcc5eeef08a81889141110e5685d8b3748162e39b18668771",
+      "en": "Misty"
+    },
+    {
+      "entry_id": "61c8601d30ba12b0e63a5c8d699112405d2b785313e669bbbf67ec317d6f3359",
+      "en": "Which word is NOT included in [[G_F_1066]]'s vow when she transforms into \"Magical Detective Misty★[[G_F_1066]]\"?"
+    },
+    {
+      "entry_id": "034094c1de35bc12359ed8281fe36701abe306bb4b1906f50e6588bcae099bd7",
+      "en": "Pouch"
+    },
+    {
+      "entry_id": "13c8a486feff1afaa48ebbb308013f158e501dde81377c96df6eb950afad1e9a",
+      "en": "Rubber strap"
+    },
+    {
+      "entry_id": "582747937f0744bfd147137b053258d7888c5203c23474fa75374e2bcdd8da8b",
+      "en": "Acrylic stand"
+    },
+    {
+      "entry_id": "7206dbe80c62fa5f11056458c9a5fa56c35cd517be04ca5eb5416b917222aa10",
+      "en": "Which item can be obtained in the merchandise area at the Carmina Summer Live venue?"
+    },
+    {
+      "entry_id": "0055f99e1db7886687ed5ca2d15fc3bc4ee35eeb34cf6d9f7bfc8ae626692a4a",
+      "en": "Knock"
+    },
+    {
+      "entry_id": "5f583187cc99f0d41fbd2a200099e9bf245827bcfbf2e8f55e5c70ef6f954385",
+      "en": "Pack"
+    },
+    {
+      "entry_id": "66816c26f4f1434d0b6e7c32f15a49c52ce683664dfa682ece49c62cc22c0f31",
+      "en": "Kick"
+    },
+    {
+      "entry_id": "22120fd6d43db6d94b688cbb7a38fcc39b2e078a791e965db88b5df8507e6fc0",
+      "en": "Rack"
+    },
+    {
+      "entry_id": "d0feffca984f0b79fd72a5d27073df787f8b1f5c7658b1be1efbf70a329fff08",
+      "en": "In baseball fielding practice, what is it called when a ball is hit toward the fielders?"
+    },
+    {
+      "entry_id": "1b19ae2a2e0d33d903f89255ec6313f6ee718dc9361e5b05d6d4c9f983a6a75c",
+      "en": "Cricket"
+    },
+    {
+      "entry_id": "1973767e48e6a5df664f2fa1d7b5e9a51313d323ae679b047be7f994051421f2",
+      "en": "Pesäpallo"
+    },
+    {
+      "entry_id": "6ac3ebe39f7a8352a7be9a472311048cb117cbfe33a25f400ac27dc5ec87d1bf",
+      "en": "Jai alai"
+    },
+    {
+      "entry_id": "07b27a031b00013cedb8378bece679fb549b71aeb5f7cd289af02b9eabeec137",
+      "en": "Fierljeppen"
+    },
+    {
+      "entry_id": "6530945a76988649ac5a993074acf3a250f6040862ff9a1cf10b5e584c6d24a7",
+      "en": "What sport, similar to baseball, has a tea break during the game?"
+    }
+  ]
+}

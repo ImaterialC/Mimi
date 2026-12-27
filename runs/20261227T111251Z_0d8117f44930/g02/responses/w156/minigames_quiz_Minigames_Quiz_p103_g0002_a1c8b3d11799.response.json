@@ -1,0 +1,194 @@
+{
+  "workpack_id": "minigames_quiz_Minigames_Quiz_p103_g0002_a1c8b3d11799",
+  "binding_sha256": "a1c8b3d117996a82345e30358977054b9c00be9c08fda5eaac85125e246ee204",
+  "translations": [
+    {
+      "entry_id": "c5376b3ef36b4852d8256ac82821b8225a561181ef0d66d44c055c1d2ae99f73",
+      "en": "Caddie"
+    },
+    {
+      "entry_id": "83d31591b2e1ecbe2ef5ca09343f88df7ae3136230e050b4ff72e3eece96a502",
+      "en": "Gallery"
+    },
+    {
+      "entry_id": "56671ce01efacc9390f0e2530a0fe6af028d7541197ccebb9194617c7d4ec728",
+      "en": "Caramel"
+    },
+    {
+      "entry_id": "a6426ce60f2ddc343c63b7c6d03b197f1807fad5ba7f88b784f385d4dda3d797",
+      "en": "Campus"
+    },
+    {
+      "entry_id": "a428831ae03c44db4972dbf1f7d0607f9101e14dad9d8e7e62880f1ef9a6da86",
+      "en": "What do you call the person who carries clubs and advises players on a golf course?"
+    },
+    {
+      "entry_id": "9e795e43f53a6e96f669c55b5d7138ce182d9c0c61db72e4163123fa0d10aed3",
+      "en": "Ground maintenance"
+    },
+    {
+      "entry_id": "794675e81bcb2796c6124798216159f7ce185da88c6ed5aeba4a2a6271eb6808",
+      "en": "Security guard"
+    },
+    {
+      "entry_id": "dd0fda42c2742ab6a32ff37d6b53ca7128d24a68b7af74999a641576e60704c0",
+      "en": "Referee"
+    },
+    {
+      "entry_id": "b3cdc85b06da4ca398fdbe2bee46324a5ebed654da656849e899325a7b1cb70c",
+      "en": "Ball retriever"
+    },
+    {
+      "entry_id": "644febab587ffe47797442b4b41bfec291fb330445f5cfacde139acfbcac6c32",
+      "en": "What does a baseball groundskeeper do?"
+    },
+    {
+      "entry_id": "71fcc1b0f9aea011f7bff205020b4c237e748e0884b119f2e149276ed723b76f",
+      "en": "Bite"
+    },
+    {
+      "entry_id": "7dc0134682d6edb7334beb5f307c0214145578b00791a03c95a173b7f88bea74",
+      "en": "Miss"
+    },
+    {
+      "entry_id": "aa43dba05625cd253a87f0958082c04349155aa4933f0c01661ca919ff33d539",
+      "en": "Grab"
+    },
+    {
+      "entry_id": "37685ab3577b361101e08932dbd1508eb58410b166d975954937de569229cd46",
+      "en": "Chomp"
+    },
+    {
+      "entry_id": "84869dffc980d54bc7a6943ce4279d1cf7555cd94817fab5cf3538e2b326ef70",
+      "en": "Which fishing term describes a fish taking the bait?"
+    },
+    {
+      "entry_id": "a6a76d8aa49022b66e7c64c5d99a5f6465a8f9ff924b9b4f38240fc90789e352",
+      "en": "Fish print"
+    },
+    {
+      "entry_id": "93865aa9d8f98c89cae66d48a455a7789f2ceb526d0342cd04c348884588beca",
+      "en": "Fish shadow"
+    },
+    {
+      "entry_id": "ebccf3c9bad8c9c11de901cd8fddb31c571c6a9a391141516732387ecb382dc5",
+      "en": "Fish tail"
+    },
+    {
+      "entry_id": "2b6cac1dbe77e825dfd197041e8b25c1088b6b6f95e6f553ffb086c89db2d5dd",
+      "en": "What do you call the keepsake made by coating a fish with ink and transferring its image onto paper after catching a large fish?"
+    },
+    {
+      "entry_id": "1fa36bc4b4db5ef07125556099eb5b1eaa33ca5632f30f7449bd4a7060a7f105",
+      "en": "Swallow"
+    },
+    {
+      "entry_id": "4499ca47b61b37ed38197ce4f06200a772727819f64aba390eb15bce23f4e93c",
+      "en": "In clay pigeon shooting, what kind of bird was once used as a target?"
+    },
+    {
+      "entry_id": "b452e9c3383b476a2aa9cf4fd4c7d152f66342b90c14fe36e9da9b3aa55b875f",
+      "en": "Home"
+    },
+    {
+      "entry_id": "443d60623387c04cf0d2d715b0e1b29eb4b308ea22dc3f7f590714aac61b375b",
+      "en": "Back"
+    },
+    {
+      "entry_id": "f022ac2577dcf405ce7bb75ab8dfbc50ff737ff93353b365505e42b4e4a9d86e",
+      "en": "Front"
+    },
+    {
+      "entry_id": "ac8e6d382c4b3a34cbf9df789803580119b3026d1f09caf10b4d19fc4b4cf140",
+      "en": "Hit"
+    },
+    {
+      "entry_id": "49ac2678121839e7a9a5b3ec7b1b7d908f6a380094422e66817fe475e30c516f",
+      "en": "In team sports, what is it called when teams alternate playing at each other's home venue?"
+    },
+    {
+      "entry_id": "d58a1a244efdcf136f606f181480c27a30530c46e58d1bab81c6feb3b0be9056",
+      "en": "3-count"
+    },
+    {
+      "entry_id": "1b2d39481d318a2ebce8e3a588b71b4856f535ce37105d9e76dc71c421586024",
+      "en": "5-count"
+    },
+    {
+      "entry_id": "a066671d44bc37a9df966f8d58714ea3c73ee17b99a30157994d4a3d9784e6f9",
+      "en": "7-count"
+    },
+    {
+      "entry_id": "a076aaf2b83cb090348204896fdf928dbe1f3a37b69e02ceda9d6acbc61d3140",
+      "en": "10-count"
+    },
+    {
+      "entry_id": "7a1eac4a999992432d8aa3947b8fddb4860623261b1c3b7a847542ce5d5462e4",
+      "en": "In professional wrestling, how many counts make a pinfall victory?"
+    },
+    {
+      "entry_id": "969806ec7b377ef085abb29c69594c035a014c595e9e2a4788c31f1376ecdaaa",
+      "en": "Referee's fan"
+    },
+    {
+      "entry_id": "e1772cb04b57790adaa4389aa4f1140ec73731dcdf32cf65467329a243dba731",
+      "en": "Wooden clappers"
+    },
+    {
+      "entry_id": "92637cd03c95177adeb39d248b21bffaf1a2c79cc8e9149bad7ed4349d53ac35",
+      "en": "What does a sumo referee use to make a match decision?"
+    },
+    {
+      "entry_id": "b5b9128deed3b65d0c6544b9d0b234c7df8aa7e78f5aee57fb935a3f69e7c028",
+      "en": "11 players"
+    },
+    {
+      "entry_id": "85a3e74237cd128568d28706801736d780daca4e7c6bb1ed44a852b508046e08",
+      "en": "9 players"
+    },
+    {
+      "entry_id": "c5bc971cae72a576be2a5084a7218c28fee41311040669e2a4df17ffcce40a41",
+      "en": "How many players are on a soccer team?"
+    },
+    {
+      "entry_id": "f50c867749ff3381bb19efa70b9463f740032d41f42347e112d8d1b5c54e19dc",
+      "en": "Out"
+    },
+    {
+      "entry_id": "089926fc6fc280c9ea5c2a684a436efb606eab44160bc2e0e155fa5efac976e8",
+      "en": "Punch"
+    },
+    {
+      "entry_id": "073de5092596903b3ad431ed195b1885eed8697750247c4a655f878905144714",
+      "en": "Bingo"
+    },
+    {
+      "entry_id": "0e92ba49d7ed5325b7a2189a3d2a039347c65f4b3d6423b433ddb9dfa8af4c82",
+      "en": "In dodgeball, what is it called when an inside player is hit by the opponent's throw?"
+    },
+    {
+      "entry_id": "4070de5774bf654e61568c453de83bdaad7c9838051ed2db7046405035f17d5e",
+      "en": "Volley"
+    },
+    {
+      "entry_id": "a70cfa6f005b4fdaca51bf1401d8cd8fba70b0320a49af2b10cce939af5eb43c",
+      "en": "Alley"
+    },
+    {
+      "entry_id": "fd0544af60ae2c628de92f8cf7f5aea0182e538b2e412bb17f017f4cdf322983",
+      "en": "Curry"
+    },
+    {
+      "entry_id": "b5926b24aab68b7679d1a4b04ab13e78433921a090266aed5572bbac5618fc18",
+      "en": "Malay"
+    },
+    {
+      "entry_id": "85ec47fcfd4436ca84c154663775beb88ccedf32b93b5e0dee2e96b8e638f8b4",
+      "en": "In tennis, what is it called when you return the ball before it bounces?"
+    },
+    {
+      "entry_id": "1b78a87ed538e0eff9ec6c61fcec4a85c6a3b9ff36405a5b87ca1c8d1aaaffca",
+      "en": "How many players are on a basketball team?"
+    }
+  ]
+}
