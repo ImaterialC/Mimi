@@ -1,0 +1,206 @@
+{
+  "workpack_id": "minigames_quiz_Minigames_Quiz_p130_g0002_f1bceffcb7e8",
+  "binding_sha256": "f1bceffcb7e82a1938f84bc06cb1efd4a5f7215c0ff618511eacd83044d4731d",
+  "translations": [
+    {
+      "entry_id": "69acd61ae90daa68136e0caaf742ff2c04d2ccc0c3e1e8a2c074f4592e60f797",
+      "en": "Select all the winning techniques in professional sumo that contain kanji numerals."
+    },
+    {
+      "entry_id": "2ec8d58ff8a99d79001b8163f8b42b61bc7711fbe32096984015a35da7cc77da",
+      "en": "One-Arm Shoulder Throw"
+    },
+    {
+      "entry_id": "a3f0909e60e596d6d482a7c90aab595252a292c8e59ccb8194b2fb20de47c1c1",
+      "en": "Two-Arm Shoulder Throw"
+    },
+    {
+      "entry_id": "4c4538f92c396609781d6562f4d0c2c4516c9729b25308c150f36a5bd8760373",
+      "en": "Single-Hand Throw"
+    },
+    {
+      "entry_id": "851a0c779b9dc07ffd72d0d0dec7dcf29f1a394ea99526599eb919724217c143",
+      "en": "Double-Hand Throw"
+    },
+    {
+      "entry_id": "aa4b523e68d9a32f1e1c64cb4e54cc2a4a9bf11ead11b06bb70ec5c1a34b1925",
+      "en": "Select all the terms used for competitor positions in a 5-on-5 team judo match."
+    },
+    {
+      "entry_id": "62b645ed912bb453aa585c50c7061823931b5b474f566c268ea6b3e0c72258e0",
+      "en": "Captain"
+    },
+    {
+      "entry_id": "a13bda93c0b3bfe7d4a4717cf5e2bfcd3ce9710c826327dda2c5acc51bb2aaa2",
+      "en": "Vice-Captain"
+    },
+    {
+      "entry_id": "f85f7c944416e875d253c1bfeb465027f6bcb9869574b4b0aa54c294ebbc93b4",
+      "en": "Brigadier General"
+    },
+    {
+      "entry_id": "80c788b2d35d2ab9697ee04dbb5c28a825f74b6a821d4bce5dd24a61773187aa",
+      "en": "Shogun"
+    },
+    {
+      "entry_id": "b7b514bf31eaddf67280aad78e60dfc74b5ee4c7b603ae59d00dcf95c2eb3323",
+      "en": "Select all the baseball positions that typically use a mitt."
+    },
+    {
+      "entry_id": "9f2bf05ae8b263f857d5d1d852f7f1ac8a3d63d5686ebf333b12a5116db58604",
+      "en": "Catcher"
+    },
+    {
+      "entry_id": "9e4f9ef7fc95ee0b8d0e0eeca6e80e8ce1e679709fe7c2edc26ed8987fc572fc",
+      "en": "Select all the sanyaku ranks in professional sumo."
+    },
+    {
+      "entry_id": "98ec3aa807804c9ba4d69ff35fe603fa8508176275acf00efa3569b40a8b97c3",
+      "en": "Ozeki"
+    },
+    {
+      "entry_id": "9ae8ed943828ae1110a075908dd79cb4618d865bdfdf1cc0be0ca52a433d68dc",
+      "en": "Sekiwake"
+    },
+    {
+      "entry_id": "43cc78358fac8b73bbeed7ccedb47fcc55b2f8550a11b924668f6268ec5b364b",
+      "en": "Komusubi"
+    },
+    {
+      "entry_id": "af976135fddade673a26178cac82fee2e7c407e4d99d1e19c89341e47950cc77",
+      "en": "Select all the artistic gymnastics events contested by both men and women."
+    },
+    {
+      "entry_id": "21a6a3dc10af63f394e31c5bfbc73c6fd7b485ff6561d10e1fde3c418dddf274",
+      "en": "Parallel Bars"
+    },
+    {
+      "entry_id": "46c2ea895f94d6d26283309eebe37daea70b63e40dcfbb6082b2ee258984dbc8",
+      "en": "Select all the recognized table tennis racket grips."
+    },
+    {
+      "entry_id": "558fd61dca81346bed2083df03d94575f6fd6689f272757348d2d59395c4fd07",
+      "en": "Shakehand Grip"
+    },
+    {
+      "entry_id": "d561aa34e479a339c22788dee7489eabc1689aeedecdd6869eb463288fd2228a",
+      "en": "Penhold Grip"
+    },
+    {
+      "entry_id": "530b90f223b3d4ba9c80d3ee918d365c2445cfec0df402ebc10d47915bbd4066",
+      "en": "Grip"
+    },
+    {
+      "entry_id": "08fdb8441a505a4cd669451ad483a4dd9f888096b4409bce4265e542bc2c5a49",
+      "en": "Pinch Grip"
+    },
+    {
+      "entry_id": "2215a6e0864d6d42b43f0bb7e8e998aaf5ab05e2c94c7cbda1e56ec5db0a908d",
+      "en": "Select all the basketball positions."
+    },
+    {
+      "entry_id": "34fb05f7f12d1ae6d5caba233654e6b11567178700ae36969e3b734e8bbd82bb",
+      "en": "Point Guard"
+    },
+    {
+      "entry_id": "0bb4694215ee22ba766f30069f8d5fa8fe2b15cfd55f9b69d59229d81d4001f7",
+      "en": "Power Forward"
+    },
+    {
+      "entry_id": "9e57bb76d1181bbf22d06ad8e8dbcf37e11ee97aac13a4401ecbf9f8182c9220",
+      "en": "Select all the American football positions."
+    },
+    {
+      "entry_id": "6ebb0bb869fdd3cf5e8cbcd50ecc21a538af5bc8962f8844613c2dac6de42d01",
+      "en": "Running Back"
+    },
+    {
+      "entry_id": "8875fd719ef7a1b9b4ece5c915909c4d165bfc8e90539da2a8ce924d77d92efd",
+      "en": "Center"
+    },
+    {
+      "entry_id": "1d0cbeb1e677c3214bccd3f235a30c9398c4b7eca3afde65098358a1ed57b7c9",
+      "en": "Linebacker"
+    },
+    {
+      "entry_id": "762a50fe14318dae8f3d65073ee274008b173b55f7893a79f92790d72d9c55d5",
+      "en": "Shooting Guard"
+    },
+    {
+      "entry_id": "433d569e380d3da7310bd218563210eb69120bf03436c0ff9defb26c400301c4",
+      "en": "Select all the volleyball positions."
+    },
+    {
+      "entry_id": "7c8d0ba3bade2e06cc0e202e84917ab861ae6e3e2de880ae54b95f24164bc326",
+      "en": "Setter"
+    },
+    {
+      "entry_id": "cf1b5516d59cd246d7b0954b98f817d2ee9d6fb2469eca79d43b7caa3965659b",
+      "en": "Spiker"
+    },
+    {
+      "entry_id": "5cb247e3628fa04f08a29b12ac85efb3821491b996ee59d33d82bb83e5194193",
+      "en": "Middle Blocker"
+    },
+    {
+      "entry_id": "0a2105846ae18aae3ce2006c8587210a7c76b6fae8ee22f2270aad95cf0383dc",
+      "en": "Select all the equipment items that are axes."
+    },
+    {
+      "entry_id": "b41e5c506387e824162b0d3c493ec049c9492ca8f229c9d4491ed46876825abe",
+      "en": "Select all the Union Bursts belonging to summer-version characters."
+    },
+    {
+      "entry_id": "4db97d395d5db23090f25cd2ca0e5aaaf4e6269768be22331ccdf3708f198e7c",
+      "en": "Spread Affection"
+    },
+    {
+      "entry_id": "583875f308eb848f2ba510a695a589501799de579aec9ccc137eb0548459459e",
+      "en": "Sea-Ruling Princess: Dragon-Conquering Netherwind Wave-Splitting Slash"
+    },
+    {
+      "entry_id": "097699ea01403ed2d51ba44f9bcc1bf224d86174451c217e93209b075027cb49",
+      "en": "That's the way!"
+    },
+    {
+      "entry_id": "e6c76c84cd1006b2be3319dabfe9706938855cd87582c2350907503fb0daabfd",
+      "en": "Yep, OK!"
+    },
+    {
+      "entry_id": "9ab86955269cc8ecb04e26c61ec6b7451191a9094b352a7a78c9fc11d6ee2a34",
+      "en": "You're doing great!"
+    },
+    {
+      "entry_id": "531969cb88cdde0aa4d49d1389aab3cbc1da3df604a95365499b9fb7d350bed0",
+      "en": "Take your time!"
+    },
+    {
+      "entry_id": "50cf03f6fb1314ca498e5a29f73a7d5a99797b5dd870593a54af4dd9d291e596",
+      "en": "Just get the answer right!"
+    },
+    {
+      "entry_id": "ef4c7ab4d43deee4e8bb72dcbcd34c4104cd3fd436374c32f93e0b0c09af0435",
+      "en": "Amazing!"
+    },
+    {
+      "entry_id": "a72ace7f72fb993609990801a457fc1654d7ff572c790a8f0b6393b93a96fd8e",
+      "en": "You know this one!?"
+    },
+    {
+      "entry_id": "033e2a7477ea475ec40731687080902c2efaa039c8338f4aabb3f56922252f83",
+      "en": "This one's no problem, right?"
+    },
+    {
+      "entry_id": "8b46941cf5547b1daf8032b27a9d4155eca49ddbcfd6bbb98055759ea4c9239d",
+      "en": "You've got your review down!"
+    },
+    {
+      "entry_id": "9aaf5e320a88302e1be91c94acf4e8aa27d7394b9b03cfc3dc56b9b2e4463bb8",
+      "en": "Another correct answer in a row!"
+    },
+    {
+      "entry_id": "2bf29e66d72c91960a70bce49693493e6dd85f18c1e9c8184c2082740e58b313",
+      "en": "Let's make a comeback!"
+    }
+  ]
+}

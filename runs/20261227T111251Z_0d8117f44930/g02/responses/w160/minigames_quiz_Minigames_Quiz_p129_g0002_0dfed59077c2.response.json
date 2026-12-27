@@ -1,0 +1,206 @@
+{
+  "workpack_id": "minigames_quiz_Minigames_Quiz_p129_g0002_0dfed59077c2",
+  "binding_sha256": "0dfed59077c293f1ce7f503383965cbd98857fa1c2101d945ce2a5790433105b",
+  "translations": [
+    {
+      "entry_id": "08e01e8a0bedb135c650a00aa4f4d1ad06082d225f33ceaca1531ea1d00a7a91",
+      "en": "Dual-Wielding"
+    },
+    {
+      "entry_id": "195e4e0b4bed4f081cb33b2df0e191ff2d915b521a415f831dbb66777af61991",
+      "en": "Thrust"
+    },
+    {
+      "entry_id": "b8293fa34bec3ffabf8c704d3396c7a8f5eb6c83d30184160cccde48317b2723",
+      "en": "Foot Sweep"
+    },
+    {
+      "entry_id": "99b2ce7de545f4c5f7fe40fbe58dfbeb397243159d0cb251bbd2e84a394fdda4",
+      "en": "Stepping Out of Bounds"
+    },
+    {
+      "entry_id": "b42c385debbd84e30313ebaef919c2fddcc8a7c60e63f6afc0f2fd626d748e54",
+      "en": "Select all the valid striking targets in kendo."
+    },
+    {
+      "entry_id": "32e6b1210ee8953d46288a7d5337ee2c9dbe21ed93295c6daac486fd0c853ed4",
+      "en": "Shin"
+    },
+    {
+      "entry_id": "d3d86631f9423a08e7645164895a19a908cea11c479da50b6cb60adf3b764bb8",
+      "en": "Select all the high-jump techniques."
+    },
+    {
+      "entry_id": "e36fdc2d240baa193ce30a44ec2ef7ec7c38d834326a8be7604b970a50bfcffc",
+      "en": "Fosbury Flop"
+    },
+    {
+      "entry_id": "51d19aac13b61075731ddc9956b75483b61dc39e62a2880b9a4194316ca6383d",
+      "en": "Scissors Jump"
+    },
+    {
+      "entry_id": "15d44e9e9eb7668e39245df581765d899a52897d08bf9bd4d38939e416fbecd3",
+      "en": "Triple Jump"
+    },
+    {
+      "entry_id": "f177c67c06774e2c7f85ef60286ae118ef9c1cf0077d533108ba1619b4fa76f0",
+      "en": "Select all the names of standard darts games."
+    },
+    {
+      "entry_id": "91216d9f3b4fa7a895b3ab4eea7041ed0f4eacb8de39ff3e1095af665fa798d9",
+      "en": "Count-Up"
+    },
+    {
+      "entry_id": "3248c974053ec67068a313e81486099ec9ab57574b39b94c92fb7f737b5da49a",
+      "en": "01 (Zero One)"
+    },
+    {
+      "entry_id": "66471c6b74c4c7d24ead83fad750c24ab1b3d91054d33a3ecb8434a80068bbc1",
+      "en": "Count-Down"
+    },
+    {
+      "entry_id": "3677f03bbb91d4e0a899b390cbf615db5a9e2b8dabafc566e04394a915627157",
+      "en": "Select all the shapes used to make a traditional black-and-white soccer ball."
+    },
+    {
+      "entry_id": "e661f93e3b0020d5d02c4b4d49be46c45b29a0e41361c8c8228f9080623875e8",
+      "en": "Equilateral Triangle"
+    },
+    {
+      "entry_id": "a300984e9d40074804a4ebd949663e78a4657b60a29e9fdfea8a13bf47c5b7c8",
+      "en": "Square"
+    },
+    {
+      "entry_id": "5ad2d8ac903e724e6e892bd6a19b79673c871f42911282814cd76d68fdc4102d",
+      "en": "Regular Pentagon"
+    },
+    {
+      "entry_id": "27106cd0f19d0026f173de48151b4190b24b3caabd48b1124f6933263744c30c",
+      "en": "Regular Hexagon"
+    },
+    {
+      "entry_id": "4fb3fcbef38a8efae5cfc4e638679fb7d58bea53e3962e9ceaeacf985e0d196a",
+      "en": "Select all the colors of the flags held by kendo referees."
+    },
+    {
+      "entry_id": "371a0f085c23da71b88c39e0e026ef059891b80b7af593492eda0c6aff4aefae",
+      "en": "Select all the sports that make up a triathlon."
+    },
+    {
+      "entry_id": "4e80c73da2e29a3e0cf18fbcf62b8c7fef60fa562ca36b15a23f42b52a8d7ed2",
+      "en": "Shot Put"
+    },
+    {
+      "entry_id": "9bb678664ad11b06ce7ef3888c687019acd5f0d9b0e37fa94b35ad4e22d52ce7",
+      "en": "Select all the standard types of billiards games."
+    },
+    {
+      "entry_id": "1cda2e2ff9f14920f84e69b60a5a5314bbcfc8d5f48018ddabb23035218de4a1",
+      "en": "Nine-Ball"
+    },
+    {
+      "entry_id": "3efa7034a3a95660c8ea5a91ddba15a3172050f501a3d4b3af58f4bdf392eb8c",
+      "en": "Seven-Ball"
+    },
+    {
+      "entry_id": "4a8c8b40abd60a6143985bbe6b15bf25e067c96ae48c023e0d46d9b8c334da2d",
+      "en": "Five-Ball"
+    },
+    {
+      "entry_id": "183a0876088761ecd4b55818598d893217b9656bddda31ad49b7baea8d6e63fc",
+      "en": "Eleven-Ball"
+    },
+    {
+      "entry_id": "cf7df55ed8d8f8b9b0654307e56dcfbe05b25e500c4903ee044e3fb797360fee",
+      "en": "Select all the events in powerlifting."
+    },
+    {
+      "entry_id": "3a5cd6854f294d2ad27cffb988f742890413acca5c8d5099da86e67d02af756a",
+      "en": "Bodybuilding"
+    },
+    {
+      "entry_id": "619fd06041d3b82f1af00e06ae4de1496b3b7e7b1d4b7cdd7113ffc40c1eea94",
+      "en": "Deadlift"
+    },
+    {
+      "entry_id": "5b81652c49bf9baef1aeece9cc9623f925b5e6c03d965fe03fc865ab6c242f7e",
+      "en": "Squat"
+    },
+    {
+      "entry_id": "db8e73b061b340d2c802f03523e8737205991aabc001b2b6ea7f663e5802b6d5",
+      "en": "Bench Press"
+    },
+    {
+      "entry_id": "3de9d56d8f43f4c19eb56ef1d577259dd0d8a626943588c278afacfff7305770",
+      "en": "Select all the infield positions in baseball."
+    },
+    {
+      "entry_id": "8937ecc8fb08b3370e56962c6d2c861392652392bd2de7f84beb7160ac781bb7",
+      "en": "Left Field"
+    },
+    {
+      "entry_id": "bd889c728c40a2bb74eb59957a997d5efd1c8ffbcf62e47810bc50acdc85307d",
+      "en": "Right Field"
+    },
+    {
+      "entry_id": "d1a83b76cdbc185e2b41213f648d2525c7f1199c19585c21c8d7d8e1da086b69",
+      "en": "Select all the styles of wrestling."
+    },
+    {
+      "entry_id": "245e548f789521d4a1fa3f90ab80b3f92bf74bcab155b3ef636185ca37bd937c",
+      "en": "Greco-Roman"
+    },
+    {
+      "entry_id": "28b3511f9535b0b40ea8ebb42bba2aa0da0a777148503b7aaa1b32e53233c869",
+      "en": "Freestyle"
+    },
+    {
+      "entry_id": "f225d809cbb3df543e015f76f742dc03509f3b7c0c0cfa1d7bb977872f92cfc1",
+      "en": "Tag Team"
+    },
+    {
+      "entry_id": "6aae39c670e27553318841f69fa0c412080875b5f929541f937725e7155226af",
+      "en": "All-Range"
+    },
+    {
+      "entry_id": "cee5fc79679d0b790b06cb826844868a5f0f1ae5816d9dd5f6fc8c6ae4d2d1d6",
+      "en": "Select all enemies with the Magic attribute."
+    },
+    {
+      "entry_id": "adac6c6c963c3863f08835300cfb481fa3d07d2d44672c3d69cb3b9d8bda6ce9",
+      "en": "As of August 2023, select all the characters who have skills that increase action speed."
+    },
+    {
+      "entry_id": "e711ced4a018caa69ea5d91ff45d953aeae7c74773ca83a21953446d84c37d9e",
+      "en": "Select the pin numbers that remain standing in the “Snake Eyes” split, which is considered nearly impossible to convert in bowling."
+    },
+    {
+      "entry_id": "969a9eaf3795387372fe31f4f75c7433c695ce383da210e8f148dc4a019aee9a",
+      "en": "Pin 1"
+    },
+    {
+      "entry_id": "b5e91f6fb7c9b5c63a9004092704c5ca60ca367931b501d94968201b92f1a688",
+      "en": "Pin 5"
+    },
+    {
+      "entry_id": "d7693fd7d0e2752a6534776f26d8e99c5035f84e9c521a7154b82f1532039ee1",
+      "en": "Pin 7"
+    },
+    {
+      "entry_id": "9958f9e0411c8e10ce250df5881d98ed9c8cbba1f83d7de8a095dfd0cadd4ee0",
+      "en": "Pin 10"
+    },
+    {
+      "entry_id": "9074fc3a3efc409eda67bd1292c5f2f1634911e2dcca28149568e28069d1338d",
+      "en": "Select all the sports."
+    },
+    {
+      "entry_id": "769986438df813d06d2dd346b317c042bd7e86ce2a7f38e5b21abca07a83ff1c",
+      "en": "Blanket"
+    },
+    {
+      "entry_id": "1a512f0d8cd85b936ccfd04f99af701e2dda27ef749e9efac9c8e916db4cb936",
+      "en": "Select all the sports that have a “smash” technique."
+    }
+  ]
+}
