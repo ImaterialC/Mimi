@@ -1,0 +1,49 @@
+{
+  "workpack_id": "skills_shared_p07_g0002_e8fd6650b19a",
+  "binding_sha256": "e8fd6650b19a4b94bfe036a5a469b1de4144a6181b18def1695c5259ee2c04f4",
+  "translations": [
+    {
+      "id": "sk_6ef18a0ed33c",
+      "clause_en": [
+        "Deals {1} M.DMG to enemies in range.",
+        "Restores all allies' HP by {2}."
+      ]
+    },
+    {
+      "id": "sk_1db3e9f48bba",
+      "clause_en": [
+        "Deals {1} P.DMG to enemies in range.",
+        "Reduces TP of enemies in range by {2}."
+      ]
+    },
+    {
+      "id": "sk_f6433c9856d8",
+      "clause_en": [
+        "Increases all allies' P.DEF by {1}.",
+        "Increases all allies' M.DEF by {2}.",
+        "Restores {3} HP per second.",
+        "Deploys a barrier that negates up to {4} P.DMG and M.DMG."
+      ]
+    },
+    {
+      "id": "sk_fe96d1a34d22",
+      "clause_en": [
+        "Deals {1} P.DMG to 1 enemy.",
+        "Reduces 1 enemy's P.DEF by {2}.",
+        "On first use, reduces 1 enemy's P.DEF by {3}."
+      ]
+    },
+    {
+      "id": "sk_91b9e7ace83a",
+      "clause_en": [
+        "Increases own P.CRIT by {1}."
+      ]
+    },
+    {
+      "id": "sk_00980052734d",
+      "clause_en": [
+        "Increases own M.CRIT by {1}."
+      ]
+    }
+  ]
+}

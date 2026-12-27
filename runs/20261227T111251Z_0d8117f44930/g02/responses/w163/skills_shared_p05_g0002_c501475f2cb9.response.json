@@ -1,0 +1,87 @@
+{
+  "workpack_id": "skills_shared_p05_g0002_c501475f2cb9",
+  "binding_sha256": "c501475f2cb9a991f7ac71492496514736d410078247c02e66edb032d18d1c2f",
+  "translations": [
+    {
+      "id": "sk_538daf472c5a",
+      "clause_en": [
+        "Increases all allies' P.ATK by {1}."
+      ]
+    },
+    {
+      "id": "sk_859f4aee55d2",
+      "clause_en": [
+        "Increases own M.DEF by {1}.",
+        "Increases own P.DEF by {2}."
+      ]
+    },
+    {
+      "id": "sk_7883b0a72883",
+      "clause_en": [
+        "Increases own P.ATK by {1}.",
+        "Increases own Action Speed by 100%."
+      ]
+    },
+    {
+      "id": "sk_c2e51745d301",
+      "clause_en": [
+        "Deals {1} M.DMG to 1 enemy.",
+        "Inflicts Charm on 1 enemy."
+      ]
+    },
+    {
+      "id": "sk_bcd9c86357af",
+      "clause_en": [
+        "Increases 1 ally's P.ATK by {1}."
+      ]
+    },
+    {
+      "id": "sk_bbba4e8779ed",
+      "clause_en": [
+        "Deploys a field dealing {1} M.DMG per second."
+      ]
+    },
+    {
+      "id": "sk_1af7efefe481",
+      "clause_en": [
+        "Increases all allies' M.ATK by {1}."
+      ]
+    },
+    {
+      "id": "sk_29af4417a92a",
+      "clause_en": [
+        "Deals {1} M.DMG to 1 enemy.",
+        "Increases own M.ATK by {2}."
+      ]
+    },
+    {
+      "id": "sk_48669e989f42",
+      "clause_en": [
+        "Deals {1} M.DMG to 1 enemy.",
+        "Deals {2} M.DMG to 1 enemy.",
+        "Deals {3} M.DMG to 1 enemy.",
+        "Deals {4} M.DMG to 1 enemy."
+      ]
+    },
+    {
+      "id": "sk_c201d65ab1df",
+      "clause_en": [
+        "Deals {1} M.DMG to 1 enemy.",
+        "Deals {2} M.DMG to 1 enemy."
+      ]
+    },
+    {
+      "id": "sk_bd1dfec1ecd6",
+      "clause_en": [
+        "Deals {1} M.DMG to enemies in range.",
+        "Reduces M.DEF of enemies in range by {2}."
+      ]
+    },
+    {
+      "id": "sk_a51b7fa16d78",
+      "clause_en": [
+        "Deals {1} P.DMG to all enemies in range."
+      ]
+    }
+  ]
+}
