@@ -1,0 +1,194 @@
+{
+  "workpack_id": "minigames_quiz_Minigames_Quiz_p41_g0003_dc39326daeea",
+  "binding_sha256": "dc39326daeea670b565ea166ceccf0979dd96f245c4ff209f7096c7cf796f48d",
+  "translations": [
+    {
+      "entry_id": "c9c8093fc923b22a7a3398de7ea559336e1db75a7c75bced02b656ffdcebe00b",
+      "en": "In sumo, when you drive your opponent to the edge but step out of the ring first, it is called an “overstep.”"
+    },
+    {
+      "entry_id": "a59dcfe99fa8c683aaec7e9b5b38f17219488613c45c6d4e4d5d9da933062e75",
+      "en": "A punch deliberately aimed at the back of an opponent’s head in boxing is called a “rabbit punch.”"
+    },
+    {
+      "entry_id": "95f80f7bfed0e75a3ee57c6d8549ef0b73c1e35827197699f0bf3610eebb8a3b",
+      "en": "In snowboarding, leading with the left foot is the regular stance; leading with the right foot is the “goofy” stance."
+    },
+    {
+      "entry_id": "8306ae272f4b4e0295c9a193154d04104f3c524b776fc5acc2e857ed12465881",
+      "en": "In baseball, when the catcher fails to catch the third strike and the batter can run to first base, it is called a “dropped third strike.”"
+    },
+    {
+      "entry_id": "2889d5b40b50af5483188f93a1ce95345e8e4150a1dc32713ae0c19a5c717232",
+      "en": "The white bag baseball pitchers use for grip is called a “rosin bag.”"
+    },
+    {
+      "entry_id": "94bb2339ce860c1e980fd58b1d5f328cac33eb4d41b0a7ae1f70a6ade1c8b12b",
+      "en": "In baseball, a pitch thrown so poorly that the catcher cannot catch it is called a “wild pitch.”"
+    },
+    {
+      "entry_id": "074f03deb0408d46a1a2b74323084beb5428f3ae0ad48662a6193e3e7e8dbef4",
+      "en": "In bowling, alternating strikes and spares results in a score of “100” for one game."
+    },
+    {
+      "entry_id": "bc4bcf37e541b84846024db273125f28c4cab16a98b501453deb381bbed3e6fb",
+      "en": "The highest number printed on a dartboard is “20.”"
+    },
+    {
+      "entry_id": "c3fd4bbbb6819777f46a6fa6addf3fc540e45fa27f394ed6bf59cb76cf9b112b",
+      "en": "In darts, scoring 100 or more points in one round is called a “mega.”"
+    },
+    {
+      "entry_id": "66d8f9c2b4d8fc3961a396c2de8350784d09fefd48de52bfa900a9131ab8498e",
+      "en": "In a swimming medley relay, the first stroke is the “butterfly.”"
+    },
+    {
+      "entry_id": "3567d5d275a8ce2684e1e725edcf185ee427a8d1f42572a5d3226fe77b45cef5",
+      "en": "In golf, a course that bends partway through is said to have a “dogleg.”"
+    },
+    {
+      "entry_id": "8ad943f88e765b2d6f21fefd33509dbfc1780d5e175b2baa3c4909662bb70a18",
+      "en": "Under international tug-of-war rules, the rope is made of “nylon.”"
+    },
+    {
+      "entry_id": "75f4ad4865766a2bdc179ae98cd0c2c7d392e43dc59c6284f3cb0a092748f8e0",
+      "en": "In ski jumping, each judge awards style points out of “100.”"
+    },
+    {
+      "entry_id": "5fbdb47b9819bb1816f07edf2993c2c26bcbabfa7d147a68d4c44dc9c5650cf6",
+      "en": "The sumo technique of clapping your hands right in front of your opponent is called “nekodamashi.”"
+    },
+    {
+      "entry_id": "32842e49d327ad591ca2ab0b61c6a855d4ecbf8df40151f949d1e8e5d2fad8f3",
+      "en": "The club generally used for shots out of a golf bunker is a “driver.”"
+    },
+    {
+      "entry_id": "1484146aacac3c50e2c97bf11df1d38fe7cb193175a7d927899949e12afe0ff2",
+      "en": "In soccer, when a player without the ball runs past the player in possession, the play is called an “overlap.”"
+    },
+    {
+      "entry_id": "6f2e775c95c6baff4872961e4d42bf0cf5ad79a1f3bdb326664d8cc9cabe271a",
+      "en": "Rugby is said to have originated when someone, caught up in a soccer match, picked up the ball and ran with it."
+    },
+    {
+      "entry_id": "9ecf03dc07df3fb2d6ea4f9657b619d66faef1fd4bfeb549e0ea1aed94344f47",
+      "en": "Under international snowball-fight rules, each team has “seven players.”"
+    },
+    {
+      "entry_id": "aa963c50af97b8fafd270be777092538c6cdd14b0412dd3cec2c39c134116e0c",
+      "en": "The strings stretched across a tennis racket are called “gut.”"
+    },
+    {
+      "entry_id": "8a64d2a18dce0b07afd8e4b9a281860560723e865c86a923ab5c58dda14a37dc",
+      "en": "In tennis, winning your own service game is called a “break.”"
+    },
+    {
+      "entry_id": "19e42100ac3c64718e05e00e772a9930627b59617ea477c44b45bb4e2c72ff78",
+      "en": "In volleyball, an attack made by a back-row player is called a “behind attack.”"
+    },
+    {
+      "entry_id": "aa6423c8ffc1bb0ab794bbca3b22ed724483236e70a1b12e12a946559af4a187",
+      "en": "A defensive specialist in volleyball is called a “libero.”"
+    },
+    {
+      "entry_id": "a9caf5ec2bf356208eb27799b8608edd0b07583e219f3a02fe7cdd26de3b483d",
+      "en": "In judo, earning “waza-ari” three times is equivalent to an “ippon.”"
+    },
+    {
+      "entry_id": "f977676ba5a50d4da5a0dd176a8a7148039915d7aef7d26da3f8382a43aefa13",
+      "en": "In kendo, the mental and physical awareness maintained after striking is called “zanshin.”"
+    },
+    {
+      "entry_id": "30eebbbf3fff88fb30b0eb9b890ea4e1ebe4c2924f565878b4d2eaa8533c9a69",
+      "en": "In futsal, when the goalkeeper throws the ball to restart play, it is called a “goal kick.”"
+    },
+    {
+      "entry_id": "507fd32d4d0330e14689443798aceafaaac9f55c968910816835af2265c6806d",
+      "en": "There are “three” gates on a gateball court."
+    },
+    {
+      "entry_id": "143adfdda91769821fd56cb3d24faa2814df35d43368aef713cd2a5df3d6d60e",
+      "en": "A gateball match is played by teams of “four.”"
+    },
+    {
+      "entry_id": "8bdadd766b461ac69481f800d5e9cb2a1032d1fd2fea7b7d2194c5cd72ab63d6",
+      "en": "A sport similar to kendo, sometimes written with the kanji for “long sword,” is “naginata.”"
+    },
+    {
+      "entry_id": "00954d2e376c32b71c927df5b9d6c1375d4a3a4c3437496dd5797cd323725a2b",
+      "en": "In table tennis, “toweling” means wiping sweat away with a towel."
+    },
+    {
+      "entry_id": "9c2ff09d161816fe3bb3e74d09dcc00e729a04a4f43aa539cada01f7e84998e7",
+      "en": "In table-tennis doubles, either player can hit the ball, whichever one has the easier shot."
+    },
+    {
+      "entry_id": "3c32b7915f5a8c2b85e12e1e0529fc63f864cecd33d927262f78fdeb83d1e35b",
+      "en": "In baseball, the system that lets a player who does not take the field bat in place of the pitcher is called the “DH rule.”"
+    },
+    {
+      "entry_id": "27669a1f65ac24696cd59f9aafe17e7e87e8ebb1cfd55cc06c6cae4f124488f1",
+      "en": "The sport that gave rise to the phrase “hit the bullseye” is “kyudo” (Japanese archery)."
+    },
+    {
+      "entry_id": "5ad909d24fcd172276af49f53c94af72776e79f4899f72db2a825d577eb291c8",
+      "en": "In the mini-game “Run, Summer! Ultimate Beach Flags,” [[G_F_1028]]’s Union Burst effect is “Speed Up.”"
+    },
+    {
+      "entry_id": "3e334937e71a1ba0229213e56429d089de30a01bfb2330c5c2f43031f3229d49",
+      "en": "In the mini-game “Run, Summer! Ultimate Beach Flags,” [[G_F_1029]]’s Union Burst effect is “Speed Up.”"
+    },
+    {
+      "entry_id": "6f0e54d520fbfaf9f1db484a82986ec55bd8c65731995b9f817ff9aa85e02d1d",
+      "en": "[[G_F_1126]] (Angel)’s Unique Equipment 1 is “Happy Angel Arrow,” while [[G_F_1044]] (Angel)’s Unique Equipment 1 is “Happy Angel Bow.”"
+    },
+    {
+      "entry_id": "901d0dfa29ea2531703a665c1c8160386d444603c739a410c10f07f65c65e541",
+      "en": "In the mini-game “Intense Batting Training! [[G_F_1111]]’s Home Run Drill,” [[G_F_1111]] pitches only fastballs."
+    },
+    {
+      "entry_id": "a1d899351760cd67a98664eb94cbe0586d29cdc50fad9fef333af79ed891550d",
+      "en": "Among the batters in the mini-game “Intense Batting Training! [[G_F_1111]]’s Home Run Drill,” the one with an S in contact is [[G_F_1049]]."
+    },
+    {
+      "entry_id": "1b048d9cc405333c08571549f38cabd6fc1e1e37d47e86478dd0de195ccb5554",
+      "en": "Bug"
+    },
+    {
+      "entry_id": "80cb78a2da70cb9abe14ea591c11e214f717829c091ee50ea515e1d5e6d3d2b5",
+      "en": "Baku"
+    },
+    {
+      "entry_id": "c373fadd626ec9afd326a08356c8e2c9ab2575c33c5c9cd43799fe5119530b92",
+      "en": "Hug"
+    },
+    {
+      "entry_id": "f8ed663f89838444e3747ca31b50c1c64a41d0649cfed2309047b14306084778",
+      "en": "Pug"
+    },
+    {
+      "entry_id": "10ff040943bdd31b2c5a9e7ae232b31f52b4006146a5e751dc6b747086617dc2",
+      "en": "What do you call an error in a computer program using a word that means “insect”?"
+    },
+    {
+      "entry_id": "cee0fa52302eda224c0d602ffc3976110f6a231c9a353b9b98f1d7224804e4e0",
+      "en": "Technology"
+    },
+    {
+      "entry_id": "f777c20893a3d8be61a3726b2bd8d3f24628d4150b6305c08bbde584c375f0f0",
+      "en": "Technique"
+    },
+    {
+      "entry_id": "32d65091da080d573b0be4a4bfac90db5c23d0290d45705b6826268556ddb45b",
+      "en": "Take"
+    },
+    {
+      "entry_id": "eed8871e48a5e2d56b2926411bd0ffbb20b89047230b8cbcfcb3617329cd2a89",
+      "en": "Wrist"
+    },
+    {
+      "entry_id": "6f04b971fa774b3e5c22b5c82e1d5d623696babb8dd5e750e509f56713dcf599",
+      "en": "What does “tech” stand for in “high-tech” and “nanotech”?"
+    }
+  ]
+}
