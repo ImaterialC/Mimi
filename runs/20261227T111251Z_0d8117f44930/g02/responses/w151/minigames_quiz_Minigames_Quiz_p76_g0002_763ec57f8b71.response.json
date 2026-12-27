@@ -1,0 +1,206 @@
+{
+  "workpack_id": "minigames_quiz_Minigames_Quiz_p76_g0002_763ec57f8b71",
+  "binding_sha256": "763ec57f8b71eff6178e6d6a465da934bd51e75069f4504f2408978734104bfa",
+  "translations": [
+    {
+      "entry_id": "9d5fe828623910947cacc5c63de1a20d4c034f8d0578ffac7728a79dd408ffaf",
+      "en": "Point of application"
+    },
+    {
+      "entry_id": "e98b68f142628ef722e09f8e8f4460511554351a531e1de56bab22fb3aa8af47",
+      "en": "Fulcrum"
+    },
+    {
+      "entry_id": "0a6827a904f48cfc8f0bcad123d921d2b4b9c34de7dd50d279f117f25cfc47bc",
+      "en": "Effort"
+    },
+    {
+      "entry_id": "4eafa97b7e7f8a61e318fe66ccb9bc0d087adc74eb2a34b0df94c48c3e961c66",
+      "en": "Intersection"
+    },
+    {
+      "entry_id": "e9c1bf76ff544ade1a3cf58fa8cf43a09638f54ecb9548e59179f4766a5217a7",
+      "en": "In the lever principle, what does the blade of a pair of scissors correspond to?"
+    },
+    {
+      "entry_id": "139405763348534c2d32b5577438f1be61f67a45c7f0d4ccd88772fb2a204a7f",
+      "en": "Foehn effect"
+    },
+    {
+      "entry_id": "683e0c678919646294401523545739319ba5595a05378f3484714a39a8d55d83",
+      "en": "Jane effect"
+    },
+    {
+      "entry_id": "ad77adb3ffc47d24be5616ade12ee16ef5dae1dbf3955489484323ed3e4bf6fb",
+      "en": "Dune effect"
+    },
+    {
+      "entry_id": "c61dd5755f0dc2d25182ac247769c46c8e1b26d9bcee029e40642605869fefae",
+      "en": "Zoom effect"
+    },
+    {
+      "entry_id": "3b0b7e47361d5900d861d0faa481e048611533158dcbfc94e6b942fb7d341c9f",
+      "en": "What is the phenomenon in which air becomes a hot, dry wind as it descends after crossing a mountain?"
+    },
+    {
+      "entry_id": "54dc661476b821241578e91bdc8967a2e6d244d49ff5a61497cda49c422ca7d2",
+      "en": "Which celestial body is the element helium named after?"
+    },
+    {
+      "entry_id": "430152753328006b5c92326f024ec7ac65d9dac329b14ce787353121e120eaeb",
+      "en": "Stratosphere"
+    },
+    {
+      "entry_id": "98b511273914e5b4383d407cbadfd11c894926f82830f7acb11d5ac4669806f6",
+      "en": "Thermosphere"
+    },
+    {
+      "entry_id": "93e497673e8aec8aa53a50521dcdb9af199f3341341839d36f2dfb135d79c18d",
+      "en": "Mesosphere"
+    },
+    {
+      "entry_id": "86711c6c2a041c15514da35cc91a9992ff4a9cb802df830c3df1ef0634ee604e",
+      "en": "Troposphere"
+    },
+    {
+      "entry_id": "593c58069696e3acc6fece9c76b5f10bf9d29594262be16e4c9466bac9f03edd",
+      "en": "Which of these contains the ozone layer?"
+    },
+    {
+      "entry_id": "ec146bbeab12bf57d0190f2d7c214207868a163a874107e45157caea8d1224f6",
+      "en": "Which planet in the Solar System rotates in the opposite direction to the other seven, with a period of about 243 days?"
+    },
+    {
+      "entry_id": "dfe0bb497e46cd8dd6d0812b40eb120bbd4cb659b2c8322260a2ba05c8e934b4",
+      "en": "Improper fraction"
+    },
+    {
+      "entry_id": "09801ad43f36d9f61b69dae6ba18eb7098b3eea9cdb201e4b9b5cd554d7f1d07",
+      "en": "False fraction"
+    },
+    {
+      "entry_id": "7e2cd4f3cfa75f1cf9b8b904103118415f6c2b47b79f0bf5ff3becda80bccd10",
+      "en": "Multiple fraction"
+    },
+    {
+      "entry_id": "2b7348bc5e7e5fd92f9463b3c85f663385270f9e842ac79df3e496f036eb04c3",
+      "en": "Great fraction"
+    },
+    {
+      "entry_id": "f9225af7752c0a4c5f14a3bae8265e969d19eaa4070f12ab56310f1f58190eee",
+      "en": "Which of these is a fraction whose numerator is larger than its denominator?"
+    },
+    {
+      "entry_id": "dd2c434053f1125caca14b59b5ef819a3636e5ec97c0c566c7af5d496643a2fd",
+      "en": "One fifth"
+    },
+    {
+      "entry_id": "4882e0d8ca837af3d41ae54b48591a9cdbd29fb6c33035c42ba4f4d344297fb8",
+      "en": "One seventh"
+    },
+    {
+      "entry_id": "7aaaf42a6abef8e6e1e60361cd3ef72f3d5c2fbe3417d26b9f6a36517c2fb4a7",
+      "en": "What is the probability that the sum is 7 when rolling two standard dice?"
+    },
+    {
+      "entry_id": "043dfddfe3732d0ff5e8c5f3a5f66ca1833f415e28407c086ad46e158f7d69d1",
+      "en": "Mysterion Coast"
+    },
+    {
+      "entry_id": "7b5d3183f1157bf4546a0eef5ec0020fb8a12c6ad0ac730e8bdae54977a31b5b",
+      "en": "Blizzard Coast"
+    },
+    {
+      "entry_id": "5d74cdf624fff08d20a6fcd6f3357e7914a7260173c92a0e4b6693aa2c1e1ff5",
+      "en": "Oedo Coast"
+    },
+    {
+      "entry_id": "3f64836f2d6b5c65d4e51b1c8a8345134147d10bd98db6ac8deceab189162df2",
+      "en": "Which of these is the name of the coast south of Landosol?"
+    },
+    {
+      "entry_id": "81150e491c2193f02141db91a5597b782684588922cbefa47f46f3225e07674b",
+      "en": "If you use [[G_F_1024]]'s Mysterious Sweet Apple in the caravan and roll the dice twice, what is the expected value of each roll?"
+    },
+    {
+      "entry_id": "b3844a39cd9ae99a65c208f6731bd6ca30518f9f9e5b1db7ff3ad92e71b125e3",
+      "en": "[[G_F_1024]] is on the left side of a large balance scale, and [[G_F_1090]] is on the right. Who must join the right side to balance it?"
+    },
+    {
+      "entry_id": "1fa2e78d7757abe1f31c6cab9f54b0a3625b15fec8174f2d2f00888ecb0765d0",
+      "en": "Dorothea Marsh"
+    },
+    {
+      "entry_id": "dbb10284ef0dac7185091142f0a7d0814ef526de382b1360534d9264df43b8aa",
+      "en": "Nansei Marsh"
+    },
+    {
+      "entry_id": "607049441b7f7bec2ee3fa0b8bec0a5d9aff1a8dfd93d66f0a90dfe0c33ca468",
+      "en": "Talia Marsh"
+    },
+    {
+      "entry_id": "5b560e7020853c9a4d21ae9f9ee4940e861028b657625fed0f0c2dbdfac3b0cf",
+      "en": "Juno Marsh"
+    },
+    {
+      "entry_id": "280942f6864efb09955b243d4349eb9f745305d8bf4415e5fd750a035070f1ee",
+      "en": "What is the name of the marsh in the southwest of the Astraea Continent?"
+    },
+    {
+      "entry_id": "8f818ef952b65b0e42cd1cd5be2e2900f205bcbbbfc847d7030d3b31b4a61de2",
+      "en": "Propina Cape"
+    },
+    {
+      "entry_id": "a0e8d283936b2d549985787673bc1db0b1bb2fe318684551bee3718bced4ba95",
+      "en": "Cauda Cape"
+    },
+    {
+      "entry_id": "64fa3f704297e479037c74c6476d35e95f4d582f4fa75d2ff67df08e6b782041",
+      "en": "Esta Cape"
+    },
+    {
+      "entry_id": "3220649d8adb75aee924f4bc474f18e1189d9dd0c320ec219bd1cd86a246f7f3",
+      "en": "Futera Cape"
+    },
+    {
+      "entry_id": "fbaf24d25b041fb3755891b800b3d39bbe1f35dae6c9292199e1049e8a029676",
+      "en": "What is the name of the cape south of Elpis Island?"
+    },
+    {
+      "entry_id": "6de54060525431f371beda8e9ecbdb4a6499b10f805d8a28336204f860d003c4",
+      "en": "Unit bath"
+    },
+    {
+      "entry_id": "85e978f7078cf722ab5b25d8119b312dcf04360fcd750c759314d65daceda652",
+      "en": "Shuttle bus"
+    },
+    {
+      "entry_id": "ef42371bf00e1f5ba165794c743194cd9b334f6a5010fd3a41e326fd269f8311",
+      "en": "Local bus"
+    },
+    {
+      "entry_id": "7455fbf8c6131ba7f9fe51c45df04607e1fc06069df26eb4ac1bea54394d988f",
+      "en": "Single-driver bus"
+    },
+    {
+      "entry_id": "215721faabbbf91026c84431fead8726bd92ef21f98e99e0a11532af6b312c9c",
+      "en": "Which of these is NOT a vehicle?"
+    },
+    {
+      "entry_id": "29de9996d9dddbb93abe6632fb7ef01d3f83f0005434a478f4068dcb5f1bbf07",
+      "en": "Bicycle"
+    },
+    {
+      "entry_id": "76570c8b869ce6ea933b43245255067899f5baafa12667d6252a6d9040d09a88",
+      "en": "Ambulance"
+    },
+    {
+      "entry_id": "ee713b1d7eab432bfb5a4f4e9a2d89dc1ec36d1b5c80b58dfbb0c51993a4b2b5",
+      "en": "Submarine"
+    },
+    {
+      "entry_id": "235f175be9c66f2daa4c69bfb2c67e2f5e51df067d5fac261fb0bd10e3e6aa54",
+      "en": "Which of these vehicles has the highest top speed?"
+    }
+  ]
+}
