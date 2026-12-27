@@ -1,0 +1,194 @@
+{
+  "workpack_id": "minigames_quiz_Minigames_Quiz_p86_g0002_070ae3b002c7",
+  "binding_sha256": "070ae3b002c7c63fd873d70a9acc51be49d65ec630aebec832ab402b8a6fd1be",
+  "translations": [
+    {
+      "entry_id": "772d4a4f17d755e2d104a0a29c44aa0c7beb0bf26e5c491f1b1b1c4e91c8ca74",
+      "en": "3.3 square meters"
+    },
+    {
+      "entry_id": "5c18b84608dff61dd4f0d85a15abca5a2d668fa7b2b1c3780f2eb6412f66c357",
+      "en": "4.4 square meters"
+    },
+    {
+      "entry_id": "727ba327e3055cf11d8e24befe8816a1f7e808ad0c9af471f3b96537e8596c72",
+      "en": "5.5 square meters"
+    },
+    {
+      "entry_id": "45f374629df3d6fd6080ba9a8687e4972de5d0486386e8c04c68e068d5f84d8b",
+      "en": "6.6 square meters"
+    },
+    {
+      "entry_id": "19b9e59385849599990ee2189b4725ea9cd81fe4f27ff3090a76d9afd92b84f3",
+      "en": "Approximately how many square meters are in one tsubo?"
+    },
+    {
+      "entry_id": "ac3c067f1f6e988d2eb20e68f6fab05aefbcf69ee90fe279155d951ab7dd79a0",
+      "en": "Sixth-degree relative"
+    },
+    {
+      "entry_id": "2171a11b9ff48a87e85cbac92806799be3273660bb482cd27a93487874993746",
+      "en": "Third-degree relative"
+    },
+    {
+      "entry_id": "4bb1135cfa4d5147966f141c33b6f5b37b2b5b97887bad288ec0992391c7c28c",
+      "en": "Ninth-degree relative"
+    },
+    {
+      "entry_id": "c02dc767612d671e5d6b6bad53fc8c3c438f9c3281f03abf75c358a301c3901a",
+      "en": "Tenth-degree relative"
+    },
+    {
+      "entry_id": "4d0fac62360d23d695231b96e1f5aa49955443404dcc6b746d92e6a0f5640465",
+      "en": "A cousin is a fourth-degree relative. What degree of relative is a second cousin?"
+    },
+    {
+      "entry_id": "58f78b302b3b9d8b2d729083c4d0f5350d5c1137f24eca88867c6f9e673cc8f7",
+      "en": "Which of the following paper sizes is the smallest?"
+    },
+    {
+      "entry_id": "0cf3404af097b7e76a7f8eb73362bbdbd17b6fc7b97a5b01fc02286c84d8f4c5",
+      "en": "What do you call the person who receives an organ transplant?"
+    },
+    {
+      "entry_id": "c26e115f56018e19ef86dd7956ee996d995ffd602e3ad826b1f8c91c89501c31",
+      "en": "Legally reserved share of an inheritance"
+    },
+    {
+      "entry_id": "cbe90100f9a0b7c22a3b3e5420a7449678ce237c7590b8471fbdac751ceedce0",
+      "en": "Reserved teachings"
+    },
+    {
+      "entry_id": "27c0f78614717ae0cfebfb032b867623d82c503c97cf0d63693a54ef60f750c0",
+      "en": "Reserved orders"
+    },
+    {
+      "entry_id": "28f0c7655984da719c67ac36797bdd44cd5f7e6a1c58750b9f476e3de1af88df",
+      "en": "Reserved love"
+    },
+    {
+      "entry_id": "92c623b74b7dd1802711e04bc637155d71bac1429c9b82ee7d2c5b0ea96a1c9a",
+      "en": "In inheritance, what is the term for the minimum portion guaranteed to heirs?"
+    },
+    {
+      "entry_id": "51c9e2fb82ad07c6e665daf15a5a900281933aeee78172df9e8bf7c43299907f",
+      "en": "Public health center"
+    },
+    {
+      "entry_id": "79d4bb739796893759df3afbc8040ff2ffd2b75164017f76ffcc7297a4713208",
+      "en": "Elementary school"
+    },
+    {
+      "entry_id": "0b89880a55dedffd5be79dee254ad76461dfdaa580ce2aaac9e800c1bcaf6cbb",
+      "en": "Tax office"
+    },
+    {
+      "entry_id": "d8465d07682a6c9469c0cdccd92837b5c8b66740d074aa6fbde62bf9f6992fc8",
+      "en": "Bank"
+    },
+    {
+      "entry_id": "78bb5ffba60f409592ea4229253fe28dcb187c9112e662e526534fd89efd39fc",
+      "en": "Which facility is represented by a map symbol showing a cross inside a circle?"
+    },
+    {
+      "entry_id": "e61ebd2f1bec453f0f25ad1a431bdd1af09e0037c6f144d22c3f03657697d8b4",
+      "en": "Compulsory automobile liability insurance"
+    },
+    {
+      "entry_id": "c04909205854749d4e0d38e2c63c99e3f95947068d1f64993f7522ceb1df17e5",
+      "en": "Private annuity insurance"
+    },
+    {
+      "entry_id": "7cdf3f69dbc2c20eeba2c5f8de334cedba9622799fd927226f394a50eb2f4a62",
+      "en": "Family accident insurance"
+    },
+    {
+      "entry_id": "1f0ca7ef6c03bcc03da3e82802902432d152edf17cc7a62dbb61dce396deeb80",
+      "en": "Fire insurance"
+    },
+    {
+      "entry_id": "9561e62fc909be4736088b4028d3a8ad052c89925561bc558f7f6686b5c5b695",
+      "en": "Which insurance is mandatory for automobile owners?"
+    },
+    {
+      "entry_id": "cf2f2aa51e0048beef92c6c57f22d9f96eca75ae586da2491c745bf490c43e34",
+      "en": "Water service"
+    },
+    {
+      "entry_id": "613d7df68d51b3e1b21f48073fe323afdb4d84e419ab88b8bcbd9d62507243ca",
+      "en": "Gas service"
+    },
+    {
+      "entry_id": "dbcc83d2d5a8ff91ae39809776200cbac89da3ba2a6255a06228b1f61a36ab00",
+      "en": "Electricity"
+    },
+    {
+      "entry_id": "465ad0005097a8773685c0c68e8f3e33dc68502b650415e50a7acf101eaa355c",
+      "en": "Landline telephone"
+    },
+    {
+      "entry_id": "0101eeb83e439116979e6bf257e91481f79672fadf58f5db8d877dbaed379b87",
+      "en": "Which of the following is administered by municipal governments?"
+    },
+    {
+      "entry_id": "092f5e53005ceafb393ea2a445b4a37eebed01b0ffb9a104267ea8d0674fd527",
+      "en": "Medicine coated in sugar"
+    },
+    {
+      "entry_id": "19421f1fab5f7ceed13d452ea1a8ea1c04794182ffc22217e6941d658138f7eb",
+      "en": "Medicine that takes effect immediately"
+    },
+    {
+      "entry_id": "895fe4474754427cfa30df9f5d48f5a6113cc8b1a1e0554a2fc1bb122e792e00",
+      "en": "Expensive medicine that is hard to obtain"
+    },
+    {
+      "entry_id": "8181acdee1e34d691d0040f0b2d3ea700eec68ed4a5dde0b96cee6fe37b10ef6",
+      "en": "Medicine obtained from a distant hospital"
+    },
+    {
+      "entry_id": "8535f73f65909fe62af3c65bb840a352742969e6aa5ef41bbad991a5d627220d",
+      "en": "What kind of medicine is a 'coated tablet'?"
+    },
+    {
+      "entry_id": "97a233db2dc05930b0133da26554ded20bc82b71963d9b081d92971aec6f47c7",
+      "en": "Current assets"
+    },
+    {
+      "entry_id": "fb31a7445709787cf40a3c9460eb00bf435b658c084bdf759e3ff433c73dcd89",
+      "en": "Fixed assets"
+    },
+    {
+      "entry_id": "58e4cbf42027f25a6a98f72396a520e86c8a0dca037dd769462540b55dcc342f",
+      "en": "Action assets"
+    },
+    {
+      "entry_id": "ecdcd696f533d72d170c9a3471fd5da8a71c3a5a23dc9e00c6f7dcb7f9a254da",
+      "en": "Confirmed assets"
+    },
+    {
+      "entry_id": "5b686843779c06be925bd29aca29f24d23903561a1eafb487a50bfd440cf959b",
+      "en": "Which assets held by a company can be converted into cash within one year of the settlement date?"
+    },
+    {
+      "entry_id": "630fa82993b49f9315d494a5a8086cdef796d463c16623118835f4c85f69ad12",
+      "en": "Coming-of-Age Ceremony"
+    },
+    {
+      "entry_id": "50dce1b6ed839f70ca0970172d8b9fec4992f6bbecbd63e169dd639444c460ea",
+      "en": "Birthday"
+    },
+    {
+      "entry_id": "e124e308260fca7dbe190238217ad7b19fa956014f21eed8d4d724d00ea89084",
+      "en": "Respect for the Aged Day"
+    },
+    {
+      "entry_id": "ee6076ccc0836cfe18ee6996cd5d631bd698eabd392d11d6f0b48a41d355b9cf",
+      "en": "Silver wedding anniversary"
+    },
+    {
+      "entry_id": "d1961c2a43dd96befc8f286ee7715a61c9e7439a66d0c7d14b4f48e6c8919186",
+      "en": "In the phrase 'weddings and funerals,' what does the 'coming-of-age' part refer to?"
+    }
+  ]
+}

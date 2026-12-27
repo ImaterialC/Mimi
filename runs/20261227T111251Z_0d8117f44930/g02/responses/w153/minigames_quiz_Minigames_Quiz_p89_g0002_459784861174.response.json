@@ -1,0 +1,206 @@
+{
+  "workpack_id": "minigames_quiz_Minigames_Quiz_p89_g0002_459784861174",
+  "binding_sha256": "459784861174b1eb48e6d2867bdb217d4a2b48140f952a92750b00a7a8033bad",
+  "translations": [
+    {
+      "entry_id": "c95083a8e33035e3393955f9708c6690f40a198f1b404cceb6fbb55a4aeb0e1c",
+      "en": "Green onion"
+    },
+    {
+      "entry_id": "fd26e06031d8fb5cded523e2b970070c3541cdb24cda08393b4ce8697de605be",
+      "en": "Daikon radish"
+    },
+    {
+      "entry_id": "62f95fa7829e84d495be45c1dd6ee9be14c5aaf280ac1ccbb14074c63e219874",
+      "en": "Okra"
+    },
+    {
+      "entry_id": "0e7ce98a7129c939b8ac6ce98343a547bc9a66f95e4555560e295eaed8db275e",
+      "en": "In the soba dish 'kamo nanban,' what vegetable does 'nanban' refer to?"
+    },
+    {
+      "entry_id": "d8c8f508a0f2a57dae82efc6527371413c4316a6644c2e5a77b38fe267be161c",
+      "en": "Salt water"
+    },
+    {
+      "entry_id": "72006bc9f60ceacd6df9f38288b3f8a63d050f2b0994bb14b097382d16c238d1",
+      "en": "Fresh water"
+    },
+    {
+      "entry_id": "345648bf495c580bb83b208cc79ab00e28c36510ba5b42c8bcede038da83c5a7",
+      "en": "Muddy water"
+    },
+    {
+      "entry_id": "495cf6b811134a7cbdab9bd2ea044ebbe6d065643f808c5998a4b8824f3e327d",
+      "en": "What is commonly used to soak peeled apples to keep them from discoloring?"
+    },
+    {
+      "entry_id": "add0b711d7293fa369221af30614e7e00b1ccd726054427502d5d952a7e0768e",
+      "en": "Century egg"
+    },
+    {
+      "entry_id": "b1dfeef181961aa530ea210372b45be87c4cc00bb084246c588147e7ebca8d20",
+      "en": "Peter Pan"
+    },
+    {
+      "entry_id": "0ce36e5b1f8f2a31b5bfb4649e5ba052bf0c6defddf667216136c9d712cabb24",
+      "en": "Pita bread"
+    },
+    {
+      "entry_id": "56354a3b5c454d38a6219c288da1dc9ad7b273bc10963b0d0da617a3b4901017",
+      "en": "Pecan"
+    },
+    {
+      "entry_id": "c680026a944a6f261ccbd37557ec457034b5988b69f96b7447dc1d32aa7e45a3",
+      "en": "Which dish is made using duck eggs?"
+    },
+    {
+      "entry_id": "886e6ac53f2d77568177785083c60588076b0ed175835372bd30af0ad202477b",
+      "en": "Puree"
+    },
+    {
+      "entry_id": "0eae16cd84c344a5a284a053d2eeac1e3f52d11f6cab6ae7e1aa2094c5161b5c",
+      "en": "Glacé"
+    },
+    {
+      "entry_id": "2fdc5b11a2a352c3b68e903b640c4857c64945520f25950b0efab9c76f0a87fb",
+      "en": "Soufflé"
+    },
+    {
+      "entry_id": "d8e765c298d599294aff22a9639d813087d6799c9eeea6e12ac44e4e8c3a290f",
+      "en": "Pâté"
+    },
+    {
+      "entry_id": "d7bfadd458c8e6aafd976a84fc9187f7c1a59e7daa1b8ed1a59b00cf1d296fef",
+      "en": "What is the French term for fruit or vegetables that have been mashed and passed through a sieve?"
+    },
+    {
+      "entry_id": "c69f45c413ff3e23cc91fd8a035356e168cbbccb7389eb575cce1eb8cd378131",
+      "en": "Croutons"
+    },
+    {
+      "entry_id": "9cb5960ef7425e6dc61b5b211df1cb228c00b75cf65368cd5e00f877341ce812",
+      "en": "Terrine"
+    },
+    {
+      "entry_id": "6b9fbb53a9a64b012002b1795621544b40da192f644cabc50d6dd05f46171d60",
+      "en": "Shallot"
+    },
+    {
+      "entry_id": "f372902292684772fed262517892a552ee945c14bf95319340bad0a14162fbc6",
+      "en": "Praline"
+    },
+    {
+      "entry_id": "ece8508652b1857e78750eb68bb2e90840fde9c9db5db2543e593653bdd35123",
+      "en": "What is the diced, processed bread used as a topping in Caesar salad and soups called?"
+    },
+    {
+      "entry_id": "3698af1addf21af1664df4225c8fcaacf46e2ba067b49f25e0aa56334f4a7575",
+      "en": "Katsuramuki (thin continuous peeling)"
+    },
+    {
+      "entry_id": "b864c21819864921cfa3d2b3b05eb9c0bacdf40ef2aefb8a9cab527f27c5a888",
+      "en": "Cedar peeling"
+    },
+    {
+      "entry_id": "da2d5425c0d6a9ab206fb5ccba4ff369dcb0b293484a6c0433116a3b54ba86b8",
+      "en": "Pine peeling"
+    },
+    {
+      "entry_id": "db0db34691e354cdbd2b5016d6139dce756f06a0972fbc8bd1c6b1b78af95b24",
+      "en": "Oak peeling"
+    },
+    {
+      "entry_id": "11164401463afcd3566094318342e3fa0d34caf90bb71e9b86abbd832f576e8e",
+      "en": "What is it called when a daikon is peeled in one long, thin strip?"
+    },
+    {
+      "entry_id": "0f32516afddea6b703ce83ab2d218f002cd795da7574b5078447c9a71a5737c9",
+      "en": "Uiro (sweet rice cake)"
+    },
+    {
+      "entry_id": "695951741bfdd7b49c593b3c0bf2817e7b31dd63c86f16de0a4a6fbe982ac01f",
+      "en": "Warabi mochi (bracken-starch dumpling)"
+    },
+    {
+      "entry_id": "d799ed2922d6348db9a11552680244a152261f1403ca626dbe23e8957aeb34a5",
+      "en": "Which Japanese confection is made from rice flour?"
+    },
+    {
+      "entry_id": "25c864ca8a4b77451f5efc77dadfee5172416a8c3856a393ccea797a386836ad",
+      "en": "Paella"
+    },
+    {
+      "entry_id": "4f44e424ff6d8e4960bdb1be780a53f4eff0061f3622530c1a8694635dd101bc",
+      "en": "Lasagna"
+    },
+    {
+      "entry_id": "37ae6921c95a80c25cff7e6c7e7b0b865fb621c96563a316956c68e6cf46eb95",
+      "en": "Bouillabaisse"
+    },
+    {
+      "entry_id": "2fe7f6c234db6cf67d6fb052f62a1195f7cec718b142d7d898d936ad745ed6d5",
+      "en": "Which of the following dishes has rice as its main ingredient?"
+    },
+    {
+      "entry_id": "bd47d5498b356aae830c02e18d442ec471f0857af75df4a7a51e481b49b3ea03",
+      "en": "Novice Adventurer"
+    },
+    {
+      "entry_id": "0236c761af29122cd5e5759d77d2df64e4bd112e85a36198cdb8a0f50a3de1d2",
+      "en": "The Beginning of an Adventure"
+    },
+    {
+      "entry_id": "71f77fd197df2acb04666d0da91546358e254ea7e561ed2b7edf946d7a26f711",
+      "en": "Naked Adventurer"
+    },
+    {
+      "entry_id": "9991a580fb210bc53319397184fa2d1b5d5e2bdec2a3464c8ceacba2b537312f",
+      "en": "Which title is selected when the game first starts?"
+    },
+    {
+      "entry_id": "64711dd1f21550f6c1c558bd95cd1457db1413ce0948af657671a56c872672e9",
+      "en": "[[G_M_1027]]'s Beauty Pageant"
+    },
+    {
+      "entry_id": "75a9e7b4b009a28d791b72e2138b271e6d2c3bea742ef87009aba890197c8bfe",
+      "en": "A Feast of Beauty"
+    },
+    {
+      "entry_id": "729ab530c8f21c13168421d6556cb0616ad192ed0836d79f34a07481dc486058",
+      "en": "[[G_M_1027]]'s Beauty Check"
+    },
+    {
+      "entry_id": "325dbba3a336ec7be8d7be9a3a745a6d62664bab6dbc0307d43aa81425c79bf3",
+      "en": "A Messenger of Beauty"
+    },
+    {
+      "entry_id": "72311eb2316fa6b4ccf2b91fd4da6e7987e4df6d7881d6e0e33281a1f53f4626",
+      "en": "What is the name of the mini-content in the event 'Vampire Folklore: A Feast of Night and Beauty,' where [[G_M_1027]] talks about the princesses' beauty?"
+    },
+    {
+      "entry_id": "0e3161fd40dc92d7e36138aaf834bbd6651b3140b70b8069128b3d2abdbc3a40",
+      "en": "Which dungeon rewards the Guild House furniture 'Peerless Egg and Heaping Rice'?"
+    },
+    {
+      "entry_id": "c0c56e130d3267e9a8b0c968e8483acb3ec48fb789c625099adca5dedb111ae1",
+      "en": "Recollections Defrag"
+    },
+    {
+      "entry_id": "a0d8b505236526e754f2a30e359e057bfede7a0e33a10ad4e24a2282317d4a3a",
+      "en": "[[G_F_1119]]'s Memories"
+    },
+    {
+      "entry_id": "41938c51df3bb090ce9cd3948ff138a28a0154b5adb2a2fac94e18d54e54e799",
+      "en": "Memories of the Past"
+    },
+    {
+      "entry_id": "c3c2df51527949d77bc761508397192bf4450e782659734b538b4d456b4d323e",
+      "en": "[[G_F_2014]]'s Bygone Days"
+    },
+    {
+      "entry_id": "cc29cc887690afd354448ceb4b4bd1b0c8dbc347cd46c89381d73a2fdef6ee79",
+      "en": "What is the name of the mini-content in the event 'Liberate the Eden: A Future Where We Meet Again Someday,' which looks back on [[G_F_1119]]'s memories?"
+    }
+  ]
+}
