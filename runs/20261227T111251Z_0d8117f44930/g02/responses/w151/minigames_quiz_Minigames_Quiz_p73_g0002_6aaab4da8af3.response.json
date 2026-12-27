@@ -1,0 +1,194 @@
+{
+  "workpack_id": "minigames_quiz_Minigames_Quiz_p73_g0002_6aaab4da8af3",
+  "binding_sha256": "6aaab4da8af3ac1b1c7a8377024209c1fd0f4120ce3bcefbe5455167f501fe58",
+  "translations": [
+    {
+      "entry_id": "65fed70cc567b6cfbbbc189b98994b20e5f96580fabf5ef1cf1d271fa1bc350a",
+      "en": "What is the name of the homeland of Maho and her friends, a country of beastfolk?"
+    },
+    {
+      "entry_id": "3d85d3201533581740d418cd4722bf178e1683e59c1a91116567c3f848004fe9",
+      "en": "Sarendia"
+    },
+    {
+      "entry_id": "559f1f61171965e9916e87608a118874f73ca050f3786f12d32e9a2155e441b8",
+      "en": "What is the name of the town that has adopted Togoku culture?"
+    },
+    {
+      "entry_id": "e23bacd3ba1abfced1d41cbd0aa910d65df7502bb89414d746dc6210b5cab45b",
+      "en": "If you buy a 500-rupee crepe for every member of the Twilight Caravan, how much will it cost in total?"
+    },
+    {
+      "entry_id": "1b18041f299a8ac2e19fdd42222c7b4259c15fe5a33e8ac80f6b2689693a2436",
+      "en": "What is the ratio of reflected light energy to incoming light energy from outside a celestial body called?"
+    },
+    {
+      "entry_id": "be968758e2fe60f98c586572049a8aa96266349fc0a99e1bcbb4731e98666c76",
+      "en": "Of the 88 constellations in the night sky, how many contain a first-magnitude star?"
+    },
+    {
+      "entry_id": "da27a36e97cc745f1632bba7140850fdeb44f73e599e99b9fa65fd76e6f8743c",
+      "en": "Taurus"
+    },
+    {
+      "entry_id": "84a5215d034819e48b0923832f80daeacf8bb330996f3cceed33984acb61a1fb",
+      "en": "Aries"
+    },
+    {
+      "entry_id": "3a41980113c3ca2bbe9bec86e854ee42caa87b64ce331db5b8c2ff4bc6d0d38f",
+      "en": "Which constellation has Aldebaran as its alpha star?"
+    },
+    {
+      "entry_id": "d99168f284323b71e95cac7e34ae149b2a4ccfe7735b4afebee2275ff0673d41",
+      "en": "Arcturus"
+    },
+    {
+      "entry_id": "babe9dee439e40302b338b8b0325802d20d765a6eda3fed909286bb5c5833165",
+      "en": "Sirius"
+    },
+    {
+      "entry_id": "5c1164dd1d524f6f6b1db06e7179eaa395d5a694eee3023f79d9bdb291fee71f",
+      "en": "Canopus"
+    },
+    {
+      "entry_id": "88a6e59c72a0ae570b2db80a7b72ae00f1822fcf8a30588d68a1f4eadb02cf7a",
+      "en": "Betelgeuse"
+    },
+    {
+      "entry_id": "9f916e9c1ade9633e263c9240792c4dcc99e88df954b50138c21063795ca8124",
+      "en": "What is the alpha star of Boötes, known in Japan as the Wheat Star?"
+    },
+    {
+      "entry_id": "9b4ba8aaa8621a00de0be719223763b9c2dbee9dc9946b60ba0b7787f615df80",
+      "en": "Uranus"
+    },
+    {
+      "entry_id": "7c7fd425b99bee01758bb93afb69186322ca803a75ac7161e3c3187a91813f99",
+      "en": "Neptune"
+    },
+    {
+      "entry_id": "e7e7a7e2e981f9f4517fdaec6170fe3af8d07931685faf66a9d88e0b44d72724",
+      "en": "Which planet in the Solar System has moons such as Miranda, Oberon, and Ariel?"
+    },
+    {
+      "entry_id": "08bc9c788ef1fcd04116a46c2b9c851d733c3d6cf8ca5467948346a8104467a1",
+      "en": "Moissanite"
+    },
+    {
+      "entry_id": "562165f7d5a77ecfa9332ff57711e9597400d86ed8fca7c0e59dc2fcb5610b64",
+      "en": "Bentonite"
+    },
+    {
+      "entry_id": "d17deee3b58450a1acf1201542a171d41909ccd081eb316892e6f65f7551bb4c",
+      "en": "Micanite"
+    },
+    {
+      "entry_id": "a46e1adddf00772e988b0b2255559ed2a0fc5c10710a7e07f0fcf50a694b6f01",
+      "en": "Kaolinite"
+    },
+    {
+      "entry_id": "785434fe2b982a8200603760d49306b76d4abc1797f9640389d3e2ed352be213",
+      "en": "Which of these is an artificial gemstone that resembles a diamond?"
+    },
+    {
+      "entry_id": "896c09d06d9982afe583975857e2c1b8abd635a01e68050842aae273c2e4df74",
+      "en": "Lacerta"
+    },
+    {
+      "entry_id": "42e17581f76944f745040ef2981992dcc2b91fd6a158eba20d0a50a2f5418132",
+      "en": "Gecko"
+    },
+    {
+      "entry_id": "6ac0b65e3180d28799a243f6b71870eb68465915fa21ea814235521c284f3d44",
+      "en": "Frog"
+    },
+    {
+      "entry_id": "ec4ca822bdd2404e7e8427080bdc54646590997967d71a6d01bc93593d6c241c",
+      "en": "Newt"
+    },
+    {
+      "entry_id": "f40331085759398894fa834aae47efcb2261aa4cdc3b84385756248181d58994",
+      "en": "Which of these is an actual constellation?"
+    },
+    {
+      "entry_id": "d88e04e70c4cacca38b5e9770b373d1ee387dc82ffd2c925814cd4ad2f9717aa",
+      "en": "What two-letter abbreviation means alternating current?"
+    },
+    {
+      "entry_id": "5b89f1ca74f009761f2cb58f3d18b5204db52ce5d1ce87624339f7e7245076a3",
+      "en": "Blue turns red"
+    },
+    {
+      "entry_id": "cce9a0a43c306ee6cc7ae05416fbb5e78e781005a826b124dd6ea4b3f7213e39",
+      "en": "Red turns blue"
+    },
+    {
+      "entry_id": "dcd7c02c3234727c6ed0e5bb6df325e0481f2e7033f56dbfdb485af3d08c0fb4",
+      "en": "Neither changes"
+    },
+    {
+      "entry_id": "70b911082bb55015ce2792f70878b8b31274323aa4e90580d266bdb10ed5eae3",
+      "en": "Both turn white"
+    },
+    {
+      "entry_id": "9abb139cab39b52623892d3c3e1286531e0c1b1b0872b0bb61ab9358c85500b1",
+      "en": "What happens to red and blue litmus paper when each is dipped in an acidic liquid?"
+    },
+    {
+      "entry_id": "93029450e982a36e8272696bd65db5509b800f31c655c7c8de133126a64f470a",
+      "en": "Centroid"
+    },
+    {
+      "entry_id": "d333072fdcc5da49ff87cccba4af075d55f50d6ecd24b3169c0ea7d9668f3587",
+      "en": "Circumcenter"
+    },
+    {
+      "entry_id": "37556a456e36428186b498f59865c190299c172275a25af8dc87a3e4f3f18a1e",
+      "en": "Orthocenter"
+    },
+    {
+      "entry_id": "4c31cea028e421673ab0f18b47f3e510635cb4735f16f841a3f7493e50cde9f3",
+      "en": "Incenter"
+    },
+    {
+      "entry_id": "6902ed412ca4edc0048b93bfefdde616957135c9cf5954e1ee1d1e2124fa349f",
+      "en": "What is the point where the medians of a triangle intersect called?"
+    },
+    {
+      "entry_id": "0dad49a0219f0208ab4a4530f5be4afea7e600de1693e48b40f3006214e4527b",
+      "en": "Transparent"
+    },
+    {
+      "entry_id": "a85932f712e40d51d38fc5822f9c2f86ae19aa875ed1a70c87c396aecf43de3d",
+      "en": "Which color does BTB solution turn when neutral?"
+    },
+    {
+      "entry_id": "4c94929f1a8a493fa51e1fecdda307d4feed3e278969ec4cdef1d97303d459bb",
+      "en": "13"
+    },
+    {
+      "entry_id": "efcf2ce1fb156580238b90c7817751e66d2f1df7d670fa3ce162f57ebde5e328",
+      "en": "How many diagonals does a hexagon have?"
+    },
+    {
+      "entry_id": "08f248fdb69feee31ba6bd470230ef91a4c4ebe33a62488f29de6bb8fec76ea2",
+      "en": "Game 31"
+    },
+    {
+      "entry_id": "24b239d38b05a93b1f30893935674426d76745cab1b66528daf26fa0ccd30ce9",
+      "en": "Game 16"
+    },
+    {
+      "entry_id": "340b81abfa779bc733c5f4a51a970f1801549c6b0f083a6805f220c4ecabc149",
+      "en": "Game 23"
+    },
+    {
+      "entry_id": "aa273624ceb6ed2434c0f924ce870de14f93857e075e2bdd097bacccf76cb158",
+      "en": "Game 9"
+    },
+    {
+      "entry_id": "b047733da5baf12d67ff00d808d7c4dba1a01572f8526c965a094049d86b8968",
+      "en": "In a 32-team baseball tournament with no consolation matches, which game is the final?"
+    }
+  ]
+}
