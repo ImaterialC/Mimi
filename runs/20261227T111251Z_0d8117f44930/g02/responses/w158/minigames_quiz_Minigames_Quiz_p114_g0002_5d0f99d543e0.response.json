@@ -1,0 +1,206 @@
+{
+  "workpack_id": "minigames_quiz_Minigames_Quiz_p114_g0002_5d0f99d543e0",
+  "binding_sha256": "5d0f99d543e08b4c854d74b1ea358df75b2ff7a9ba515cddaae7c116caab7f76",
+  "translations": [
+    {
+      "entry_id": "1830dd833b6e0f21174880216ac1feceb80a1d6f23f1bfd6c1cc85adb1ef487e",
+      "en": "Kiss Shot"
+    },
+    {
+      "entry_id": "fa3999845b1da3041fa3e67d3dc7fefba666812499e63bcaf475b94b800d65d9",
+      "en": "Miss Shot"
+    },
+    {
+      "entry_id": "774ce00cc3fba53e9a5700c57069b18fb51dba71211cf63e5a54f5545f5505ba",
+      "en": "Pass Shot"
+    },
+    {
+      "entry_id": "66c7a18b730fc70f36e819eb6c860a2baa84ada013a85c5d7ec95b5b91d683b6",
+      "en": "Mass Shot"
+    },
+    {
+      "entry_id": "7dca6b83eb8bd49c2ca54d46d5c8990708cea73d9e64245b35e33a8b94140b5b",
+      "en": "In pocket billiards, what is the shot called where you hit another ball with the object ball to change its direction and pocket it?"
+    },
+    {
+      "entry_id": "7f3c0afa4c4df8fbd9fd248a6c800c22457167fb2d643cf1ba728cf3d5c66fd8",
+      "en": "5 points"
+    },
+    {
+      "entry_id": "07bf08babb45bb2e76eaf2c3f4703df2ac0a860041b4c2a1f24fe88b49720021",
+      "en": "1 point"
+    },
+    {
+      "entry_id": "5e4f820d8af6c19ed64d2d5209405d3857d495a008ffffcf21c20e4258c44ea2",
+      "en": "2 points"
+    },
+    {
+      "entry_id": "3dd8d099c60c07f487da7f1c2a3f2ee12933ed3311e1ee27090210b6ce903bd2",
+      "en": "10 points"
+    },
+    {
+      "entry_id": "924432e3fb39e8df00ad55e932d290ed9243dca3b6cb89840ca7f3dc79625a61",
+      "en": "How many points is a try worth in rugby?"
+    },
+    {
+      "entry_id": "f723e6eb070def8025fc858782a3d2a7ee89a257b6e1026668457a8831c662b6",
+      "en": "Low Blow"
+    },
+    {
+      "entry_id": "561a96b53fa6e78c79aad5780e077fc8ba83f9b4427dfd73a06ce7cbef90511c",
+      "en": "Under Blow"
+    },
+    {
+      "entry_id": "e8f34c46256bfc53d4af18e2507ad3287301f506974d1308f33617abb50904ee",
+      "en": "Down Blow"
+    },
+    {
+      "entry_id": "405ae2141295008b55fbe5464839dfd0fc67e8e36321ce23c970372f3630535a",
+      "en": "Leg Blow"
+    },
+    {
+      "entry_id": "d3860bd5572065a82dc75e6383f85cec0d5cee35042e5a7cabafbdef24c47517",
+      "en": "In boxing, what is the foul of striking below the waistband of the trunks called?"
+    },
+    {
+      "entry_id": "e5802147cb26b0ecb9b1c2c3062c4ca05a22f26c9e6b5515e062c2194d21c1ac",
+      "en": "Cologne"
+    },
+    {
+      "entry_id": "29649fc591e1e340f810b626cf6f5e73a9c249ffadc2a5fedcb3201c2185c17f",
+      "en": "Karan"
+    },
+    {
+      "entry_id": "74eec742a92866fb77497b6f4a0bcf4269fa273f87a52a2dbf97c8ad16a9d70b",
+      "en": "Bern"
+    },
+    {
+      "entry_id": "60dced40015b28850c8881b010c9c9bdc739941e798c85ba4c029060e0b397ab",
+      "en": "Murn"
+    },
+    {
+      "entry_id": "4f5ac6d5c5272d596fe2f916805ad387aa7adf1c2b2cddb5f86c4cc7179991cc",
+      "en": "What do you call a pile of stones stacked as a trail marker while hiking?"
+    },
+    {
+      "entry_id": "501bc621b6ea9e2c1b08c268f73d8a5a145564305efd38cbcf8420cefcfcd3a8",
+      "en": "Boom"
+    },
+    {
+      "entry_id": "7d6afb17a8807ce4ee87f57f0d288ac54297f53afeb37db0c987872f3086baae",
+      "en": "Sail"
+    },
+    {
+      "entry_id": "6610ca851a610cbd80ba2227549a31efd58ef10e3e852c1cf003a42c8be22a11",
+      "en": "Joint"
+    },
+    {
+      "entry_id": "4dc12747792820b95caf91765e0cb7be88e9a8e2b477b7d6943dc1ef18f3a80d",
+      "en": "Board"
+    },
+    {
+      "entry_id": "6a5b51071c5079d1ef7556cddebc384180b7b6caa273c9e8d95648586a473d80",
+      "en": "In windsurfing, what is the handle used to control the sail called?"
+    },
+    {
+      "entry_id": "5381fd157fc2d0103186196527d7537308ab35d890a98744aa8f1c3cebca1a7b",
+      "en": "Which sport has positions such as number eight and stand-off?"
+    },
+    {
+      "entry_id": "ec6737ce1b6193d9094aef6e72ae2a5c866244d93e1e44bf61e123eb49ee5a0b",
+      "en": "Skeleton"
+    },
+    {
+      "entry_id": "969f79e4f843c2ccdad0a92cda13cf706b8f9eb20146e02962310896d20b5914",
+      "en": "Luge"
+    },
+    {
+      "entry_id": "7babaa0367da9afe4b902cf6c2f3a1789204e39ff77a1cc786dfc69ffb9a448b",
+      "en": "Biathlon"
+    },
+    {
+      "entry_id": "3b8bfc14a76ce42fd5152909a9f3ebd2d22207157b477804a2936697c4a0e621",
+      "en": "What is the winter sport in which one person slides headfirst down a track on a small sled?"
+    },
+    {
+      "entry_id": "97a88f937499db8b0de0640b1f188bf919303b5ea3996b8b4433088cc571b4d0",
+      "en": "C Card"
+    },
+    {
+      "entry_id": "2ac93880ed0f2de05e730a2ed3f2439251d0568ca9ea6d6defab3981fb640e9d",
+      "en": "A Card"
+    },
+    {
+      "entry_id": "4341834dd16111241e4c8208dcf1f84dd319b61bd351e225e72703102c19a758",
+      "en": "B Card"
+    },
+    {
+      "entry_id": "9ff90247465e438307bb08f472657b10e38cb55c4900003f2339ab07f075d860",
+      "en": "D Card"
+    },
+    {
+      "entry_id": "144ee5035d27c49d305a83b6decafab7b5edfc2d40acda3c63a6d1bc78a0d51e",
+      "en": "What is the certification card required for scuba diving called?"
+    },
+    {
+      "entry_id": "27b7957be1aaa6d2fb7c221e3258a3e0a0c35e5370e0ce32184cbdfe404b52f7",
+      "en": "Pocket"
+    },
+    {
+      "entry_id": "78a78afe0bd9d37643812015e3349b12b5c9e43cca11b4fb4966d9e7abde66c8",
+      "en": "Nugget"
+    },
+    {
+      "entry_id": "0932765a1d7125322fc5b923bd403306c49b21797ee69ddd15d47984002a4eb7",
+      "en": "Socket"
+    },
+    {
+      "entry_id": "7ed121b47630a943ee154ff1ee16a045a6165424e60dabe93ff2588ad28574b2",
+      "en": "Baguette"
+    },
+    {
+      "entry_id": "befa43ef4fb1fea08d7fbd4f13eb09344efa58825e98e3a660667b0732ddb45b",
+      "en": "In bowling, what is the gap between the 1 and 3 pins that right-handed players aim for to get a strike called?"
+    },
+    {
+      "entry_id": "45ad2bbd6d5cb0117e967c4c2c0885b79b899fde8a1fd8c2f1143bd5e54a6acb",
+      "en": "Blast Fang"
+    },
+    {
+      "entry_id": "e9d678f3aa6c5e43bd0a5f9486b9ebfa65879539060f3bfdc6f79b45896f106f",
+      "en": "Frost Fang"
+    },
+    {
+      "entry_id": "375116ea24c75ed12c01e10f3017a97658677bfb3523923618f2a1bdb06aae7d",
+      "en": "Burst Fang"
+    },
+    {
+      "entry_id": "58bc5b1b6ed3caa84b59cda6a84752c74665cc61aab74f262a4435d356c3fbe0",
+      "en": "Diamond Fang"
+    },
+    {
+      "entry_id": "9f3b34a9e4fc6016ec7368488bbc358d26cff49a2250ccefac0e661842c09754",
+      "en": "Which is the name of [[G_M_1087]]'s Union Burst?"
+    },
+    {
+      "entry_id": "5213c8e236b6f27178acc02eb1f0d2749e3c89416dfab55ed92254fa9ea806ca",
+      "en": "Staff of the Sea God"
+    },
+    {
+      "entry_id": "d5e7c7b9a08025d51a9ac49a10004f5f7a585188cb201e72e4e12b466a41c0c6",
+      "en": "Spear of Storm Strike"
+    },
+    {
+      "entry_id": "fa38aaa589c96103e9eb6dac23ab73c81add5e7e33af53c8f56f889d3e0ee491",
+      "en": "Spear of Thunder Strike"
+    },
+    {
+      "entry_id": "21568f1caf40cb499d76f7f746b6f6a3e1bc8da70ac557d4c70f33150a696b20",
+      "en": "Fist of Surging Waves"
+    },
+    {
+      "entry_id": "249839fcbd6ec2b42fcb590d5d2a7515e36693359c05549752da49e0bb926f32",
+      "en": "Which of these is NOT a correct pattern used by Poseidon, the boss of the dungeon “Azure King's Fortress (EXTREME VI)”?"
+    }
+  ]
+}
