@@ -1,0 +1,206 @@
+{
+  "workpack_id": "systemui_SystemUI_p05_g0003_c185d775d636",
+  "binding_sha256": "c185d775d636d4428f0c3982dc1b31cadc12611dacd8c470452ce39d67829908",
+  "translations": [
+    {
+      "entry_id": "74b5b92ac92ad35283870dda248a42aecfa9e5e68312c5bccd55d2775691f037",
+      "en": "Your Guildhouse Skip Tickets are getting all filled up~. They say time flies like a going arrow, so let's use them cake-fully!"
+    },
+    {
+      "entry_id": "b8ce04a57d61ce1674d40eb75a841263f73111df97713552406993804aa0e0aa",
+      "en": "Your Guildhouse Stamina is totally full! Onii-chan really does need me watching out for you!"
+    },
+    {
+      "entry_id": "d3dadd581141d33b872603edbb08875fef69df2d10222e4bd40d62562104f4c1",
+      "en": "Your Guildhouse EXP Potions are completely overflowing! Ehehe, that's your trusty little sister keeping you updated! ♪"
+    },
+    {
+      "entry_id": "51f89e6d68a13b75f78518b68252287fd17d65042ad8e4585001c5e05e01fab7",
+      "en": "Your Guildhouse Mana is full... By the way, Onii-chan, don't you feel like having some cake or something? N-no, I'm not hinting at anything!"
+    },
+    {
+      "entry_id": "63e4cee273ba639de91f4b0767cbbdbfbcb2006ded4160616fa233eb78563ab6",
+      "en": "All the claimable items at the Guildhouse are full! That's a crisis, Onii-chan! Sounds like you need your little sister's help, right?"
+    },
+    {
+      "entry_id": "e8c5d744ed2672ddf74b35d21737ec65abf8c1b98854ca6d6a08a02dd52ddf3e",
+      "en": "Senpai's Stamina is fully recovered... I need to get ready so I can follow behind him no matter where he goes!"
+    },
+    {
+      "entry_id": "25e9c148ec2d75db907ac7d8ba5ada660fa204c19b73f06f8b93002c33ff9022",
+      "en": "Looks like the Guildhouse tickets are full. I wish I could use these to tour Wonderland with Senpai... ♪"
+    },
+    {
+      "entry_id": "ef092ae3d5852c028fa13e801c11c4a1bd15e1c6af85040e4083eb131e35a291",
+      "en": "Ah, the Guildhouse Stamina is full. I have to tell Senpai right away... but facing him is so embarrassing... Uuu, what should I do..."
+    },
+    {
+      "entry_id": "0d155383d9346e910d4ba5d3ea3aee5e18ccac97589de5384711aa8fe7f799a4",
+      "en": "The Guildhouse EXP Potions are full... If I drink these and get stronger, maybe I can observe Senpai wherever he goes!"
+    },
+    {
+      "entry_id": "cea7387357aa57aec0ba8e145c13f7e2f885ee1d1cbf57de1a9a1d445c5aeeea",
+      "en": "The Guildhouse Mana is full. If Senpai goes shopping with this... if I stake out that shop, maybe I can observe him?"
+    },
+    {
+      "entry_id": "68cd6d5dcd1c00cf4b7e7034f76866cadf8eb8972dec734d40e21014d4551b42",
+      "en": "All the claimable items at the Guildhouse are full. If I stay right here, I should be able to observe Senpai when he comes to pick them up... Stare..."
+    },
+    {
+      "entry_id": "5a450efeb6e57bf6d3c0904b97ad1c51e66a1be99b4267ee7dc543b2ddb34415",
+      "en": "Stamina's fully recovered. Now then, let's head out on an adventure before we get rusty."
+    },
+    {
+      "entry_id": "c2d7ac023f7eab0aabc9b7df59badb96afcbcccf9052e3a12dd9dc2955a9c213",
+      "en": "Your Guildhouse Skip Tickets are full. How about visiting somewhere you don't usually go?"
+    },
+    {
+      "entry_id": "472b27e45546dba1ff93f3c17600647209a0e465a4f4a4e04ceb2c7ef2c3a88b",
+      "en": "Your Guildhouse Stamina is full. Say, pal, break time's about over—wanna go for a stroll?"
+    },
+    {
+      "entry_id": "3957d88e5531d7cb63d751529ec962a1d81690d831699accaa64a4e6f128282a",
+      "en": "Your Guildhouse EXP Potions are full. Wonder if you can change the flavor on these things...?"
+    },
+    {
+      "entry_id": "7bf7f013c16c63f988703eb8d80548c57f3ddcb9b9963b4bb4b6f10b5dfac9b0",
+      "en": "Your Guildhouse Mana is full. Why don't you go pick something up at the shop?"
+    },
+    {
+      "entry_id": "e1ebc9abf1eac21c724112ac46c8a86e69e2dd5aad60ba9ae454ba1c04b6eb4f",
+      "en": "Looks like your Guildhouse items are full. Let's use 'em to enjoy summer to the fullest, pal!"
+    },
+    {
+      "entry_id": "f1745082eedef1c8f99429fd6e547b0ea324623e8e70ed62f0dbdbffa112a058",
+      "en": "Stamina is fully recovered! There's no time to lounge around, Sigurd—let's set forth on an adventure!"
+    },
+    {
+      "entry_id": "e8abd1e0906389fc3ce6ee541e352ac47653bfcb0a61225886a567f90ba09098",
+      "en": "Your Guildhouse Skip Tickets are full! Heh, let us etch a new page into our annals of history!"
+    },
+    {
+      "entry_id": "ed74641f8427d460dec275417de4a36c5cf1cc3c98e7e37d41da1ee60ce0fbc2",
+      "en": "Your Guildhouse Stamina is full! Ngh, I cannot contain this surging power... I must unleash it at once...!"
+    },
+    {
+      "entry_id": "7b41f7e5375cb75e9b1f88b033366831b75b95d54d857820ef16f2731cb4727a",
+      "en": "Your Guildhouse EXP Potions are full! Hey, Sigurd, what do you think about pouring this over shaved ice?"
+    },
+    {
+      "entry_id": "2da0b2b69329b48be1a478dfc9c7594aa4b32dff27bf44267c4920ffd8c96523",
+      "en": "Your Guildhouse Mana is full! Let us rescue it by our own hands before the void swallows it whole!"
+    },
+    {
+      "entry_id": "3a560e5ed83dff4619d5530e3b96c8ef4ba855df9d4136ee6dc7e87d1703e34a",
+      "en": "The claimable items at the Guildhouse are full! Let us make them further strength for the Crimson Flame War-Demons Purgatory Blood-Covenant Darkness Brigade!"
+    },
+    {
+      "entry_id": "0dd3aead5ccaf270f34cbc3060610bfe32d098d5b0b22da14c49c367b73bc517",
+      "en": "Stamina's fully recovered! Aaalright, let's go on a big midsummer adventure with [[G_F_1094:chan]]~!"
+    },
+    {
+      "entry_id": "56e10da63bcd50a3006f6c5f68c7ffc1b2d0ac9fa21faaaf5fc7217e0c51d76f",
+      "en": "Your Guildhouse Skip Tickets are full! Not using 'em would be such a waste, so let's head out already!"
+    },
+    {
+      "entry_id": "9841a32ecea609fad4b0540f55be7e0802d516ee62bc11f8aeac6d24f6cd2e02",
+      "en": "Your Guildhouse Stamina is full! Summer's packed with events, so we gotta go all over the place! ☆"
+    },
+    {
+      "entry_id": "7c96561a89fd6f48d8e549eb12c6bb30f9cfc5b05cf510904317da2600274aed",
+      "en": "Your Guildhouse EXP Potions are full! Let's get super cute and super strong with these~♪"
+    },
+    {
+      "entry_id": "bb77733aee5fc1201bbf02fcdc563b093d1c63bcbf304f51634922cc2ab2569f",
+      "en": "Your Guildhouse Mana is full! All right, time for a big shopping spree~! ...Wait, no?"
+    },
+    {
+      "entry_id": "6a07ffb7eb4d45e533a195193166286150d42a8d049872fdc6c538a1a053517a",
+      "en": "The claimable items at the Guildhouse are full. Hmm, having way too much stuff to put away is so relatable~"
+    },
+    {
+      "entry_id": "d2e31d0991dc7b68215d3324562559c7d02fbcd7dbd1ad58ca6cc12994daf0df",
+      "en": "Stamina's all recovered~! [[G_F_1099:chan]] is ready anytime! I'll cheer you on while you give it your best!"
+    },
+    {
+      "entry_id": "508c8c2809bcaee5522e3436cb1a6430a7f2b338d5c38439935f269e4d15216a",
+      "en": "Whoa, your Guildhouse Skip Tickets are full~! Let's use 'em and enjoy summer to the max!"
+    },
+    {
+      "entry_id": "70925c901eef31158eacba582813186bf9daf8ca9949e16e7874a689a5cfcf13",
+      "en": "Your Guildhouse Stamina is full! It's the perfect chance to try your hardest! You got this~☆"
+    },
+    {
+      "entry_id": "0d35aeb1e9b32f2922c6e9f10051f38972818d091146107edffff70c6d956797",
+      "en": "Your Guildhouse EXP Potions are maxed out! With these, maybe I'll be able to cheer you on even better...?"
+    },
+    {
+      "entry_id": "b4dd6c43d98d903e5249228c66df88367f6c4d820cee3d9844ad839d091603d7",
+      "en": "Your Guildhouse Mana is full! Let's buy something energizing with it and enjoy summer to the fullest~♪"
+    },
+    {
+      "entry_id": "a9faa0292dcd7b76e2dcf04c66359865c9c8edb4ec5564f531f0316fca46d527",
+      "en": "Looks like your Guildhouse items are full! Let's go grab 'em and put 'em to use on our adventures~♪"
+    },
+    {
+      "entry_id": "40f4de3a07c8c17c07ec0f7ecad6c5bca47b7c598418efd0bca3eae8fa9ac126",
+      "en": "Looks like Stamina is fully recovered. Watch out for the summer sun and let's get plenty of exercise."
+    },
+    {
+      "entry_id": "d5a88bed264873cb81c6f1d507df149288a98131cd1d664a8f56a98ccea6e560",
+      "en": "Your Guildhouse Skip Tickets are all full. Why don't we take a trip out to the beach with Sensei?"
+    },
+    {
+      "entry_id": "0ea214872472b2a65186b43058a591166d8a0578cd311ea08d448805afb7608a",
+      "en": "Your Guildhouse Stamina is full. Hehe, being energetic is a wonderful thing. Oh my, want to play with Sensei? Of course you can."
+    },
+    {
+      "entry_id": "7a67b5980cdc51da1e5ee08d5839e1909450f4e6f22a571670f5878d0d83a074",
+      "en": "My, your Guildhouse EXP Potions are full—what a pickle~. Don't worry, though—let's figure out how to use them together with Sensei, alright?"
+    },
+    {
+      "entry_id": "dd126e6a63637f199ad299255677ba7d9bf79d82d756a0e1603d4af4781c231f",
+      "en": "Looks like your Guildhouse Mana is full. The summer beach is full of temptations, so Sensei will tag along to make sure you don't overspend."
+    },
+    {
+      "entry_id": "4a3924218e330afeea65ac3b4b1cdbdbd0bf87a0b281e035e44f7884b28a84b5",
+      "en": "Oh my, oh my, all the claimable items at the Guildhouse are full! Sensei's right here with you, so let's tidy them up together! ♪"
+    },
+    {
+      "entry_id": "23f833b9caa7c2186e20ee9063a8d312258268a7c5a269512e8499a6c9e2a8c8",
+      "en": "Stamina's fully recovered, so how about heading out to the beach? Be careful of the sun, of course."
+    },
+    {
+      "entry_id": "b6637339c9519fd42b5280a95b840a4cc97bdba5325d2b7dbdce18ecc6241ac0",
+      "en": "Your Guildhouse Skip Tickets are full. What do you say, boy—let's go collect them and cool off a bit?"
+    },
+    {
+      "entry_id": "4c93af86b754da8ca1042d461cc332278f3870826035d4a8150f515c564dff0c",
+      "en": "Your Guildhouse Stamina is full. If you've got energy to burn, care to train together on the beach?"
+    },
+    {
+      "entry_id": "1b2aa61e4f71f879be14e46d681b580c1e9cc202453383ade7dfdd294f75ef40",
+      "en": "Your Guildhouse EXP Potions are full. Even I couldn't carry any more than this..."
+    },
+    {
+      "entry_id": "30c6baf77b45c0e452f01ce78ab34472230f2a1cc703309b2422d22498b9e364",
+      "en": "Looks like your Guildhouse Mana is full. Since we're here, maybe I'll treat myself at a beach hut."
+    },
+    {
+      "entry_id": "391a3c1f9140808ebd6933517affd03218cd2ac9f269860eb50de9540a010fff",
+      "en": "Your Guildhouse items have filled up... Let's go claim them first so we can enjoy a relaxing vacation."
+    },
+    {
+      "entry_id": "8777f0081fbc16cf58f0c7bddda90d5d6484118fe08bf9b796c43e6e2322b16d",
+      "en": "Onii-chan, your Stamina's recovered! Care to go on an outing with your angelic [[G_F_1044]]?"
+    },
+    {
+      "entry_id": "5cd1bf030859f3ff7edd110a0ed5f7dd7e5e3033d18ddee9a899dd8c9de5f316",
+      "en": "Whoa! ♪ Onii-chan, your Guildhouse Skip Tickets are full. These will be super useful for angel work!"
+    },
+    {
+      "entry_id": "3bbae847cb2dc001d4cc7d099be4ce62959f00acef546a113279a46919243de4",
+      "en": "I can't hold out anymore... The Guildhouse Stamina is totally full~! Hurry and claim it, Onii-chan! ♪"
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "workpack_id": "systemui_SystemUI_p03_g0003_69dbd86f9f06",
+  "binding_sha256": "69dbd86f9f0671435ae83641d597a49bb5114fa460120e69cd1044d616b162ae",
+  "translations": [
+    {
+      "entry_id": "6e55a8f3819b6e23b8dccee5a0aa13372421d16f8e070253f0016d3691c72eb7",
+      "en": "Senpai, the repeated Adventure departures are over... Don't forget to come check the rewards, okay?"
+    },
+    {
+      "entry_id": "b79c278e4331f7a9684df756a2cb4a3ef59a7aaafe4b13cd70132c39d7efa7e2",
+      "en": "The Adventure's over. Let's have a quick showcase of the rewards we brought back."
+    },
+    {
+      "entry_id": "6aa87fb4e7ac7719ab8fd1c0f74d4a6bbc59ca476947b3e4e3e23575d6848b87",
+      "en": "The repeated Adventure departures are done. Phew... let's take a breather and check the rewards."
+    },
+    {
+      "entry_id": "603b311116478d1c65fda3401c9466bf97ad862786f9ec18a32b321f244f90b3",
+      "en": "The Adventure is over! There are rewards waiting, and I have so many memories to tell you about, so come see me again! ♪"
+    },
+    {
+      "entry_id": "e8b1c494837b4a83d4a3d4ef1db2325563e70f84a5a968367432a3c5e1e4b607",
+      "en": "The repeated Adventure departures are over! I got to go adventuring with tons of people and even scored some treasure!"
+    },
+    {
+      "entry_id": "84414a364be4a87fbd4c2c0adb42e5f21ceaf171911dac17f2684c986dd780fb",
+      "en": "Hey-o~☆ The Adventure is complete! We got some treasure too, so come take a look! ♪"
+    },
+    {
+      "entry_id": "e0b577c8b2d29d63b22d2ad85c08a7316a3133fd86492c469bd87e73d2baed2a",
+      "en": "The repeated Adventure departures are all done! I'm super hungry, but let's check the rewards first! ♪"
+    },
+    {
+      "entry_id": "f9c9c63a43dcf253947cf58d1c83b4dcd75842080c427611e8e49f74affa13bb",
+      "en": "The Adventure is complete. Please check the results at your earliest convenience, [[G_M_2001]]."
+    },
+    {
+      "entry_id": "4a28c4db1f9c06b624a113034e2be7d45d31c9e5e94a67645a56aa87b98dd0da",
+      "en": "The repeated Adventure departures have been completed. Please accept the rewards, [[G_M_2001]]."
+    },
+    {
+      "entry_id": "6848a610d463e97a92209723013484b948cc94cd0932b6175b747597b18652e6",
+      "en": "Looks like the Adventure is over! Hurry up and let's see what kind of treasure we got!"
+    },
+    {
+      "entry_id": "777f518f1de043f66608b7841beccea10135edb1b4e5c2ac13dccf84ad714211",
+      "en": "The repeated Adventure departures are done! Let's hurry and check the treasure we got!"
+    },
+    {
+      "entry_id": "d5ed1fc812a3e6878bf6271d4caaac953204024b62ea2af470dacb94ef923341",
+      "en": "The Adventure's over! Hurry over and check out the treasure! It's full of stuff you'll love!"
+    },
+    {
+      "entry_id": "d03b610efdce639f13d4fa227858bbe272ad103d7a4e94dd5f7f849aa5c0532f",
+      "en": "The repeated Adventure departures are over! It was crazy tough, so get excited for the treasure!"
+    },
+    {
+      "entry_id": "15fed1b1bde66458cd0d72dd99003efe99023fa7c4b932e6f3e4f0b679495d86",
+      "en": "The Adventure is over! Wanna look together and see what we found?"
+    },
+    {
+      "entry_id": "c48ba8aed8f514ce0ceb01bcbc1718957a86c9915b040e7e3755bd021a5ff7b6",
+      "en": "The repeated Adventure departures are over! Hehe, I might've found something good!"
+    },
+    {
+      "entry_id": "1c98c129dc6d6ee8405862d94168fece2545a2da6713c77667522f20519f10df",
+      "en": "Stamina is fully recovered. Wouldn't you say it's a good time to head out on a new adventure?"
+    },
+    {
+      "entry_id": "21ab58f654e84c483154845bec331eb357f01ea9ea322d635848bd79a45d4100",
+      "en": "Your Guildhouse Skip Tickets are full. It seems the man in glasses is waiting for you... and of course, so am I."
+    },
+    {
+      "entry_id": "088e1f4b7498450013be7ec6d421362fc6551c4d4be5f883d8612056ca27c15c",
+      "en": "Your Guildhouse Stamina is full. Let's eat plenty and refuel."
+    },
+    {
+      "entry_id": "32404de481d353f14b4ea251872b2e500e1eaed3277e20d97e9eb18771e739c4",
+      "en": "Your Guildhouse EXP Potions are full. If you don't come pick them up, I'll take them for myself. ...Just kidding?"
+    },
+    {
+      "entry_id": "e100291a92203385a960aebb0e2c3f0459532cf7f14e3a832d94200ae6b84d93",
+      "en": "Looks like your Guildhouse Mana is full. Letting it go to waste would be a shame, you know?"
+    },
+    {
+      "entry_id": "3472618e8dab5d338e8bdb720137b572f2f9317311543b0ef790f4a6c81c0bb4",
+      "en": "All the items you can claim at the Guildhouse are full. ...If you leave me alone too long... well... I get lonely, you know..."
+    },
+    {
+      "entry_id": "4fc5c41d879a4c9b0c623920b81e694bbf1a3dff10fba255d56e06fd66edeeca",
+      "en": "The Adventure is over. Let's hurry and let [[G_F_1028:san]] and the others know we claimed the rewards safely."
+    },
+    {
+      "entry_id": "70033d779d2e9a0b9c83e54b7e69ea2ad15fae5d8984158390daa6cb3ff1b261",
+      "en": "The repeated Adventure departures are over. I accepted the rewards in the name of the Gourmet Guild, so be sure to check them."
+    },
+    {
+      "entry_id": "4f242554c1aa677b7aacec1eafa0c77b764071abfbfab276046463d2c1eee95b",
+      "en": "The Adventure's over. I picked up a few treasures too—mind taking a look?"
+    },
+    {
+      "entry_id": "b96d21c8dfe29cb3df7393bfcecd21016b6cfe462937b74de1155bacea05fa20",
+      "en": "The repeated Adventure departures are done. It was lively and fun, and we got treasure out of it—win-win!"
+    },
+    {
+      "entry_id": "d9680550bcd254e4154f20edea44d63431f407f70e31ad2bbdf422e22c3dc6fc",
+      "en": "Onii-san, your Stamina's fully recovered, desu yo. We've just gotta go on an adventure now!"
+    },
+    {
+      "entry_id": "a33f7700dac04062645b43d9a68f0a67cd49067dfae59bc94e188906f5e40e66",
+      "en": "The Guildhouse Skip Tickets are full... Let's go grab them together, desu yo!"
+    },
+    {
+      "entry_id": "b7326b81e9e20ba5c228749d6d9418c9057032517c0d447ed139956fbefe52fc",
+      "en": "The Guildhouse Stamina is full! Any more and it's gonna overflow, desu yo!"
+    },
+    {
+      "entry_id": "c9af9dc0eae8fb6ed43767a1f838fe4632fc71c6d2835c2413974c42883113ee",
+      "en": "The Guildhouse EXP Potions are maxed out... If you don't want 'em, I'm gonna take 'em, desu yo?"
+    },
+    {
+      "entry_id": "9b0d460d0928a8164abb4d549d43729b3c5d22202c0fb4e61623558650b5a69d",
+      "en": "The Guildhouse Mana is full! We just gotta go snatch it up, desu yo!"
+    },
+    {
+      "entry_id": "ce61abc4a68e326b95f26ad62d7ddff4d8c394b2bd42c702cfac0d7f76100ade",
+      "en": "All the claimable items at the Guildhouse are full, desu yo! Grab 'em before they overflow, desu!"
+    },
+    {
+      "entry_id": "ac389b91d88c986cd64f65cfcce57a6c3772fee37eb0d1b34cfade50e1a57e1f",
+      "en": "The Adventure is over, desu! Since I brought back treasure myself, hurry over and look, desu!"
+    },
+    {
+      "entry_id": "c2bfc411ef61f829303000244d3534e6287fbda7bd2f0da48c78fd05e708cb5b",
+      "en": "The repeated Adventure departures are over, desu! If you don't come look at the treasure, I'm taking it home, desu yo?"
+    },
+    {
+      "entry_id": "e63a0c5128146b3fe7e935cc4480b7a72791c21d29b8e02abc6a06b6fde50d92",
+      "en": "Stamina's all recovered~☆ If you're feeling energetic, come hang out with me~♪"
+    },
+    {
+      "entry_id": "03f8ed682aefc4d4e738867ff21b715d5c62c54f0c93cc9ccce36382b01ed74c",
+      "en": "Your Guildhouse Skip Tickets are full! ♪ Let's use 'em up like crazy~☆"
+    },
+    {
+      "entry_id": "472412778b536550b56740eadc5f8038349b527500d423e2f3e1284d56fbcc37",
+      "en": "Your Guildhouse Stamina is full~☆ With this much, we can fight together even more...♪"
+    },
+    {
+      "entry_id": "207219acedbaf8fd9ccf242218d16c950255e51f755098c6fb72b9297996d5ba",
+      "en": "Your Guildhouse EXP Potions are full~☆ You're gonna make me stronger with them, right~?"
+    },
+    {
+      "entry_id": "e9d36cc0fd9613ef8a88957eacda785107d345a8d5804e5870669b0e9b47423d",
+      "en": "Your Guildhouse Mana is full~♪ I'll keep a close eye on how you spend it...☆"
+    },
+    {
+      "entry_id": "b3d1df7163544ef4c96244b74595a675a2f834cb90025b8d38bf29dd329d66bf",
+      "en": "All the claimable items at the Guildhouse are full~☆ Sounds like we can have even more fun... I'm getting so excited~♪"
+    },
+    {
+      "entry_id": "645a6c5ee532ca94bf47b83bda534a894c2023849d9f7510f458fc029490eb6f",
+      "en": "The Adventure is over~☆ I found some rare-looking treasure too, so I want you to come see it right away~"
+    },
+    {
+      "entry_id": "914921f56316e8e34e99dab5dbd8aa7e0cf64c05a0dbf4e2f73ba8f02e581c45",
+      "en": "The repeated Adventure departures are over~☆ We got all kinds of treasure, so come take a look too~"
+    },
+    {
+      "entry_id": "4d55fefe826ca82b9554892439eca1b947dfa40b8b9b9c779ba3cdc1485fe774",
+      "en": "Boy, your Stamina's fully recovered. If you've got energy to spare, let's go on an adventure!"
+    },
+    {
+      "entry_id": "10c4a081ead89e7a084ff0c4b4bfaf2e5f85f41bb24e48b7061d5731a5864cd9",
+      "en": "Your Guildhouse Skip Tickets are full. Don't hesitate—take it easy and burn right through them! Time is limited, after all!"
+    },
+    {
+      "entry_id": "12dcbd1a496fd5f89f9fc26e83c03cbd558a796c4874ba10a48858e044016661",
+      "en": "Your Guildhouse Stamina is full. Stamina only grows when you stay active! If you're free, help me make some crepes~!"
+    },
+    {
+      "entry_id": "dc9c4b279703a7f2f52254526258a37936a0d2bfb79c53af76ab57767e95f66c",
+      "en": "Your Guildhouse EXP Potions are full, boy. Wonder if these will boost my abilities too...? Let's test it right away!"
+    },
+    {
+      "entry_id": "85d87bc6d50025a5b58662fb380c1cafa5df09286edbc39c1fdf748c945958c0",
+      "en": "Your Guildhouse Mana is full! I'll leave how to spend it up to you, boy. I believe in respecting autonomy, after all."
+    },
+    {
+      "entry_id": "2ed4781edb86c112d2b1129b45cc5af197a575588edc39b78e46bcc0358dcc7c",
+      "en": "The Guildhouse items are full. Everything here will surely become the strength you need to help someone."
+    },
+    {
+      "entry_id": "4be195ccbbbdaae000fbb039ad214366bb8f31eca1eb6fcd388c2c3d14032817",
+      "en": "Boy, the Adventure is over. Of course, the rewards are spot-on. I am one of the Seven Crowns, after all."
+    },
+    {
+      "entry_id": "ca09ecd3fe46e2fff2cfeea9f302c980e2fd0a85177341b6c84be411be44e635",
+      "en": "Boy, the repeated Adventure departures are over. I worked hard this time, so expect good things from the rewards!"
+    },
+    {
+      "entry_id": "aa36ba0fd54f74177fa91d12bd2e8c1e41391311e064a4b175c055600ac5d28a",
+      "en": "Stamina is fully recovered. If you have energy to spare, will you serve me, or fight me... Which do you prefer?"
+    }
+  ]
+}

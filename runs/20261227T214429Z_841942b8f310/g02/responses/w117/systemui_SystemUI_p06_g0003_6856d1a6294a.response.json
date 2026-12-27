@@ -1,0 +1,206 @@
+{
+  "workpack_id": "systemui_SystemUI_p06_g0003_6856d1a6294a",
+  "binding_sha256": "6856d1a6294a643477174c61218f23ef16ef7e3c24a9bf355e038a0262b07e7f",
+  "translations": [
+    {
+      "entry_id": "afeddf19570a2ac210504341c19becfaac326df7dd1417641578f343fa36da7a",
+      "en": "Your Guildhouse EXP Potions are full~! Keep watching your angelic [[G_F_1044]] grow! ♪"
+    },
+    {
+      "entry_id": "188a471a6f221956a5e6be7d70e8365e726090d6aa01dee0a330d2e319bbeb17",
+      "en": "Your Guildhouse Mana is all filled up~! Let's put it to good use for our angel activities! ♪"
+    },
+    {
+      "entry_id": "0992f9684a3b5af4d78ec616832d6aa6818b627aff0415650c9a17021d1cdd71",
+      "en": "Hehe, look how much you let pile up, Onii-chan! ♪ All the claimable items at the Guildhouse are full!"
+    },
+    {
+      "entry_id": "a7ecb3137d92b91a2bb047a2d8a12d54982b370e3cab85755bfb7d22cf16e781",
+      "en": "Looks like Stamina's fully recovered. Come on—as angels, we're heading out to help people in need!"
+    },
+    {
+      "entry_id": "6dfb65c0b7f66e153749853b9fbf3051224979f6fd17dea03e2f09543176b28d",
+      "en": "Your Guildhouse Skip Tickets are full. With these, we could zip right over to anyone who needs help!"
+    },
+    {
+      "entry_id": "8d2d96436f130313d5a407ac18779469af67f8fc0807cc2080893ddf762d21a7",
+      "en": "Your Guildhouse Stamina is full... If you've got some time, wanna go on patrol together to see if anyone needs help?"
+    },
+    {
+      "entry_id": "a378c3767f80c26a720a89d661a523fbdf848da0ff246b4aa5d2c1872ee399a2",
+      "en": "Your Guildhouse EXP Potions are full... I wonder if drinking these and leveling up would cure my shyness."
+    },
+    {
+      "entry_id": "1859c7031f1714f1b318d53c959dde1d12612e3afc75f83a214bd28e9b5a4904",
+      "en": "The Guildhouse Mana is full... I wonder if that idiot's buying a new game? I'll make sure to grab a turn when he does! ♪"
+    },
+    {
+      "entry_id": "7f77d0e480f2e8408f881f7731fb083880401ac72141fc890bfe3ec09da178e5",
+      "en": "All the claimable items at the Guildhouse are full... He's not showing up, so I guess I'll organize them. Idiot... hurry up and come get them already..."
+    },
+    {
+      "entry_id": "d686cc4e4e350e7074f36e79712bf38e20e2e9e245d8d555c5ba54a2aab012dd",
+      "en": "Stamina is fully recovered, [[G_M_2003]]! Halloween is super busy, so could you help me out?"
+    },
+    {
+      "entry_id": "9e73feb6bd81b89a44456b5a383f5e56660fff78236e2b3eda980c6214362c0d",
+      "en": "Your Guildhouse Skip Tickets are totally full! Oh, very well—I'll use them with you, so be grateful!"
+    },
+    {
+      "entry_id": "b4320fbd04fc777a06fcc058cd58f15340960036014ac86f108c24779aba0948",
+      "en": "Your Guildhouse Stamina is full, you know? Not that it has anything to do with me... Oh, fine, I get it! You want me to help, right?"
+    },
+    {
+      "entry_id": "6769788d998106d1a9e0107f22aeb97239c94345637be99256e1470e99924229",
+      "en": "Your Guildhouse EXP Potions are full! Jeez, why am I even looking after [[G_M_2003]] like this?!"
+    },
+    {
+      "entry_id": "ecd9996192b3c8e7be0321d37b14a5caf52982b35e1bfbb89036381a7f7d11ec",
+      "en": "Your Guildhouse Mana is full. Be careful not to blow it all on the Halloween festivities, okay? Well, you'll be fine since I'm watching over you."
+    },
+    {
+      "entry_id": "fe2be1bfd1c2f94cd2ed3357dc34141ba2e6940ef534437038c748ade0427fcd",
+      "en": "All the claimable items at the Guildhouse have filled right up. Come on, hurry and clean them up, or I'll play a trick on you!"
+    },
+    {
+      "entry_id": "1600d6e6ba560764691717ed963a09a7f8c432c93adc37a3101e12416fb6af51",
+      "en": "Stamina's fully recovered. Well then, let's go check out the Halloween sights around town."
+    },
+    {
+      "entry_id": "3720a5080186293bb4939a633bd396cf0e64b7cbf86441ae022a5e3da0357c08",
+      "en": "Your Guildhouse Skip Tickets are full. Let's wrap up our battles quickly and enjoy the Halloween parade."
+    },
+    {
+      "entry_id": "97ff4fabf548b8ae43935df72173854b01754ea6f706bccbad88e163ed0790bb",
+      "en": "Looks like your Guildhouse Stamina is full. Now we can enjoy Halloween to the fullest. Come on, let's go!"
+    },
+    {
+      "entry_id": "0e8e9966e10da29c32741641890fda12b131e9bdc921537e1697296fc57bf341",
+      "en": "Your Guildhouse EXP Potions are full. Looks like we can gain the strength to protect Halloween."
+    },
+    {
+      "entry_id": "2a95f5edec6fb76aba6432abf51bc1915403f777a969bada2aba2840cf352b8c",
+      "en": "Your Guildhouse Mana is full. Shall we go buy some Halloween souvenirs?"
+    },
+    {
+      "entry_id": "e17a468e5b45c7abb05451a1de57bf1df3a040b7a5545763abaa62f7ac8e08b7",
+      "en": "Your Guildhouse items are full. That'll really speed up preparations for the Halloween party. Come on, let's go claim them!"
+    },
+    {
+      "entry_id": "153302e63f7166f1b5259b86a435bb61fdfedd88a1632ea0d5c4b266846bed19",
+      "en": "Stamina's maxed out! Let's go on patrol together and keep Halloween safe!"
+    },
+    {
+      "entry_id": "96784001f312737dcf53c4059b0af9a146ad37c113ef2d83d875cd25f4b06d18",
+      "en": "Your Guildhouse Skip Tickets are full! Let's use 'em and blitz right through our missions!"
+    },
+    {
+      "entry_id": "27c5999d5926327a6e4744d42ccc04fd44574ba1e43091b18a6385b25bb437b4",
+      "en": "Your Guildhouse Stamina is totally full! Once we grab it, White Tiger is rolling out!"
+    },
+    {
+      "entry_id": "730bb7e943df73e7e1013be91de04759d7a4605b60b2db88b8e6e5bcc4a0abbb",
+      "en": "Your Guildhouse EXP Potions are full! Drink a ton and get super strong!"
+    },
+    {
+      "entry_id": "79cb35cc512f252b6c72ce363819996f7fec6f450e1eaf07f13efb9d896f8a58",
+      "en": "Your Guildhouse Mana is full! W-With this much, I could buy all the Tora Tiger merch I—uh, never mind!"
+    },
+    {
+      "entry_id": "625d9928dca06d1853fd9bf0f3f622bd8a19f2eaaf01af5a126d3c5dd1e51795",
+      "en": "All the claimable items at the Guildhouse are full! Let's scoop 'em all up and use 'em for justice!"
+    },
+    {
+      "entry_id": "405e056b78fcddb8e97e8afe19122377c909dcd720dd363eab7356e8ffec91f7",
+      "en": "It seems Stamina is fully recovered! Now, transform! As Magical Admiral Lovely★[[G_F_1031]], I shall go forth to protect the peace of the town!"
+    },
+    {
+      "entry_id": "abca34fc4b49b3cdee649366175d5a9331a3b1d9e0a8a1ce9e04dd93bda232c7",
+      "en": "Your Guildhouse Skip Tickets are full. Feel free to use them. A magical girl must respond swiftly to the people's cries for help."
+    },
+    {
+      "entry_id": "f7d9c73556aaa19bb579ca0d889f68f0eb8d00cb5b625207f864574a28971d8c",
+      "en": "Your Guildhouse Stamina is full, you say? Very well, I shall lend you my aid. A magical girl never abandons someone in need!"
+    },
+    {
+      "entry_id": "91934e9bf17f4251f33c171f2e29f1d283575deeb4b8e72e20f8a597a05b9e1b",
+      "en": "Your Guildhouse EXP Potions are full. I too must continue to grow as a Magical Admiral...!"
+    },
+    {
+      "entry_id": "c9deacc263e262fb7f5ff34d48be91cca2833bf05a1257ad5343682423500428",
+      "en": "Looks like your Guildhouse Mana is full. As a magical girl, I shall decide how to spend it. Aha, I've got it! Buy sweets and pass them out to everyone—including me!"
+    },
+    {
+      "entry_id": "ef06d7afca8bd1fa689e7d5450c25e730b0100595a0b6e1274aa5e1f33de70dd",
+      "en": "Every last claimable item at the Guildhouse is full! This is a job for Magical Admiral Lovely★[[G_F_1031]]! I shall take command—be at ease!"
+    },
+    {
+      "entry_id": "1c074595d818e29547dc6b8fef3ceeb307fdd0ea58df10d96aa7856a4b8dbbdf",
+      "en": "Looks like Stamina's fully recovered. Let's get right to work as magical girls."
+    },
+    {
+      "entry_id": "8e8782a273b54c217ee72f09a9da5737096122f171fb3bbc22bcb63aa677eee8",
+      "en": "Your Guildhouse Skip Tickets are full. With this many, we can rush straight out to defeat the Anti-Beasts."
+    },
+    {
+      "entry_id": "0baa5402b54e649b4119f367af264751c191eaa0e21e0a9ae6a5baa1038b6407",
+      "en": "Your Guildhouse Stamina is full. With this, we can go all out with our magical girl training."
+    },
+    {
+      "entry_id": "dd140ffc65e00c350702a10c52db36973f6f687fffa58cfa1a0b0b6d31da7ffa",
+      "en": "Your Guildhouse EXP Potions are full. We need to get stronger to vanquish evil as magical girls!"
+    },
+    {
+      "entry_id": "fdd6728f6d286124159f2423f1aed591bf6fa36812dbc8920f4fcff42727912a",
+      "en": "Your Guildhouse Mana is full. With this much, maybe we can get tons of magical girl merch..."
+    },
+    {
+      "entry_id": "e516df980d00dbf2182b505ac6467d9dd752492ed72de90382c251eb45b7dae4",
+      "en": "Your Guildhouse items are full. I'll help you tidy up with my magical girl powers, so hurry over! ♪"
+    },
+    {
+      "entry_id": "f06bc6b43df2365cad523646b27ccbdb01128154f7886e799a595a9e17e37513",
+      "en": "Stamina has fully recovered! Let us prepare the grandest Christmas party at once!"
+    },
+    {
+      "entry_id": "6aaff81f36a32358a3e89dc3742f5ff7fc06b4b57d64393dbfb895bf9d6f601e",
+      "en": "Your Guildhouse Skip Tickets are full. With these, we could visit every single stall at the Christmas market!"
+    },
+    {
+      "entry_id": "757d06e4051355dcf978191afb6928f121123153d9a63b52849438ac75db09e5",
+      "en": "Your Guildhouse Stamina is full. With this, we can enjoy Christmas even more! ♪"
+    },
+    {
+      "entry_id": "85949568f33c1064301f79466f525796829e9ef1c672ad2e992986f705b9ad01",
+      "en": "Your Guildhouse EXP Potions are full! With these, my cooking skills will shine even brighter... Wait, they don't improve your cooking?"
+    },
+    {
+      "entry_id": "11f76e57150480cc7869f9de56f1ef5889a5f894f91fc02f9aa83d48aafe4dd6",
+      "en": "Your Guildhouse Mana is full. It would be a waste not to spend it, so would you care to go shopping together?"
+    },
+    {
+      "entry_id": "f228f0cc144431b6299254afec4df4d6a8810ddb98b94c5daa890cd616626ce0",
+      "en": "All the claimable items at the Guildhouse are full... Um, would you like to use them to throw a party just for the two of us?"
+    },
+    {
+      "entry_id": "772d0006c6ccf8a9af2e0108a163ebecc9d5e623391729873303dcb3802e83ee",
+      "en": "Stamina's fully recovered. All right, let's enjoy Christmas to the very fullest!"
+    },
+    {
+      "entry_id": "720486380a80aa483716fe649b7c750b491f20d2c04cf5223d8ac4ddf37ddb14",
+      "en": "Your Guildhouse Skip Tickets are full! This'll save us a ton of time in one go!"
+    },
+    {
+      "entry_id": "e184700e8975947cb8c9c3e9531f7ae5a55af0dce39d87dda7f14899b5a193c9",
+      "en": "Your Guildhouse Stamina is full. Then let's head into town. Come check out the Christmas events with me! ♪"
+    },
+    {
+      "entry_id": "d3a35f6a09357d27cefa5e391093faab6ba252a4ead17793c3cdfb41b5229f2c",
+      "en": "Your Guildhouse EXP Potions are full. Let's put everything we have to good, proper use!"
+    },
+    {
+      "entry_id": "47861a1ef8b4dba8558b2756d7299e97ee9250652e7807bbaf34e1e93d97fd9e",
+      "en": "Your Guildhouse Mana is full. Care to invest in me? I won't let you take a loss! ♪"
+    }
+  ]
+}
