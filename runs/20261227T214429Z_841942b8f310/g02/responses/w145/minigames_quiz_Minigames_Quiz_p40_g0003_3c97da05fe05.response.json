@@ -1,0 +1,206 @@
+{
+  "workpack_id": "minigames_quiz_Minigames_Quiz_p40_g0003_3c97da05fe05",
+  "binding_sha256": "3c97da05fe05589531cab73edbca10c3dc9e88554d47f0cfc16beb02d657c324",
+  "translations": [
+    {
+      "entry_id": "6a387b35eb076628ea0e9f03c707a742a1b438bdf212a3a9f94da6927feaa351",
+      "en": "In basketball, “PG” is short for “point guard.”"
+    },
+    {
+      "entry_id": "0c704d583a25a18cf634b3867f09e61167ca344516b9e75ae0b6d4c7690d0bd0",
+      "en": "In bowling, a “turkey” means getting a strike on “three” consecutive throws."
+    },
+    {
+      "entry_id": "0ee720dce36745a34a6c67e2544349bd0e2b0c6e72ac4d60e90857c78b25c615",
+      "en": "In darts, a player throws “two” darts in one round."
+    },
+    {
+      "entry_id": "a35c2f1ab769380235f661afad1d28510a5f5be4010d13fa707f48c5993daf08",
+      "en": "The surface material of a tennis clay court is “grass.”"
+    },
+    {
+      "entry_id": "f45400248a10e6cb3ed92e8c854bb73dc571d0acf6fb1bed37594752cff93daf",
+      "en": "When putting on kendo armor, the last item normally worn is the “dō” (body protector)."
+    },
+    {
+      "entry_id": "c4f610f722ff6ce2a186d6a050857210a8503b81887919268b5ee87bf0f74fad",
+      "en": "When doing side-to-side jumps, the lines drawn on the ground are “two” in number."
+    },
+    {
+      "entry_id": "17d167e294278cb574b412605675cdd31c990dba72bcf91138fa36a76dfdaee3",
+      "en": "In the sumo rankings, the rank immediately below yokozuna is “ōzeki.”"
+    },
+    {
+      "entry_id": "1e4834989886f51e49be62f152c0f39081069e34f6b9dcff107fcec48a4dcdcc",
+      "en": "The opposite of a “forehand” stroke in tennis is a “backhand.”"
+    },
+    {
+      "entry_id": "dc1247e1b24080c9bd9704e827bb95f35d72295236c5fc346d788cc5ffeba6f2",
+      "en": "In soccer, the horizontal bar of the goal is the crossbar, while the vertical bars are called the “goalposts.”"
+    },
+    {
+      "entry_id": "31d9860e1d5c4a281b24044020392f913b8d4bb8be34690764a47a15e60659a1",
+      "en": "The unit used to measure the weight of a bowling ball is the “pound.”"
+    },
+    {
+      "entry_id": "d962ae13cc91f7f41152d223251dae010bb7591028fc58cc49dafcf9e7443191",
+      "en": "In boxing, “chin” means the “jaw.”"
+    },
+    {
+      "entry_id": "05af9adef94b36c141c5897ef3e980dbddbf99fb0654508a18adf0a026b566e0",
+      "en": "In tennis, a score of “zero” is called “love.”"
+    },
+    {
+      "entry_id": "438625b3d3574e5d9edce2bb70f11b34419559825fc8444902b4ac47fc1ca428",
+      "en": "The first play in basketball is a “jump ball.”"
+    },
+    {
+      "entry_id": "7b669b0d36c23528d757e4f81303e0d085e1a1607ba6c7a80f884780d5225304",
+      "en": "The holes in a billiards table are called “cups.”"
+    },
+    {
+      "entry_id": "6b576d461c343ff345ef05d1b0bd6dedaa219f5d9b4fa13830b7420776c1f60d",
+      "en": "In the wrestling moves “knee stamp” and “knee drop,” “knee” means “elbow.”"
+    },
+    {
+      "entry_id": "796ef71fca30f19a9dd5e1d2dd1dd4c2d9999aec58e2ccf2ff1bfe0d7b790918",
+      "en": "The table-tennis racket grip held as if shaking hands is called the “shakehand” grip."
+    },
+    {
+      "entry_id": "aabbb708a345db33890f18339c9123522f4f5ddf45cb2d2f54934138806da260",
+      "en": "In horse racing, the person who rides the horse is called the “owner.”"
+    },
+    {
+      "entry_id": "71eacfa15937cdef377dd06804e66c2f77529264e5c92b93c82ea72ae8518257",
+      "en": "In horse racing, “tore” in “training center” is short for “training.”"
+    },
+    {
+      "entry_id": "e1594f161a6bbb167df113ef25d1cbc77055b60b7984dfe404105f39176a7500",
+      "en": "The swimming style called the “backstroke” is the “breaststroke.”"
+    },
+    {
+      "entry_id": "f5b451ddadb3ea762219686ea888cf62f08764a540dec152dd9b8f7dab34e17a",
+      "en": "In table tennis, hitting the ball back and forth is called a “rally.”"
+    },
+    {
+      "entry_id": "c36d14deb189e2b00fa6187262b5fbb13e716b44162819065bb61b9845935268",
+      "en": "A daytime baseball game is called a “nighter.”"
+    },
+    {
+      "entry_id": "6b39213a547ed7624d13bed2d9e6697e69cadc02234ae1149057af8fbd698f5e",
+      "en": "A “short-course” swimming pool is “25 meters” long."
+    },
+    {
+      "entry_id": "2c5674650d0e1e4619d2ccc147f5d1cfe16a71e53c9b7e91b0990876a56a46dd",
+      "en": "The sumo world is known as the “sumo” world."
+    },
+    {
+      "entry_id": "e4f7b453b76ce07adf6f5d218af31c5c1f89bca0c36727929114e85732b4bfac",
+      "en": "In basketball, traveling is called when a player takes “two or more steps” after holding the ball."
+    },
+    {
+      "entry_id": "d909f4d59bc75c5a61df318690e946a49a567467926166a12f7e768a9378e231",
+      "en": "The area at a racetrack where horses are shown before a race is called the “paddock.”"
+    },
+    {
+      "entry_id": "b6276b4026de97e0ee74a4597a046fc315a395a27bc731bd983d01a3a55ca1a0",
+      "en": "“Lucha libre” means “boxing.”"
+    },
+    {
+      "entry_id": "274399b1080156ecc7becba6be9416568abeec17648298e15d24c7c06138ee8d",
+      "en": "A running style in which track athletes take long strides is called “stride running.”"
+    },
+    {
+      "entry_id": "a1a9bd53c02f6241b7973b57bb7927fb1a7734bb2bdda9ab21ff627b0748d395",
+      "en": "The tunnel formed by a wave while surfing is called a “hole.”"
+    },
+    {
+      "entry_id": "4aed366ba654e620e6fd21ad7c6caed49c72d2b57f3761f1a0da47eea2efb045",
+      "en": "The animal used in the sport of polo is a “horse.”"
+    },
+    {
+      "entry_id": "fcce9c639943f6476b7876557cc107126745372ca0a7eec90ede1acad734bcc2",
+      "en": "In volleyball, the player whose main role is to set the ball is called the “receiver.”"
+    },
+    {
+      "entry_id": "3e7fd13bcf6cd7f587c5bd6c4282fb1a713294de7a00a84d9976dbbeec18fe6b",
+      "en": "In boxing, the term for the length of a fighter’s arms is “reach.”"
+    },
+    {
+      "entry_id": "dba978719a6a302a7bde31aa43d335edd87c58c0819aef05953b9e19c0ab8b19",
+      "en": "The name used by a professional wrestler or boxer instead of their real name is called a “ring name.”"
+    },
+    {
+      "entry_id": "119b79e89cc9dd924b6cbdf419245d857960a3e81366a52f0f0d0c25fcae4631",
+      "en": "The weapon held by [[G_F_1118]] (Christmas) is a “spoon.”"
+    },
+    {
+      "entry_id": "2fdc4aa6e8a0cbbd7249059c2940ca30c17490d195a1884b66c25f98c353eed0",
+      "en": "The party position of [[G_F_1097]] (New Year) is the “back line.”"
+    },
+    {
+      "entry_id": "3aac0b0801bdd9380a5d0a0690c12267bb8339dc5a8a54635f91018fa3a1d3c5",
+      "en": "The damage dealt by [[G_F_1093]] (Magical) with the skill “Shiny Blade” is “magic damage.”"
+    },
+    {
+      "entry_id": "7cd9a5148367b076d98c104c3e201df9c39e5e45f47c45d76b34d63e74623846",
+      "en": "“Electro-Gigas” appears on the 100th floor of [[G_F_1133]]’s tower."
+    },
+    {
+      "entry_id": "346508b21525eb5e4e7e5db4e586d286b80853716fe9b5aecbd921da8720deca",
+      "en": "The weapon held by [[G_F_1063]] (Valentine) is a “whisk-shaped axe.”"
+    },
+    {
+      "entry_id": "94e1c149a1a7cc475f755e2b3f769db976bffcd4b7cd7d31cf1651fc1ce90f2a",
+      "en": "The sport known as “martial arts on the water” is “water polo.”"
+    },
+    {
+      "entry_id": "c0f574af518d5777cee60395eb789ba5cf67805f55b1ded6831d74ad2fd67f1b",
+      "en": "In bowling, the balls provided by the bowling alley, as opposed to a personal ball, are called “house balls.”"
+    },
+    {
+      "entry_id": "309e1835f142e62622c0cdd76469ecafdfaab25c2ae8890c06b3a0f1af82a307",
+      "en": "In Japanese professional baseball, the official ball has “108” stitches."
+    },
+    {
+      "entry_id": "fa428d5a06054ac8fa788a235820860937136792c088412d947b45a46563babe",
+      "en": "The ceremony held on the sumo ring after the matches at a grand sumo tournament is the “Yatori-shiki.”"
+    },
+    {
+      "entry_id": "3984b0ac14ad93c2d09ec11b18d0e75419bc287c1628962060222d5f378630ee",
+      "en": "The terms used in fencing are basically in “English.”"
+    },
+    {
+      "entry_id": "227b23688068b417dacddd968421b52e38ee5fb6fb70f5050959824fb028cba5",
+      "en": "The highest score that can be earned with a single dart throw is “60 points.”"
+    },
+    {
+      "entry_id": "c2c39f07e0f43263975c01502454c1cad52549e464ee946711290f391432e7db",
+      "en": "In baseball, getting two or more hits in one game is called a “multi-hit.”"
+    },
+    {
+      "entry_id": "c32c7fb4426e72768e8229be084bb392989c3098f53380de9c4ba8342417878e",
+      "en": "In professional wrestling, a good-guy wrestler is called a “heel” in English."
+    },
+    {
+      "entry_id": "83a9f3e0e80c6d59b120c733984c8905bca0c8eec4c8a05f1ef0c14cb2386a18",
+      "en": "The center of a dartboard is called the “Hawk-Eye.”"
+    },
+    {
+      "entry_id": "65c6634fa613136f3d2427cbfbf925bd2341b566c9650c4a312429b2b64ec75b",
+      "en": "The center of an archery target is “red.”"
+    },
+    {
+      "entry_id": "6b67ea4ff5f11dbaf13f089b635ca4c8410dbef8b1876b86ac2a305641f747ca",
+      "en": "The two white lines near the center of a sumo ring are called the “shikiri lines.”"
+    },
+    {
+      "entry_id": "51f94a809bb3d463eb9097a78dc907221d34b7367e7c2c18b9579d895d3944ea",
+      "en": "The sport translated into Japanese as “armored ball” is “rugby.”"
+    },
+    {
+      "entry_id": "be9e9f4f343556630f9d47b12c53c391879a2f93beb861a27cc98146b3802785",
+      "en": "The sport translated into Japanese as “throwing ball” is “handball.”"
+    }
+  ]
+}
