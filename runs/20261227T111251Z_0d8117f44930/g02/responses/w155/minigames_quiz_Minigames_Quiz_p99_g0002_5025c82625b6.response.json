@@ -1,0 +1,202 @@
+{
+  "workpack_id": "minigames_quiz_Minigames_Quiz_p99_g0002_5025c82625b6",
+  "binding_sha256": "5025c82625b6b6f0132fcd6399e205c35fb0639c0da8904fcbebd4579e3cf534",
+  "translations": [
+    {
+      "entry_id": "9d0bbcd6fed10ade2b604a7cdb47b115b13a642d64c4e48c918678ffda7f7f98",
+      "en": "Tengen"
+    },
+    {
+      "entry_id": "89c4d3b9eb9316caecdc1da980cbc1ad6af2c1491bcfaee45f97997bee91d0a1",
+      "en": "Tennō"
+    },
+    {
+      "entry_id": "22263b01777fce0516ef10e60744dcbfa37882dd1f4e10e5c145ec00544ed8b0",
+      "en": "Tenshin"
+    },
+    {
+      "entry_id": "467f456996551d5e58176b93526f9f5bacef03a557af66a50ba7c55968a68368",
+      "en": "Tenmei"
+    },
+    {
+      "entry_id": "e1326565acf01f786bf9d75bff0f3f602db2a0a075516f10ac1a18b28b6f0e4a",
+      "en": "What is the point at the center of a Go board called?"
+    },
+    {
+      "entry_id": "8e23d99b29b7ee4c2d453e0b031e4a3ada3d89b79cca5162f4023c884f4d848e",
+      "en": "Kamaboko"
+    },
+    {
+      "entry_id": "04d9462ff249267254f9cf804ff1948f50c5dceff27dd19196cac8ff262f98f9",
+      "en": "Hanpen"
+    },
+    {
+      "entry_id": "a5863724507243240002a1570ab8ed9d667d4efc9a245acf02105d08fe190800",
+      "en": "Chikuwabu"
+    },
+    {
+      "entry_id": "c74591a849f692d2439cbc2aa66f139a919f61f4f2be71b2b6757a57efd619ad",
+      "en": "Processed fish cake"
+    },
+    {
+      "entry_id": "aacd23acc555a5ee2424b19c8c445630ebf6fb6e1a9d87392213b3d85e443108",
+      "en": "What do you call a ring, such as a wedding band, that has no gemstones set in it?"
+    },
+    {
+      "entry_id": "22545ecb13a4fc479d266b3cec8ac34226b634ba4518717187af2e16f36787a2",
+      "en": "Pigeon blood"
+    },
+    {
+      "entry_id": "a294a3fecfa0b4866d646eeb680e981890a63b6cdd2d471493ed9834edc438ad",
+      "en": "Crane blood"
+    },
+    {
+      "entry_id": "167846c1ec3732135e83b9eb89b568f34d3af88cf1c45569f46d3df221488326",
+      "en": "Canary blood"
+    },
+    {
+      "entry_id": "f1bb31f6c8796a0e84235cf207152cb868b863e6460782a7ac7354c8743c665f",
+      "en": "Stork blood"
+    },
+    {
+      "entry_id": "6c0e43abcfeea27900142ab91a8d459e57a8d85584a814ac152627db97373248",
+      "en": "What is the deep red color of the finest rubies,\nlike a pigeon's blood, called?"
+    },
+    {
+      "entry_id": "dadd23c7ae4174b3793b4e4ecff835f21f50086986ed704cedfaf536cae86126",
+      "en": "Top note"
+    },
+    {
+      "entry_id": "2eefebdb1cb54e553179c7ba190876653191d22faaca06f00d2e42400a5211e8",
+      "en": "Tail note"
+    },
+    {
+      "entry_id": "1bccf3ccadaf9c9310801b824b09be38bcc9799459a1dbd0ed1d8484650ddfd7",
+      "en": "Bottom note"
+    },
+    {
+      "entry_id": "e898ba6f8538582e5aa558fbf7ba3c05fd96b561f863df7674273cf99a461178",
+      "en": "Initial note"
+    },
+    {
+      "entry_id": "3e8d25788d1e082d6a5c84a927d55d8e63325a8cb775e5bb2135b0ea8e39b198",
+      "en": "What “note” describes a perfume's scent about ten minutes after application?"
+    },
+    {
+      "entry_id": "b460fc9e7d7f9a268f510e95ae71961aa7148245703fbf182f5ec8328b966b63",
+      "en": "Train"
+    },
+    {
+      "entry_id": "65be895facc4db113edc7cdb3a5106778fa518a29cc2266e48335313e1fc4e2e",
+      "en": "Brain"
+    },
+    {
+      "entry_id": "06d9297b15fc1b37dd8382e1d87c7db4c7906ad1b26a4c6844a2ee99f2a4728b",
+      "en": "Crane"
+    },
+    {
+      "entry_id": "56d10cd88f4310b34cf61ecfebf60e636879747e5e95c8bdc0d493b74ededa48",
+      "en": "Haren"
+    },
+    {
+      "entry_id": "c03c5eb8a8ea2fe16c09b2bf03fec7db8f24a0365425d8d2b4828fa358d8adb4",
+      "en": "What is the long train of a wedding dress that trails along the floor called?"
+    },
+    {
+      "entry_id": "54f0329a2eda0cc68096f76871c8cbc5114402ceef0e1d893473f8e14aa57e14",
+      "en": "Clear soup"
+    },
+    {
+      "entry_id": "e91b5e60a429be9db7578a76841112d2f2938f8f4463ea67cf85d6b828327bd0",
+      "en": "Sashimi"
+    },
+    {
+      "entry_id": "1469b5fc931bfd92eee93b9cc98f9567e40091c7913932e19c128a8476b3660e",
+      "en": "Pickles"
+    },
+    {
+      "entry_id": "3e2ec72bab864be9aba2c966d6503bf37e4c90c9885e1eb19a6efefe42473235",
+      "en": "In kaiseki cuisine, what does “hashi-arai” refer to?"
+    },
+    {
+      "entry_id": "ba7f7afe03014ffbdb023cfd9e5cf5487807a0af66176b4bf88ac87494e25d1c",
+      "en": "Pygmalion effect"
+    },
+    {
+      "entry_id": "bb00a4921d1cc1844ac904c6dabbb4ea751209c85c6b8c134a315a7c00790252",
+      "en": "Zeigarnik effect"
+    },
+    {
+      "entry_id": "274a40d308d6e1754f41132fb9945c9c5f59b253f92ce443466087eb6779b295",
+      "en": "Dunning–Kruger effect"
+    },
+    {
+      "entry_id": "f6a0714d91f48ff4361d979f915d87ca1d9b54e65ee57775ecfc03d82d1d0c7e",
+      "en": "Barnum effect"
+    },
+    {
+      "entry_id": "7e775d52fad35ac1c7419934305b59f796acf7d785e4bb41eaf1d5c1dc6d320a",
+      "en": "What psychological phenomenon describes improved learning outcomes when people receive expectations from teachers or others?"
+    },
+    {
+      "entry_id": "eadceb48bd72f568f484c0f4f9019b31ea7d8db9dbc03eff09f30f182dceb82e",
+      "en": "PA rating"
+    },
+    {
+      "entry_id": "5f556f7cc6f9b8a3e8bbd343a518ab1e3196b0b579709fe538f289e41e956e93",
+      "en": "PK rating"
+    },
+    {
+      "entry_id": "0615cbcf87bfef15053b7177520aac236eff9bd9c3084f64b4889a58bff3d11a",
+      "en": "PQ rating"
+    },
+    {
+      "entry_id": "fcc229c315bb7d7be328579170ff7d78ac783ae727e5b0c507a5e0a0295d695e",
+      "en": "PS rating"
+    },
+    {
+      "entry_id": "8241150e9725ee39b156510d6ab428b25934836f4fe409010263dc20d6c81707",
+      "en": "Which value indicates a sunscreen's effectiveness at blocking UVA rays?"
+    },
+    {
+      "entry_id": "ed671659ea3088743b9a66c34aa19f5d1ee434971c303c938e0db2b89dbee1b4",
+      "en": "Informed consent"
+    },
+    {
+      "entry_id": "4c3bcd4e12c8106ab629fa8db154a5f8a22415504543476a65a3a5248a642065",
+      "en": "Informed retirement"
+    },
+    {
+      "entry_id": "3f51c959aa4793fabb38a319c7f454cd6d3f95fbb4a564828f83cb1c1412904c",
+      "en": "Informed ratchet"
+    },
+    {
+      "entry_id": "a7c5c0222de59e08ebc9df712dbea3f675668017b7f0fb3f1529548f49b739bc",
+      "en": "Informed client"
+    },
+    {
+      "entry_id": "0d4d1665e12fc2a8657790466f30c44becaaf8fdc3326ad8f20794ebc5d976bf",
+      "en": "What is it called when a patient receives a full explanation of their illness from a doctor and agrees to treatment?"
+    },
+    {
+      "entry_id": "b166a752d28833b8d9e54aece0750ab96d3a1821ac5bb489683bdd16f68b279f",
+      "en": "Hot-spring mineral deposits"
+    },
+    {
+      "entry_id": "b5123a7855f3725fac2c90ff1b9602d171f165de4d024f9c84f2cbc978af8b16",
+      "en": "Hot-spring grass"
+    },
+    {
+      "entry_id": "17742c89c0febf5ec0d503a760ea87b1b3a0e6470a5c61e8f06a05a31785ebd7",
+      "en": "Hot-spring stem"
+    },
+    {
+      "entry_id": "81a097a67ae82b53a281c7bac559a2adce8474c8e33ef8a46b7ae3fc78084d59",
+      "en": "Hot-spring fruit"
+    },
+    {
+      "entry_id": "654bcef0ef105c770507224caabd849cc68b588a8575bc053847c0b939a52664",
+      "en": "What are the mineral deposits that precipitate out of hot-spring water commonly called?"
+    }
+  ]
+}
