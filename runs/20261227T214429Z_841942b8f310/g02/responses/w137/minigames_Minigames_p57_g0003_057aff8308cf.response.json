@@ -1,18 +1,1 @@
-{
-  "workpack_id": "minigames_Minigames_p57_g0003_057aff8308cf",
-  "binding_sha256": "057aff8308cf48b3977bdc7c05d1eb3c26678bc167062bfa0db740ea6c4d092c",
-  "translations": [
-    {
-      "entry_id": "bbb1dfab145f4fdc2ff8f5f72cccff6a492a1f7b239e7bbadfe12009acd10470",
-      "en": "Earn a cumulative score of 50,000 in [[G_F_1063]]."
-    },
-    {
-      "entry_id": "2c35c436a316df2e6ff5564ebbb1c2708f170d6713f47997cdfaa6182aaff865",
-      "en": "Earn a cumulative score of 50,000 in [[G_F_1105]]."
-    },
-    {
-      "entry_id": "f59e776b6469e1c28723795cd3590e97b94c8b815da7eca15cf811df566e4da7",
-      "en": "Get a score of 50,000 or higher in a single run in CHALLENGE mode."
-    }
-  ]
-}
+{"workpack_id":"minigames_Minigames_p57_g0003_057aff8308cf","binding_sha256":"057aff8308cf48b3977bdc7c05d1eb3c26678bc167062bfa0db740ea6c4d092c","translations":[{"entry_id":"bbb1dfab145f4fdc2ff8f5f72cccff6a492a1f7b239e7bbadfe12009acd10470","en":"Earn a total score of 50,000 with [[G_F_1063]]."},{"entry_id":"2c35c436a316df2e6ff5564ebbb1c2708f170d6713f47997cdfaa6182aaff865","en":"Earn a total score of 50,000 with [[G_F_1105]]."},{"entry_id":"f59e776b6469e1c28723795cd3590e97b94c8b815da7eca15cf811df566e4da7","en":"Score 50,000 or more in a single run in CHALLENGE mode."}]}
