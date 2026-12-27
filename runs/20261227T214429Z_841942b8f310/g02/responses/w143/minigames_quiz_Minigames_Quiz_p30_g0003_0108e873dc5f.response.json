@@ -1,0 +1,206 @@
+{
+  "workpack_id": "minigames_quiz_Minigames_Quiz_p30_g0003_0108e873dc5f",
+  "binding_sha256": "0108e873dc5fc26afd110399edcb0a9d4453c075daa6f99bd810ae2545c4a2f4",
+  "translations": [
+    {
+      "entry_id": "73b98c7404d12f37646e15c2ed15fa2320a27c45717de93c8fd88aab466d542c",
+      "en": "The technology for handling materials at the atomic and molecular level is called nanotechnology."
+    },
+    {
+      "entry_id": "552180cd1ac9e0fabd244da094c18f613b9188c61d36f97628b4e9620a1332a5",
+      "en": "The terms \"organic\" and \"inorganic\" refer to whether or not carbon is present."
+    },
+    {
+      "entry_id": "39b4015c8bcd49aff24a015d94a66943de1e23198de241f87d0431fbd0d2c561",
+      "en": "The standard color of a weather observation box is green."
+    },
+    {
+      "entry_id": "d88d8be74e4692597156c912a755b953575d5e222489e76c6a69ced4d173c246",
+      "en": "The hour hand of a clock makes just one full rotation per day."
+    },
+    {
+      "entry_id": "fe703cf2504bc427654463540f015a1e1e65e7f1dd52e8f74237f868bdfbc7b2",
+      "en": "The place where seismic waves first originate is called the earthquake's focus."
+    },
+    {
+      "entry_id": "d72e2e7c4deb3aebfd705439e9a96aa4fa302136f1c8a34c90cb47ab372dab6c",
+      "en": "A line on a map connecting points of equal elevation is called a horizontal line."
+    },
+    {
+      "entry_id": "ea32221da617ac62e195a1e653428eead893947108bcf1ee7f5a0b1946b46777",
+      "en": "The two poles of a dry-cell battery are positive and negative."
+    },
+    {
+      "entry_id": "77c41d5a04b64ba09da314f5fbb803e4455f52e8517e984b7b7d25033c5ef94c",
+      "en": "More than half of the Earth's surface is covered by land."
+    },
+    {
+      "entry_id": "0e7843f57eb545db24af2280fb0a07a6f4f6e29bf0c867ebd04e50b56790f07b",
+      "en": "The correct way to extinguish an alcohol lamp in a science experiment is to blow on it."
+    },
+    {
+      "entry_id": "f1b0842983124297313d07d8c3fc491ce7bd2cf41ff69b26eeb5a593c6777fc5",
+      "en": "The calm area at the center of a typhoon is called the eye."
+    },
+    {
+      "entry_id": "b59497b4cc830e09f56c70b2fd845d49de13ecca4c60c4f92afdf7d6779d1369",
+      "en": "Three hours before 2:00 a.m. is 11:00 p.m."
+    },
+    {
+      "entry_id": "57560e7d47412b9e465b4db13ae203b01b7764b07c8e4b981724a4050b423f15",
+      "en": "A box shape enclosed only by squares is a square pyramid."
+    },
+    {
+      "entry_id": "00456473893d46333be1be6d4f435b71d9144fb811dc90e5fce2f682be0a9ad1",
+      "en": "When magma underground bursts out onto the surface, as at a volcano, it is called an eruption."
+    },
+    {
+      "entry_id": "a233452068e1c04a3f8b0fc3a9ec1a8c53ca8fdf7d61989d555d4a659dfd77ef",
+      "en": "The metal rod used to ward off lightning is called a compass."
+    },
+    {
+      "entry_id": "d5a5ef3823210f3efc7a8c5a13058563ee968acfeccada36ac681b0076ae4c6e",
+      "en": "All shapes return to their original form when rotated 360 degrees."
+    },
+    {
+      "entry_id": "3463de700fa0fe89bf00c132c9e286827c26b4460d400ea6fcd5436298ac8b75",
+      "en": "Rare metals, such as zirconium, are scarce in nature."
+    },
+    {
+      "entry_id": "7acddaaaa6ab95b8c4c1323b41697e625fc10413f14bae83e80e927e052366ee",
+      "en": "A day when the maximum temperature reaches 30°C or higher is called an extremely hot day."
+    },
+    {
+      "entry_id": "2001011b0c4d2530a0c1839d39eca0036b688511e2b7bd1aa549b847f9b58d94",
+      "en": "The unit of speed that takes the speed of sound as 1 is the knot."
+    },
+    {
+      "entry_id": "400d549d40906c09fa2623b042cf127c7689d5d86b224e7a6f2172cc18eb39be",
+      "en": "The direction indicated by the north pole of a magnet is north."
+    },
+    {
+      "entry_id": "2d768e0c327b1403a7a9efdba16fa11304e612cd1154aa2facf8a32d7b83c531",
+      "en": "One percent means one hundredth."
+    },
+    {
+      "entry_id": "a1265665e2ea2b1054de6f985ef9330d5730ba9ace501e6f317ea887bb3a8558",
+      "en": "The next larger number unit after one hundred million is \"kei.\""
+    },
+    {
+      "entry_id": "f608a6d77337b9125ba87bc5e97e2701541b284b966630bbc577b7fac192cb0d",
+      "en": "The basic shape of a snowflake is a hexagon."
+    },
+    {
+      "entry_id": "b11fa274e76e7ad3bd88e5a3417847a8e3e023ef2d7f03851d4d9488618c37fa",
+      "en": "Weather consisting of a mixture of rain and snow is called sleet."
+    },
+    {
+      "entry_id": "5bffbe4e32bb82789d0fa73ae3109497508429e358a612914f5e0d7777ff8a7e",
+      "en": "In mathematics, the symbol represented by three horizontal bars is the congruence symbol."
+    },
+    {
+      "entry_id": "b6d3b716dff0af014faa47b7729732e06e3fcf9afaa20f919a183173fe826fdf",
+      "en": "A convex lens with a field of view of 180 degrees or more is called a \"compound-eye lens\" from a creature's perspective."
+    },
+    {
+      "entry_id": "20a85eae12cdbf90c2ec9293f4e46516212d77ac7c26b81de42db576e2a54f90",
+      "en": "The massive explosion said to have occurred at the beginning of the universe is generally called a supernova."
+    },
+    {
+      "entry_id": "af5c2a82cc5899f74af431e0baf09a7da9807344b56fecc1cd8d24d370eb691e",
+      "en": "A group of atoms or molecules carrying a positive or negative electric charge is called an ion."
+    },
+    {
+      "entry_id": "88abd72b4dad6a7a8c6cce19cf6a88edafaa2aefdc5ea81c49cca4e4b37707fd",
+      "en": "The white breath people exhale in winter is actually carbon dioxide."
+    },
+    {
+      "entry_id": "89443358ac6a5e8cb6880f4b82464deef70aa3b85a98eea4cc4bb2bbeb9da6f7",
+      "en": "The crackling sounds or pale blue sparks seen when removing a sweater are caused by static electricity."
+    },
+    {
+      "entry_id": "06f0435af0aa30c2743f08c0267cf4ad7b483acd713b028ea03bb23ef37825e4",
+      "en": "One kilometer is equal to 1,000 meters."
+    },
+    {
+      "entry_id": "31d7c2df01ef3aa8166bf81ae9b3583c30ed94bb450ab9027b05e30df16f9392",
+      "en": "The \"morning star\" and \"evening star\" refer to Jupiter."
+    },
+    {
+      "entry_id": "2b674f0dd30d49c3fd38b1dd2b55c2cb83604441b50057687293aaef1359771b",
+      "en": "Microwave ovens heat food using microwaves."
+    },
+    {
+      "entry_id": "245bec5114f4f177b754f59343e666ac24c8a3d6c38ea62a2b5ae751ea51b63c",
+      "en": "Landosol is a town on Astraea Island."
+    },
+    {
+      "entry_id": "7e7a8f191a5726894505c83df7379a3d84442a96982105445e2130cae7d72903",
+      "en": "A 50% discount on 5,000 rupies is 2,500 rupies."
+    },
+    {
+      "entry_id": "604cd03366e9a5cb63a347a40eac3cb27a882b0127380fdec7d594a01c1c5dd4",
+      "en": "If you buy 500 g of Elderhorn meat at 200 rupies per 100 g, the price is 1,000 rupies."
+    },
+    {
+      "entry_id": "28c152325544367632d0a40d4b016ce3472572d595ba0c63ca3916ee680c149a",
+      "en": "There are no deserts on the Astraea Continent."
+    },
+    {
+      "entry_id": "7829077c0c058cfdc913f892815adc0dd51853733aec1e374f1f81d4f94fc992",
+      "en": "There is an active volcano on the Astraea Continent."
+    },
+    {
+      "entry_id": "3a0715a368fab2769ea41384713ce32b16338a6f059a99bb572d76ddb7ed6f4f",
+      "en": "The element with the chemical symbol H is hydrogen."
+    },
+    {
+      "entry_id": "03b34764f4f6e0cf23147f9354f812ee210ec7aa788fddb5b5f262453f9b3094",
+      "en": "A solution with a pH of 3 is alkaline."
+    },
+    {
+      "entry_id": "e018661fb3799c250f8f0c547b3012cafbd0a39a3a0deaaca6c2ac8ddbb22a6b",
+      "en": "Burning hydrogen produces carbon dioxide."
+    },
+    {
+      "entry_id": "a4531f5cc6b844e63c2130109acf4f604000871caa38826096e68b0ae0434f43",
+      "en": "It is currently 1:50. Ninety-five minutes later, it will be 3:25."
+    },
+    {
+      "entry_id": "cc6c8ba16a1a962f410ce8716ce5db781e9abe12e96601dc11ca982bd5f6e2f7",
+      "en": "The second-brightest star in the sky as seen from Earth, after the Sun, is Sirius."
+    },
+    {
+      "entry_id": "f4bcebda651aa9a79f73c871d0169c21f9bec4da112910b65680111a480206ee",
+      "en": "The force that makes objects try to move away from each other, opposite to attraction, is called gravity."
+    },
+    {
+      "entry_id": "740d3d27f24332f45ceba428d441ab96fc12f968978fffcaa6291aad4878cbcf",
+      "en": "A cube is a regular hexahedron."
+    },
+    {
+      "entry_id": "3d7bb8920aeea5e74eada342b9ce83094bc35511e9cd90eebea5bfda4146cf80",
+      "en": "The mathematical symbol \"root,\" expressed in two kanji, is called a \"sign.\""
+    },
+    {
+      "entry_id": "d09682d9ce5760c1e06d79c8ab0f8b079167e667bcc54a0a7d4a91b9dcd8c264",
+      "en": "Adding manganese dioxide to hydrogen peroxide produces oxygen."
+    },
+    {
+      "entry_id": "162594ca3b17679e32293a677defbb8dec5dbb21d1c40e83ea8466ea3cfa0b57",
+      "en": "The hot, fluid rock found beneath the ground is called the mantle."
+    },
+    {
+      "entry_id": "7fff437bf7339115084d34a6257a1b9dd38c09202e0143d34b6f961ca524f6a3",
+      "en": "The chemical symbol for copper is Ag."
+    },
+    {
+      "entry_id": "7f424a8b0127603025da32bdb93d277c75fef9fdd75621b295549c9bf3b04e94",
+      "en": "Summer is the season when Orion is most visible in Japan."
+    },
+    {
+      "entry_id": "f7e06d708a484b7155fa770aa02448a2284d135cb1cb3bbc24c32a3dc07b2aeb",
+      "en": "At one atmosphere of pressure, the temperature at which a solid begins to liquefy is called its melting point."
+    }
+  ]
+}
