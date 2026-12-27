@@ -1,0 +1,202 @@
+{
+  "workpack_id": "minigames_quiz_Minigames_Quiz_p80_g0002_cfe6b14d5f95",
+  "binding_sha256": "cfe6b14d5f959762d543495a85ea33a9ba0b8fffb6ccbb7738710885de154515",
+  "translations": [
+    {
+      "entry_id": "0f038abd11254f48fde78271f4665b6930220c7ec6cc83ce07a79a530be4ccf0",
+      "en": "Kiritanpo"
+    },
+    {
+      "entry_id": "3eb150bebb002d3bce432a8523da0102f117553e3e71a5ea322703b3578906e4",
+      "en": "Magewappa (bentwood lunch box)"
+    },
+    {
+      "entry_id": "94b138633b0ce7650496dfcc77ed3957fee4afc6bdd1933d918d8f4210d2068a",
+      "en": "Shottsuru (fish sauce)"
+    },
+    {
+      "entry_id": "fca020ac6bb044b8cf6dcb4c3f1417acbedca375a5944fffb2c6a13b89e23284",
+      "en": "Iburi-gakko (smoked pickled daikon)"
+    },
+    {
+      "entry_id": "5e7ce1f152c0bf826d8b887041cdf3b3c3de85e383fb502d13a34399d15baa53",
+      "en": "What is the local dish made by mashing rice, pressing it onto a skewer, and grilling it?"
+    },
+    {
+      "entry_id": "6cba50fe8b34395bd642c3fca60f9cf999fa7c7a0b17467b583b5f53f3ba30eb",
+      "en": "Finely diced"
+    },
+    {
+      "entry_id": "8b9063d294a7b140c4b8a4a6008e3cc313cb5190d7335cd7a9eaa3cbd871be90",
+      "en": "Roughly chopped"
+    },
+    {
+      "entry_id": "8387fcfa98214b7fbff4765d335b18b2854f4bfda23f8c78f411963ab17aee77",
+      "en": "Julienned"
+    },
+    {
+      "entry_id": "a7b33dfefca5644764a7615ed63fcc964d96723e8efe83dc6eef45faabb3f225",
+      "en": "Sliced into rounds"
+    },
+    {
+      "entry_id": "d74016f9a7eefe2fe7a0b0d798d67019016cefcd7c05fc21ea0561744cb89261",
+      "en": "Which of the following means cutting vegetables into very small pieces?"
+    },
+    {
+      "entry_id": "04c027b89c89b039fcc01ed2b32226d4b112ef5d40ae55184cebc8595ef1bc41",
+      "en": "Yuzu kosho"
+    },
+    {
+      "entry_id": "2aef9b92bfaab78c1d7c381ef03ec1b79e00e705a748d802ffe913ec349c4a35",
+      "en": "White pepper"
+    },
+    {
+      "entry_id": "5adffdc88fcac99959c05583305fd258175ae01bc99f0a5e2626516cf72d4030",
+      "en": "Black pepper"
+    },
+    {
+      "entry_id": "8886fd9f1b31f980455d519e678daa37abfcfef8a3da141242b30922cf67cd64",
+      "en": "Salt pepper"
+    },
+    {
+      "entry_id": "a24216b4ebed96290aa8c656c1b43e103f42be9864f1602213f8e3392bfa18f6",
+      "en": "Which of these actually has nothing to do with pepper?"
+    },
+    {
+      "entry_id": "05f63f7d4eb4c3d06c9f5c0d4eea69bc3dc4c35645dab9ca77ca968440e5911b",
+      "en": "Taiyaki"
+    },
+    {
+      "entry_id": "7e96e16943f2566d516c24b8069cb459c077181e6abe8c4b4e122d5f2f55cbbe",
+      "en": "Takoyaki"
+    },
+    {
+      "entry_id": "536553df7c00ead964eca52ffc55eaaa974a1ce438313b4ff8e5382911741adf",
+      "en": "Ikayaki"
+    },
+    {
+      "entry_id": "7acd626762ec86bfd350dbd6f2de3cfc03222fffeca9a94f985f5b47acd728f4",
+      "en": "Tamagoyaki"
+    },
+    {
+      "entry_id": "67af1b43c3a6c43f3446b923ba2088f9b4d6eaedff2503a7a68718bcb34b836b",
+      "en": "Which dish does not contain the ingredient named in its name?"
+    },
+    {
+      "entry_id": "b90b401c50574c15d0548aa633b886b32b1aa7bc22e5e081fe320389aac1abbe",
+      "en": "Releases moisture"
+    },
+    {
+      "entry_id": "c69f0c4c632d9d6ff5490fd2d29ced48c81afcb59874663690e2d924294fb5c5",
+      "en": "Turns red"
+    },
+    {
+      "entry_id": "68c7ea989fea220d14590e5a670ef6b33bd306ce0f9eec9375123c8171a06310",
+      "en": "Crumbles apart"
+    },
+    {
+      "entry_id": "8d39b3d19f214aaa7be6d089aee8d3a0a2c28cf0cefe90ecc12dd09c264e099e",
+      "en": "Loses its flavor"
+    },
+    {
+      "entry_id": "bbe6f1c4b318525f414011eab391b5d7c8b339670b3e922ab7a8d332cc748799",
+      "en": "What happens when vegetables are rubbed with salt?"
+    },
+    {
+      "entry_id": "9d8a3ccad1c3a125d4cf098e3d8f193503ed0363870fbe4cf3f14ee71d97794e",
+      "en": "Ladle"
+    },
+    {
+      "entry_id": "b5b0225716262e4b22818554772971aed6f04cfb1fc2d5bcc0f96c58f299c98b",
+      "en": "Cherry blossom"
+    },
+    {
+      "entry_id": "ccb4aacd6da65374776111eeb2e38fdd5146d809c58b54cfeff6279778e57834",
+      "en": "Violet"
+    },
+    {
+      "entry_id": "7996e4e34e43eeda35cf8eb74d0df9981e31947af092316b67f6688173076163",
+      "en": "Maple leaf"
+    },
+    {
+      "entry_id": "9987187e8cc5636b2354f96695faead96a7c5f64536b9f95edf9acc7a73065e9",
+      "en": "What is the spoon used to taste soup at ramen shops called?"
+    },
+    {
+      "entry_id": "68dbd1db670cb5b5cacf4a1416fafc560c42d882f386dc4c54840853ab3b1d8b",
+      "en": "Beef"
+    },
+    {
+      "entry_id": "1dc754931e9c146d3127f4ee8e6c7cd8401962f0f38caf6b496d0b6e335a6133",
+      "en": "Green peas"
+    },
+    {
+      "entry_id": "b4867680ae05ea8be40fc914d2360db360a06418a417a804cc7caae47f93e0b0",
+      "en": "Tuna"
+    },
+    {
+      "entry_id": "3ced91d9c66a597a5cea6d9e773eb41313226cfa39ae0c7899589a08dce7b2bb",
+      "en": "What type of canned food is indicated by the code \"BF\" on the can?"
+    },
+    {
+      "entry_id": "5f2bce2adefc6e84f6aa2438a2aae8ed4c5fd4baf3a362702746a89bdc3ce3be",
+      "en": "Demitasse"
+    },
+    {
+      "entry_id": "bb61fb76ef4463befad5d3b519f6e770c5300354a2cef552577f4ae27172b64d",
+      "en": "Beer mug"
+    },
+    {
+      "entry_id": "0ba381dc15094e23f6973ec9e50da24b297d252b273504879892b89e7317a1e1",
+      "en": "Tumbler"
+    },
+    {
+      "entry_id": "9e3445250fe8d8b3f764deb54109b4daba70bfcb1e9c8ea420710c1de8279c46",
+      "en": "Saucer"
+    },
+    {
+      "entry_id": "8eb6b862925ba8f4133b907ffd10def61dff3b50f1103513272d6ae0430cc2f1",
+      "en": "What is the small cup used for drinking espresso called?"
+    },
+    {
+      "entry_id": "5cbc31a3db4c27b7728977e1d751b37e0b029809c98ad1493e0e84a8e991473d",
+      "en": "Kuzumochi"
+    },
+    {
+      "entry_id": "5bdafb2732f00589c203f286ccf2e83e9d838f595c9c51eef4182538b4a12fdc",
+      "en": "Zenzai"
+    },
+    {
+      "entry_id": "5953c126236e16d12fc38ae555e092a74738abc32bc5adb346330e59964ab224",
+      "en": "Kintsuba"
+    },
+    {
+      "entry_id": "1b440e203483b3401b17e03201b1020eb1e5fcae12de0cda7d64c8879bc357f1",
+      "en": "Mizu-yokan"
+    },
+    {
+      "entry_id": "5a78454233446dd3c38191d4a0c57c6cd37c8f8b65d0d81e153b0e55958e445e",
+      "en": "Which Japanese sweet is commonly eaten coated with kuromitsu (black sugar syrup) and kinako (roasted soybean flour)?"
+    },
+    {
+      "entry_id": "42af4912746c53fc8c3c44c7ae58e5b9ce654b0939b1ef56ebbd144147c35c31",
+      "en": "Soba"
+    },
+    {
+      "entry_id": "3006a0f37207ef2b210cf19e27109c9e838cd8724098315db6ddd7964f771432",
+      "en": "Udon"
+    },
+    {
+      "entry_id": "ae8a4afba2cbff08a2a487c312a816f7d63e40265ea7c4df27ebf18f27cabf4b",
+      "en": "Ramen"
+    },
+    {
+      "entry_id": "f27c4c2f212cff9049ebb39d6d893c266855919f581339ddca630dddff2d0465",
+      "en": "Kishimen"
+    },
+    {
+      "entry_id": "99021e5e67da4a839d9d17ff13424fc528824e1f88409ebd8ead73e73fb39fd3",
+      "en": "Which food is associated with the terms \"kiri,\" \"yu,\" \"mori,\" and \"sarashina\"?"
+    }
+  ]
+}
