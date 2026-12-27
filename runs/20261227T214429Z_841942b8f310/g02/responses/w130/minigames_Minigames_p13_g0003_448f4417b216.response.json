@@ -1,0 +1,202 @@
+{
+  "workpack_id": "minigames_Minigames_p13_g0003_448f4417b216",
+  "binding_sha256": "448f4417b216782ba14707ddd5dc36a3a336f3d65ae89a80c35f45c75f2939d4",
+  "translations": [
+    {
+      "entry_id": "81245c7760c96df6cee32827ee9c2cd016778783635db2f57a150436c427d6d7",
+      "en": "Promising"
+    },
+    {
+      "entry_id": "082757a0691e1d5a505b0661b1c999a0e0c44787c7ba404d3f5fa6e76a7d9dd9",
+      "en": "Greatly increases Jump briefly (TP Gain: High)"
+    },
+    {
+      "entry_id": "b46fb98d839577094e235b9381a9026d8ec1a0b9e7a580f11c72d383d8de5f3e",
+      "en": "Greatly increases jump for a short time!"
+    },
+    {
+      "entry_id": "1a2d44c0a6201bb6188a19af39d7bc6144ebb7b3e26321d1df1cd87d0e7e9ce7",
+      "en": "[[G_F_1100]]'s Pudding"
+    },
+    {
+      "entry_id": "6f650cf6a3d436a0cd29cee213d1845721c51c5e7b92933952c5fdf01ee33fdf",
+      "en": "When I was struggling with a pudding recipe, a lady passing by helped me think it through. There are good people out there after all~♪"
+    },
+    {
+      "entry_id": "6eae1bbc691130c32a0f792cb51fc09e55b1cd6fdedf8ba979f4ea44e72abc85",
+      "en": "Eating it fills you with energy, so to thank her for the pudding recipe, I helped [[G_F_1118]] do a good deed too. [[G_F_1118]] is so great!"
+    },
+    {
+      "entry_id": "cf9e63aa5f9fb26b74bfb3e94c7757bb9b0d8010a054da205a054a2c8476d5ec",
+      "en": "A favor for a favor! That's how it goes!"
+    },
+    {
+      "entry_id": "d0fa7daa2034c789f043658d9e17ee7a35b012a9f9862edb56c7aa985ebe1f1f",
+      "en": "Jumping"
+    },
+    {
+      "entry_id": "808374b41c380ce1053d8cfab3ba2064d4bb9ed741779df55d5a53ec0f146216",
+      "en": "Greatly reduces opponents' Speed briefly (TP Gain: High)"
+    },
+    {
+      "entry_id": "b4e6e62d4be0ce4f4ec9751153f087c94ffc43473c02c7103d3e971523bde7eb",
+      "en": "Greatly reduces opponents' speed for a short time!"
+    },
+    {
+      "entry_id": "8421572acbc0266d26391f3dd0a207af44797715e3c86118f636b3b0986728d5",
+      "en": "[[G_F_1123]]'s Pudding"
+    },
+    {
+      "entry_id": "019762f45f7e89da1b8f256d7419432320a7ec1dd7ee0cf73c2ae2f369539712",
+      "en": "This is a special pudding that [[G_F_1118]] worked so hard to make~ Pudding is soothing, so I made it carefully with a gentle heart."
+    },
+    {
+      "entry_id": "df9d78515fbfb3372347e3b2b1b569a845946a7340ee2afb2a2f3ad50ca8913e",
+      "en": "Ah... I could practically see a field of flowers! It has such a gentle flavor, wrapping around both body and soul. This is... true healing~♪"
+    },
+    {
+      "entry_id": "2d7593f3e140a64d0b00d2358b050700052df43912e9dc3c064026c1a7a66338",
+      "en": "Flowering Heal~♪"
+    },
+    {
+      "entry_id": "0ee51e92f58695bdab00e2fda86253841adae411b9295788c9567d8ad14bb87f",
+      "en": "Of a New Era"
+    },
+    {
+      "entry_id": "d19a787374af026ba8ed78e3f195ed7f9a6275b22f055e1d6875b097b8fdc075",
+      "en": "Greatly increases Speed briefly (TP Gain: High)"
+    },
+    {
+      "entry_id": "559951c7dfa6db4fe2da11a379e4224126e46e916f5211f73774900d213c5e51",
+      "en": "[[G_F_1040]]'s Pudding"
+    },
+    {
+      "entry_id": "db81d8029a8d6a7a5bd4c13a1ec880d7a2b423870cb264da53fee00fcc3f55c6",
+      "en": "To make the ultimate pudding, [[G_F_1118]] went through some intense training... And that's how this cool, perfect pudding was born!"
+    },
+    {
+      "entry_id": "920aa4884f56c690a8c2ad65ffb5851cb426848917d66a06cff34aec8b45020f",
+      "en": "It's certainly a perfect pudding. But there's still a long way to go before I can call it the ultimate pudding... There's so much depth to making pudding!"
+    },
+    {
+      "entry_id": "31785bac4f547bb8f23d48176ad98aa8082dcfc7cfe9b82f28a669c4cbee403c",
+      "en": "Slash Tempest!"
+    },
+    {
+      "entry_id": "bbbb13a3d7d95c9a08abfaaf6cfc5077e46e0a81de39fe43f8f5987a57330615",
+      "en": "A Hidden Gem"
+    },
+    {
+      "entry_id": "34ffad6335f708830073ffbf232405b964c284e958c6c1ee67335ec13271f842",
+      "en": "[[G_F_1045]]'s Pudding"
+    },
+    {
+      "entry_id": "01dd77b1b9c2d03827734546c40e497e41b3e653a53be3387106a9be1f32dbdc",
+      "en": "It's a luxurious, high-class lady's pudding! I'll add big strawberries like jewels!"
+    },
+    {
+      "entry_id": "4563c11f9327d9b0dc65ca0ce4b87f01f160ea28e5d61b76ade1262d0990355f",
+      "en": "I care about both the flavor and the ingredients. The finest never compromise. It can be more luxurious, more delicious..."
+    },
+    {
+      "entry_id": "7bb4075fa2fd878ee8a14a3aabef5c0639b2cf414eabdc67b34403833c7daa08",
+      "en": "O-ho-ho-ho!"
+    },
+    {
+      "entry_id": "20dcf8b1ca624dd2786b12be7c6c4d7cd8d3c8d9d0b22ec093ef96ebf4c5cc25",
+      "en": "[[G_F_1124]]'s Pudding"
+    },
+    {
+      "entry_id": "e192abcf51a895de4d01c91dc647a3ed9b3400e286745042ea4019670f09fd04",
+      "en": "I'll make a pudding that's firm on the outside and fluffy and melty inside. I'll add bubbly whipped cream, too♪"
+    },
+    {
+      "entry_id": "6e67dffbe64f1e0d246e669c04391d23d4f6af3a9f078fc93878ba66031dc0ea",
+      "en": "They say pudding is a drink, too. Give it a big gulp... It's fluffy, bubbly, and melts away~! It sinks right into my body~"
+    },
+    {
+      "entry_id": "16aef7e9632d3e4bff90279d3a54efbf3d4b948e5575eba07fe60ead5c951df7",
+      "en": "Pudding-bubbly is the best~!"
+    },
+    {
+      "entry_id": "4573238869704524fbfc1f9005922f0e08bf4599d55f2f326dfdaf2838637342",
+      "en": "[[G_F_1089]]'s Pudding"
+    },
+    {
+      "entry_id": "cc9d53fc662664d171bd028ce71a7a24d49674249381dbf7032ee59aa930ed3c",
+      "en": "I'll add red bean paste and bake it until golden in the oven. Tai...yaki pudding! How novel!"
+    },
+    {
+      "entry_id": "9b41a069e9797a53fbef1a43903a24b8edd5775e73f929604408c14f543acb5c",
+      "en": "This pudding is best eaten fresh from the oven...! It's hot, but so tasty... I can hardly wait!"
+    },
+    {
+      "entry_id": "7e95bebb976b74f0abe4ebe318fae45b87c58864b4451518d754c67bc062ede1",
+      "en": "Nya-nya-nya!"
+    },
+    {
+      "entry_id": "67198623128c4fb6aaff72df7e0a51eaa3253157ca48a4124d7bf212816b183e",
+      "en": "[[G_F_1115]]'s Pudding"
+    },
+    {
+      "entry_id": "411b494e5492a2b4f9dd15d606e0152570e099989580660d4e53c8a0dccb07eb",
+      "en": "I thought about nutritional balance and added plenty of nuts. It's a reliable pudding, even when you're busy with all sorts of things!"
+    },
+    {
+      "entry_id": "14a16d2e2e8f9cad74270b2122cba13edec12df838df9fd870358ff43de21535",
+      "en": "One great thing about pudding is how easy it is to eat anytime. This one's filling, too, so one serving gives you the energy to keep going."
+    },
+    {
+      "entry_id": "c35380049043aaa6eaa7c3d319503e37fae2d5ec4d8044742016bc635fbeb77a",
+      "en": "Maximum efficiency!"
+    },
+    {
+      "entry_id": "a831d9b2a080e2ee1b704a28fce978fad9a13790e02e81b9d6e4559355447e76",
+      "en": "[[G_F_1111]]'s Pudding"
+    },
+    {
+      "entry_id": "0236fd42e9e32671a9e5bd7094187016ce5a1cae6d92f52a4e601abb178d9477",
+      "en": "I made this with herbs a child gave me in the Elf Forest. I've never tasted such a gentle pudding before..."
+    },
+    {
+      "entry_id": "96b822266bfd74ef1d4a6861625709dd0a747abb8fcb968a31b961915efe6c30",
+      "en": "After eating this pudding, I feel like I've become a good girl. I gave my favorite pudding to a crying child. It feels nice."
+    },
+    {
+      "entry_id": "c296d0e970d31a8f0b27af3d6fc176e4cb82d603e1d2172b36657edb42014280",
+      "en": "Oh my, oh my~♪"
+    },
+    {
+      "entry_id": "3eb856dd76190681bb7118d5e01b21384753e79df2a26a44ca211432a56603ab",
+      "en": "[[G_F_1099]]'s Pudding"
+    },
+    {
+      "entry_id": "ae5c54518cfac6a474f4fe58f33e3f950f905bde5cb9a71f088604bf0c692d75",
+      "en": "I tried making the mysterious pudding I saw in a dream during my nap. Just looking at it is making me sleepy again..."
+    },
+    {
+      "entry_id": "19a7e28f55f3c7f8d13687b7421bfb572b41e82b88e6dfa844be876bf7354932",
+      "en": "It's an unknown flavor, with sweet pudding popping and bursting in your mouth! I feel like I could save the world with mysterious powers right now! But I'm getting sleepy..."
+    },
+    {
+      "entry_id": "3ee921acb190311983ae75bb51718f0b6350e46da3c12c90d8d11b4225d7b17f",
+      "en": "Zzz..."
+    },
+    {
+      "entry_id": "29f91a3ab2ff9b49d9925c25d9022f1d0f893919c25240d4d000a65bb5312c37",
+      "en": "[[G_F_1043]]'s Pudding"
+    },
+    {
+      "entry_id": "73bc724b50ecc6b2d289aa5e453601839e6c0aad4abf80f5503bebbd8638781d",
+      "en": "I got the idea after seeing a single toy left in the corner of the shop. When you put it next to the other puddings, it starts trembling."
+    },
+    {
+      "entry_id": "f9dece03c1d301f8026759480be46bb3af674e4ab6049f11a9f522733711d2fd",
+      "en": "It had hidden itself in the corner without anyone noticing. After eating it, I feel like going to visit [[G_F_1118]] and [[G_F_1082]]!"
+    },
+    {
+      "entry_id": "c2ba99484ab95bd4f83e9b72d776e1e25de99b3607bb012d2ec6e50878177524",
+      "en": "No more being a loner~!"
+    }
+  ]
+}
