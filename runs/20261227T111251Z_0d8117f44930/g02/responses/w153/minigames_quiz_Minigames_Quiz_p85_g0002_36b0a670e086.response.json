@@ -1,0 +1,194 @@
+{
+  "workpack_id": "minigames_quiz_Minigames_Quiz_p85_g0002_36b0a670e086",
+  "binding_sha256": "36b0a670e086027b2bead2c0b2b68f819ff67b381409dee5adf0cc0b4e7c731e",
+  "translations": [
+    {
+      "entry_id": "493c9a2894ecd20421e26b0f44473b07ac65edad9d0ee7745a562d2a38e31660",
+      "en": "Stir-fried dishes"
+    },
+    {
+      "entry_id": "fdfd406e84a854d1f7e667f4cbb5678919bcc4c460402911e620b4f128cec3f8",
+      "en": "Deep-fried dishes"
+    },
+    {
+      "entry_id": "7335d1b7d4911e84e3809c3b80c631876a94af47603abb2a184639e7cac88065",
+      "en": "Miso soup"
+    },
+    {
+      "entry_id": "da13ddb8d95fb50ff18150ecacaf6dc0327b5f69a5cf170dc249c666c17b7a2f",
+      "en": "Chilled tofu"
+    },
+    {
+      "entry_id": "e63c292d34c42a631f83e195d25b1d7b444d7749a5265b12fdcc3693f7139d28",
+      "en": "What does 'chanpuru' refer to?"
+    },
+    {
+      "entry_id": "1cd85818b7fcf61376b7ed67ae90846b26f4f69088c04ea6f86dffce873fa63d",
+      "en": "Gunkan-maki (battleship sushi)"
+    },
+    {
+      "entry_id": "4e9e99ca934d8f18f88a1100d2c2cb84d7e7e4ed98fc4493e0f3b8d393e0f90a",
+      "en": "Passenger ship roll"
+    },
+    {
+      "entry_id": "6bd91bf0b35a557a72589fd5a89b4e37e1cdb6f647b3b03e48a5c5b5650a795a",
+      "en": "Horse-drawn carriage roll"
+    },
+    {
+      "entry_id": "756afc3ffd3e7a99839f1d27ffe576f90562b76aacd7febd154041229fdf71a2",
+      "en": "Hot-air balloon roll"
+    },
+    {
+      "entry_id": "fa7ecfa1413d0c8a0d3011c5b92c48a198a115fc318769bb84016444f28d7efc",
+      "en": "What is the sushi called that wraps shari and its topping in nori?"
+    },
+    {
+      "entry_id": "0860bab516a8f807401888e3f3c817a9035311bbfcfac7f9d82015784d7ea5eb",
+      "en": "Green tea"
+    },
+    {
+      "entry_id": "97f88f72a3981e9e069a47db454cb38684867eb188559ca0e409d9257fe4acd9",
+      "en": "Barley tea"
+    },
+    {
+      "entry_id": "43b2518f6615e79bca4aa417274efe57c6d7be60fad096f8f4b473ae5e8c471f",
+      "en": "Shochu"
+    },
+    {
+      "entry_id": "a424f506890ca262f8a0b519c97244066a0f74d7811d269174441728677eb257",
+      "en": "Sake"
+    },
+    {
+      "entry_id": "60b4c9530596cba98730d5d505547bb4488da51ba08d0bd0afbd570d28e52f09",
+      "en": "What kind of tea is gyokuro generally considered to be?"
+    },
+    {
+      "entry_id": "0dcc1a949c36f5820c4fcb7d1a724f8adf139eb07645c610edf50dce492ae12d",
+      "en": "Rare"
+    },
+    {
+      "entry_id": "ed4f27dd0158288bae23e3b1e9a7901c9ce9e1001f1ab3c846efa237426b1708",
+      "en": "Well-done"
+    },
+    {
+      "entry_id": "17e172f2f1d515e190c5f7c80564b5434cc88f4361c894bad33a470010bde508",
+      "en": "Medium-rare"
+    },
+    {
+      "entry_id": "52cb021c74d719c8ba2794aee41dedd829d07f3bc3bf8cd19f9c36d2cbdbd177",
+      "en": "Medium"
+    },
+    {
+      "entry_id": "53460bbda2d9a564e69918f1ebb948a065cc6b1378d640a131eeb66bafd9926e",
+      "en": "Which steak doneness is the rarest?"
+    },
+    {
+      "entry_id": "cec39028ffc5b45f421c88a4583d108668cb2d3cfc3858bdb703453f9df8f0ab",
+      "en": "Whipped cream"
+    },
+    {
+      "entry_id": "9984de9bd313a38806ad97f610d54acb7e60839a94ab366157f7c4ea0b22c773",
+      "en": "Marshmallow"
+    },
+    {
+      "entry_id": "018ec187cd2ef4b79a878ccf70ec18d9e27bf37d3b657e732469429940e9ca9d",
+      "en": "Sausage"
+    },
+    {
+      "entry_id": "0cf25c5822868608075e968660e0e8d49fb58a6dd86def151f599e138a6a65dc",
+      "en": "Strawberry jam"
+    },
+    {
+      "entry_id": "907006da4908444ede3b510986a06441d15bba8ea0b08244da765a807b35302d",
+      "en": "What is floated on top of coffee in a 'Wiener coffee'?"
+    },
+    {
+      "entry_id": "fc82931cce7726c654e13efe2f42f134a01540c209d5d5a8ff5579d08205e153",
+      "en": "Which song is the opening theme of Main Story Part 2?"
+    },
+    {
+      "entry_id": "2d78c131f322820d534f72c684d22d982e0b7b756d9d652c00053f36de99f813",
+      "en": "An Evening Stroll in Crimson"
+    },
+    {
+      "entry_id": "7dfbcdb03ff5ae8ce54e4fbe6100565cbafb1f0efdb93c88a439ca36e32e91a7",
+      "en": "The Ones Who Connect Us"
+    },
+    {
+      "entry_id": "c519bf1595f6dd8c1bb21fb50f8b6078914ece0769c44bceeec781407326a654",
+      "en": "Which song is the ending theme of Main Story Part 3?"
+    },
+    {
+      "entry_id": "ec0a440a62e6d542830d6cf489954e9bdce0cbb33d7ec07b1f47dbc204923750",
+      "en": "5 people"
+    },
+    {
+      "entry_id": "a944f4be69804685c2429826af867a51bc6bc8844c0df9d4f1e60e5173c4f3ff",
+      "en": "3 people"
+    },
+    {
+      "entry_id": "2b8977ffb47838480f197e601898fb9377047cbe517f33c11c005294c581fad8",
+      "en": "4 people"
+    },
+    {
+      "entry_id": "909ba282eec16949f5026af04148a12483e13a932feb31d460a5eae235e188ae",
+      "en": "2 people"
+    },
+    {
+      "entry_id": "0aec545e497c8ca712b820f4cabbdca58eeb9807ec1a4be3a55d3a19cc2fcf5a",
+      "en": "What is the maximum number of players in the minigame 'Landosol Quiz Connect'?"
+    },
+    {
+      "entry_id": "c60afbd7a1205bbf5768989e63f45ec3dd71a4eda1bd177c905892a02f16e0c1",
+      "en": "Masakazu"
+    },
+    {
+      "entry_id": "6f0dec3be6d64b0ef3392eea0e54735f4f4b83585b5fda65bb5c3685dc0701c7",
+      "en": "Kazuhiko"
+    },
+    {
+      "entry_id": "e1fb8d5ce288bf626c3fb920c89d525c675c2af4dfdce048f5ee92922f6f3c61",
+      "en": "Fisherman Sieg"
+    },
+    {
+      "entry_id": "4d34f81b89dfa1f8735747062c81ca24add86eb128d194bea2330d49232236e7",
+      "en": "What is the name of the fisherman in the town of Oma?"
+    },
+    {
+      "entry_id": "d6a69217afe237194de82ebe527290306f3ddd2fb1a5e5542bb8540ba56bd5c0",
+      "en": "Sweets"
+    },
+    {
+      "entry_id": "9b3d36fc5f2b3498daf31d30a811cf0afdfad83968a453b8982306deb82c5edb",
+      "en": "Lumber"
+    },
+    {
+      "entry_id": "422cdfa43dab5c561d2bbf1c757096ea1f84cc850aa821be1e58e8869bb29f89",
+      "en": "What are the buildings in Gio Teogonia made of?"
+    },
+    {
+      "entry_id": "e1720fd6b476b8db83a76ccceb94124ab774bca357194c672bb3bcdb78de5ae8",
+      "en": "What is another name for a computer's central processing unit?"
+    },
+    {
+      "entry_id": "2f4aee09631a3cf40e424088168eb944a57b1c2a2c6f82d6343b951ce974d617",
+      "en": "Sleeping with your head to the north"
+    },
+    {
+      "entry_id": "954b943ef97051f4c7c3b9af0c184c44efe73381958c64740b436c6c9a6b8cb2",
+      "en": "Lap pillow"
+    },
+    {
+      "entry_id": "3988c30d300328217c55917ef9819eae7ec264e18fb920755a95b06d81f14705",
+      "en": "Arm pillow"
+    },
+    {
+      "entry_id": "53438bab87e38800ed77f0d9f9aedac8d0c3672d6c94526c4ce909b59a9b107e",
+      "en": "Body pillow"
+    },
+    {
+      "entry_id": "5eeeb59424f550f5665d0c679317c5cc10ba0f3564e8622d2500323ba25758d4",
+      "en": "Which of the following is considered unlucky and should be avoided when sleeping?"
+    }
+  ]
+}

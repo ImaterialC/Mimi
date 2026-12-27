@@ -1,0 +1,198 @@
+{
+  "workpack_id": "minigames_quiz_Minigames_Quiz_p65_g0002_532e74a3a703",
+  "binding_sha256": "532e74a3a703a4602e890ed08ddeff572b8831040f00c20e6b9c358d4ebe16c2",
+  "translations": [
+    {
+      "entry_id": "cbc7d3826f3ebc4ff0145b81af477a8582e373bcc785f2901dcfaf3f88a2af3f",
+      "en": "Dog"
+    },
+    {
+      "entry_id": "e8adbaf623459b5ce8c5c5e50151925409db703473479485769b9a0b80a385ff",
+      "en": "Raccoon dog"
+    },
+    {
+      "entry_id": "1924e83938fbebe1197809aec9cb6c54382acf8d4eabb2cc42cf4dbf5a80e34f",
+      "en": "Fox"
+    },
+    {
+      "entry_id": "047de78fcebfd4b0ad90e70450d4ccc048a3c90859e5aab7fa4c5712b93e2d70",
+      "en": "Which of these animals belongs to a different family?"
+    },
+    {
+      "entry_id": "48ff28da83d9e11fd587e76382f92af8674e7ac1b3b0bfc643905843df782c8b",
+      "en": "Caper"
+    },
+    {
+      "entry_id": "927634a76a715fee2ae28585f3e3d1dac33dcf65f9f29a944903dbe7fca43c87",
+      "en": "Pepper"
+    },
+    {
+      "entry_id": "7c687f79fe62644a59cfebbfed0808aafc0ff1674a4711b27c0114803f205d00",
+      "en": "Rapper"
+    },
+    {
+      "entry_id": "01ec797df449671a614a1e0856138efad6eda420562666ed5a7e9d3e701ba080",
+      "en": "Upper"
+    },
+    {
+      "entry_id": "aa1ace0ec33842eafca4e6a63e0305a325ed1ef63af7a4a124ef3e98ae1f298c",
+      "en": "Which plant in the caper family has flower buds that are pickled and served with smoked salmon?"
+    },
+    {
+      "entry_id": "66f281ed2eba9a8089310de17f3ebf6fb65d805794dae041e7a237145070ce80",
+      "en": "Saintly Mask"
+    },
+    {
+      "entry_id": "d7fce7e70bca94662d40d928ae583e4f5673ce55adc6dbedd765b50c2406270c",
+      "en": "Masque de [[G_F_1084]]"
+    },
+    {
+      "entry_id": "35f21425c96e1a83c63816e0a159e6eb9442f6617096de37972ac5b7d1d1ce08",
+      "en": "Lady of Noel"
+    },
+    {
+      "entry_id": "4ef6bcb9d6a7f1ffeebe2d74a8577cf60f8bd90c4fb71272fd0b5e5c34fdf292",
+      "en": "Silver Mask"
+    },
+    {
+      "entry_id": "be4bb09c62ad31f4b8a60a700c69de99e149843a6c8bf98fa59cef41f0cf6f43",
+      "en": "What was [[G_F_1084]] called because of the mask worn during the Christmas season?"
+    },
+    {
+      "entry_id": "ca52ade231bd27abe1e76efd8c822b1c61fba81580d072fe90347265b65b3130",
+      "en": "Which of these characters was not born in May?"
+    },
+    {
+      "entry_id": "4f726e8668613e3d020c4fcdfc1baf392592bce051fafb8f562562a4f74292f8",
+      "en": "Tambourine"
+    },
+    {
+      "entry_id": "c731fa3cfe3e271a0baca715f922e8be04fe2e30284135228b9c688b2db7cd9c",
+      "en": "Drum"
+    },
+    {
+      "entry_id": "f029b9d4836f32b0a79e6477afb80d2bdd06b2c6ec0d41291777c09e29a40b10",
+      "en": "Castanets"
+    },
+    {
+      "entry_id": "08b94cb66372e770099e5813d58e1d924ec73f1aa4e35681f58f488aa2b15c75",
+      "en": "Maracas"
+    },
+    {
+      "entry_id": "40b6dcfbaf98e0a69ec9c38d293b8088b46f9f0314e9da9a3442a62cdb413bdc",
+      "en": "What instrument does Whoopee Oak have?"
+    },
+    {
+      "entry_id": "1ae66c6eddc339389f59d8601530c9a1ac394ac2508133804333239339df3083",
+      "en": "Which of these characters wears a uniform with a blue tie?"
+    },
+    {
+      "entry_id": "a6c2ece65dfd4b0e9ab92117ee0311370438e0b13c3dd7f1192c7415c3eeabea",
+      "en": "Which of these characters is the tallest?"
+    },
+    {
+      "entry_id": "edad022efb492a3875961e67e72528416fd88ea4b1c7451924b07e0adaba8167",
+      "en": "What is 1 + 1 - 1 × 1 ÷ 1?"
+    },
+    {
+      "entry_id": "cc594485ce454ab294e6e3cf0dab402da3f53362299d28fce3f86acd3f24fc41",
+      "en": "Mercury"
+    },
+    {
+      "entry_id": "41021026a8c990283c0c9a83a4fcb1d87110104b7a9c98225f73071774f1bf9e",
+      "en": "Which of these is closest to Earth?"
+    },
+    {
+      "entry_id": "5520ada03d667f9844ba1cb6fc0ee0a22d43a202930a9ed11b3b772c83e57058",
+      "en": "Saturn"
+    },
+    {
+      "entry_id": "b9a11cd2c242bda68baa43051e8fe35b1b06765f576aad1d660dcc93aee64475",
+      "en": "Venus"
+    },
+    {
+      "entry_id": "db1e080b59d9309cd10ceaf17b9745365f31a7931a7f8f026ffc3b3a6acf508e",
+      "en": "Which of the following planets in our solar system has rings?"
+    },
+    {
+      "entry_id": "9c10a24dc5a42350fc283bae9b22d33f192f8373c6cf3b2154812da0adf6a257",
+      "en": "Ruby"
+    },
+    {
+      "entry_id": "f1969673a2c127a820d21c8e0b34e4a8f2127c0680330e66eeff4f4d321c0ab6",
+      "en": "Emerald"
+    },
+    {
+      "entry_id": "d7b2734d98985accde3671f4c812cb1d02bae81cd99e9ef7562ef579aae85dba",
+      "en": "Turquoise"
+    },
+    {
+      "entry_id": "caa8fe80a945011d6808546eb9750317a760cc8e5417f7596d64ae25feb001cf",
+      "en": "Pearl"
+    },
+    {
+      "entry_id": "6984a1fb7025803c99b32ea2ff1055fd87cc76f5806f23461b876d5225491a5b",
+      "en": "Which of these is a bright red gemstone?"
+    },
+    {
+      "entry_id": "da2fcc178b0e08c22c3e5804a349a0858d046699c07928df176ef8b4a24cf473",
+      "en": "Tropical cyclone"
+    },
+    {
+      "entry_id": "e48f05f344ca1e9ca7fd067223bf63660c90785f68d465088b22adbfcd747612",
+      "en": "Extratropical cyclone"
+    },
+    {
+      "entry_id": "819b3a2f5a7985aa1b7c0158de39d5d25ed4ca3545543fe5fb3477e3576bda55",
+      "en": "Polar low"
+    },
+    {
+      "entry_id": "aaaff098d44d3c4e48a8521d6d746b910117c1ef14309a28d6b4f913889d5892",
+      "en": "Arid-region cyclone"
+    },
+    {
+      "entry_id": "8a0e193c4cde5d0fcacb853600f434b01c4ffa7f190d94b92ab6d8e27aab3001",
+      "en": "What develops into a typhoon?"
+    },
+    {
+      "entry_id": "bfcec60a4457bc6497d57982a86fceb6c5361e69588f95a98cc3aa8e3fa0fa7b",
+      "en": "Decibel"
+    },
+    {
+      "entry_id": "eb49704a191117757da909f78af2c1be9f88dcb522a4273f7b88f02290dfea64",
+      "en": "Hectopascal"
+    },
+    {
+      "entry_id": "0f34595725e81fd844efc936d5d338b3744d048de6c1175bb926f55b12a1233a",
+      "en": "Millibar"
+    },
+    {
+      "entry_id": "04737ca5c8952129cfcda03251c11d71ab130049d14c0b1ab33fc09638dcd47a",
+      "en": "Kilogram"
+    },
+    {
+      "entry_id": "ca9e0a69b19110b1516b5f255553601ab947a39892903f089c0b2d84bbc56721",
+      "en": "What unit measures sound intensity?"
+    },
+    {
+      "entry_id": "a6b0847007c51a26939c774df562a04fa266a5a7f2440da0d6ea0770df724abf",
+      "en": "Calorie"
+    },
+    {
+      "entry_id": "89e5f5a6f2f6813537fb9c337ee3718b4643054361d5c04e97905f0ee7a4c6c2",
+      "en": "Meter"
+    },
+    {
+      "entry_id": "356af329dfa63984efe888ef45282e6546a112993e1048bd939bab51ce9931ee",
+      "en": "Liter"
+    },
+    {
+      "entry_id": "63284eaab58f3d9e9b065b21d7b8483e66a041af760da8f1c34ee18707f69805",
+      "en": "Which of these units measures heat?"
+    },
+    {
+      "entry_id": "406562b5c5952d121d2e2cac000c8c8d666fa514d3fe6d6f13bab718d1a00596",
+      "en": "What is 4 multiplied by 3, then divided by 2?"
+    }
+  ]
+}

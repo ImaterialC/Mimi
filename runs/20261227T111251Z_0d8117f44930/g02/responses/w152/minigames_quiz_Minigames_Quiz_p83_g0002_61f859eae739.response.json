@@ -1,0 +1,198 @@
+{
+  "workpack_id": "minigames_quiz_Minigames_Quiz_p83_g0002_61f859eae739",
+  "binding_sha256": "61f859eae739452a985c535d4b8023b44b3b53e9a4b7e5844bbcc8d4f6af7c75",
+  "translations": [
+    {
+      "entry_id": "5cfb40c3b557068eed87c2fa95c84698fe63c57a5c6dd63ae953fdaa345e4ab5",
+      "en": "What do you call the bellhop who carries guests' luggage at a hotel entrance?"
+    },
+    {
+      "entry_id": "4773b8b9e2391389a69454e3f4dfdd8bf92bd47f34c4750c02f00e147920d831",
+      "en": "Donut"
+    },
+    {
+      "entry_id": "0db2a7218969367f07512718711125a21ba69995baf0aff583fef73160fe3a8a",
+      "en": "Cake"
+    },
+    {
+      "entry_id": "fa49776b5311221c03ac1d18c8e95b77c4b053fc798d8b2aecc4ee114ca74f19",
+      "en": "Crepe"
+    },
+    {
+      "entry_id": "fad6324b29bd6f0e8f2a6ba4fae55d0c63f384668342cef6ac6ba7edc8e901d1",
+      "en": "Ice cream"
+    },
+    {
+      "entry_id": "c8afca99a61bfc5cbdc5388ce92f3a49652d1fe5481f51264061133e201251e3",
+      "en": "What is the phenomenon called when the population of a city center decreases while the suburban population grows?"
+    },
+    {
+      "entry_id": "66f7f221c6430e7375c42f61064e87779d78b05157cc2332122683c339256a3e",
+      "en": "108 times"
+    },
+    {
+      "entry_id": "62f67f4ca00fdb1bbcdd3a3bbb58903b2db15365f22bde3b02bbb664b3ca64c9",
+      "en": "27 times"
+    },
+    {
+      "entry_id": "ee1d829c0ca6852e938f38f637f1ab76c77a7991ccd39c1b8cd9d4ba98f606a7",
+      "en": "54 times"
+    },
+    {
+      "entry_id": "9cc610133c75bb725e2eb46b0636188ea0911029258cd9ef052c76a24c4f33d4",
+      "en": "216 times"
+    },
+    {
+      "entry_id": "dad4dc00f683d3de50585760d3fc8b115641d07c6eb95f64b301f37b8225cafb",
+      "en": "How many times are temple bells usually struck on New Year's Eve?"
+    },
+    {
+      "entry_id": "a4132cd65c34651f427adeea5a242d7737e5d495ac3270a2ef58d52375a7c416",
+      "en": "Inflation"
+    },
+    {
+      "entry_id": "cc6a72609dca7b043bca4efca2fff8a8e3246c496a73a2d1a0f4e10eed6c8b24",
+      "en": "Deflation"
+    },
+    {
+      "entry_id": "a8a33435e46505b10a2a2ce2c21e6befdbbb545058852aa543648345449a9299",
+      "en": "Stagnation"
+    },
+    {
+      "entry_id": "d725c936c97c7dc8f78838c23df58df4c67aa2414c1642f65908181c926d5dd2",
+      "en": "Denomination"
+    },
+    {
+      "entry_id": "00bbc71c289b5eaee271d052f740c72ed97ddb6e8118f4307e45707961ec5f1c",
+      "en": "What is the economic term for a rise in prices?"
+    },
+    {
+      "entry_id": "674723b1abf2c282abb278c0ef016e52546c5a3617d5f4f4167143b1a1d593be",
+      "en": "Bar examination"
+    },
+    {
+      "entry_id": "15c861325f733246f9c8f7856eddc5655797e69a076408beff69b047682a429d",
+      "en": "Constitutional law exam"
+    },
+    {
+      "entry_id": "a4a306895cde2013c5287c874930f0b3a521c30ca80c43772d7a32900431b476",
+      "en": "Illegal acts exam"
+    },
+    {
+      "entry_id": "e9e6ae665ef8d7e80c94acf09cf3493988a8920a9a4359d5875b73355e8c36cf",
+      "en": "Ninja exam"
+    },
+    {
+      "entry_id": "cb11e9db2f9aa390f3369a7f1222bfb29ec9f1a96ee5e04f236cc0357cba31f2",
+      "en": "What exam must you take to become a lawyer or judge?"
+    },
+    {
+      "entry_id": "92cbf5ab6febebdc78f808fcbb8b92d3928393b9f97da795f019c81f9afcbcc8",
+      "en": "Snowy regions"
+    },
+    {
+      "entry_id": "c7e3cd892731c38b3f87717f8cb78fe7827ef5e587ee639da6f9428dc12432a4",
+      "en": "Regions with high temperatures"
+    },
+    {
+      "entry_id": "6dec06a5492602959a138e5ac325b1e1e333bae2ab1c1a28df8fb018a1dd80fa",
+      "en": "Regions near the sea"
+    },
+    {
+      "entry_id": "9e123f9d4af9eb1dde756607d02690b48431ca2133c79ca6a28e6ce96dabfc22",
+      "en": "Dry regions"
+    },
+    {
+      "entry_id": "4f1a0cfb763068e5be28bbb10518685a33ea49cd909d9beeb19f5314a87577a4",
+      "en": "In what kind of region would you find gangi snow corridors and snowplows?"
+    },
+    {
+      "entry_id": "6a502d613becedba803d5a8a7bedac6848f566497f51a8f75609921b0bb6bbc4",
+      "en": "A state of population decline"
+    },
+    {
+      "entry_id": "3c8bf7314ffacb2570ca81ee4b07fe838b6327d41ffb2575e9956e1f0f3ebefe",
+      "en": "A state of low temperatures"
+    },
+    {
+      "entry_id": "abbd5687c4bcb215111db420977dc636bed7e7325bca615d8e49b3d51b9de7ab",
+      "en": "A state of limited area"
+    },
+    {
+      "entry_id": "db8dcc675d2f60eb978c0bfa5e8e30e90122874fef34fa7c1329aafee32eee98",
+      "en": "A state in which earthquakes occur"
+    },
+    {
+      "entry_id": "21c7f9e8b78f30acb6277f039b24039378f1b423869480a5a4a163093a8f5955",
+      "en": "Generally speaking, what does \"depopulation\" mean?"
+    },
+    {
+      "entry_id": "3aee213bc6818fb937f874f8e65923f3bad0533220f414b647dfe693525e2865",
+      "en": "Finger bowl"
+    },
+    {
+      "entry_id": "bf71af4f5437d7f24227a735ffdd36d1104a3843619ad42987015c0dff3562e8",
+      "en": "Wash bowl"
+    },
+    {
+      "entry_id": "b63d0a1c32b1f76fd6966b0983f865a264ebb0c55da90296b03b4537835daf12",
+      "en": "Salad bowl"
+    },
+    {
+      "entry_id": "fa5bd75fa8de96e79eb22f117c0598d989c38180fdee00418aa2ccc534d9dce2",
+      "en": "Cleaning bowl"
+    },
+    {
+      "entry_id": "7afa730e57e1e68c72da866f35c500d533b432aec85ffa9032233f3cc5d9f04a",
+      "en": "What is the bowl of water used to wash your fingers in Western dining?"
+    },
+    {
+      "entry_id": "dbfa03da3693357527f5842c810715fb923cfc6bb215d92ba1fc7cd8b63df99c",
+      "en": "!?"
+    },
+    {
+      "entry_id": "0e5c88352431e265a8e921b6978767a46eaa9cb5fb89bfdb8c4f4ad440329c6c",
+      "en": "What symbol is shown on the \"Other dangers\" warning road sign?"
+    },
+    {
+      "entry_id": "898ba65b70e1ba7064719ca94ea3dece159270981a10c8d4f8b1e329cda18d94",
+      "en": "Tablespoon"
+    },
+    {
+      "entry_id": "39aa639ece4cc1e792c745097c4acd9ad1ef636b82ac081a4b8739df19948950",
+      "en": "Teaspoon"
+    },
+    {
+      "entry_id": "6d532be5134a8ca942bde1feb4fe9abfe7e6864588aac0e7f343694cf2aee4f9",
+      "en": "Tea spoon"
+    },
+    {
+      "entry_id": "1ff55e49612efa776eda852e4a057a8c1068ca802b7480d25e1ea4d9994ca98c",
+      "en": "They're all the same"
+    },
+    {
+      "entry_id": "6348978d349b1f1a4ef08a88cbc9b735d799c657c58e342f38dabb4e847422e7",
+      "en": "Which of these is the largest?"
+    },
+    {
+      "entry_id": "37e52ce8e3597bd43be465e31848ec804f9e2a0870840eecebaa6b0033755007",
+      "en": "Specializing in pets"
+    },
+    {
+      "entry_id": "b94e9b56cfddb7729172ba2c5bcf2b76bb683e8a3d5b5ace3014d82011535336",
+      "en": "Specializing in children"
+    },
+    {
+      "entry_id": "fec83ad14c8f378d3d3056f2575a140261863933b4900fa1b9bb4216e8c790a7",
+      "en": "Specializing in actors"
+    },
+    {
+      "entry_id": "533cf5b63ff688de51668afd35c1a0ec52fe94f64edf77311cc9795dd2bcce73",
+      "en": "Specializing in hairstyling"
+    },
+    {
+      "entry_id": "5dea7c44dd72e6234a106bd6552c40f981a70c30a2eea4d2ae67157f4dee8069",
+      "en": "A \"trimmer\" is a groomer who specializes in what?"
+    }
+  ]
+}
