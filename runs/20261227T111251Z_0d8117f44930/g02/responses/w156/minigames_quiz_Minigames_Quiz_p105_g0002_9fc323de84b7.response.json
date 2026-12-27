@@ -1,0 +1,198 @@
+{
+  "workpack_id": "minigames_quiz_Minigames_Quiz_p105_g0002_9fc323de84b7",
+  "binding_sha256": "9fc323de84b7c15c6c59f38e5456cb44fe59930f06228eeaba7f6a9fb98bfe03",
+  "translations": [
+    {
+      "entry_id": "d9acc04ee8cd62d048a00776e8a316237ec3249216b039a22288c92edcb62d9b",
+      "en": "3rd place"
+    },
+    {
+      "entry_id": "bb5bed8303d4dea4118277b6beb8d3ff5012f260b31a2084101a1154b347d8ae",
+      "en": "2nd place"
+    },
+    {
+      "entry_id": "9b0082b5a81bf2059278db802fbc3616e5a50c67206a39c7e9ff765ac9761d4a",
+      "en": "4th place"
+    },
+    {
+      "entry_id": "639765b5b82c10775dd99058d9486cd8f87a12ed391fa4fbe76dccece5afa385",
+      "en": "1st place"
+    },
+    {
+      "entry_id": "e583f1c6451254d6814f3871cb1c557e9284fe93f9ef9c18561474538e71e9a9",
+      "en": "During a marathon, what place are you in if you overtake the runner in 3rd place?"
+    },
+    {
+      "entry_id": "ad23e4d054707d165357491b3620a81ae2ebd3fb4fd62129246bca3623648652",
+      "en": "Backstroke"
+    },
+    {
+      "entry_id": "3ac6da90c30b0f1e3634f80e3107dd436d5b07ddf5aae205df03f171a579ef9f",
+      "en": "Butterfly"
+    },
+    {
+      "entry_id": "5d99aec48dc817e71cc1e45e8879c0f4f721e9a374a75fb2e9453f3912b7c0c8",
+      "en": "Which swimming stroke lets you keep your face out of the water?"
+    },
+    {
+      "entry_id": "6d648322639be452a6b980591c10e274ed4d70064113c6ccb355196f09d618dc",
+      "en": "Which of these ball sports uses the smallest ball?"
+    },
+    {
+      "entry_id": "7e4a9f5b4496b0bb563cb6f8208b9c98cca46f7360fd626f43ab137329d657be",
+      "en": "Home plate player"
+    },
+    {
+      "entry_id": "1f36742b56535508060f34c3da0a879579bc50cedae626cde0e7e519752738c1",
+      "en": "First baseman"
+    },
+    {
+      "entry_id": "12b58900f66cc2c43eeb13aae387345483b8e1860d5dd977588b7bb45adcbce1",
+      "en": "Second baseman"
+    },
+    {
+      "entry_id": "287650784460148e4df4164dd86d74ced72ed1359eb86764670ed43b1c818669",
+      "en": "Third baseman"
+    },
+    {
+      "entry_id": "26d73b0122cd32732c897ec482f144b29ce961ef3661994b81ab4f14ca617523",
+      "en": "Which of these is not a baseball position?"
+    },
+    {
+      "entry_id": "bec7893455a2ad0693c0f17743ce31ebd4060550659314f22c11293bf9cff315",
+      "en": "Gutter"
+    },
+    {
+      "entry_id": "8c99f673047ed26f0443897f42f5f6b05fe9035b3bc49bb25f8480f6b095b7ea",
+      "en": "Bunker"
+    },
+    {
+      "entry_id": "7a644e41bd6cb22da5f30d3733b6f4f4b5ea0c68d5691496c7a998dda2a2813e",
+      "en": "Foul"
+    },
+    {
+      "entry_id": "15d6c7e10d7ce65ae304a999ecf596c913ffbe0fa86f955b053f861d7bfa5afb",
+      "en": "What do you call the trench alongside a bowling lane?"
+    },
+    {
+      "entry_id": "2254507fe45f6e11ff844a554de91418fdef4d2c99ae60f11c0a38c04ec224c9",
+      "en": "Ice axe"
+    },
+    {
+      "entry_id": "1cf2a6672a60501021fc92f524070850aaa6e97b86bc5dcb9195abc86274e4c3",
+      "en": "Camping pot"
+    },
+    {
+      "entry_id": "36dbe2f45c45749a3a8d5dbcfee61171bccc30c8164973a5426da142ff5a5a8e",
+      "en": "What do you call the pickaxe-like tool used for climbing snowy mountains?"
+    },
+    {
+      "entry_id": "15b7e4a4effef167cb20f90293f2ac3579246c4e6e84273ae7ba3b859cfa8a51",
+      "en": "Catcher"
+    },
+    {
+      "entry_id": "8b68058362a7b9d33d6a3a91841b61608c519231272ae7dcacfd9e49e7c73bd5",
+      "en": "Pitcher"
+    },
+    {
+      "entry_id": "f99fdaede566fe9b790507315e8230e068e480fca6cbbcaa9401fab5d48150d8",
+      "en": "Infielder"
+    },
+    {
+      "entry_id": "ddb83630bf51fd8b62d49024af3f21f2dfed52ff3a9ce5e83b3ee0129cce7cc0",
+      "en": "Outfielder"
+    },
+    {
+      "entry_id": "9e9973c9464b9e8f767da73f386e54f8f2e9e043b1d6117f2e479e395ef25e85",
+      "en": "Which baseball position wears a mask and protective gear?"
+    },
+    {
+      "entry_id": "e00711f818618f83b9d9b7a3b8e401d26dbda358b8ee6d380b35b046edf9b2be",
+      "en": "Cue"
+    },
+    {
+      "entry_id": "102d5b874330c2a7db9e78f0a73d58c293a16318bbeb325ad9719b82c8786a46",
+      "en": "Seven"
+    },
+    {
+      "entry_id": "aa7abe418461350ebe4101c033b00b0b7c61aef9de4356a3efccd0333d8eeb48",
+      "en": "Ten"
+    },
+    {
+      "entry_id": "8dca846ac03380155e3a17ae7f1ce6f763709f4a4350e1e8564b84b45bc8e4d2",
+      "en": "What do you call the stick used to strike billiard balls?"
+    },
+    {
+      "entry_id": "ae4d4498f878822ce7d72ec0ffd86ea5635925b475a1309fe5bc1504a01e2f70",
+      "en": "Try"
+    },
+    {
+      "entry_id": "f84b7ec25903cca132b2a77bdd9e9262e39491e518ab55d1859e6ca18eb4d7a1",
+      "en": "Slide"
+    },
+    {
+      "entry_id": "67517bff56784bb61b222f8f9a85b2ab0567eae2eab2d2263ff361a3c4a28aec",
+      "en": "Fly"
+    },
+    {
+      "entry_id": "b95cff54e92d2340068880be1c9693469bc13a68cfaf9af8e96ed80ca6594f4b",
+      "en": "All right"
+    },
+    {
+      "entry_id": "9ee8180b78ef6409d5ba3be801cd4259cf4445ff67242bffeee08c12219b8534",
+      "en": "In rugby, what do you call carrying the ball into the opponent's in-goal area and grounding it?"
+    },
+    {
+      "entry_id": "92b470dfe2e37c0520823cfce4d129b57da2e966e26082cd47520f6ece5a1cce",
+      "en": "Service ace"
+    },
+    {
+      "entry_id": "438314ce160772c243711670a67ab216b3e9e5ffb8c7cf47c3e6b47144c75034",
+      "en": "Service shot"
+    },
+    {
+      "entry_id": "71e21cff72944164c513c67e1c988a535a508706cddd14cdf2d4b9c9b6b7656f",
+      "en": "Service attack"
+    },
+    {
+      "entry_id": "9f48e8f78fd4fdfb9e6e6f05753b10c8b238eac69513e8a8fc87cbcc7a881b9d",
+      "en": "Service ball"
+    },
+    {
+      "entry_id": "2331594cfa7400b9e83a89b980b15952d437f46e4fd94e967bec85e95f5c6800",
+      "en": "What is it called when a tennis serve scores a point directly?"
+    },
+    {
+      "entry_id": "09c9628c70b191c7da1bfbfe157cb014fc18da0030e28d5a48bc8e9680ad5ca5",
+      "en": "Wrist strike"
+    },
+    {
+      "entry_id": "423eb1e23483a0c8b3a49321fa0d0004b35f72b27d90ccac045b9ee53562daf7",
+      "en": "Headbutt"
+    },
+    {
+      "entry_id": "4fce89d6108de2cc035111934c4bdc3f90eb0893a03aba98d93e6e51fa0998b8",
+      "en": "In kendo, what is the attack aimed at the head called?"
+    },
+    {
+      "entry_id": "9cd717d7b45cce7665f133e46b83e0fffcde5290baf17f555c48faaa098aed7b",
+      "en": "Sash"
+    },
+    {
+      "entry_id": "7ec609f57f6de69bb123bed87c12438a461c424e6caf8f0eced8f5fc82f85e3d",
+      "en": "Cup"
+    },
+    {
+      "entry_id": "6e975334cfbaee53edc64d5dd032c79681aecff5476d3cdf639d8c636197215a",
+      "en": "Towel"
+    },
+    {
+      "entry_id": "d42ced16a954d384270fd915e6db801630fddf4bc833d16657fcb33d6d742b78",
+      "en": "Bucket"
+    },
+    {
+      "entry_id": "8b6dfba31141a4f187918371b48454cfd6295b2cc196dd568ad74be3595eb06b",
+      "en": "What is passed to the next runner in an ekiden relay?"
+    }
+  ]
+}
