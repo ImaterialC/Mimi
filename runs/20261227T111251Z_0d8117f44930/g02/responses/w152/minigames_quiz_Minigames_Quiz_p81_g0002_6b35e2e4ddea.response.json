@@ -1,0 +1,198 @@
+{
+  "workpack_id": "minigames_quiz_Minigames_Quiz_p81_g0002_6b35e2e4ddea",
+  "binding_sha256": "6b35e2e4ddeadc932ab7c1c98c2726efd89ad3ac88f1331a2ce2635be7b1c729",
+  "translations": [
+    {
+      "entry_id": "76b82dcf029e2442af8d0baf12e591f96cce8c0dd2ea09785b43bd522f962df4",
+      "en": "Scrambled eggs"
+    },
+    {
+      "entry_id": "c045a6b2c071d48c2d5c213ef6028ca813ee27ce9ceb1428cc7c2ab00093b6bd",
+      "en": "Poached egg"
+    },
+    {
+      "entry_id": "146f50f5f7c946a8dca62f0e5adf2e16a4faa6af30614eec284510e7b1c5a17f",
+      "en": "Sunny-side up"
+    },
+    {
+      "entry_id": "560572e7c4c2fff26ff43d193eded7ccc808eb9189f00ad34fc6303c76e126b3",
+      "en": "Plain omelet"
+    },
+    {
+      "entry_id": "d171462549809ffb835425adf67a7508c35ab0222a57c6b89637f5be71c0084c",
+      "en": "Which dish is made by gently frying beaten chicken eggs until fluffy?"
+    },
+    {
+      "entry_id": "f830875895f79aead8c3aab0fe50cd021420528178aa4ff3da20a1aa7c9be14b",
+      "en": "Neta (sushi topping)"
+    },
+    {
+      "entry_id": "9ad5a8f8c532bef1293bd339f7efc1c49d907de6ac3e2e4a04a62a5741df6b0a",
+      "en": "Wasabi"
+    },
+    {
+      "entry_id": "466d385a0aff1417b7438778682a7ef5dfdce65be4e3efe65f636e49f957e566",
+      "en": "Gari (pickled ginger)"
+    },
+    {
+      "entry_id": "aa5a2480cb2a71dcc1022a5b81639d00e53b0de993d1d027072cbb7f39d75f07",
+      "en": "Sara"
+    },
+    {
+      "entry_id": "efbcd63324754b0a67737fd03a11ed543b5cc7c3ff0ca2db8041e11670c5ba0b",
+      "en": "What is the fish or other ingredient placed on top of sushi rice called?"
+    },
+    {
+      "entry_id": "cfb9c1cf7fb3cffcd10e0dd89a5fc09203d662bcf4b097f4962e841ab73ea606",
+      "en": "Marinelius Conglomerate"
+    },
+    {
+      "entry_id": "e7447fb52c2f13a621b02d088a6eefc03f70c2e1a36d22e7b0adc5ac9b6bc65f",
+      "en": "Meikeall Society"
+    },
+    {
+      "entry_id": "4849fc77f3a6d1d39d91299a1b66d7a67e7c062ed87c29a2c2612e180fc97b78",
+      "en": "Mushieralgo Trading Company"
+    },
+    {
+      "entry_id": "92af5f02adfdca45d09cb389ddb02ca2616f119fa539c1b44e9ada5af283e369",
+      "en": "What is the name of the guild to which [[G_F_1045]], [[G_F_1115]], [[G_F_1124]], and [[G_F_1089]] belong?"
+    },
+    {
+      "entry_id": "b42c2f6c8b663e47a3245336e7c2dfe240616e73ed817129c5930eec9206d22d",
+      "en": "Caravan"
+    },
+    {
+      "entry_id": "1b88306726666daf7a279df04b96b08662e81358140c5afbf612b9d51fcf655c",
+      "en": "Onigiri Sugoroku"
+    },
+    {
+      "entry_id": "b7ef93eab36e194a9e475aa45cc8875fe04fba25bf08378fb55901dfbb234068",
+      "en": "Adventure"
+    },
+    {
+      "entry_id": "2fad62b3f346fd07aba75a2ecfee133c115915d79cc3cfa18c73c696104f82a5",
+      "en": "Let's! Theogonia!"
+    },
+    {
+      "entry_id": "e44551c8256674ad83750dbad71c21bb4243dcf343c469e82a1b36523e3f0a69",
+      "en": "What is the name of the content where you roll dice and go on an adventure with Onigiri-chan?"
+    },
+    {
+      "entry_id": "c55195d38e2fd3c301afc688099518d4690b894e63029f21dd4cf6ba70c31d99",
+      "en": "Jewels"
+    },
+    {
+      "entry_id": "7f7dd0a420471ce3a91da47fa23d9b3de61c2789758f4c35f481593bc6900fb5",
+      "en": "Mana"
+    },
+    {
+      "entry_id": "8a64654445dc3d62e4cb362c2779aa2d923a79cccb9da4aff1ce332340cb2745",
+      "en": "Sol"
+    },
+    {
+      "entry_id": "6a5b222688136cf5e5cbb328185e88f850fa51351663efc1ff2baa36e0f7c763",
+      "en": "What is the name of the currency used in Landosol?"
+    },
+    {
+      "entry_id": "6960d569b29ff802e898ba17854306a678efea6aef6d606993d68f27298dc9ea",
+      "en": "Who is the fifth member of Weiss Flugel Landosol Branch, alongside [[G_F_1031]], [[G_F_1095]], [[G_F_1002]], and [[G_M_1027]]?"
+    },
+    {
+      "entry_id": "4dcd72cbe4e3c3d9ef33bbaded9e3b95d43ec2f6e1653694a6ab72e55f716009",
+      "en": "Schedule Book"
+    },
+    {
+      "entry_id": "f8f4aa356ef0f8836d416bc6527baed1dc6ad358393166925f8762c06fdff03d",
+      "en": "Skip All"
+    },
+    {
+      "entry_id": "03ce6326bb79ebd7da7e1b7c1c5",
+      "en": "Schedule"
+    },
+    {
+      "entry_id": "151485ece5e3896bbaf6c04df20a7a355e816d3afe6774571aa9b7440d64509e",
+      "en": "Daily Log"
+    },
+    {
+      "entry_id": "3b99082cf5338271005ba543a33f49191aebcde4358dbec129b16bc299bf60e9",
+      "en": "What is the name of the feature that lets you skip things like Exploration and Normal Gacha all at once?"
+    },
+    {
+      "entry_id": "d988d671640cb60d93ad09a8b7e14281be3cc2d302231e0945aeb0993570a7c8",
+      "en": "White hair"
+    },
+    {
+      "entry_id": "264173870f92eb2f6221a9291e6d960e26dfad88b83b25d966b535a06940ce07",
+      "en": "Brown hair"
+    },
+    {
+      "entry_id": "b23f8ada6ff0591ac9af965b9be7b568e5f4dca0400df477e54ebb39e4827910",
+      "en": "Black hair"
+    },
+    {
+      "entry_id": "4f114277d16b9bf3a24a6b1b52924a40b5f1ac41b7218ae991769fd1464fda2f",
+      "en": "Blonde hair"
+    },
+    {
+      "entry_id": "b28382ddeaec342abe40438e813e0b56b86d506a4c3d72e26929ea0af57d8a3a",
+      "en": "Which of the following is finely shredded green onion compared to?"
+    },
+    {
+      "entry_id": "82f4453f771000393b161c182239c760f1f503ae005d764d80b11c86c71bb10f",
+      "en": "Certified weather forecaster"
+    },
+    {
+      "entry_id": "88f0d70f7a695a135f78b790d38a91609d48b74ba7a28e583566b772f6ef434b",
+      "en": "Weather predictor"
+    },
+    {
+      "entry_id": "dadcd163583962c39129167ad2a135b781a382771177fbec97236899d4ddbea8",
+      "en": "Weather announcer"
+    },
+    {
+      "entry_id": "d46aff6ca41952368b7e1df555ccaff95ab35a00ded89d5bb53efd2fdfadb47c",
+      "en": "Weather prophet"
+    },
+    {
+      "entry_id": "e6e82d1eb302ad5dc06305298bd597c791ad7b755c96a62b3cfc8411e8bd6a26",
+      "en": "What is the national qualification for professionally forecasting the weather?"
+    },
+    {
+      "entry_id": "491c8d2686a825218dcf5082b6c66e964c8535a7d7b0c26b7b65551979394f4b",
+      "en": "Generic"
+    },
+    {
+      "entry_id": "880c85125fffc0b1fc9327db942369bfc907db15707a0919320c05c06116dbbf",
+      "en": "Generation"
+    },
+    {
+      "entry_id": "6dd74b5a1405925b38fe03a17411c1bce237c743cc417b4faf44de088b53784c",
+      "en": "Genesis"
+    },
+    {
+      "entry_id": "abcc349df0f52da1c3ee9f7d4e939dac8cd2b2dbd9b7ce9794559012ff39ca92",
+      "en": "What is a generic drug, a medicine manufactured and sold by another company after the patent on its active ingredient expires, called?"
+    },
+    {
+      "entry_id": "c217dfab61b64c39abfb044dfb7a01068e344d1f39fc179163fa00b3d13b1606",
+      "en": "Which number is in the upper-left corner of a standard calculator's number pad?"
+    },
+    {
+      "entry_id": "492540d8df55178ef94c3078203cdeedc69e93fe4afe1e042f90d966f2022f7a",
+      "en": "Coaster"
+    },
+    {
+      "entry_id": "7698e462a1a532e03f445abbc58e710685692c8d90d8f2fcc3d669fc138192e1",
+      "en": "Tea saucer"
+    },
+    {
+      "entry_id": "9fd941b673d10ca35bafd5256295618236d4301a21803919e03d9c2a74e11a7e",
+      "en": "Hakama"
+    },
+    {
+      "entry_id": "9caa08791090cf2c6d139cfb6c42f210af9dec5dc74b84e166d09c873c698689",
+      "en": "What do you call the item placed under a cup?"
+    }
+  ]
+}
