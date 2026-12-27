@@ -1,0 +1,206 @@
+{
+  "workpack_id": "minigames_quiz_Minigames_Quiz_p100_g0002_35d33b87bf72",
+  "binding_sha256": "35d33b87bf72fafa745395bd283fd9d42726d09103538a82a74871823aa3276e",
+  "translations": [
+    {
+      "entry_id": "6e3ef034e0c105d341d45e6e11b915395404dfba4cb4611f0f50b4d3af50ffdf",
+      "en": "Bonnet"
+    },
+    {
+      "entry_id": "f0a42c01b2e72cd5e193b414bc91b18999f8ffb5487f7cc60ae9d7b9c333edb5",
+      "en": "Trunk"
+    },
+    {
+      "entry_id": "4a200d43220f0e2d603146c097be8dd2d0d945aeed84db9921bc1196c306852e",
+      "en": "Steering wheel"
+    },
+    {
+      "entry_id": "8d94b595657a5437ab612c3ce765f0a46d2e91eff1243a470edd91dba77ab0d0",
+      "en": "Windshield wiper"
+    },
+    {
+      "entry_id": "947da578d8f4da3e389553134b7e9761095677fda5d21380064e31040a60db0f",
+      "en": "Which is the chin-tied hat often worn with Lolita fashion?"
+    },
+    {
+      "entry_id": "8adbdabc8cae57203c5c252673f2fd15b44cf16ac1d7cebef1dde402b98c39d0",
+      "en": "5-9"
+    },
+    {
+      "entry_id": "174e10232562bb80b7b7bd14cb1550b6cc18488aa34dbd94377102418f640142",
+      "en": "6-9"
+    },
+    {
+      "entry_id": "b09dbf99ed61e050ec2de9fdf81667edf1b28b968d3a71ada636bdbf0c7ef0ca",
+      "en": "7-9"
+    },
+    {
+      "entry_id": "ded3fccc1b28e2832e356a3af5640f40a729eaf1f43ea2f6292a627c873bcb14",
+      "en": "4-9"
+    },
+    {
+      "entry_id": "4dea5c7ee2072d2ae6c955709e59ca9e7194e78c617cbd3ba72a38ad07e2f316",
+      "en": "At the start of a shogi game, on which square is the King (Ōshō) or Jewel (Gyokushō) placed?"
+    },
+    {
+      "entry_id": "1699f46e9f63e97a42b8ed1fadffc9e03787937e12abfa468a7d0ce5f8957286",
+      "en": "How many Go stones are there in total, combining the black and white stones?"
+    },
+    {
+      "entry_id": "01d3011e4c025ab7e8c23d8a13c63e64abce39be9ec4c8017577e7b7051742aa",
+      "en": "48 cards"
+    },
+    {
+      "entry_id": "068250a41c26a8ae90b74e917aa7691d78d2e435418a99d22adb2cd578199f93",
+      "en": "52 cards"
+    },
+    {
+      "entry_id": "fe367560669866d0827937011e8e53219416c5c6baebc944b5337523a71c3084",
+      "en": "108 cards"
+    },
+    {
+      "entry_id": "a40d4991f907008cc2738e50bed531bbc3d402082befd2c700dd7c9b905444a9",
+      "en": "72 cards"
+    },
+    {
+      "entry_id": "f8a4dded209aaafc07c8aed3fe1a289ad664c1aba174ba90d2010914c965454b",
+      "en": "How many cards are in one set of hanafuda?"
+    },
+    {
+      "entry_id": "a08116041cb93dfb5d91010773868a9adf425c3a60aca73f223a5bd3d15fe2fc",
+      "en": "November"
+    },
+    {
+      "entry_id": "49b38801a9088488df0b51d20d752bcada857d77e8e25d94860882a5b3925806",
+      "en": "January"
+    },
+    {
+      "entry_id": "19e298808796315011533c0fca6575fb68c9e5f2cc592f7815a7ce8d8dedf314",
+      "en": "May"
+    },
+    {
+      "entry_id": "d45b37930313595a51607f2dec8620585530efb52cdea3a0b510e611df907628",
+      "en": "September"
+    },
+    {
+      "entry_id": "2558f9b028738afc149fa689029dc1d9c933d8d62c4b37706be71e0eaa6090c6",
+      "en": "Which month's hanafuda card is the only one depicting a person?"
+    },
+    {
+      "entry_id": "b603e6e00ab30be51c93164c19468cb50c1e16abaf7758f72b57ec3bb6770464",
+      "en": "What is the part inside a wind chime that strikes the bell and makes it ring called?"
+    },
+    {
+      "entry_id": "42417d331668ec6107728b16fcbba66dd568d83c441afd57139e358e6c5e0567",
+      "en": "Red Mouth (Shakkō)"
+    },
+    {
+      "entry_id": "89f36b7360190e7c9187e9ae814701a07c393dc1b6024d2521cd54b4e7afdc79",
+      "en": "Blue Mouth"
+    },
+    {
+      "entry_id": "a940392ee86b1e539571691063ce16dc1d313ad7491901bc07039c9fa69ced8a",
+      "en": "White Mouth"
+    },
+    {
+      "entry_id": "da3d70112aa9e141dfaa9bdcbf5c65b5c3d15a54836682ce27de8ac1845ee395",
+      "en": "Black Mouth"
+    },
+    {
+      "entry_id": "af8cc02292675e82da7b865124de5546c89731941aeda91487c8a52de5b96ec3",
+      "en": "Which of the following is one of the Rokuyo days?"
+    },
+    {
+      "entry_id": "3fce05a428e03971805c2d0714cdd85d727942ad091eb289964020f2ee95475f",
+      "en": "Whale-shaku ruler"
+    },
+    {
+      "entry_id": "891cb820258e0482fca92465b01312ff7e5d18827279471e6c9f71c5e9ae7ab7",
+      "en": "Tuna-shaku ruler"
+    },
+    {
+      "entry_id": "794b79aa9c6e1a2afd9351629b31b6b21fad48ab72560a0c54a7c2c16d86cb1e",
+      "en": "Horse-mackerel-shaku ruler"
+    },
+    {
+      "entry_id": "1f69bc8ff351ef04dbb5b8fa5984226bbbb9726e8793b8f6265c74dbb6f6bc86",
+      "en": "Trout-shaku ruler"
+    },
+    {
+      "entry_id": "6ca890bef1df3207bf93bb975ef5cd2c5148b3c8660f4e4386fc42cac2079571",
+      "en": "What is the ruler used in kimono tailoring, calibrated so that 1 shaku 2 sun 5 bu on a standard ruler equals 1 shaku, called?"
+    },
+    {
+      "entry_id": "8806e40f6363d881a4e6b98f52f037c810f01beafb1560363735539196d63f74",
+      "en": "Runner"
+    },
+    {
+      "entry_id": "531447b610a214b5da88d1eb2db4d46f7262d21191a370cf5507031210366844",
+      "en": "Gunner"
+    },
+    {
+      "entry_id": "cb4f62b12cd81ec872cfb3ac58ae08a2093f69fd42eb1dd4e21f141bfd2d2537",
+      "en": "Summoner"
+    },
+    {
+      "entry_id": "a722e6fd5c8ae7d8d759f92b012dd1da6593d38e6c75d5e9e53e6ad2b917a8e6",
+      "en": "What is the frame that holds the parts of a plastic model kit called?"
+    },
+    {
+      "entry_id": "c87006cd10045b6fe5b3137319c2924c01e38e2c303faf64de8f693817d7edee",
+      "en": "Nageshi (horizontal wall rail)"
+    },
+    {
+      "entry_id": "3176ed2290dc74b998f2b4601ae8f4a4978f0c0347303b11e5cd0df35fe1e065",
+      "en": "Ranma (transom)"
+    },
+    {
+      "entry_id": "9ec54decfec8b1cb1f011f6c17d71d5db5902d3e6286df70c24ad6064aa8b4e1",
+      "en": "Jōtō (ridgepole-raising)"
+    },
+    {
+      "entry_id": "02631c8efb635d955b56319c13dea49f0411dddf6e145cba7688e1faf8deeace",
+      "en": "Tataki (packed-earth floor)"
+    },
+    {
+      "entry_id": "cd9ba20aeb3cf30a99eca6cbe72a2dfe255f72139219edb19fc0120cf3fdf9d6",
+      "en": "In traditional Japanese architecture, what is the horizontal timber that connects and reinforces pillars called?"
+    },
+    {
+      "entry_id": "eb84d5b7d73a146e076c48326b05946658013909e266de2a313e8599b0eb2806",
+      "en": "Trilliant cut"
+    },
+    {
+      "entry_id": "23c055404cb7ec3e3eccbe5eb057bba29e131e14e643c4b4a637201b15f58662",
+      "en": "Brilliant cut"
+    },
+    {
+      "entry_id": "08888cade931179398d95dd73c90ced016ee4306761db5f2dac3bf9cb800d8ee",
+      "en": "Marquise cut"
+    },
+    {
+      "entry_id": "a189d62dac1ae1a7d70ad08ce531dfdf2a08c7a8a182bd7bdf8da6bba8219d94",
+      "en": "Oval cut"
+    },
+    {
+      "entry_id": "3f996f6db8a2cca617ec263af6104c14c7061f4ab82753676ec805e662a84bb0",
+      "en": "Which gemstone cut is characterized by a triangular shape?"
+    },
+    {
+      "entry_id": "cc054ce37320f96e80a3c31a6375368ff4edfa126e9c81bf3225c13beddad8e8",
+      "en": "All Green"
+    },
+    {
+      "entry_id": "d6472a03fe55aa35e81f08ee53e7da36af343926dc7986cb1abe087478f9bb0f",
+      "en": "All Red"
+    },
+    {
+      "entry_id": "5847279b234633d00ba40b7a76c48fb294d1eb2af808e928b3e9b94724f4f23c",
+      "en": "All Black"
+    },
+    {
+      "entry_id": "8256101485ee93418a796d00167fd7a3583eefa53143fa6b4d69f7469992b844",
+      "en": "All White"
+    }
+  ]
+}
