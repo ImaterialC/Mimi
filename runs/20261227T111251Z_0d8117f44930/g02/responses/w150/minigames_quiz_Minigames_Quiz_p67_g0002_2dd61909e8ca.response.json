@@ -1,0 +1,206 @@
+{
+  "workpack_id": "minigames_quiz_Minigames_Quiz_p67_g0002_2dd61909e8ca",
+  "binding_sha256": "2dd61909e8cae9d993e913630baa6c8b1206a1f180452ca5c78c8494276bcf69",
+  "translations": [
+    {
+      "entry_id": "f46151233c6e5663ccb7c2cb53304ad1fc11f416f486bd1e62d59ef6128e98a6",
+      "en": "0.01 meters"
+    },
+    {
+      "entry_id": "e1c40cf6972bb4f6968abd3fac54eb799670a0504a4684ed5a7a54359282a1ec",
+      "en": "0.1 meters"
+    },
+    {
+      "entry_id": "b185f891d8c766081925830377af9e3b630d42ddcc58f38b0a159f87d0d04fb1",
+      "en": "10 meters"
+    },
+    {
+      "entry_id": "acb096256566f5524e9a555e846c287e2c68cf7bad32a88c0bf473fadf72d6ca",
+      "en": "100 meters"
+    },
+    {
+      "entry_id": "af83c079747cca5343cf876b7c8d206b077daf770416371f46e9e43e9413b2d6",
+      "en": "How many meters is one centimeter?"
+    },
+    {
+      "entry_id": "3ddb0a2548529053f53b53fa4d89332133d7be9cbf6e118218cd444251517edf",
+      "en": "Hertz"
+    },
+    {
+      "entry_id": "5531aac103461aacc7cc32f963da99f577127ebff41725036a0567d6e7d2bc63",
+      "en": "Waltz"
+    },
+    {
+      "entry_id": "1af56c4cf09a6b0075249740d28dd17af79a6e3481f53ff1ae2a9d9b5551f244",
+      "en": "Spats"
+    },
+    {
+      "entry_id": "e71145d0da82347b1ee0df86271d3e8131c07454a4ffbbe28a177e0e95151cd9",
+      "en": "Watts"
+    },
+    {
+      "entry_id": "19c68973e09eb5169b90396fcf32e45628fc4f37e5cc196337f938c1b356e76f",
+      "en": "What is the unit used to measure the frequency of sound?"
+    },
+    {
+      "entry_id": "564b39ebf23f9289d1fbdf6acfb45a75f7713ebda696dc81425f0aa6611b413a",
+      "en": "Squall"
+    },
+    {
+      "entry_id": "cd1246c49bf01314db6dd5edaae0c0e277bf9454a7965bd0b32242e05152ba03",
+      "en": "Shawl"
+    },
+    {
+      "entry_id": "0076a7dcbc73a8b8d1c6f1348f7bed8e98dbebdfba29adf7a40f580a4d9b6e07",
+      "en": "Equal"
+    },
+    {
+      "entry_id": "87ac2c2a3c608d240599304daa3a53deed0547b13166fe9da423eae5f414aeb2",
+      "en": "What is a sudden, heavy rain accompanied by strong winds in tropical regions called?"
+    },
+    {
+      "entry_id": "ec2f7c08aad316171a1f02d25681db1b7d964f9b37a05d390f1ca16c11713b34",
+      "en": "A meteorite impact"
+    },
+    {
+      "entry_id": "38257045912929affa4b1b0c39d818517761f5fe8b915e1499959f0febc4dcb7",
+      "en": "A rocket collision"
+    },
+    {
+      "entry_id": "5b55970061bd1c366cd80802a1c570a25b49e4dc6c143b38df400d0498dc9925",
+      "en": "A collision with an artificial satellite"
+    },
+    {
+      "entry_id": "c7266d57a7ad20fd66a9ecdfe2d6ed868655dd5c36ee390b1cc6ff46da2f162b",
+      "en": "An explosion from the ground"
+    },
+    {
+      "entry_id": "cf43bb25cde8bb1f31a549b5ecf88cca02732cf50c9b4bed37e3788389165a1e",
+      "en": "How were most of the craters on the Moon formed?"
+    },
+    {
+      "entry_id": "27859b83ba7b15c6a716cc232cfff2347c1a3c3d59b8b330adcbfcd843dfe4e7",
+      "en": "365.24 days"
+    },
+    {
+      "entry_id": "98b9907ed7cdbfcce6117ec1a1eb7627851e389f36260ec67ca42cf39591a4c4",
+      "en": "265.24 days"
+    },
+    {
+      "entry_id": "903e57d508625d14c32c7afd65ada90569f2fc745588ae632bc981e63b5b7ae0",
+      "en": "165.24 days"
+    },
+    {
+      "entry_id": "b78dab1e2f4f62b95c13a1ab958c24c11f75d059ad5e4a418c9afd8960992021",
+      "en": "465.24 days"
+    },
+    {
+      "entry_id": "8b4527603c3605397751fb93c7bdc76de38689e5c408763a88c52e34e9854bb7",
+      "en": "Approximately how long does it take Earth to orbit the Sun?"
+    },
+    {
+      "entry_id": "f88f8a957fc4897f7b0a4e94461755f86289c57a1a56e4d69e74dc4964f83216",
+      "en": "About 29.5 days"
+    },
+    {
+      "entry_id": "5cbecdd5d5d769c2f3471eb341c3135a58b064a1c68d92bf2c048de4af269c85",
+      "en": "About 39.5 days"
+    },
+    {
+      "entry_id": "93d9b6753dda6339bb1572b7db29407e90000c49046d47d550b713ce364c5314",
+      "en": "About 49.5 days"
+    },
+    {
+      "entry_id": "0403d1b3b8b9aae48d29d3177280eb482cc5b3b06e958ac981dda73491af1cd3",
+      "en": "About 59.5 days"
+    },
+    {
+      "entry_id": "3825618b1b2af449d582bef4043a7f2e33ed09a443aba284c1d6353a9e30138b",
+      "en": "How long is it from one full moon to the next?"
+    },
+    {
+      "entry_id": "cd334b68e096c2942f2db95b757b95c5f8b228720d33244a29a5049c53a1697f",
+      "en": "Fault"
+    },
+    {
+      "entry_id": "43a4cc7e95346c69a75dd80308cc74b46b8762326feca6b91bd928f0d7fd5869",
+      "en": "Cut layer"
+    },
+    {
+      "entry_id": "e72c16a38778c68f5053317ae7a478156963ca75f96c484b27873e8b16ce95d7",
+      "en": "Split layer"
+    },
+    {
+      "entry_id": "fafeef8fd7e24996fc455806386ea824da8b9d936c4ef7190615e54fe1320f68",
+      "en": "High-rise layer"
+    },
+    {
+      "entry_id": "01e3779453c6c7f0ccbe41ea91a290f1f1b80c77241b3d186fb49aa95f67bbda",
+      "en": "What is the general term for a section of rock strata displaced along a crack?"
+    },
+    {
+      "entry_id": "d47feb86a95eef669add89e579a27e030bca71f96d1ad0b7976353f91bac2577",
+      "en": "Boiling"
+    },
+    {
+      "entry_id": "97b36bdd44406e0fc0328a8de7297b67cedac6e1c48056f166bb47143a913f62",
+      "en": "Explosion"
+    },
+    {
+      "entry_id": "1f36382fa54f733082686b572a6e3397397c3d88d5cf03fcf52f7e9484dca0fa",
+      "en": "Oxidation"
+    },
+    {
+      "entry_id": "17abab0e8cac61bf3a48262ce2b3abe06cc14457d9c3701bf33fa04ff5c30f0d",
+      "en": "Liquefaction"
+    },
+    {
+      "entry_id": "86fb19bb102e12ab4ddc721593a05be33b56cdece8b73da36cdf216ffa5b2a0f",
+      "en": "Which term describes water reaching 100°C and boiling?"
+    },
+    {
+      "entry_id": "3030183fac5dc6e748e1dc6c4e58e5f911ef2a6b33c0e6be534c17a05798573b",
+      "en": "Freezing point"
+    },
+    {
+      "entry_id": "91368d6ee1230d34ac9e4c4fd72df0b092e08a4fe84923e7244de42ca1aa8e7b",
+      "en": "Solidification point"
+    },
+    {
+      "entry_id": "ee694887de73277fd3cd2b677139de69e0aefc4694e1efd0b5936942de0f506a",
+      "en": "Cold point"
+    },
+    {
+      "entry_id": "f9ff94709b0b67ba75fbb035c0c844242219484fd7dad350ac0447725a3ad524",
+      "en": "Chill point"
+    },
+    {
+      "entry_id": "ca81abe903eda2539239a5b1351a7c3153d032fbcd580ed149594866da22a873",
+      "en": "What is the freezing point of water specifically called?"
+    },
+    {
+      "entry_id": "3d6925ffb5874c2ee34ae6795bd231a74cf1acfe1652c6af449b07368e2c3f84",
+      "en": "2 kilograms"
+    },
+    {
+      "entry_id": "cc1b313a9cc5dbab525126639eebe9a528056cf70325663837b7600df19baa01",
+      "en": "4 kilograms"
+    },
+    {
+      "entry_id": "51e70fdf65d667bcc5050974b913abb99096658209be88d04c5aa6a6e8797000",
+      "en": "6 kilograms"
+    },
+    {
+      "entry_id": "08bb12126213213d77833f26dbbbcc9d92e2806983f28b06b3be237126e9cb5a",
+      "en": "8 kilograms"
+    },
+    {
+      "entry_id": "6c04c1c06507c40bb4d6fd3f9b6b344df3ebcfd7e769cbb265018a4bbf154342",
+      "en": "A spring stretches 10 cm under a 1 kg weight. How many kilograms are needed to stretch it 20 cm?"
+    },
+    {
+      "entry_id": "3a7e68b75b9b0b29a18edeb17eacad64f2d0da34db8c7e1d22dbb79a3c70d04b",
+      "en": "What do you get when you multiply all the digits from 0 to 9?"
+    }
+  ]
+}

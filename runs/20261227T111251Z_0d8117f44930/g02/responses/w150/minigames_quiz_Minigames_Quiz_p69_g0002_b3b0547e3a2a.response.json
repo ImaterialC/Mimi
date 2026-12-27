@@ -1,0 +1,202 @@
+{
+  "workpack_id": "minigames_quiz_Minigames_Quiz_p69_g0002_b3b0547e3a2a",
+  "binding_sha256": "b3b0547e3a2ab80faf2413b9f19e85c321a36afba498831f9f9fe91a01b9a320",
+  "translations": [
+    {
+      "entry_id": "767046738ec39a3699b8ac847a076e0d826133c1853286d6408152528121e4cb",
+      "en": "Pi"
+    },
+    {
+      "entry_id": "fb1593c4760c1370273b49f521522525d668c2c2c8e4cc8c6543094fb34851ca",
+      "en": "Base"
+    },
+    {
+      "entry_id": "7e7bb4c66da30edb9a5bae3b88cbe3de53627ce01e98f8c874e562e18d7b02f4",
+      "en": "Height"
+    },
+    {
+      "entry_id": "ff849ae21e33df9f84d28b1db93c6c59acb90a33e16615138491145af36d2905",
+      "en": "Which of the following is not part of the formula for the area of a triangle?"
+    },
+    {
+      "entry_id": "25fc32f68ce12f49eb561ad56d5676239b340b70bb51f94694ae7abfae3306fd",
+      "en": "Which of these does not fall from the sky?"
+    },
+    {
+      "entry_id": "3dcfe59dffa96fff5f1afc3034b67c7e8b045f814058b57dace54a2c2c3d9a5e",
+      "en": "How much is 20% off 1,500 rupies?"
+    },
+    {
+      "entry_id": "17623fb1298d60f52a9de197ee54f4c2de655fcd4cd11f728e9e398b4c9b1cde",
+      "en": "There are 9 apples priced at 70 rupies each. How much would they cost in total?"
+    },
+    {
+      "entry_id": "d053cb64d371a8b497a2453c33c465175f7a67b9136f50ec56d018df584e4bd9",
+      "en": "How much is 20% off 8,000 rupies?"
+    },
+    {
+      "entry_id": "52dc6e52b9b8a837f6c6906592b017b97dedeb28a5a205eec742a04e159fa6b0",
+      "en": "Oma"
+    },
+    {
+      "entry_id": "167cd6007020be27e678b4d9fe16956b022b548b83a9312f32e7a4155c9a5b3a",
+      "en": "Centaurus"
+    },
+    {
+      "entry_id": "cf0a573eb6b17ea98c4c05ad76d456991d1b5c1dc65c3c3affb0e288301f8be3",
+      "en": "What is the name of the city beneath the Tower of Sol?"
+    },
+    {
+      "entry_id": "b190ee076431c31dac3fb0a5d573daedfeb28b07532d1f2b719e474774b15a88",
+      "en": "1,100 rupies"
+    },
+    {
+      "entry_id": "529bdb6841395e5e0f796fe750dbf3895937f002fab3b297a7e994cb18b55664",
+      "en": "1,000 rupies"
+    },
+    {
+      "entry_id": "dcd1c6bb0e0b52ebc5b27814fcaf50098d46dd189b18fce5ec0550061095f77d",
+      "en": "1,150 rupies"
+    },
+    {
+      "entry_id": "52d62794e76cec2f1835a0d27d846e5b03650bf15982f4d599b9cec7bb37abff",
+      "en": "950 rupies"
+    },
+    {
+      "entry_id": "e4cd258f1049e5783545ff102c76c9fef06eb7296ba5abc9babbf1835b6e055d",
+      "en": "If you buy one premium pudding for 750 rupies and one regular pudding for 350 rupies, how much is the total?"
+    },
+    {
+      "entry_id": "ea0974bda8314849a276c5ae5321cea0c36e4a97507e8f80ed95a30f69b5459c",
+      "en": "0 degrees"
+    },
+    {
+      "entry_id": "b85238d58e2fd178ea78119db3ff562468ff098a13193cd4b4f48928119216e6",
+      "en": "What latitude is the North Pole?"
+    },
+    {
+      "entry_id": "83b34e119ef855f8027f4ca5e29e02242f961d7f0d4aefc401d913e421b2136a",
+      "en": "5"
+    },
+    {
+      "entry_id": "21957f433fa426d063e7184aa5abd42f01bac8a54a526033348bd60d71d988ca",
+      "en": "2"
+    },
+    {
+      "entry_id": "628bd2e79b075499cd958220649b13a3de2f88adf7ca8bb82ddab663e0669508",
+      "en": "9"
+    },
+    {
+      "entry_id": "6fa0b6fe34f0eec21e3dfe679915af69273a4b762515a484f51d7888eb49ca06",
+      "en": "How many diagonals does a pentagon have?"
+    },
+    {
+      "entry_id": "1e83800e3136e1c3ca91a6a40b7d0942e071415e90f285bac97425f770060690",
+      "en": "Antares"
+    },
+    {
+      "entry_id": "0c6f8383f533d55903d5aae182e726d1dbdd2a281ca89b926c3ba495671daab4",
+      "en": "Bokures"
+    },
+    {
+      "entry_id": "7d56b98ad773a90111eae5bc93db5f205730e3365a68008f8bed291709df2c8a",
+      "en": "Kimires"
+    },
+    {
+      "entry_id": "f349214b624b4dc738b3633966b121d4714f32656af5ea4f0be904808c95903b",
+      "en": "Oirares"
+    },
+    {
+      "entry_id": "c7f2f786f5d9b0f33e277d7482d42e1139f65837c35e679a1e7cb61aa0579fd1",
+      "en": "What is the brightest star in the constellation Scorpius?"
+    },
+    {
+      "entry_id": "8ffd8075bbc29fb1ec715082cf97979fdf6184bc4f067024d86bd179d046615d",
+      "en": "Luminol"
+    },
+    {
+      "entry_id": "9c316afbb86272d7d9b56182c4965ea74bb9ba58caac84b63b9bcb024874c32b",
+      "en": "Nonenal"
+    },
+    {
+      "entry_id": "7c8a1c1677677d8036b4c17a6ce64a10e68881dc85cf1fa4488dd0bf54f93dd4",
+      "en": "Seminar"
+    },
+    {
+      "entry_id": "6daa1ab1aa731cb5eed5adc31c7ef2b114625b14d895166dfd71abbee87693f4",
+      "en": "Foul"
+    },
+    {
+      "entry_id": "a30c79f2c8c91bff430d7d57ea4b65a2f75da35b645af5c38aea17e61f9f01c3",
+      "en": "What compound, with the chemical formula C8H7N3O2, emits a blue-white glow in the presence of blood and is used in criminal investigations?"
+    },
+    {
+      "entry_id": "e128696b894df3c19cf357f1989822cb3c2420fe910f4f899149ee42e3386761",
+      "en": "What is the approximate temperature of the Sun's surface?"
+    },
+    {
+      "entry_id": "091f0ab856ff9637353093fef09fa1701890e4413863c6500236aadfe5b269d2",
+      "en": "Starch"
+    },
+    {
+      "entry_id": "675ec4b7ccd9c862322780b2cf2e16fe571b2ae7d4a930c363d704a0afd71d83",
+      "en": "Denkin"
+    },
+    {
+      "entry_id": "af8dcf697d43f2a5825818c84848ba645f41a7d43d412def1e5d896eec0ff5b1",
+      "en": "Flick on the forehead"
+    },
+    {
+      "entry_id": "b7593490dda02d357b1708ffba4778b88a9e7c447cc9e21c5b9c81f7ec5571ef",
+      "en": "Electric wire"
+    },
+    {
+      "entry_id": "116c959f0a0c834c0592b1ff970a0072582f959c7234e0780232d1a1d6dcaa72",
+      "en": "What is the polysaccharide made up of many glucose molecules called?"
+    },
+    {
+      "entry_id": "92d62c34d262849b04e0397bb943eb74a36208f91619e15245608e5f344102af",
+      "en": "What is the product of all the numbers on a standard die?"
+    },
+    {
+      "entry_id": "e6caa4684dd657d3ea5e58c92725b6e22cb38580f4c82a622c0b92f9a984fa5a",
+      "en": "One-eighth"
+    },
+    {
+      "entry_id": "45b367e07790e2e6061e156802edcf9f12ca09dc69dd1997f84b25d222b02eb7",
+      "en": "One-sixth"
+    },
+    {
+      "entry_id": "ba1432edaa199e6d4a0a81fb92f311f0c6ceeebc7b6a64776015eec74afda9f8",
+      "en": "One-quarter"
+    },
+    {
+      "entry_id": "d5517e51c3165141c257d4c2fea33a083b6d2be396563c5c8c1f66ddc49a4136",
+      "en": "One-half"
+    },
+    {
+      "entry_id": "0fe46daefd28c510de8a682a4a364ea3092b1fb5ff4d4b3d2eb0815740910787",
+      "en": "What is the probability of getting tails on all three coins when flipping three coins?"
+    },
+    {
+      "entry_id": "e8b2ce21fb5365f73c54859071e21afa99d914621d1c7f755fc4db47f469b0c4",
+      "en": "Tangent"
+    },
+    {
+      "entry_id": "cc1c630ec9e6f279609b1deb678d7b0586b6b59d4a2274f398c5f6f10fc95420",
+      "en": "Sine"
+    },
+    {
+      "entry_id": "ab3aebb4221637323c2fb3cfa55728a4c99df83cac0c3f12d7e0ffe255743777",
+      "en": "Cosine"
+    },
+    {
+      "entry_id": "3449d05be991f4f00eaed48984a058275db7e326b9eddbb54d4e09a073ebc7f7",
+      "en": "Cotangent"
+    },
+    {
+      "entry_id": "d12ad4f0f1d2fd56abbb2870899bcb6dfb76780af1bee4f5c33eb4aec6540cd9",
+      "en": "Which of the following is the trigonometric function known as tangent?"
+    }
+  ]
+}
