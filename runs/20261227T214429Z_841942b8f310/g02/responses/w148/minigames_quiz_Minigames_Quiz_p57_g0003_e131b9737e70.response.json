@@ -1,0 +1,206 @@
+{
+  "workpack_id": "minigames_quiz_Minigames_Quiz_p57_g0003_e131b9737e70",
+  "binding_sha256": "e131b9737e70c76c62177c6a35f2b159e645d2ba472a753a490c07b092a6426d",
+  "translations": [
+    {
+      "entry_id": "d562f2d53ff29b144861416b60182985c41e856d70d786166b0a16ea18f859e0",
+      "en": "Ooh, just as I’d expect from [[G_M_2008]]! Even the number of correct answers is so totally [[G_M_2008]]! Yeah!"
+    },
+    {
+      "entry_id": "a8d7cb3ea897bced8c0f2e13653bde9e21f3ebe3bee497429de8527c30a982a8",
+      "en": "[[G_M_2008]], you got so many right! I think I’ve actually remembered quite a bit of what you taught me, too?"
+    },
+    {
+      "entry_id": "3d7ac7752ef0adab9e72a048b9af50c9a2cee21b5081af707091e7afb6ff71e9",
+      "en": "That’s a high score! Wanna show off a little? Ready, set… check us out!"
+    },
+    {
+      "entry_id": "7be8defb4c7705b7076d1aad8197c1c7ce2636994f74ac6a7f02b06eaf373d79",
+      "en": "It’s fun when you gradually start solving even the hard questions. I’m kinda moved~"
+    },
+    {
+      "entry_id": "1310ad967f907df90a8786286c992189550798e7b9c9690209bc20d6c80321d8",
+      "en": "Don’t your brains ever get fried from solving so many, [[G_M_2008]]? Amazing…!"
+    },
+    {
+      "entry_id": "3ecbbd2d055032ea4ae25d61e28cf9580b833856c6aa0a338db8432cfdfa69b8",
+      "en": "Whoa, almost all correct…! At this rate, maybe we’ll hit 20 next time?"
+    },
+    {
+      "entry_id": "22d023d0f183e292b4b6b88219d4e0f36b90dc6dc4cca7aa90bc45d38d41d97b",
+      "en": "More than 15 correct…! That’s insanely impressive, even with questions this hard~ I gotta work harder too!"
+    },
+    {
+      "entry_id": "b73d03a03024d82cb068e3fdae8e2fbfafe1a0db73c8a86b1081ebcfab1e5086",
+      "en": "Such incredible concentration…! Maybe you get fired up the harder the questions get, [[G_M_2008]]?"
+    },
+    {
+      "entry_id": "5ad8a42762af3b8841779bec9bd4d2dadae5096c7ec56f36f4f4e42e715de187",
+      "en": "Ehehe, looking good! You’ve solved so many—guess this is what they call the fruits of studying! ♪"
+    },
+    {
+      "entry_id": "815cffef8380f02fa491dde810b505917a38e528b2fe966ce66a6c65e111e7b7",
+      "en": "You got 10 or more right! Thanks to [[G_M_2008]], maybe I’ve gotten a little smarter too?"
+    },
+    {
+      "entry_id": "c6b4463d31dc82ee8ad661807fcded6eabc84fd9d7c81e34d589fcea7d419f67",
+      "en": "We got quite a few right, huh? Seeing the number of correct answers go up really boosts my mood~"
+    },
+    {
+      "entry_id": "c7129713ce16071c0a5a2eea7edd56897b0c048dd45c17ab8cb07cc2a5f0ddb4",
+      "en": "Studying’s kinda like that… Once you think you’ve got it, it can actually be pretty fun!"
+    },
+    {
+      "entry_id": "8f189ac6f5682e7449653fad9209ee69e1dcdd75f78213f1dd1e2658f0409a0a",
+      "en": "You got 10 or more right!? That’s a pretty good pace, right? Keep it up, keep it up~"
+    },
+    {
+      "entry_id": "ce42c4718bf05b5e0d8746bb120c56eb8ccc49909da46ac83e8c25da160d0cdc",
+      "en": "We’ve gotten quite a few right! Even the hard questions aren’t scary when I’m with [[G_M_2008]]! ♪"
+    },
+    {
+      "entry_id": "a87e0caba23f14adaca4d1dda06a61048958b42fe425c550ff4f48d63bcc9309",
+      "en": "Even when the questions are insanely hard, you explain things so kindly. Thanks a ton! Let’s keep at it together~!"
+    },
+    {
+      "entry_id": "e136c1b1a30dc9e16d3fb885b28b968c92ba5ce963ea71389efa7dac99ba4e3f",
+      "en": "Even though they were insanely hard, we got quite a few right…! Isn’t [[G_M_2008]] amazing?"
+    },
+    {
+      "entry_id": "273e3e5898d863cfd22fe8ddecbb2b76e184026051fd0a0e81fae1aeb329ac52",
+      "en": "This pace on insanely hard questions is pretty impressive, isn’t it…? I’ll do my best to keep up too!"
+    },
+    {
+      "entry_id": "ada77df572f1c10755714be629fbe11cd73710aff0b2dc96f4a41ddc31d07857",
+      "en": "Not bad, right? But I feel like [[G_M_2008]] and I can do even better!"
+    },
+    {
+      "entry_id": "7166b79524109e7a74e61551452cbd29979fdda6dda9f24544c3bff9bbb7a29f",
+      "en": "I want more correct answers… Looks like we’ve just gotta keep at it steadily. Will you teach me again?"
+    },
+    {
+      "entry_id": "54851327e1b1a093bc85c0d39c2f308693faa5f50977c30f759d6b454d6186cf",
+      "en": "I studied, but there are still so many things I don’t get… Hide-sai-sensei, help~"
+    },
+    {
+      "entry_id": "3bcb3ba09ed552b98539f5c76002699d9b872c49c41498f2c3dc3a77f3214996",
+      "en": "Yeah, those were tough… But I feel like I can do a little better next time!"
+    },
+    {
+      "entry_id": "925865e2d6c5cbfd12822aea612b721e154f98d0bc448f2b45145fef492c5fea",
+      "en": "The questions were hard, so this score is pretty good, right? Huh, you think you could’ve done better?"
+    },
+    {
+      "entry_id": "e97991d9efe7d35d46c87c786b51dfb6a9c852d4178c71a379f551b18f4d6772",
+      "en": "I wonder what I got wrong? I was totally lost… Guess they really were hard."
+    },
+    {
+      "entry_id": "fa52b39d0b11e9f607f7ea84becc705c3aeb14dea8b0fe5aa2f050a396ef39e1",
+      "en": "Even when they’re super hard, we just gotta do what we always do, right? I’ll stick with you, [[G_M_2008]], so let’s keep at it little by little!"
+    },
+    {
+      "entry_id": "75e59fb613e76ef818813d7d0140fa7a95b58e39b0f87483e467fdc0ad77d0ab",
+      "en": "They’re insanely hard, huh… Oh, when you’re unsure, using a hint is a pretty good idea, right?"
+    },
+    {
+      "entry_id": "16fbe51693feaa4845852e813932b45ff8dc8743a5827fa44789e7518e10b449",
+      "en": "Can you really not pass a test just by guessing? Do you have to memorize everything? Then I guess we just gotta work hard…"
+    },
+    {
+      "entry_id": "b0b040a08532cb5c407bc8d74c7c08e2311a3d2ef9dec1324ef00449f29ea604",
+      "en": "I thought I got it, but I guess not…? Tests are seriously harsh…"
+    },
+    {
+      "entry_id": "0d4526d480a1618f07f70c401b35e4928359bdd9099b8d403d23f99754141705",
+      "en": "Umm… I have no idea! But these are supposed to be easy questions, right…? Wanna try again?"
+    },
+    {
+      "entry_id": "9672dbabbb58bed84bddb5aa0c8697598bf46981db81b312afdbd8bdc87ff8cd",
+      "en": "We’re still in the middle of studying… There’s plenty of time, right? Right, [[G_M_2008]]?"
+    },
+    {
+      "entry_id": "ec6c7bee38b6c0a6504b10db017223e88feba28783b6195139ee3a83f0d5b269",
+      "en": "As long as we learn a little at a time, we’ll be fine! Time to study together!"
+    },
+    {
+      "entry_id": "8c7f9cba8306d1430d2a5e1334ac421621e301e13aac4aedbabab405044e984a",
+      "en": "Even though I’m bad at studying, I like studying with [[G_M_2008]]! So will you teach me again?"
+    },
+    {
+      "entry_id": "6f0a806a5310946e2b648e68d41df732b071c42e06bf107e3f8c143417ff3aac",
+      "en": "I forget things right after I learn them. What should I do? Oh, is that when I should review?"
+    },
+    {
+      "entry_id": "112c634c21ae144f0ca0fdbda6d35f5969c859834a8b9edb2c947c287c9228c5",
+      "en": "These are way too hard! I thought my brain was gonna explode…! [[G_M_2008]], blow on my head to cool it down~"
+    },
+    {
+      "entry_id": "6d174c803f2e7b2f558c5d36c95a6da84c812af9a91b49338991c62e740163e9",
+      "en": "This is so insanely hard, I’m totally bummed… But [[G_M_2008]] is working hard, so I’ll do my best too!"
+    },
+    {
+      "entry_id": "b250924142b13770d50fa678525ce5a6ea9f7330d78d920fbf5c6e6dd377a8d0",
+      "en": "Getting the same score as [[G_M_2008]] makes me feel a little relieved. Let’s work hard together! Don’t leave me behind, okay?"
+    },
+    {
+      "entry_id": "4e6e14a6f292c870988ae0521bd01be3a68e6bf132f2a4f9e35968a839499330",
+      "en": "…Well, it can’t get any worse than this. Next time we’ll make a huge comeback and our score will skyrocket!"
+    },
+    {
+      "entry_id": "a8441f9cba960f4322bf4b0a2a93001694330ff9b901fefd11a84a96465e0ddd",
+      "en": "Zero points… Hmm, next time, wanna try rolling a pencil to pick our answers?"
+    },
+    {
+      "entry_id": "620cdf6d83ccb50ce873198ebf8c764e36bc1538ea5a3d72e387aff723453431",
+      "en": "Sometimes you just can’t think, huh…? Was it like that for you too, [[G_M_2008]]?"
+    },
+    {
+      "entry_id": "01b7c1a44bf4329266e0b1ac09fe1ce4dbd3b2ad6acfcbad8c95c6ad7232ac1d",
+      "en": "Huh, you got zero too, [[G_M_2008]]? Then we’re in the same boat! Don’t rush; let’s keep studying!"
+    },
+    {
+      "entry_id": "1b2a40809f7013577f28ec57a70721ad9fe7ad0a1f03ec7a46f1c95fc3bc7a66",
+      "en": "Mmm… zero points…! Even when I memorize things, I forget them right away. Studying is seriously hard."
+    },
+    {
+      "entry_id": "d78870f394a66459a593633cf195744b25762c34299868eede714c484e2a88f2",
+      "en": "Zero points… But it’s okay, it’s okay. We’ll get our revenge next time, and it’ll all work out!"
+    },
+    {
+      "entry_id": "c1375f00a32ada8363fc15ca89853f8bf344462b1eacef4c137d05278839d577",
+      "en": "Let’s take a snack break and try again! We’ll be fine after something sweet!"
+    },
+    {
+      "entry_id": "182c7cfe9368a52ae4908103c1b792d108fd6b96fb7f1e52cbfab8760b87d8d8",
+      "en": "Even you think these are insanely hard, [[G_M_2008]]? Then doesn’t that mean nobody can solve this test?"
+    },
+    {
+      "entry_id": "9985240accd84fe9053d9e13595926b911382480b4f62ebcd1e48de37cc449fb",
+      "en": "Huh…? The zero is starting to look like a circle! Ehehe, I’m getting a little motivated now!"
+    },
+    {
+      "entry_id": "1765a98ed7991ebb293c34d9cfb229e8b56effe21bbffbc9f83c0fbeeb45d5c1",
+      "en": "All right, let’s do our best!"
+    },
+    {
+      "entry_id": "00534133404da0810d3af7c6c79c7ecc6ca6c3e905b28a43c10e6dd286be78c4",
+      "en": "Study, study!"
+    },
+    {
+      "entry_id": "21254da1c650797737b91237c33cc1c7ef66f5be1876275acfcc99771807f0d9",
+      "en": "[[G_M_2008]], hey~"
+    },
+    {
+      "entry_id": "15bf4bf56e19fe3c26a137ccf967c5d13ee0f838af1c13c9f45a3a7af923e613",
+      "en": "Repetition is important, after all! ♪"
+    },
+    {
+      "entry_id": "e9107d1553a47bf7f72758e2de71bed0a0ff3d9163abcee130cb94cb3cf14f29",
+      "en": "Hey, hey, teach me more~"
+    },
+    {
+      "entry_id": "f1451e69688632d75e03e9ec44d478d43d515a650a4e24ce6ebea219ede17b0c",
+      "en": "This is where we start…!"
+    }
+  ]
+}
