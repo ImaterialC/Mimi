@@ -1,0 +1,202 @@
+{
+  "workpack_id": "minigames_Minigames_p16_g0003_6ad9b8e4c87f",
+  "binding_sha256": "6ad9b8e4c87fa2ba457fff4be28690bbfab49a3bc8701bd80d04256c4b0d4282",
+  "translations": [
+    {
+      "entry_id": "a30d1574fc3eed858e1e2a29f62526b88a1f55c996e18a2a4b066f2928bc953b",
+      "en": "[[G_F_1097]]'s Pudding"
+    },
+    {
+      "entry_id": "10df97f0f42f44cfe7e66a3c643830c1a776a453436d9bdd82da6c3f82e74490",
+      "en": "It's the pudding of someone who can transform into all sorts of things and make duplicates. I used a mold to make lots and lots of identical puddings."
+    },
+    {
+      "entry_id": "6080d1116ceee30665ab0e7cabcede93ea99cf5ad64a7b198afb953e4e77771d",
+      "en": "Before I knew it, I'd eaten every last one. Why can't pudding make duplicates? Multiply infinitely!"
+    },
+    {
+      "entry_id": "340ad87cc39a84291601ee2dddb54fc457f047a99551ac32b50333128a0f9d56",
+      "en": "Mirror, mirror!"
+    },
+    {
+      "entry_id": "e8eabbe0fcd0cf49739ecc0612dd524081a710985560a682670169e634d953e7",
+      "en": "[[G_F_1072]]'s Pudding"
+    },
+    {
+      "entry_id": "5f1b0ade04f36e5d25f3d2af0e38cc496a6315ba3a7cdaca39cb7c77c4052798",
+      "en": "It's a money-grubber's pudding. I tried making it by throwing money at it. It's the complete opposite of Grandma's pudding."
+    },
+    {
+      "entry_id": "1a6270a1eacacd4892192f0a59db8e85ad58dbc7226b4bc4ce54f17c95fb16e0",
+      "en": "Ugh... I hate to admit it, but it's delicious... Earning enough money to make lots of these would be really hard... But it tastes so good..."
+    },
+    {
+      "entry_id": "8e9b008e1b672e00be3a6e2f0b88a68e9eedace41098b8fbbfb2f8cc914129e8",
+      "en": "I pledge my loyalty to pudding!"
+    },
+    {
+      "entry_id": "e148e2eb3936236b360942707622022552a39d26caf9372e1d47bae580d11592",
+      "en": "[[G_F_1069]]'s Pudding"
+    },
+    {
+      "entry_id": "1e694efe119296c11ba8e2ad23a80b5c40867de282b23d71ccc66303e3bf87ec",
+      "en": "It's the pudding of an employee at the Guild Management Association, which everyone relies on. I made it solid and classic to give it that official-government feel."
+    },
+    {
+      "entry_id": "92b4c5607bcff128a4f0342e3a51223680a17068e36e198468442a7cbd21dcdf",
+      "en": "Solid...! So solid...! This is a flawless pudding! I feel like [[G_F_1118]] could prepare perfect paperwork now!"
+    },
+    {
+      "entry_id": "7fbd2f5298b7bf3751e83b77b4ad8bd52aabb3eb0e888451d53a506112186b80",
+      "en": "Welcome to the Guild Management Association!"
+    },
+    {
+      "entry_id": "f8cde2347199ec3192365fc11dc38b95bdddfb859df2f4e3545070ff1ca72b87",
+      "en": "All right, that was good training. You all moved well, too, and I think you've really grown. Keep up the good work!"
+    },
+    {
+      "entry_id": "fdc76a39dcf0d0bb6884001a3a550247cbd172f33e50528d7c763198d108364b",
+      "en": "Collect 50% of all goods"
+    },
+    {
+      "entry_id": "deb9727010ba1f86889e7f8284bb0682e9585e4f046ee67d64e5cd960ae58891",
+      "en": "You collected 50% of all the goods, so you earned the title \"[FFBB00,CE4F00]Carmina Superfan[-].\""
+    },
+    {
+      "entry_id": "bdadf188ca862daf025e29afba690797228d3a75fe870df5f9a7bbaf5e18e20a",
+      "en": "First of all, congratulations on reaching the goal! But effort only counts when you keep it up. As long as you're motivated, I'll join you as many times as you like."
+    },
+    {
+      "entry_id": "e804751d939a4af46c5675e70449b5db8cc9de417db6b395d1b30f76af66781a",
+      "en": "Collect every type of good"
+    },
+    {
+      "entry_id": "48d3296a5522bfd4329ec5bdc2b7453e74e80f4e4b0e6e89c154e5cb06ad13b8",
+      "en": "You collected every type of good, so you earned the title \"[FFBB00,CE4F00]Carmina's Greatest Fan[-].\""
+    },
+    {
+      "entry_id": "38ec2d249f991b3060847163007bd2dd7f3d5e3bc263fdb2ba62af25898a9f38",
+      "en": "And that's the end of the marching drills! ...You don't think it's over now, do you? Practice means repeating what you've learned steadily until it becomes second nature."
+    },
+    {
+      "entry_id": "21e4ab16b54db8e85608b7fbb2a44a36d70c61ec228b876bb0eeca70c936df79",
+      "en": "I guess I pushed everyone too hard... But that doesn't mean we should give up. Believe that next time will go better, and keep training. You'll find a way forward!"
+    },
+    {
+      "entry_id": "1c496987bd57fc463084ca1a686b5a594313f4ffa54836efd731d9e7f6cb8624",
+      "en": "That's a frustrating result... Well, there were plenty of things to reflect on. Let's overcome them one by one. We'll join forces and get through this!"
+    },
+    {
+      "entry_id": "c03b1c0b5f159ef72eba979d1395b9cba5ad7b592a43d57e4c4829f4bf5c7d77",
+      "en": "You're still inexperienced recruits, so there's no need to regret your failures too much. But things won't be this easy in a real battle. Next time, get fired up and give it your all!"
+    },
+    {
+      "entry_id": "8ca14e13ea084d6685aab8d824195e67ff8fe45209995ef9c52f96bf8a472aeb",
+      "en": "Is that really your best? No, no, that can't be it! You can all become even stronger! I'm saying it, so you know it's true!"
+    },
+    {
+      "entry_id": "b02b9a8aba83308afb14255388f2ee17408893f1f5e6e525428a7abfecbb096a",
+      "en": "Considering your abilities, that's not a result you can call your best. So the next step is obvious: change your mindset and train harder!"
+    },
+    {
+      "entry_id": "603345c85c6435fbd9b5a09f7d5a909178ef6f1f19676e1d72a0823c0f4951f6",
+      "en": "There's still plenty to work on~ Wasteful movements, slow decisions... If you fix those things properly, your records should improve even more!"
+    },
+    {
+      "entry_id": "76b20c891931c78c71cd0a2c5312f1abc9032a0c6c7b719911f3f96e2575f117",
+      "en": "If you can make it this far, you've passed! Considering how unreliable you seemed at first, you've grown a ton. I think you can be proud of this result!"
+    },
+    {
+      "entry_id": "63f73c350a489ab34f8826d2f28431265fc22a3d3c2c344c33a935963ffd5556",
+      "en": "That was some pretty tough training, but you all kept up nicely. It's proof that the results of all those steady basic-training sessions are finally taking shape!"
+    },
+    {
+      "entry_id": "f0a907e48c87481163a9b81e3dacb96f9fc3491ec5ebf429e5e41734b71f201b",
+      "en": "You did great in this training, too! Get some good rest and prepare for the next one! Somehow, it's fun watching your students grow..."
+    },
+    {
+      "entry_id": "8567707c8bc5c475c0c3d0f239797b3bed7429916d479d1d1f4c1b852dd27f9e",
+      "en": "You guys are amazing! I can't call you rookie recruits anymore. I'm sure you'll make a huge splash in the knight order!"
+    },
+    {
+      "entry_id": "f31612adbdd2c140f2595fa4ebbba3e1003850e5e81feefd492a61dae6ff51bf",
+      "en": "The way you fight enemies, your situational judgment, and above all, your grit... Every bit of it was superb! At this rate, even I, your instructor, might get overtaken... Heh heh."
+    },
+    {
+      "entry_id": "9611f1ea73e3bc7a691413b72fe54c5b08b70c0ba66a468611adabeb001c0652",
+      "en": "Was my instruction that good? No, no. You got this strong thanks to your own hard work and no one else's. Once again... congratulations!"
+    },
+    {
+      "entry_id": "f397f9889f2bffa8ce1f2e653a10f7910ad1309c201aa9c3518645ee849988cf",
+      "en": "The Spirit of Ryukyu! An exhilarating action game where you mow down waves of approaching Majimun!"
+    },
+    {
+      "entry_id": "fa2f35837664ed754750bb073f9558b4e96a090e4845dff0754eb8c8ef82b16e",
+      "en": "Fierce battles! A one-on-one brain-teasing word-chain game in the style of Dragon's Nest!"
+    },
+    {
+      "entry_id": "9dace5f7c43529e945ac32d500996d7b13f10b1d262be5a140714a37c373e129",
+      "en": "Squeak Squeak Panic! The Great Cheese-Protection Operation!"
+    },
+    {
+      "entry_id": "69a8ba094ea283b46a0121010ba5d5a45421b736df944d5fb1de1f2cb32d9afe",
+      "en": "Can you protect the cheese!? A casual reflex game that puts your quick reactions to the test!"
+    },
+    {
+      "entry_id": "794794ebb09f5f1e8a09d37ed9f14ad5eb1448cd9d7fb621f82d9b939532547f",
+      "en": "Intensive Batting Training! [[G_F_1111]]'s Home Run Drill"
+    },
+    {
+      "entry_id": "639cfa3764201328e39fc1a0b06068e0ada42f72f2fff360d54fa0239946994b",
+      "en": "Aim to be a home run hitter! Timing your swing is the key in this sports action game!"
+    },
+    {
+      "entry_id": "8176e270a0ca7267ee15c2efdad1d8a368863b7885e1e911ac0284689a036f05",
+      "en": "Carmina Summer Live Concert Venue: Merchandise Area"
+    },
+    {
+      "entry_id": "dcb31f216e0b64148bfa276f2373ae79e3b5f33f121154cb95d4159bf3dcd3f2",
+      "en": "Carmina fans, get excited! Get some live concert cheering goods and aim to become Carmina's biggest fan!"
+    },
+    {
+      "entry_id": "96c28972d638441989b0a4ea359e0d1766f942317bc33c2216537012b9177997",
+      "en": "[[G_F_1118]]'s Kitchen: The Road to the Ultimate"
+    },
+    {
+      "entry_id": "73c26bf6cf0ab66d932837242f0c6c13be0cc0bbd4884e7ee27ca851054fa2ee",
+      "en": "Let's cook! Make and eat pudding with [[G_F_1118]], and master the art of pudding!"
+    },
+    {
+      "entry_id": "d18ee47f3732e52f9feba074c9b07a559fc7bb7bbbb8c2be7928a6763b2782b6",
+      "en": "Happy Anniv. Special: Landosol Quiz Connect!"
+    },
+    {
+      "entry_id": "14f8282db06205a983f0a30d0d82aaf7f0ce6602680db49ac2c12d6be4198989",
+      "en": "Join forces as a team of five and take on quizzes in all sorts of genres! Aim to become the Quiz Princess!"
+    },
+    {
+      "entry_id": "e797acd81ca117d8ae17b9825801dbb1eb4af9a2ff8bdcfe03a2ca1e8de1cddc",
+      "en": "Landosol Quiz Connect!"
+    },
+    {
+      "entry_id": "ce356262135e4904c4320d4264be22b0915b396b94ef10d44f2a954ace4d3a3d",
+      "en": "Run, Summer! Ultimate Beach Flags"
+    },
+    {
+      "entry_id": "7dae8ff33eaaf189e0a9b268e7119fb60b508085d1d5a5a0a9eee2fcf1cabda0",
+      "en": "Princesses race across the beach! Take on a wild and crazy course in this beach-flag challenge on a southern island!"
+    },
+    {
+      "entry_id": "848a3b7d446bdd48747dd20bd6956b219b21dd16301e70be617774aecca4aaaf",
+      "en": "[[G_F_1001]] and [[G_F_1085]]'s After-School Quiz Education"
+    },
+    {
+      "entry_id": "b18eda2f9e34906b3437b3c9050c7f93e271d62202062b8c4434646ae0abdaa1",
+      "en": "Get every question right! A one-on-one quiz study session with [[G_F_1001]] and [[G_F_1085]] in the classroom after school!"
+    },
+    {
+      "entry_id": "71133b222c29730080e5f83aad0f3b4a6034a25c77244c30ca6f5a356e2363d2",
+      "en": "After-School Quiz Education {0}"
+    }
+  ]
+}
