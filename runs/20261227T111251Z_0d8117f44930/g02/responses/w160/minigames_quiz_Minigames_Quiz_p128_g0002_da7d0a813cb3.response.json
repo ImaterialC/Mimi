@@ -1,0 +1,206 @@
+{
+  "workpack_id": "minigames_quiz_Minigames_Quiz_p128_g0002_da7d0a813cb3",
+  "binding_sha256": "da7d0a813cb3a9d0ab26045d2436ff87d11775af9df0666540b4d22c8edb2cb6",
+  "translations": [
+    {
+      "entry_id": "b83013a37a14d1fe2de36cc934a050162af1da2584a1f104182e5f5dd77ea976",
+      "en": "Poker"
+    },
+    {
+      "entry_id": "3dfa1b9e3a0c6d7eea997a2a4d3b990102d60309458ede26b5041a3d26a301a6",
+      "en": "Doubt"
+    },
+    {
+      "entry_id": "25323b228d66db0d3f067d195dc7086f37fe7bdb96b9d9efe82ea1e2b1990214",
+      "en": "Yacht"
+    },
+    {
+      "entry_id": "2e504101c7a3bd413c9183a0acfe092d6f7cbbddd222918f335afb6205b86ec2",
+      "en": "Select all the living things associated with hanafuda."
+    },
+    {
+      "entry_id": "73921ab663cc7a5c2fc3e87560432c69bf3de62516fb8c0d53f613ddb3178203",
+      "en": "Ginkgo"
+    },
+    {
+      "entry_id": "705eb9c407f0507ff83164111357399ce034abccf2931e063ab19cb9b591b17c",
+      "en": "Select all the things mentioned in the lullaby sung by [[G_F_1029]]."
+    },
+    {
+      "entry_id": "7ec3c7145083688a76c4fa632b6355f2a7358e112c7091b97f2c54d5a23e244e",
+      "en": "Set it in a bowl and blow, blow, blow."
+    },
+    {
+      "entry_id": "11beff791fa545bfb4dc2c7205630234365e46e6a4510b21522bdc825d77e80c",
+      "en": "Start with a gentle simmer."
+    },
+    {
+      "entry_id": "b169ec38e19de119348369a772195de93cff46f43a814a8432bb0e44cd0c6bd4",
+      "en": "Even if the baby cries, don’t lift the lid."
+    },
+    {
+      "entry_id": "2817dc3453bfc772dd2a41e3771d931acc971090049b017f4e6f5e9a9204b7eb",
+      "en": "Then, turn up the heat!"
+    },
+    {
+      "entry_id": "bd9c67449617a79a61a7e87b85e5489a5b584eeb078f6a206aa13ab7676c0fb6",
+      "en": "Which taiyaki did [[G_F_1089]] create at Café Nash Katze, inspired by [[G_F_1038]]’s crepe?"
+    },
+    {
+      "entry_id": "a59cb87eae34c9ff8bd4d12b9a6c2d2e9d235a3e3c7d5d58608ef3a279f6bdf1",
+      "en": "Jelly-Filled Red Bean Taiyaki"
+    },
+    {
+      "entry_id": "0cf7bd7b1fb6c947c7c38aaaad1301a9528bc339ef01ae6964b9d85bc011ff87",
+      "en": "Deluxe Taiyaki"
+    },
+    {
+      "entry_id": "2deb562fb2edbc0f9f80be5c3fada9a2ef145b917a866934c20527d2659f43bc",
+      "en": "Rainbow Taiyaki"
+    },
+    {
+      "entry_id": "1807a275f4bd0dbe09327a2426d04897e97fb38e0f5576c9b57095311f9639e0",
+      "en": "Platinum Taiyaki"
+    },
+    {
+      "entry_id": "ef85ef21dfaeb6b3c0fbf436b18fe27a772ac7e951f1cde3f8e769d43b0df680",
+      "en": "Select all the events in artistic gymnastics."
+    },
+    {
+      "entry_id": "3e4714d854c901e39d65d45fa2479f7cee168b90bde4885433205c2d82f96d6c",
+      "en": "Rings"
+    },
+    {
+      "entry_id": "3a641fd5a43fb2f52a40a50e66bf02ceaba336e7eda7e32815e0ac4e9f497075",
+      "en": "Select all the items that are not used in baseball."
+    },
+    {
+      "entry_id": "04bf086e8aa47bf1959d71376131eb9950c7bc68b1b4f0fab3745099d180bfb1",
+      "en": "Mitten"
+    },
+    {
+      "entry_id": "3404f7cebbd93c98982d52711a527509c7df478bb09f1c119b9a2521eef442f8",
+      "en": "Racket"
+    },
+    {
+      "entry_id": "9794e4d719d76e7e734a86e1e0db935863f665fb35bdb20113a9d417c0746e38",
+      "en": "Bat"
+    },
+    {
+      "entry_id": "295c4b37300f81ee2704ec8720ebf5e182bef6c2c6dd2d275173db28b700a080",
+      "en": "Mitt"
+    },
+    {
+      "entry_id": "bd86b408c5531ebcbea3befc91f047b4e4e8fcd997725c88a0be17282d83903b",
+      "en": "Select all the sports that have both hard-ball and rubber-ball versions."
+    },
+    {
+      "entry_id": "86c7f633260457a7960e2eb3d5292c80ed779334bdd1d088a13ee94580c02c94",
+      "en": "Select all the sports that involve shooting a bow."
+    },
+    {
+      "entry_id": "230a8ba11be1b5d533d7eb61378f5cfba7cb0c510c29ef4f7b25ad93ef20698d",
+      "en": "Archery"
+    },
+    {
+      "entry_id": "c4d2ffc917e617022617cf631274ddb1d7b29f834d85fbc213ba4e6b8311cf14",
+      "en": "Kyudo"
+    },
+    {
+      "entry_id": "fd7e949b73a57964043c31f953d5dd14e3e266ed8ed8f900a5adcc0d0af62b7d",
+      "en": "Select all the sports in which goggles are worn."
+    },
+    {
+      "entry_id": "988422937780c7aefb981f546632db7724745c5718066e7c4b4fd50853a0fb78",
+      "en": "Swimming"
+    },
+    {
+      "entry_id": "d3a586cd72fdf7881b1d6d29724f355dbb45e44f1bc3eff7aafa9bd0d2d25397",
+      "en": "Skiing"
+    },
+    {
+      "entry_id": "a2649025ce9194a0f5724236c6f842a6cf4a2d02e49998784e914c3a0b7c4f15",
+      "en": "Wrestling"
+    },
+    {
+      "entry_id": "6073850659b364f9efcdadf1f34e2a2a842732b80434b869d13795268d9bb6fc",
+      "en": "Select all the sports in which a net separates the opposing teams."
+    },
+    {
+      "entry_id": "02ccbf6b7f6c69b3d7fc59ed3f559df17625daf027196ceef5e5160b48448d52",
+      "en": "Badminton"
+    },
+    {
+      "entry_id": "261a5300fbfb220a4185f9f56b56bedcd3725c415b997ef39364f69775f3f5df",
+      "en": "Select all the winter sports."
+    },
+    {
+      "entry_id": "29ef85e1ae97bb52548ff16eb333ef14c30d7196ef2b7bc054744a15094b64d3",
+      "en": "Skating"
+    },
+    {
+      "entry_id": "3b153fb4779779844faf086c2e215358462deeb45d526d58a4151a7ceff249e9",
+      "en": "Select all the soccer positions that can be occupied by two or more players on the same team at once."
+    },
+    {
+      "entry_id": "e5af9ceb0a9360775b661bd1f4f01fa485a0d017b7357b1fd058842bcd449e68",
+      "en": "Goalkeeper"
+    },
+    {
+      "entry_id": "9cec9d27c15557aedb04b6c5f2d218bcf119d53f17f9f76e36ad276eca477152",
+      "en": "Forward"
+    },
+    {
+      "entry_id": "e2afc7c4565aa490e99d6dd558256f83daaba9aa73ff3e3062c8eed64a3dc0cd",
+      "en": "Midfielder"
+    },
+    {
+      "entry_id": "87f793a89f511b5c47130c1551299398875da5e9e466018511e8f2b9bd8db759",
+      "en": "Defender"
+    },
+    {
+      "entry_id": "40a77bb9352b7bd09d6b8196563ad67305b45d631e235fcbe557011704cc7b02",
+      "en": "Select all the sports in which players aim for a goal."
+    },
+    {
+      "entry_id": "0cba34e69c2efda372ac02f053ef3df76038fafa3b6b0072a7127a8f29f1b1aa",
+      "en": "Select all the sports that use swords."
+    },
+    {
+      "entry_id": "f745f2affbeae13bd980d3f96a3ab3d956b9c870f63b4872372415bf8c1ad0b2",
+      "en": "Fencing"
+    },
+    {
+      "entry_id": "3fae0ad7c0408715396a86db56db4cdd45cb84453ce5816912b0feb84953ffb4",
+      "en": "Skydiving"
+    },
+    {
+      "entry_id": "6de0c681b8ea9e26c1dbf20047caa48ee2dac391c908ee8df67d6328c22a6fe2",
+      "en": "Select all the combat sports."
+    },
+    {
+      "entry_id": "2884d1716dd6b17733e7dd5696033dc80131c2706b347b7619df562e9cb8e05f",
+      "en": "Select all the water sports."
+    },
+    {
+      "entry_id": "d57ad20405ad479d3715232a2a3daa901e7d8041c335987bb9a9b72a9e7d372e",
+      "en": "Snorkeling"
+    },
+    {
+      "entry_id": "a330704a36820225f4776bb526c2791491376c3c9caa625c62f22bf400f3dbbb",
+      "en": "Select all enemies with multiple targetable parts."
+    },
+    {
+      "entry_id": "5f590d136fef582267526fdd279c954e8d42af1e099bf1d110394fbf167374e5",
+      "en": "As of August 2023, select all the characters whose Union Bursts or skills can taunt enemies."
+    },
+    {
+      "entry_id": "e71f7375697644e993d41c09994ce24da71621bfa09688343bb2e5734eeb20d6",
+      "en": "Select all the pool lengths used in competitive swimming."
+    },
+    {
+      "entry_id": "af912358e0040aeecbb23b696a5cb061aa518a83b43e93da0b53d8004a236b40",
+      "en": "Select all the actions that are not fouls in a kendo match."
+    }
+  ]
+}
