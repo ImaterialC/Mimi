@@ -1,0 +1,206 @@
+{
+  "workpack_id": "minigames_quiz_Minigames_Quiz_p120_g0002_990e8b9107e8",
+  "binding_sha256": "990e8b9107e87f4fbd33535e6bab56748700ca4848fb89352d57bc7d5e4efffc",
+  "translations": [
+    {
+      "entry_id": "175c9dd02128177c2e1a641129b58a0c7d29a0d9c9fd8a032d175cdbff66a7c9",
+      "en": "Select all of the following animals that are not birds."
+    },
+    {
+      "entry_id": "8eca9826a7eb3c6dc6ba3a3afaf135d8ca9520225286e39fba45ae66673ce277",
+      "en": "Flying squirrel"
+    },
+    {
+      "entry_id": "61c123410eb300d98166d08780ced3a75592f9f2a95819a86c9ed6a60fe77775",
+      "en": "Bat"
+    },
+    {
+      "entry_id": "bc8ba4297cb81e647dac61c866b00cfdc6348581aa80cb301e08c0136837493a",
+      "en": "Condor"
+    },
+    {
+      "entry_id": "fc5a9e99cb338239c6ac2424948c9896d8e038236e012da9fb4415a22346efe2",
+      "en": "Horned owl"
+    },
+    {
+      "entry_id": "1447cee043347c7782cdaa08dd3918b9ea9b362afe135d4bf8a249501b761fd9",
+      "en": "Select all of the following that are mammals."
+    },
+    {
+      "entry_id": "f7bb1c653241178cf91714e99fd950b7588ec65fffea1ac072df9d75b5d29779",
+      "en": "Giant flying squirrel"
+    },
+    {
+      "entry_id": "b0538c245e01ce00332e58747ea2c22e845a01d75649d3927d263b9072534b08",
+      "en": "Penguin"
+    },
+    {
+      "entry_id": "21b99a06ef1715b012fd24c6a00c0fd889a258c144e6fef8dc638298425a844d",
+      "en": "Select all of the following that are not reptiles."
+    },
+    {
+      "entry_id": "323efc45220f3c0e01f34f9244867e62841a17b3c419ba0b0cb65319ccfbb9d5",
+      "en": "Newt"
+    },
+    {
+      "entry_id": "a3116bb2e9416b37c763114cdc48db19436a4ced5836a0353b5fe90ee5732b27",
+      "en": "Snail"
+    },
+    {
+      "entry_id": "99d647993be1a6c2ec258a824e5038f35ccf6c2a58b7868aa8f41df901245fdc",
+      "en": "Select all three parts that make up an insect's body."
+    },
+    {
+      "entry_id": "98ea998f1df7ac55d01f51d2fe75574b0763de4e90f951c22fc19a85a3782d4a",
+      "en": "Head"
+    },
+    {
+      "entry_id": "d11c39cd0cb734788997110ca8f28ca0255e8a1503af17efa959d2f71c4f58e9",
+      "en": "Thorax"
+    },
+    {
+      "entry_id": "b5233dfcebc267b0ee024cee1cc30916a50928e9579d7c42e73f51f6b286b479",
+      "en": "Abdomen"
+    },
+    {
+      "entry_id": "9b8f50e0db18d0b8b046f35e3fb076dcbd0d106daf7edf5ccf7b70e574c3923c",
+      "en": "Rear end"
+    },
+    {
+      "entry_id": "298ef0418d3ba4c68088156e6dd31532d21812cdcfd3e3d02dfe29c2b9bd5289",
+      "en": "Select all of the following that are migratory birds."
+    },
+    {
+      "entry_id": "43ffb96eafd5f9ad798f4ee98cdd2191dad21ab83cb5658ad261d15b3405d73c",
+      "en": "Whooper swan"
+    },
+    {
+      "entry_id": "d68f5191dd8e93f54211a74361223a8b4ad5ae066096a0784a18b7d773e84b98",
+      "en": "White-naped crane"
+    },
+    {
+      "entry_id": "fa7ce743ccdf0286b12b4e65984b82c0ef64a106cf2f4cc90a13e7de705a2d53",
+      "en": "Select all of the following that are oviparous animals."
+    },
+    {
+      "entry_id": "55c39c5d2c5e9be79ba870eee29fd9982848b47b7a21ea31b4762c498b1f6819",
+      "en": "Turtle"
+    },
+    {
+      "entry_id": "ca1cd669ff790eab78538335597994aeed8079c9440b4c2263b278e06fdf047c",
+      "en": "Among the four members of the Gourmet Guild, select all characters who are 150 cm tall or shorter."
+    },
+    {
+      "entry_id": "7e284262463fe7a659a2ac7aeca688bbd5bc23c3db51aef928d636bd55795dce",
+      "en": "Select all the characters who are left-handed."
+    },
+    {
+      "entry_id": "9412c95e98ce1a1ef7eb9e274cf50a2860648b7f8054cd1ebd86d0f2219ce554",
+      "en": "Select all even numbers."
+    },
+    {
+      "entry_id": "42c8c069a64c2ef7606a769015dff62649683b0685ee221ce87bb8dcc145b8b7",
+      "en": "Select all metals that are silvery-white."
+    },
+    {
+      "entry_id": "78c9bc4e00f2560d19df305ef35bf738d0c43ce4180fbbe7d87348d16a2888a8",
+      "en": "Select all units of length."
+    },
+    {
+      "entry_id": "167341961b6862da5f8cc312ecd59cc0d119139fe1fca1333201cd96423b5ace",
+      "en": "Inch"
+    },
+    {
+      "entry_id": "f82105a8bc5176a03c1f941ee964cc3a996638f704a1d7fff684d53344be1002",
+      "en": "Farad"
+    },
+    {
+      "entry_id": "f4d1fdc8a91e6a8d7f308b0f74652530a97048f0c29bd17adf843218c0ae578d",
+      "en": "Select all trigonometric functions."
+    },
+    {
+      "entry_id": "35364e4cc377786ba4dbe08038e25dff0f86dce67dc67a8fe1123c4b4605ac58",
+      "en": "Heroine"
+    },
+    {
+      "entry_id": "1d24aa376c096821bd5781a00085b61b121310b698ca722180636e26c97e292d",
+      "en": "Which of the following shapes are quadrilaterals?"
+    },
+    {
+      "entry_id": "a830eb20790c2cd6a5f677383f17e15ca2754246856052b337d88357caa2baba",
+      "en": "Square"
+    },
+    {
+      "entry_id": "5a25d24a701905357964de74f30d9663046416808a38f1453e3e025cb471af2e",
+      "en": "Rhombus"
+    },
+    {
+      "entry_id": "66710589c3f4ed37c9b9ef2001b3c8501baad003ab937c4f9bf8bf7436aae774",
+      "en": "Rectangle"
+    },
+    {
+      "entry_id": "5fe2e0286f92178c6b60f9592d49aea7ba411450fecc0866ea1c5eac74b813d9",
+      "en": "Sector"
+    },
+    {
+      "entry_id": "1a664357b4b7d848f0eee4b064e5815b98645a7d991718fbac1b23d43ebafba9",
+      "en": "Select all multiples of 5."
+    },
+    {
+      "entry_id": "24d035cad80197fecd4f7d421050d1216352f5962834f33a6e6b2affccfe34b1",
+      "en": "Select all three letters used in the abbreviation for \"light-emitting diode.\""
+    },
+    {
+      "entry_id": "cfdb25745464f4ad0a26a31a74d6e00c6464fcd3625c6e7905972a16f96318d2",
+      "en": "Select all the following materials that are not attracted to magnets."
+    },
+    {
+      "entry_id": "946576dcfae29e0ebe1daf22b973961eeaf5e652e18aa6c4480b7f1680605f49",
+      "en": "Select all alkaline liquids."
+    },
+    {
+      "entry_id": "1791571fa84a7b595e3fa8eadb4bdac1ef58a310a32a129c5b73b0e04d1dbde9",
+      "en": "Soapy water"
+    },
+    {
+      "entry_id": "f66096461907adf8b13b4448479c7333eb2ddd5a99d56c2426cec34d60c9505b",
+      "en": "Sodium hydroxide solution"
+    },
+    {
+      "entry_id": "36ee0b37d02d33c6dd3adff32bd1f1a3030f58e267cc5ba0baf9d02cbe93fdf6",
+      "en": "Distilled water"
+    },
+    {
+      "entry_id": "e74cd64899104c4669d2bf4d08001b424ec47f5af1cd17b03ec2ee7179ddf2f6",
+      "en": "Nitric acid"
+    },
+    {
+      "entry_id": "66c18c04a418bb85b8396f71881535cbb61b37cd4c0ca0b8cfaf6599d95ba538",
+      "en": "Select all the colors included in the seven-color rainbow."
+    },
+    {
+      "entry_id": "5a52588d41fc7849dc5ab13a522d812504d87f0cbcbbfee44541db30143bf3f1",
+      "en": "Select all the numbers that round up under standard rounding."
+    },
+    {
+      "entry_id": "9dd742b89717f1b049ea97c6c97c6ab217708f0f349805852b094cf5b1824b84",
+      "en": "Select all ratios equivalent to 5:3."
+    },
+    {
+      "entry_id": "fd3cdba166524522e171824683ab622c1c060a412e2be64fcbd30f4524a57c56",
+      "en": "Select all the things that are not found in Gio Teogonia."
+    },
+    {
+      "entry_id": "334c721b09902ca21931dd5a20829c951fee4de3dcca296300cbae95f6cd2d4b",
+      "en": "Castle of Parfait"
+    },
+    {
+      "entry_id": "73ed4b22589bddedc0129c79d081bee9f1615f8d6b1fe32d9916a169ec34cab0",
+      "en": "Select all the things that are not found on the Astraea Continent."
+    },
+    {
+      "entry_id": "f9a2348a1104962989e8f6f0e80d442abfdf5dbd6a05130358cd551b01ef3f6e",
+      "en": "Fanfan Farm"
+    }
+  ]
+}
