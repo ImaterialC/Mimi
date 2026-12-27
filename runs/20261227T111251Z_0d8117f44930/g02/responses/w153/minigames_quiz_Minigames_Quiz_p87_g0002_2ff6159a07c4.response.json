@@ -1,0 +1,202 @@
+{
+  "workpack_id": "minigames_quiz_Minigames_Quiz_p87_g0002_2ff6159a07c4",
+  "binding_sha256": "2ff6159a07c468fade3e46cbebc3ba11174a8ee41be9db9a0f02db6e6000b183",
+  "translations": [
+    {
+      "entry_id": "1156f73770cd833f6de4a471eff2d9d9ae362cf7c2fd9df0a1bb4aaf907ab4d7",
+      "en": "Pyramid scheme"
+    },
+    {
+      "entry_id": "e91c872902f0586a9dac8eab2cd2087a3374e8d293b4568dcabdbd9864b1897f",
+      "en": "Crow scheme"
+    },
+    {
+      "entry_id": "d3e51753c233749b098a2cb18eede672b37519d93ac41cbd49452a25efc48825",
+      "en": "Jellyfish scheme"
+    },
+    {
+      "entry_id": "abad95396a02e4c1061e5e24eb250b87e673619769f8a17b317208d14eac879b",
+      "en": "Mantis scheme"
+    },
+    {
+      "entry_id": "e6a272286d4f5d52a584a70a04c56549d04c7934a47b9372a52f435739408393",
+      "en": "Which term refers to the criminal practice also known as a 'chain referral scheme'?"
+    },
+    {
+      "entry_id": "11950d42c89c33a4b534ea5bc30c6888dd1018cc81c76bb895ab05a35712b991",
+      "en": "Which of the following is the largest paper size?"
+    },
+    {
+      "entry_id": "e8da873580fce65c2681f534e564ee35dd20466f0d967e9bca839152dc4c7c83",
+      "en": "Regulatory signs"
+    },
+    {
+      "entry_id": "df25203e648ed491d3381e34b319996ef4247416f71090f2ea62c399e8c612e3",
+      "en": "Guide signs"
+    },
+    {
+      "entry_id": "4e5adfad9589d9c5dbbad5fb7f66b4caf03f95e65bb9d04e00bdbcc95c8915ae",
+      "en": "Warning signs"
+    },
+    {
+      "entry_id": "810b51a090360294ee6ca6fdf5e8bb150dd896923c7c66430c58f3dfad755852",
+      "en": "Instruction signs"
+    },
+    {
+      "entry_id": "3f383b728345debf029910c881ac3272332b69b8feefdcf592c5a9d74ff5cb85",
+      "en": "Which category includes the road sign for 'One Way'?"
+    },
+    {
+      "entry_id": "ae600d5efaf59153a8031f419f7e315917d3ae919bfa2ec88f72a7cad56aacb5",
+      "en": "Maternity belly band"
+    },
+    {
+      "entry_id": "6c904703e25d1885f305b7ba447eba4c8fe2bc5408271e2804a8a82a5461c309",
+      "en": "Eye patch"
+    },
+    {
+      "entry_id": "7754fa4c5a3e2c3219d3a0389f86ec2054cb3d004f31584199bc2e98c3616689",
+      "en": "Time zone"
+    },
+    {
+      "entry_id": "a30d3abc2b8c3818357c5ea697c76c148b3b92a896ee8afe275b48a9cf95ca35",
+      "en": "Subarctic zone"
+    },
+    {
+      "entry_id": "c2e446e5ef1606f7bd5b3fe5752239b265b9a9cb340fe0db3d27f62510f2bb0d",
+      "en": "What is the band worn on the fifth month’s Day of the Dog to protect an unborn baby?"
+    },
+    {
+      "entry_id": "72da8da186942d6e3d37ee4d2d611749738cd2045b6fdd0e23ea5ef73607e8ce",
+      "en": "30 km/h"
+    },
+    {
+      "entry_id": "44b12f66dae22ccc80c06d4d2236653e7c3784de18f6a697b2f2e07abd886307",
+      "en": "50 km/h"
+    },
+    {
+      "entry_id": "f6f0d3f723f3970af7163d00f8d353ce705b888a6e8e67f98eaaa802dcff88f3",
+      "en": "40 km/h"
+    },
+    {
+      "entry_id": "0962baec86f3d925340fffce81d01cc62dfd7a0c2ee7c964917b41c2b40183d8",
+      "en": "What is the legal maximum speed for a moped with an engine capacity of 50cc or less?"
+    },
+    {
+      "entry_id": "77b92d17d1159f16c6e3fe38d97c929a8f7efcb226e7cf4f462bd55c3567f150",
+      "en": "License plate color"
+    },
+    {
+      "entry_id": "cb75414566f84116892bae718f19631024ee956129ec0f9751db9d394b3fd11b",
+      "en": "Vehicle body color"
+    },
+    {
+      "entry_id": "5dbd8eb640e14d69b03de817777fb8847aee1ddfd5ac660b1665a8a89b1b321d",
+      "en": "Driver's uniform color"
+    },
+    {
+      "entry_id": "150c7da7ceee93165d5e75f7400478a4b50fb4036e8e9120bf4b5eed95d0bf62",
+      "en": "Discount ticket color"
+    },
+    {
+      "entry_id": "78da8674c5c03cb6561a9bfcd737c1a875d8bbe3d36d82a287b7ec3c2e358691",
+      "en": "Unlicensed taxis are called 'white taxis.' What does the word 'white' refer to?"
+    },
+    {
+      "entry_id": "4e2180ad90fe16d5d774c0c0643471293e3cf6a2818f883fb4ea1a2798327571",
+      "en": "Setsubun"
+    },
+    {
+      "entry_id": "7a4f0f8467bfbf560467e72178bdfde4a5a61c90d77a30b671ba829dc3674ca4",
+      "en": "Beginning of spring"
+    },
+    {
+      "entry_id": "2d1598e6f8ad02fce853aab0c38725ee709e910f31ff392f790c015e19621484",
+      "en": "Midsummer"
+    },
+    {
+      "entry_id": "d0ee394b0a77cd6a49c4dd9d02c200a21f0d5dfb1de0196be75a17ebfe0864e0",
+      "en": "Summer solstice"
+    },
+    {
+      "entry_id": "8ee885d333c9d17b8acdf29fce7e82ac2b19f9d1225d28faa15a460364afc7dc",
+      "en": "When do people hang a sardine head and holly at their entrance?"
+    },
+    {
+      "entry_id": "3115f003b0d0106442cd2708aeb9ad344b8a81d6f37914f285f5298f9782483d",
+      "en": "1 person"
+    },
+    {
+      "entry_id": "235bc9cfbd1a3c3577fbf55f82bb2d35adda429ec36d8879a16f26315379c769",
+      "en": "0 people"
+    },
+    {
+      "entry_id": "649d58fde3c5bd3a93b2b2789e0e2cd46d1f03fabaca1e6a4d61eddefab67346",
+      "en": "How many people are depicted on the 'Pedestrians Only' road sign?"
+    },
+    {
+      "entry_id": "da853a32b2d9a838fa839a1648b2362da3a29559c1b082422008821ddc679fa0",
+      "en": "What English word appears on the road sign indicating a national highway?"
+    },
+    {
+      "entry_id": "6e5fb95886b063af09bae5f64b039c16e4f27b2681f8f55872ce0bdf81829081",
+      "en": "Family register copy"
+    },
+    {
+      "entry_id": "cddf61c2a78c974cf99a6f30b40e267eb129a314f45eaeb5d0586e8622fc4694",
+      "en": "Certificate of residence"
+    },
+    {
+      "entry_id": "811584609d7fe1d4bc2e58e23762ad67577a3b7503c9c95ace65fcfa07a1f066",
+      "en": "Taxation certificate"
+    },
+    {
+      "entry_id": "3131559733d363b916cb147d2e688e81eaad106faf52e177327ff5c08a5ffd22",
+      "en": "Seal registration certificate"
+    },
+    {
+      "entry_id": "cf6b857a266496e602fb3fa2233a68624ddb194b3df9fde5ec7d81c07e89f6ac",
+      "en": "What document is required when submitting a marriage registration outside your registered domicile?"
+    },
+    {
+      "entry_id": "ab9bac70a33b07fd62c39a4e2e99e93ea520e4b6df32fcbeb99eee1d4cc3089e",
+      "en": "Temizuya (purification basin)"
+    },
+    {
+      "entry_id": "7463115e42a1a01b6f4f59d6dc48104dee385e543d940c02597f0616d1c2b428",
+      "en": "Restroom"
+    },
+    {
+      "entry_id": "5334b561a5a50384fb5755406cffb97a4cd0db1c894d39008ba897a9077b2e1e",
+      "en": "Washing area"
+    },
+    {
+      "entry_id": "6a7a5841d889b6f81689946866f29667982c58690dafc4cd37657aa6b18422c8",
+      "en": "Madam"
+    },
+    {
+      "entry_id": "d46d37fb1a8bb4c7f8491ac0de9da8cd3bf11e3cf333a0fff5da7fdde4c252ce",
+      "en": "At a shrine, what is the place where worshippers use water to purify themselves called?"
+    },
+    {
+      "entry_id": "a4b809b211f6d3e868eb227919946e5e933b0757591e4edd3748e028c8de523b",
+      "en": "Return to one's hometown"
+    },
+    {
+      "entry_id": "9cfe8d8568f8eda8c385b1dfba5cbc7c3ee6729aed90760d0f90dcb2e47cd0ec",
+      "en": "Return to the capital"
+    },
+    {
+      "entry_id": "e6f51b57a8c2aa168563cecf9a1f3adf7b2fec2fe7b2323a6a02de17dc6637e0",
+      "en": "Stored away"
+    },
+    {
+      "entry_id": "2c570ec2bf5b38f25f699b71eadac0b672dde2bc1381fe7d45a63b79b844a671",
+      "en": "Return home for the New Year"
+    },
+    {
+      "entry_id": "59232424bae05efe3f86557b4c12741455360b685cf139842277cffaf6ab526a",
+      "en": "What is it called when a famous person, for example, returns to their hometown?"
+    }
+  ]
+}
