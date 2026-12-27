@@ -1,0 +1,18 @@
+{
+  "workpack_id": "skills_shared_p02_g0003_93384237709f",
+  "binding_sha256": "93384237709f2d93aef9269aa9d1e90960439e1a43baff35929ac6644284d2ae",
+  "translations": [
+    {"id":"sk_2e9eca93fdd4","clause_en":["Increases own P.ATK by {1}.","Increases own P.DEF by {2}."]},
+    {"id":"sk_bf8c936a09d9","clause_en":["Deals {1} M.DMG to one enemy.","Reduces one enemy's M.DEF by {2}."]},
+    {"id":"sk_0730c2f455a2","clause_en":["Deals {1} P.DMG to one enemy.","Restores {2} HP to self."]},
+    {"id":"sk_0d875571d6c9","clause_en":["Restores {1} HP to self."]},
+    {"id":"sk_947ca69cd0f4","clause_en":["Deals {1} M.DMG to enemies in range."]},
+    {"id":"sk_89bed35272ec","clause_en":["Restores {1} HP to one ally."]},
+    {"id":"sk_fb40d377155b","clause_en":["Increases own M.DEF by {1}."]},
+    {"id":"sk_1a22e2885c02","clause_en":["Increases the M.ATK of allies in range by {1}."]},
+    {"id":"sk_f9012b0fe491","clause_en":["Deals {1} P.DMG to one enemy.","Increases own P.ATK by {2}."]},
+    {"id":"sk_d6bbb48fa2cf","clause_en":["Deals {1} P.DMG to one enemy.","Stuns one enemy."]},
+    {"id":"sk_301f4f444959","clause_en":["Increases own maximum HP by {1}."]},
+    {"id":"sk_741e488afa3e","clause_en":["Deals {1} P.DMG to enemies in range.","Reduces the P.DEF of enemies in range by {2}."]}
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "workpack_id": "skills_shared_p03_g0003_8a5e3be1f3a1",
+  "binding_sha256": "8a5e3be1f3a1c6d1206872d4009a9982d89af09a5d4bf8f30ce3d8e9c01332bf",
+  "translations": [
+    {"id":"sk_7eb75f18183c","clause_en":["Increases own P.ATK by {1}.","Increases own M.DEF by {2}."]},
+    {"id":"sk_b993156c7e59","clause_en":["Increases the M.DEF of allies in range by {1}."]},
+    {"id":"sk_4085b2df5aed","clause_en":["Deals {1} P.DMG to one enemy.","Inflicts Poison on one enemy, dealing {2} damage."]},
+    {"id":"sk_bffc8c52fa7a","clause_en":["Restores {1} HP to allies in range."]},
+    {"id":"sk_30baf1e1ba8b","clause_en":["Increases own P.DEF by {1}.","Increases own M.DEF by {2}."]},
+    {"id":"sk_371962908485","clause_en":["Deploys a barrier that nullifies {1} magic damage."]},
+    {"id":"sk_2249c1a2e67e","clause_en":["Increases own M.ATK by {1}.","Increases own M.CRIT by {2}."]},
+    {"id":"sk_48a605af4a88","clause_en":["Deals {1} P.DMG to one enemy.","Restores {2} TP to self."]},
+    {"id":"sk_be761615e775","clause_en":["Increases own P.ATK by {1}.","Deals {2} P.DMG to one enemy."]},
+    {"id":"sk_6f143a2d6b8f","clause_en":["Increases the P.ATK of allies in range by {1}."]},
+    {"id":"sk_44d3ab22518f","clause_en":["Deploys a barrier that nullifies {1} physical damage."]},
+    {"id":"sk_aaf0612530f4","clause_en":["Restores {1} HP to one ally.","Increases one ally's P.DEF by {2}."]}
+  ]
+}
