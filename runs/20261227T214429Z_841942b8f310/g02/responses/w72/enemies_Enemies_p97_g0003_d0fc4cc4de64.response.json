@@ -1,0 +1,142 @@
+{
+  "workpack_id": "enemies_Enemies_p97_g0003_d0fc4cc4de64",
+  "binding_sha256": "d0fc4cc4de648a2332f485647dc1645067c73b14d915881faa4b63b155c5b2ec",
+  "translations": [
+    {
+      "entry_id": "2116b7fa72fec580bca94abfc529fb044a0481194bd43ca7ab83bf1269d2c35c",
+      "en": "Goblin Rider"
+    },
+    {
+      "entry_id": "e54387475df14c7737bceecdf562beec286d8ac6db859955f8fc891a1d9690ed",
+      "en": "April Abyss Subjugation Battle: Goblin Rider"
+    },
+    {
+      "entry_id": "1f1fe8be82dab148609f79b1432bbe8f9221ee369ea73fb75529c545d30661eb",
+      "en": "Goblin Rider A"
+    },
+    {
+      "entry_id": "993bb74c681d0aebcb0bef9c4dbe3a10590c07f4b98d4fe0b3b6f200efa15feb",
+      "en": "Goblin Rider B"
+    },
+    {
+      "entry_id": "92d4572a4a8cfecd4c2b977d46e76fc92e42eb87da74e23ea0dc4375532e88cc",
+      "en": "May Abyss Subjugation Battle: Frost Hound"
+    },
+    {
+      "entry_id": "59d34ffc001dc1854c92902971e350cbdd65da414085cddd06a964788c9f7a34",
+      "en": "June Abyss Subjugation Battle: Neptelion"
+    },
+    {
+      "entry_id": "eee56ff43d817928a4d188c741dde7a8bc15596d10fcda6562982019b6e1fd28",
+      "en": "Neptelion A"
+    },
+    {
+      "entry_id": "5103630cb9510a0e379087dc8c571bf0d0624b32b24307f5eace0aa8f50aa17c",
+      "en": "Neptelion B"
+    },
+    {
+      "entry_id": "e496bd192be9c805e4c3e1aee09aab63d568f60eb067d9f8745a3e9ecc405159",
+      "en": "Raging Jaw"
+    },
+    {
+      "entry_id": "7d3f231770d245139734b48c50b3a3da4a324f3405ef2c209af18868060ad084",
+      "en": "July Abyss Subjugation Battle: Treant Castle"
+    },
+    {
+      "entry_id": "70ee3322081f2f2c587f2e7fc6bd6d5c7f6dc3580e2711a3e6f58b79f7466c3a",
+      "en": "[Physical] A one-horned beast of peerless strength that splits the earth with its mighty arms. Its lightning-wreathed thunder horn drives straight into its prey's throat.\n\n[Special Effects]\n• TP cannot be restored by damage from any skill.\n\n[Union Burst]\n• Deals physical damage to all enemies.\n• Deals magic damage to all enemies.\n• Deals more damage the higher its own M.DEF.\n• Inflicts guaranteed Paralysis on all enemies.\n• Paralysis lasts longer the higher its own M.DEF.\n\n[Skill 1]\n• Deals fixed magic damage to the three enemies at the front.\n• Deals more damage the higher its own M.ATK."
+    },
+    {
+      "entry_id": "be416064985a67d4b492d959b0fb795d33e4ee609e2c76217b402863f1d7ee02",
+      "en": "[Physical] A ferocious bird-beast that reigns as a fearsome predator. Its tireless hunting strength and cruel talons relentlessly pursue intruders.\n\n[Special Effects]\n• TP cannot be restored by damage from any skill.\n\n[Union Burst]\n• Deals physical damage to the front-most enemy and nearby enemies.\n• Deals more damage the higher its own P.DEF.\n\n[Skill 1]\n• Deals physical damage to the front-most enemy and nearby enemies.\n• Inflicts guaranteed Paralysis on the front-most enemy and nearby enemies.\n• Increases its own P.DEF."
+    },
+    {
+      "entry_id": "a4e39049017cfb6b1411eba94de98518821217056aeaef955fdcdde925116ff6",
+      "en": "August Abyss Subjugation Battle: Frost Hound"
+    },
+    {
+      "entry_id": "aba50a0d41de2ad4d7060dddcc779962ad5609f03feb0e5a13dcef6bb3008df1",
+      "en": "[Magic] A monstrous bird wielding a cursed sword that turns its victims to stone. Its serpent tail's venomous fangs eat away at prey, while the sword's petrifying curse brings adventurers to a halt.\n\n[Special Effects]\n• Ignores flight effects.\n• TP cannot be restored by damage from any skill.\n\n[Union Burst]\n• Deals magic damage to all enemies not afflicted with Petrify.\n• Inflicts guaranteed Petrify on all enemies not already afflicted with it.\n• Deals magic damage based on a percentage of HP to all enemies afflicted with Petrify.\n• Guaranteedly reduces all enemies' physical and magic critical damage.\n\n[Skill 1]\n• Deals magic damage in a forward area.\n• Inflicts guaranteed Petrify in a forward area.\n\n[Skill 2]\n• Deals magic damage to all enemies.\n• Inflicts guaranteed Poison on all enemies."
+    },
+    {
+      "entry_id": "0b6e9555e8539ab8b4fe331d5401a54f09690bcd72522b38e6db1df85bd6804e",
+      "en": "[Physical] A ferocious dinosaur with powerful legs and razor-sharp claws. It lives alone on a ruined land, surviving by devouring magma.\n\n[Special Effects]\n• TP cannot be restored by damage from any skill.\n\n[Union Burst]\n• Deals physical damage to the front-most enemy and nearby enemies. Damage increases as the number of targets decreases.\n• Guaranteedly reduces the physical and magic ATK of the front-most enemy and nearby enemies. The reduction is greater when there are fewer targets.\n• Increases its own action speed.\n\n[Skill 1]\n• Deals physical damage to the front-most enemy and nearby enemies.\n• Guaranteedly reduces the P.DEF of the front-most enemy and nearby enemies. The reduction is greater when there are fewer targets."
+    },
+    {
+      "entry_id": "ad46ad3695add4ac5ce961fa4baa4f80fcc03fbde857e7ee9440f5fd15a3cd2e",
+      "en": "Rox Fortress"
+    },
+    {
+      "entry_id": "e34f6b5637ea08e7b66cbd1fa2610c8d6297820903db82cda71c3c334da28e2e",
+      "en": "September Abyss Subjugation Battle: Rox Fortress"
+    },
+    {
+      "entry_id": "53f17919d6e6e37824b6d283546b3bbbe42beee260593ac51809c1d1ddbfda64",
+      "en": "Rox Fortress A"
+    },
+    {
+      "entry_id": "67dac04bf81434e777b71e0c974d9e81d853bcf802345686114bda5d34cdfd04",
+      "en": "Rox Fortress B"
+    },
+    {
+      "entry_id": "6497757521b47062e90f1c762ab326c547d45ef4233de3a2562691aabff6fc10",
+      "en": "Rox Fortress C"
+    },
+    {
+      "entry_id": "96eefb7d5c1f3443dc50ad3c572d438dec27c9241083c96001fe11be98776fd3",
+      "en": "Rain Spirit"
+    },
+    {
+      "entry_id": "fcf8d5ce0cbb87a5a7f7f41e5818bffb43b1f59e4fd1a008623c2d7ffdd5554b",
+      "en": "October Abyss Subjugation Battle: Sword Cobra"
+    },
+    {
+      "entry_id": "3b7b8b15709382f498663b3d43ef408c22921dc5d4c7a59358b7acfa6ebcc134",
+      "en": "Demi-Khalid"
+    },
+    {
+      "entry_id": "3a748de03558ee59d89f083cba79874f3e4a75920516398c73d2c24493db455d",
+      "en": "[Physical] A vicious deep-sea dragon whose powerful icy breath freezes the front line solid in an instant before it bites and shatters their bodies.\n\n[Special Effects]\n• TP cannot be restored by damage from any skill.\n\n[Union Burst]\n• Deals physical damage to all enemies.\n• Increases its own M.ATK. The more damage this skill deals, the greater the increase.\n\n[Skill 1]\n• Deals magic damage to the three enemies at the front (ignores summons).\n• Inflicts guaranteed Freeze on the three enemies at the front (ignores summons).\n• Freeze lasts longer the higher its own M.ATK.\n\n[Skill 2]\n• Deals physical damage to the front-most enemy."
+    },
+    {
+      "entry_id": "61520c844f0e42ee701876c89815b18ac5e24ba65c724d0f06817782b9b1ae06",
+      "en": "[Physical] A crystal dragon of obsidian imbued with magic. The radiance of its beautiful form is said to be the lament of souls wandering the netherworld.\n\n[Special Effects]\n• TP cannot be restored by damage from any skill.\n\n[Union Burst]\n• Deals magic damage based on a percentage of HP to all enemies.\n• Guaranteedly reduces the TP of all enemies.\n\n[Skill 1]\n• Reduces the HP absorption of all enemies.\n• Reduces the P.DEF of all enemies.\n\n[Skill 2]\n• Deals physical damage to the enemy with the highest physical or magic ATK.\n• Deals physical damage to that skill's target and nearby enemies.\n• Guaranteedly reduces the TP of that skill's target and nearby enemies.\n\n[Skill 3]\n• Deals physical damage to the front-most enemy."
+    },
+    {
+      "entry_id": "5a81c80a7654208275b429b02acdd67401c348763b37b9989e0e3ca3b548812e",
+      "en": "November Abyss Subjugation Battle: Obsidian Wyvern"
+    },
+    {
+      "entry_id": "08d7edb52b324d5d6b4a728148138939a51fce65d4a398c2858e25f250a57578",
+      "en": "[Physical] A gigantic rabbit monster that rampages with its massive body. Its heavy blows are so exhausting that it seems barely able to handle their recoil.\n\n[Special Effects]\n• TP cannot be restored by damage from any skill.\n\n[Union Burst]\n• Deals physical damage to all enemies (ignores flight effects).\n• Knocks back all enemies (ignores flight effects; guaranteed hit).\n• If a target's HP is below 95%: inflicts guaranteed Stun (ignores flight effects).\n\n[Skill 1]\n• Deals physical damage to all enemies.\n• Launches all enemies into the air.\n• Restores its own TP.\n\n[Skill 2]\n• Deals physical damage to the front-most enemy (ignores summons).\n• Knocks back the front-most enemy (ignores summons; guaranteed hit)."
+    },
+    {
+      "entry_id": "4b12fa4e02f1d394958b92e9413eb78244ea597b5a936fb6affe1b3d59b929c1",
+      "en": "January Abyss Subjugation Battle: Goblin Rider"
+    },
+    {
+      "entry_id": "7e8cb536aed35da2a6d04da7a6895e9d05280397333629586f7acc58f612310e",
+      "en": "Goblin Rider A"
+    },
+    {
+      "entry_id": "6b6a4360d3d7479cc114e40052052a3e8ac0d2e7fc48b40c9fee1021038924a9",
+      "en": "Goblin Rider B"
+    },
+    {
+      "entry_id": "5e22ce8299f44f333dd59f1a4ca7d56080b42869f937de8b4e4b45ecc58fe838",
+      "en": "Burst Enemy 23"
+    },
+    {
+      "entry_id": "8cac644bb33f24fc7718489d467cadae485a668c63626632e02f0a12cbdcc09c",
+      "en": "Burst Enemy 24"
+    },
+    {
+      "entry_id": "668e17a8c5687ad31b2e89a7f20772e69c1e4cae7485d1993e5af9017c788949",
+      "en": "Burst Enemy 25"
+    },
+    {
+      "entry_id": "b7f711e8addb532f8c32b29081055b0999b78265962e192d423e1ebb25b009ab",
+      "en": "Burst Enemy 26"
+    }
+  ]
+}
