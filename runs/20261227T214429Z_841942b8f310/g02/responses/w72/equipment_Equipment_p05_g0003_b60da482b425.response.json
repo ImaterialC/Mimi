@@ -1,0 +1,206 @@
+{
+  "workpack_id": "equipment_Equipment_p05_g0003_b60da482b425",
+  "binding_sha256": "b60da482b4251ccb2c4e7351dc776b9257b501b043cfed71e5fd63f4316e27dc",
+  "translations": [
+    {
+      "entry_id": "8021525c72a778c26c82a53f768f958e1700e8159f2ca093b5dc652e15dd7af2",
+      "en": "Gothic Drape Armor"
+    },
+    {
+      "entry_id": "afac2fa89dfd074eee533c76650555279bcd0eebc38c44bd95f92a33289321bf",
+      "en": "A battle dress said to have been worn by a princess who kept fighting on ancient battlefields. Its majestic elegance blesses the wearer and grants the power to bring any foe to their knees."
+    },
+    {
+      "entry_id": "344b1cfd65be8b0c59a95908e6b4ffb6202b87980f95382cd8d7c7b1dfe779eb",
+      "en": "Pure Snow Mail"
+    },
+    {
+      "entry_id": "ec63824071ad2f586f2d443d0fef2a5e5e1e0903d81901b70dcc369940432733",
+      "en": "Armor painstakingly polished from snow that first fell as powder and hardened into crystals. These cool, clear snow crystals, as pure as divine water, protect the wearer with hardness and lightness surpassing metal."
+    },
+    {
+      "entry_id": "919c05e78cf520765513ba32396f4ae1426aa54c4bf1f9d663c7ddd6d4cf171e",
+      "en": "Beach Floater Mail"
+    },
+    {
+      "entry_id": "decdf6db97060f77d952e8e35ed9a071af320af7b1bee0959fb151dc045a4ad7",
+      "en": "A massive suit of armor incorporating a float ring reinforced with special magic for safety near the water. Combining rigidity with elasticity, it boasts absolute defense through tremendous impact absorption."
+    },
+    {
+      "entry_id": "09573627f434e8c323795bae34ec6457c04e10ee7ae190ab956326df0d3d940a",
+      "en": "Gothic Maiden"
+    },
+    {
+      "entry_id": "8c2d753b35e6bea0d4c71731afd2c05931500817ae2f898bc7997cd61036ef07",
+      "en": "Armor worn by a female knight who continued to protect her lord on ancient battlefields. The loyalty dwelling within it grants the wearer steel-like toughness and an indomitable spirit that will never fall."
+    },
+    {
+      "entry_id": "b765eec2ffb0f8add010a51dc376430dda596c4b09c4a1b50d01fea21b18192d",
+      "en": "Crystal Ice Mail"
+    },
+    {
+      "entry_id": "77e72a18962f076d2323bfb40f2e512590f4ca44a3dc896982aa51117762d9d3",
+      "en": "Armor lavishly crafted with crystal plates rarely found on the great polar ice fields. Formed at absolute zero, the crystals repel heat and impact, granting the wearer an unbreakable, immovable blessing."
+    },
+    {
+      "entry_id": "4a350635fffba75b9d3d7a049282cf42fe05353196f2bf5d9bea6beff2b5bcfc",
+      "en": "Morning Glory Summer Shadow Yukata"
+    },
+    {
+      "entry_id": "bd7fa6f4cbdc718935272f08f17574aa611f868839118a87c56b54d3c1327ab8",
+      "en": "A special yukata woven with a morning glory pattern that symbolizes the sparkling memories of midsummer. With a touch of nostalgia, it guides the wearer's body and mind back to the best summer days of cherished memories."
+    },
+    {
+      "entry_id": "b8a3102d3f45d7b7126a0d80e257e8520a43c3248ca2cee92f4fbf22df0ad007",
+      "en": "Punkish Girl"
+    },
+    {
+      "entry_id": "f66e36fc07c11533336efab66d3668537357183848107005252268aac09520e7",
+      "en": "Battle attire worn by a female warrior who always stood on the front lines of ancient battlefields. The rebellious spirit dwelling within grants the wearer overwhelming might to overcome any adversity."
+    },
+    {
+      "entry_id": "0f00bab9b6fb0c3fec9a21afdbf52bf5058bfbfb0da15d615b527ad07b2e16b4",
+      "en": "White Aurora Dress"
+    },
+    {
+      "entry_id": "18c307341584df0582b141c90b38f75e6cb947da1daf2fa2e01dbccd66a7883d",
+      "en": "A dress woven with thread that captures the faint glow of the aurora blooming in the polar night. Warm light spills out whenever it moves, forming layers of magic that protect the wearer."
+    },
+    {
+      "entry_id": "d9a129d8958bd99c7e99ea1affa76916c51927eaf0318a9f58ccf8c97d8a830c",
+      "en": "Parasol One-Piece"
+    },
+    {
+      "entry_id": "cd75dc064a44e2e00e88a66e8b1ea421a45f1d3e7b91d9a38fedf8fb460f3714",
+      "en": "A magical one-piece dress that lets the wearer float through the air like a parasol carried on a summer breeze. Its carefully controlled levitation does not hinder incantations, allowing the wearer to strike from an enemy's blind spot."
+    },
+    {
+      "entry_id": "4450136a8e06ff7c34a1e84f9999e5ec551ac3d2ac4cba3e15f594e0f7332a6b",
+      "en": "Gothic Blue Rose"
+    },
+    {
+      "entry_id": "60061fe98087ec982375059fc4b94bc35bc50a8118428eee5f922e16652076c6",
+      "en": "A dress worn by a young court mage who became a legend on ancient battlefields. Its exquisite tailoring achieves a remarkable balance between magical efficiency and delicate beauty."
+    },
+    {
+      "entry_id": "e57006e2c27c9e709c905a9eada196d61b33a516b5a02e283f1bba575465f5d7",
+      "en": "Diamond Dust Robe"
+    },
+    {
+      "entry_id": "db0f9fb5159e2e43152c8327e719121b331ea9bdebf362cd31a0bdf6b275ecc5",
+      "en": "A magical robe woven with the air of a freezing moonlit night. Tiny ice crystals as hard as diamonds form a three-dimensional natural magic circle, protecting the wearer while amplifying their magic."
+    },
+    {
+      "entry_id": "cc49500d76ee330d7d98610048b2cdee524b6b831c820b1240ae98d3577c908d",
+      "en": "Hibiscus Sandals"
+    },
+    {
+      "entry_id": "89fed789718e4c69e423a09daa982427210c56d711305db1cefe50a1ccb3bd7f",
+      "en": "Beach sandals brimming with the vitality of midsummer. Their hibiscus decorations bloom as fresh flowers and grant the wearer boundless life force."
+    },
+    {
+      "entry_id": "5cb9e29fa56dd07feecf2b75ba1f27b642ecba5f1c04c6c963a386ec0941462b",
+      "en": "Studded Black Boots"
+    },
+    {
+      "entry_id": "28b7ef3e50b7e16db52815787e4d260b8e95ca04fb45020ed4699050049e6b00",
+      "en": "Shoes once worn by a battle-hardened hero who raced across countless battlefields. Layer upon layer of leather straps wrap around the wearer, granting a defiant spirit that never breaks, no matter what powerful foe they face."
+    },
+    {
+      "entry_id": "0b389593c3489aaa9b3bdafc9293ca16878678f8f2b55a7e95db0ea9e611fb1b",
+      "en": "Frost Column Heels"
+    },
+    {
+      "entry_id": "678f564f6df01c0660ac7433c1d99b7423780b3fff8df8d25db8652d19bff45d",
+      "en": "Shoes made from a special coral said to grow in frigid polar seas. Snowflake charms set throughout them support the wearer's movements and reduce physical fatigue."
+    },
+    {
+      "entry_id": "3576c8d9696e9b0e6ce2acd51825f0773602b54abf75b330b22266f3b5b2008d",
+      "en": "Sunflower Straw Hat"
+    },
+    {
+      "entry_id": "5c19a41532dcb577cc9ecee1df254385239be38d01086eb75fe5506506fa98a5",
+      "en": "A straw hat boldly decorated with a large sunflower that has soaked up the full power of the midsummer sun. It grants exceptional blessings not only for sturdy defense but also for offense."
+    },
+    {
+      "entry_id": "c02a7b606f7046ac65ede895689d922a87a995c2e4071fbf89856cca00f27cb1",
+      "en": "Pierced Black Cap"
+    },
+    {
+      "entry_id": "d38ff9f4f58de0f9cd361dffbf80fa6be080001bdad911253f42aeecbea0efb6",
+      "en": "A battle cap worn by a veteran hero who raced across countless battlefields. The solitary spirit dwelling within stirs the wearer's mind, granting an insatiable fighting spirit and tremendous strength."
+    },
+    {
+      "entry_id": "f82743197581beac711631fd6030b816ebc41e83cd258500dcc278d141fb159e",
+      "en": "Snowflake Beret"
+    },
+    {
+      "entry_id": "97c0578ac8dccea5af98476aff1db7ca12efdb204176192aab8f77baef99033a",
+      "en": "A hat reminiscent of soft snowflakes drifting through the air. Blessed by ice crystals, it grants the wearer endless vitality to keep moving even in extreme cold."
+    },
+    {
+      "entry_id": "b190d6c09303acb5d627589d180b297152b1bda14207b6d8f15513b461200c3d",
+      "en": "Sakura Dance Double Blossom Kanzashi"
+    },
+    {
+      "entry_id": "229e85890074adbef9fc969ecadcd94d9227fea9c8f348704847ce1b083590cf",
+      "en": "A hairpin that seals in the vitality of a double-cherry-blossom branch in full, magnificent bloom. Its ever-blooming energy lets the wearer perform at their very best at any time."
+    },
+    {
+      "entry_id": "c1b1408bfb981dfa0f611bde881df6f19b3764608995eabf369552ddc8ada261",
+      "en": "Ruby Hibiscus Hair Ornament"
+    },
+    {
+      "entry_id": "83e86640aa1510c7094848cbdb3892bdd6631ba931909a6e40997029b14f3821",
+      "en": "A hair ornament set with a vibrant hibiscus flower from the tropics. The sunlight's blessing fills its crimson-shining petals, granting the wearer tremendous vitality."
+    },
+    {
+      "entry_id": "5d358d49d3ed95ada89fd6309f0de3053f798ea870d4cef39e8a563983498b2a",
+      "en": "Punk Needle Bangle"
+    },
+    {
+      "entry_id": "d75da97b02bb697cf7c0f6ab07dd931ddd87027d4dc3c7c1b79e0fe4a160b65b",
+      "en": "A bangle inhabited by the soul of a warrior who dominated fierce battlefields through sheer might. The violence radiating from its sharp spikes grants the wearer explosive attack power and a desperate, all-or-nothing resolve."
+    },
+    {
+      "entry_id": "7daba76fac17a0b118926e46a553e648f8d789fcdea95e62405f977825f6c364",
+      "en": "Cherry Blossom Moonlight Kanzashi"
+    },
+    {
+      "entry_id": "1880ccb76a386203db9619d989fca7fc52e1a0f070721ee66be9dd1ad761a18f",
+      "en": "A hairpin that captures the power of moonlight falling upon a cherry branch blooming serenely at night. The moon's magic and the cherry tree's vitality strengthen one another, granting the wearer boundless life force."
+    },
+    {
+      "entry_id": "05a9693ad1b252d5c36b864bb09ad66dca65191815b6e2a9858197f7aa1eb5f5",
+      "en": "Pearl Coconut Hair Ornament"
+    },
+    {
+      "entry_id": "6ef13627d973c6450403249fe336e17f8c120d9afa30e54afc35d19d25405662",
+      "en": "A hair ornament made from coconuts that retain their life force and shine like giant pearls embraced by the ocean. The protective shells around the fruit shield the wearer from every attack."
+    },
+    {
+      "entry_id": "317f759154adbc2b4c064d68d15290de825487ab043f3172f2738457cb36afff",
+      "en": "Emerald Gothic Bangle"
+    },
+    {
+      "entry_id": "93e72f4203a4fcc5e3458bebbbdb6aa5bb3372403bf8ebd0089a2417c74d1371",
+      "en": "A bangle inhabited by the soul of a knight who protected allies on harsh battlefields with steadfast defense. Its indestructible magical sigils, engraved too finely to see, protect the wearer from every attack."
+    },
+    {
+      "entry_id": "f5f42fcfd39cc256c35e126b437dbf847d5db9d34dd4b8867baa182c710031c0",
+      "en": "Immortal Cherry Blossom Blessing Kanzashi"
+    },
+    {
+      "entry_id": "b7c30320dcfbfc2a8bec20f271074aae9a9d05651c4aad5f140262b9122b2f4a",
+      "en": "A hairpin that seals away the leyline power gathered by a magnificent weeping cherry tree in full bloom. Petals dancing with every movement grant the wearer the mighty magical protection of the natural world."
+    },
+    {
+      "entry_id": "ac30efabeb47c88bcf2e273c8e9386bd38b80660de46058b4d2ece1d0d9a4930",
+      "en": "Opal Shell Hair Ornament"
+    },
+    {
+      "entry_id": "3568a88d13e2ed32ed8aa9ef26e92a8991db2fa8d2747d91990a8bd227b3476f",
+      "en": "A hair ornament woven from iridescent bivalve shells. The shells store the magic of the ocean and grant the wearer inexhaustible magical power together with the blessing of a formidable magic barrier."
+    }
+  ]
+}
