@@ -1,0 +1,66 @@
+{
+  "workpack_id": "quests_Quests_p13_g0003_9e64703ab0eb",
+  "binding_sha256": "9e64703ab0eb91e94e2ed039afa7c5a637ec5b2118e378c666f838d36e6e232e",
+  "translations": [
+    {
+      "entry_id": "3b78a4a6f77cb6487ce6f6f3c091696c0e7c59797a70fc4578fde33fe794c397",
+      "en": "Flamecord River 70-1"
+    },
+    {
+      "entry_id": "60b5ec986840cda9a0fb160b64cb4f4b2d153656c41eda95cbc127445d38eaad",
+      "en": "Flamecord River 70-2"
+    },
+    {
+      "entry_id": "07e694c647bead6bd79a2224aaf16c92c9b5cf1f63fff297020a54d65b13fc5e",
+      "en": "Flamecord River 70-3"
+    },
+    {
+      "entry_id": "335645450b5f8f8fda5bf7161a51872ec59c4e57699aa9fcbd7b7b459715699b",
+      "en": "Broken Leopard Pass 71-1"
+    },
+    {
+      "entry_id": "961bcec1f02d3bd403e699a04121ac4e9d858c8fc7927af40b4cf88f5bfe7f45",
+      "en": "Broken Leopard Pass 71-2"
+    },
+    {
+      "entry_id": "f3934e3c9a48f84337f68abb203b2740ec076867f858190f13fd26046c711109",
+      "en": "Broken Leopard Pass 71-3"
+    },
+    {
+      "entry_id": "dd32b12a67d00e636a0aaa7f703342777202f05b54d55ebaa88c24836e507bf8",
+      "en": "Furyspike Mountain 72-1"
+    },
+    {
+      "entry_id": "a3478ac341adc3610c300515cfbc04caa08aa551f0eed8629f177f482a1244c7",
+      "en": "Furyspike Mountain 72-2"
+    },
+    {
+      "entry_id": "2333234e48466e17140f392b01ab27194c03cf264c8ffd3e4a43f5988ceeb820",
+      "en": "Furyspike Mountain 72-3"
+    },
+    {
+      "entry_id": "22071ad68a9c23fb00a0dee1a3152d72ced3a76b0bb44101d044840fdfc9cf6f",
+      "en": "Eternal Glacier - Southern Tip 73-1"
+    },
+    {
+      "entry_id": "db9547fe4917ba2e2654041b50af4a88e9b419c2a67cf885890dcf39eb2ac7a6",
+      "en": "Eternal Glacier - Southern Tip 73-2"
+    },
+    {
+      "entry_id": "61dc852b67a86ccba035fa2628712e7cd5b6987a16ff70f6e67472838f93239f",
+      "en": "Eternal Glacier - Southern Tip 73-3"
+    },
+    {
+      "entry_id": "0ba976ccae36145bc7614e015866dcc9e5abea92b0a668e1844d978d1bc9bc8a",
+      "en": "Wraith Marsh 74-1"
+    },
+    {
+      "entry_id": "8933f2efaea964bebc7569a960a98d6f2760fb65f04fd580cb9656625c92b3cc",
+      "en": "Wraith Marsh 74-2"
+    },
+    {
+      "entry_id": "c39cfaca6d6915b1c5e81c872a3b1043613b8c1f9c6adfc7ac791baba441a165",
+      "en": "Wraith Marsh 74-3"
+    }
+  ]
+}
