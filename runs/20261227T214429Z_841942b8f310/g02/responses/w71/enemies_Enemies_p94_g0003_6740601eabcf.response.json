@@ -1,0 +1,206 @@
+{
+  "workpack_id": "enemies_Enemies_p94_g0003_6740601eabcf",
+  "binding_sha256": "6740601eabcf61481c2ae5ec8f3bff9f0cc199d1f50e3595e0edb8e1e1bf93e2",
+  "translations": [
+    {
+      "entry_id": "721c1e5d2f99c1865574d3c6c8928faafd68ceb91bf05c345346540a897d6e74",
+      "en": "Jewel Spider A"
+    },
+    {
+      "entry_id": "1da64a58ea73bd3c0d60252dcae81cc7cde02caa0dd14de0e555543d30bb2c2a",
+      "en": "Jewel Spider B"
+    },
+    {
+      "entry_id": "b93bff79e0e9bf9e7235c5cc4f70eb94665fe3d1204ba946cc7ebf55921d8440",
+      "en": "Jewel Spider C"
+    },
+    {
+      "entry_id": "1e27f36192476420d3eefcc593030111df901c91a01ff1dc94308956729922d3",
+      "en": "[[G_F_1190]]"
+    },
+    {
+      "entry_id": "c1bb5f641172f3ce5cf49d27b4fe358363ef3967726b663ba8451483bf2b7b08",
+      "en": "Six Calamities: Demon Spider [[G_F_1051]]"
+    },
+    {
+      "entry_id": "43d411dc4998b37b30b7164464e75d98404a8ea4407d64b1adf75cde325b989d",
+      "en": "[Physical] The Creator, having forged an alliance with the Vision Empress, once again stands before the little ones. With a sharpened gaze fixed on the future, they drive the blade of final reckoning into the world to repay old grievances.\n\n[Special Effects]\n- Boosts own P.DEF/M.DEF (cannot be lowered).\n- Immune to TP reduction.\n- Reduces HP Drain for all enemies.\n- Caps TP gain for all enemies.\n- TP cannot be restored by skill damage.\n- Activates the environmental effect [Mana's Flow].\n[Mana's Flow]\n- Boosts P.ATK for all allies and enemies.\n- The higher a target's P.ATK, the greater the effect.\n- Boosts M.ATK for all allies and enemies.\n- The higher a target's M.ATK, the greater the effect.\n[Union Burst]\n- Deals physical percentage damage to all enemies.\n- Damage increases with own P.ATK.\n- Deals magic percentage damage to all enemies.\n- Damage increases with own M.ATK.\n- Removes stat buffs from targets below 40% HP (sure hit).\n[Skill 1]\n- Deals physical damage to the frontmost enemy.\n- Deals magic damage to the frontmost enemy and nearby enemies.\n- Inflicts Stun on the frontmost enemy and nearby enemies.\n- Stun is removed when the target takes damage.\n[Skill 2]\n- Deals physical/magic damage to all enemies."
+    },
+    {
+      "entry_id": "c3da74ba98f9c9f621f11cdb806f8842a1c6581a59fe22dcbf76abd0a835d943",
+      "en": "[Magic] A false savior who encountered an ancient god in the underworld and was consumed by madness. Their magic reaches a terrifying peak, annihilating every foe who resists the world their savior desires.\n\n[Special Effects]\n- Ignores flight effects.\n- Boosts own P.DEF/M.DEF (cannot be lowered).\n- Immune to TP reduction.\n- Reduces HP Drain for all enemies.\n- Caps TP gain for all enemies.\n- TP cannot be restored by skill damage.\n[Union Burst]\n- Removes barriers from all enemies.\n- Deals magic percentage damage to all enemies.\n- Reduces the Max HP of all enemies.\n- The lower the HP percentage of the enemy with the lowest HP percentage, the greater the reduction.\n[Skill 1]\n- Deals magic damage to all enemies.\n- Reduces P.ATK/M.ATK, TP gain, and HP recovery received by all enemies (sure hit).\n- Duration increases with own M.ATK.\n[Skill 2]\n- Increases damage taken by all enemies based on the number of debuffs affecting them.\n- Inflicts Black Flames on all enemies.\n- Reduces HP Drain for all enemies.\n[Skill 3]\n- Increases own TP gain.\n- Creates a TP reduction field centered on self.\n[Skill 4]\n- Increases own M.ATK.\n- Increases own action speed.\n[Skill 5]\n- Deals magic damage to the frontmost enemy."
+    },
+    {
+      "entry_id": "743683a065f884343899e894cd042fd32ff4ee50079c99a89c6ba47942568bca",
+      "en": "[[G_F_1053]]"
+    },
+    {
+      "entry_id": "5e8cbfa940e5eb5bf22c67780a8ce959f07eeaedbecf7c85af90b5984d0aa3e5",
+      "en": "[Magic] A friend and Princess Knight of the Vision Empress. This bewitching, sinister she-goat uses forbidden arts to prey on weakened hearts, corrupting souls and binding them together.\n\n[Special Effects]\n- Boosts own P.DEF/M.DEF (cannot be lowered).\n- Reduces HP Drain for all enemies.\n- Caps TP gain for all enemies.\n- TP cannot be restored by skill damage.\n[Union Burst]\n- Deals magic percentage damage to the enemy with the highest P.ATK or M.ATK (ignores summoned units).\n- Inflicts Charm on the enemy with the highest P.ATK or M.ATK (ignores summoned units; sure hit).\n- Steals the target's ATK and boosts own M.ATK (ignores summoned units; sure hit).\n- Reduces TP loss suffered by self.\n[Skill 1]\n- Deals magic damage to the frontmost enemy.\n- Deals magic damage to all enemies.\n- Damage increases based on the damage dealt to the frontmost enemy.\n- Inflicts Silence on all enemies.\n- Silence duration increases based on the damage dealt to the frontmost enemy.\n[Skill 2]\n- Deals magic damage to all enemies.\n- Reduces TP for all enemies (sure hit).\n- Restores own TP.\n- TP restored increases with the number of enemies.\n[Skill 3]\n- Deals magic damage to the frontmost enemy.\n[Activates at 50% HP or below]\n- Increases own M.ATK.\n- Restores own TP.\n- Immune to TP reduction.\n- Increases physical/magic damage taken by self."
+    },
+    {
+      "entry_id": "233a9ce80fa6674b28d372d3e3db98690ed9fee8376db3d8f94f80486297ac6d",
+      "en": "[Physical] A cold-hearted, tragic revolutionary. The flames of \"Wrath\" toward Astraea blaze fiercely, and even as they consume their wielder, they rage on until everything is reduced to ashes.\n\n[Special Effects]\n- Boosts own P.DEF/M.DEF (cannot be lowered).\n- Immune to TP reduction.\n- Restores own TP.\n- Reduces HP Drain for all enemies.\n- Caps TP gain for all enemies.\n- TP cannot be restored by skill damage.\n[Union Burst]\n- Deals continuous physical percentage damage to all enemies (ignores flight effects).\n- Damage increases with each use of this skill.\n- Deals fixed physical damage to self.\n- Damage increases based on the damage dealt to all enemies.\n[Skill 1]\n- Deals magic percentage damage to the 2 frontmost enemies (ignores taunt and summoned units).\n- Spreads Wrath to the 2 frontmost enemies (ignores taunt and summoned units).\n- Deals magic percentage damage to self.\n[Skill 2]\n- Deals magic percentage damage to all enemies (ignores summoned units).\n- Deals fixed physical damage to self.\n- Damage increases based on the damage dealt to all enemies.\n[Skill 3]\n- Deals physical damage to the 2 frontmost enemies.\n[Activates when 45 seconds remain]\n- Increases own P.ATK."
+    },
+    {
+      "entry_id": "5545941c5b7cc1fb90e86cc9e8e4377c2cc240972f299105d2bb0c3c210c3a50",
+      "en": "[[G_F_1020]] (Normal)"
+    },
+    {
+      "entry_id": "1c1f04a9af1ac14b4fc3e23a31d1ad79a2e691534c1a9ef3521ec4e510eeb0cb",
+      "en": "Part D"
+    },
+    {
+      "entry_id": "f3200d1762fd9ff4add3d83e32b5b5dc11032fea20c0762154dd0524a0386081",
+      "en": "[[G_F_1020]] (Hard)"
+    },
+    {
+      "entry_id": "48d0dc17e77ca1e525af2d5e068ed898d3d02938f30b1767203eec242ee54688",
+      "en": "[Physical] A former member of the Three Demon Princesses who joined the Vision Empress to pursue a \"wish\" beyond her station. She toys with her foes using curses and archery, stealing their future, hope, and lives with \"Greed.\"\n\n[Special Effects]\n- Ignores flight effects.\n- Boosts own P.DEF/M.DEF (cannot be lowered).\n- Immune to TP reduction.\n- Reduces HP Drain for all enemies.\n- Caps TP gain for all enemies.\n- TP cannot be restored by skill damage.\n[Union Burst]\n- Deals physical percentage damage to all enemies.\n- Reduces P.ATK/M.ATK for all enemies.\n- Reduces TP for all enemies (sure hit).\n- The more [Nether Howl of Agony] stacks there are, the greater the reduction.\n- At 3 or more [Nether Howl of Agony] stacks, deals physical percentage damage to the target.\n- Resets [Nether Howl of Agony] stacks on all enemies.\n[Skill 1]\n- If the frontmost enemy does not have a barrier, adds 1 [Nether Howl of Agony] stack to that enemy.\n- Deals physical percentage damage to the frontmost enemy.\n- Reduces physical/magic damage dealt by the frontmost enemy (ignores summoned units; sure hit).\n[Skill 2]\n- Deals physical percentage damage to all enemies.\n- If self is not affected by DEF down, adds 1 [Nether Howl of Agony] stack to all enemies.\n[Skill 3]\n- Deals physical percentage damage to all enemies.\n- If self is not affected by continuous damage, adds 1 [Nether Howl of Agony] stack to all enemies.\n[Activates at 50% HP or below]\n- Increases own action speed.\n[Activates when all target parts are broken]\n- Reduces own P.DEF/M.DEF."
+    },
+    {
+      "entry_id": "79ffb947076220571bf8bf357a6733de584c0ce0fc489aa2a38f5a44d9ca87a2",
+      "en": "[[G_F_1020]] (Very Hard)"
+    },
+    {
+      "entry_id": "239d54d220b7a63822f76c99bd3a2aed7e8ee9309311b23e786d6942df50c66d",
+      "en": "Vision Empress & Sol Dragon"
+    },
+    {
+      "entry_id": "a9ca0fc2f6f8f5443f4f0e17a96d3f375248174be981bc1d6c82f153c886d7e0",
+      "en": "[Mode 1] The strongest \"final boss\" that was never implemented, and the giant dragon that is the Vision Empress's trump card. It protects its timid master behind barriers formed by three orbs.\n\n[Special Effects]\n- Ignores flight effects.\n- Boosts own P.DEF/M.DEF (cannot be lowered).\n- Immune to TP reduction.\n- Reduces HP Drain for all enemies.\n- Caps TP gain for all enemies.\n- TP cannot be restored by skill damage.\n[Union Burst]\n- Reduces the Max HP of all enemies.\n[Skill 1]\n- Reduces physical/magic damage dealt by all enemies.\n- Reduces action speed for all enemies (can stack).\n[Skill 2]\n- Removes barriers from the 4 rearmost enemies.\n- Deals physical percentage damage to the 4 rearmost enemies.\n- Damage increases with own P.DEF.\n- Deals magic percentage damage to the 4 rearmost enemies.\n- Damage increases with own M.DEF.\n[Skill 3]\n- Deals physical/magic damage to the frontmost enemy.\n- Inflicts Burn on all enemies (sure hit)."
+    },
+    {
+      "entry_id": "f40fc8c185e91787f2d82e05c6ea01dbc74100f9d01571b33a4f406ecf15d0c3",
+      "en": "[Mode 2] The strongest \"final boss\" that was never implemented, and the giant dragon that is the Vision Empress's trump card. With the first orb shattered, it runs amok as black smoke blankets the world in deeper darkness.\n\n[Special Effects]\n- Ignores flight effects.\n- Boosts own P.DEF/M.DEF (cannot be lowered).\n- Immune to TP reduction.\n- Reduces HP Drain for all enemies.\n- Caps TP gain for all enemies.\n- TP cannot be restored by skill damage.\n[Union Burst]\n- Reduces the Max HP of all enemies.\n[Skill 1]\n- Reduces physical/magic damage dealt by all enemies.\n- Reduces action speed for all enemies (can stack).\n[Skill 2]\n- Removes barriers from the 4 rearmost enemies.\n- Deals physical percentage damage to the 4 rearmost enemies.\n- Damage increases with own P.DEF.\n- Deals magic percentage damage to the 4 rearmost enemies.\n- Damage increases with own M.DEF.\n[Skill 3]\n- Deals physical/magic damage to the frontmost enemy.\n- Inflicts Burn on all enemies (sure hit)."
+    },
+    {
+      "entry_id": "204b158c976c2aecfbb513068f7db9a0c54fdacd2308d0d55af402e864ce3e72",
+      "en": "[Mode 3] The strongest \"final boss\" that was never implemented, and the giant dragon that is the Vision Empress's trump card. With the second orb shattered, it runs amok as shockwaves tear the earth even deeper.\n\n[Special Effects]\n- Ignores flight effects.\n- Boosts own P.DEF/M.DEF (cannot be lowered).\n- Immune to TP reduction.\n- Reduces HP Drain for all enemies.\n- Caps TP gain for all enemies.\n- TP cannot be restored by skill damage.\n[Union Burst]\n- Reduces the Max HP of all enemies.\n[Skill 1]\n- Reduces physical/magic damage dealt by all enemies.\n- Reduces action speed for all enemies (can stack).\n[Skill 2]\n- Removes barriers from the 4 rearmost enemies.\n- Deals physical percentage damage to the 4 rearmost enemies.\n- Damage increases with own P.DEF.\n- Deals magic percentage damage to the 4 rearmost enemies.\n- Damage increases with own M.DEF.\n[Skill 3]\n- Deals physical/magic damage to the frontmost enemy.\n- Inflicts Burn on all enemies (sure hit)."
+    },
+    {
+      "entry_id": "318ca05ad029adec4abdd7bd495821bf87fab8e4cdb57686f993b600ce35bbee",
+      "en": "[Mode 4] The strongest \"final boss\" that was never implemented, and the giant dragon that is the Vision Empress's trump card. With the third orb shattered, it runs amok as fireballs scorch the sky with even greater heat.\n\n[Special Effects]\n- Ignores flight effects.\n- Boosts own P.DEF/M.DEF (cannot be lowered).\n- Immune to TP reduction.\n- Reduces HP Drain for all enemies.\n- Caps TP gain for all enemies.\n- TP cannot be restored by skill damage.\n[Union Burst]\n- Reduces the Max HP of all enemies.\n[Skill 1]\n- Reduces physical/magic damage dealt by all enemies.\n- Reduces action speed for all enemies (can stack).\n[Skill 2]\n- Removes barriers from the 4 rearmost enemies.\n- Deals physical percentage damage to the 4 rearmost enemies.\n- Damage increases with own P.DEF.\n- Deals magic percentage damage to the 4 rearmost enemies.\n- Damage increases with own M.DEF.\n[Skill 3]\n- Deals physical/magic damage to the frontmost enemy.\n- Inflicts Burn on all enemies (sure hit)."
+    },
+    {
+      "entry_id": "1825dba131dcd0dcbcea7cc17d3935fd7cee0d3ff2e64ba4485e71c42ac37c2c",
+      "en": "Generic Burst 1"
+    },
+    {
+      "entry_id": "afe7148b12ffe6b8efd89eb85d42e18773667c0df08ee2c9462fda082924efc8",
+      "en": "Generic Burst 2"
+    },
+    {
+      "entry_id": "e0a648d23eb1c52cb073b6130cbe61d59596f2cd880eae6c7ccf64ccc6ce901c",
+      "en": "Generic Burst 3"
+    },
+    {
+      "entry_id": "e819bbb4d8ab659a6368d25854fc3638813104f973be4269abadb8d433b32115",
+      "en": "Generic Burst 4"
+    },
+    {
+      "entry_id": "b5d5e0b22f33f61f1c234e78ac5e2e0919d171ca1d298bd3d649dccb476a9d9d",
+      "en": "Generic Burst 5"
+    },
+    {
+      "entry_id": "cf809346596deed3b307879e9b43471824f9438f5ad0529f75d3d0ca79a8b59d",
+      "en": "Generic Burst 6"
+    },
+    {
+      "entry_id": "3bc47c2d0426fe2ce3acfc8accd57173d938980816310eccf1ca874548f35e69",
+      "en": "Generic Burst 7"
+    },
+    {
+      "entry_id": "27dafb455a5878bc379bdc8616edc282f2b64d5f5d4321fcbdfbb98fb62e3443",
+      "en": "Generic Burst 8"
+    },
+    {
+      "entry_id": "cd086bbd0602c2837e4a5473c5c87667b0e8d5ccf41a7e2bc108f4cc1b4c4dae",
+      "en": "Generic Burst 9"
+    },
+    {
+      "entry_id": "b2189408d195e6ce417bb5761185078c6cd48891c377e5416a11e6c006860675",
+      "en": "Generic Burst 10"
+    },
+    {
+      "entry_id": "a6a95d06f9b9d4cd9743daba21c60976e0a1f5d2b84c717fe3fdf6352924ba7b",
+      "en": "Generic Burst 11"
+    },
+    {
+      "entry_id": "ab75e91cebc507a751cb128bd5c783b9fa937f47957ae87b2fc952c984f4e9b6",
+      "en": "Generic Burst 12"
+    },
+    {
+      "entry_id": "946a72f07e2964e713cebcd9d1b336da74dce3c44888fc95d2f13278d83fdffe",
+      "en": "Generic Burst 13"
+    },
+    {
+      "entry_id": "0e6d7c20c0b8a702881e629586ed1708c4c9da52a3dd5dc19cbeaab0c676e006",
+      "en": "Generic Burst 14"
+    },
+    {
+      "entry_id": "5bc247d1a9de84179fdd8e74177d962a9556c755625f0d3b492da4669a81ef07",
+      "en": "Generic Burst 15"
+    },
+    {
+      "entry_id": "61dab6923f3dfef1c1773bf11aac2eb79453cf84b6e3ea09bed5897cb761093a",
+      "en": "Generic Burst 16"
+    },
+    {
+      "entry_id": "0c33e8c1e9abdfecd7cce6b9c201aed7d37746315709b0a9cc35824f83b2bb3e",
+      "en": "Generic Burst 17"
+    },
+    {
+      "entry_id": "ebf7171037ff2e2cf2ddb6089231362dd1ddea5ac82bd077fcec83410f98fbfd",
+      "en": "Generic Burst 18"
+    },
+    {
+      "entry_id": "1be2e0a60aa747f0ce02cfa69783de6aaf6fd00cd3a53149cd7404235bdee922",
+      "en": "[[G_M_1041]] Environmental Effect"
+    },
+    {
+      "entry_id": "940d61350419180447b27d0983ddee9d4eceeaa89a42cba72027cbca38af9476",
+      "en": "Generic Burst 19"
+    },
+    {
+      "entry_id": "6cfd0e901e57265c81a8fb31fc6b5960cc56f95f842cf3927d0e8784b1787047",
+      "en": "Vision Empress"
+    },
+    {
+      "entry_id": "248ca79f9f6b2e4f367912bb5e79dac1b2b2544565ddbdde17cb15e1c66f02de",
+      "en": "Advance Boost"
+    },
+    {
+      "entry_id": "49cef95ff2766bef736f3e75271c6cc0b51ff071223c89ff19c1a283b7a6f551",
+      "en": "Deep Zone Titan Turtle"
+    },
+    {
+      "entry_id": "b9d6361b62bc00f9c784fdb102d8c952e5cae7438c0b11561bb100926bd97dd8",
+      "en": "Deep Zone Neptelion"
+    },
+    {
+      "entry_id": "127fd045fa1efe3826c1f6bc96d64fed14522ffa03794e994a106337e7524e91",
+      "en": "Deep Zone Cursed Mail Rokus"
+    },
+    {
+      "entry_id": "83909e847a621f427d7dc104fa6ecb428de16573f0be508591c79be428ac12e7",
+      "en": "Deep Zone Goblin Rider"
+    },
+    {
+      "entry_id": "9f1d04ccef08d00a30d949879cf0206414391d7eff18ce6f14ef44199ce779ee",
+      "en": "Deep Zone Toughgeist"
+    },
+    {
+      "entry_id": "45c0dd964acfd8a35cd56c9fa165b01592dd568c8e84c5921f34d0c3a64dc8b8",
+      "en": "Kyo-o Shoujou"
+    },
+    {
+      "entry_id": "a2896423157412a046e2367b8c390ca2d75b7bd3937f24e7ca53d4077a9eb979",
+      "en": "Deep Zone Frost Hound"
+    },
+    {
+      "entry_id": "971bc8173ba21493ef8abaa73ece10e4b52b0e2714ff82d09d351f16ef299c6d",
+      "en": "Deep Zone Try Locker"
+    }
+  ]
+}
