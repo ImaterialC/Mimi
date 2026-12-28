@@ -1,0 +1,30 @@
+{
+  "workpack_id": "quests_Quests_p11_g0003_de47b96ef31f",
+  "binding_sha256": "de47b96ef31f49fde5052746457354e4c89a41f68ac2d314b18d5b011c3ce039",
+  "translations": [
+    {
+      "entry_id": "42ff1c9c8eeceeecdc209981b7a103946596f269ab898800a2419f399028d74b",
+      "en": "Apareille Road - West 63-1"
+    },
+    {
+      "entry_id": "46d4e9c5ae0ce49a40e7898f7fad052b54de68b0fba9b47fc261b361e5ad1125",
+      "en": "Apareille Road - West 63-2"
+    },
+    {
+      "entry_id": "61c37c39318b96da286c48e5f28ed1f4e69d5f0f72b7f97e4fd7eb015fb9a3c2",
+      "en": "Apareille Road - West 63-3"
+    },
+    {
+      "entry_id": "ea9dfd4afa7157c6efe7570de067009a6b90cd166372bbb592552e015ddbf3ae",
+      "en": "Apareille Road - East 64-1"
+    },
+    {
+      "entry_id": "26abdb39a0128b8231e73136ffca8777138b313f160c54f3f1c0bb9d2e13875e",
+      "en": "Apareille Road - East 64-2"
+    },
+    {
+      "entry_id": "4007a37ac4dda65ff6751c663565964916e5b151b7d639990daa2fa1ded8f3c9",
+      "en": "Apareille Road - East 64-3"
+    }
+  ]
+}
