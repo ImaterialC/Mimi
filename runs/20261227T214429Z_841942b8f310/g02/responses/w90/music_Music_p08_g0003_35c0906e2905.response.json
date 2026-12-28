@@ -4,7 +4,7 @@
   "translations": [
     {
       "entry_id": "4d847b8fe1f23081d0bcee4318bcf04a33646f56d10bebbdfa549fc5e4f6ccd3",
-      "en": "Story Event Theme\n- \"Ai-Love Escape★\" / \"This Is the Final Quest★\" arrangement -\n\nDuration / 01:45\nComposer / 梯拓哉 (Cygames), IM.Lab\nArrangement / Ren Tsukagoshi"
+      "en": "Story Event Theme\n- \"Ai-Love Escape★\" / \"This Is the Final Quest★\" arrangement -\n\nDuration / 01:45\nComposer / Takuya Kakehashi (Cygames), IM.Lab\nArrangement / Ren Tsukagoshi"
     },
     {
       "entry_id": "63679c732f055071d421c6e52601b44b9e2df4b601f43f300b057c4f7b37d37d",
@@ -16,7 +16,7 @@
     },
     {
       "entry_id": "1ce3757f593c8849bb1f8770b483d9794ec4f7799d88fd475b53b36fd1cceeab",
-      "en": "Character Song\n\nDuration / 01:24\nVocals / [[G_F_1113]](鬼頭明里)\nLyrics / 岩井彩夏 (Cygames)\nComposer / 梯拓哉 (Cygames)\nArrangement / 梯拓哉 (Cygames)"
+      "en": "Character Song\n\nDuration / 01:24\nVocals / [[G_F_1113]](Akari Kito)\nLyrics / Ayaka Iwai (Cygames)\nComposer / Takuya Kakehashi (Cygames)\nArrangement / Takuya Kakehashi (Cygames)"
     },
     {
       "entry_id": "afa8d73c7dbc3adec311ddd5cbbce39b8afa23622df865f16dc155fcd1433b72",
@@ -24,7 +24,7 @@
     },
     {
       "entry_id": "22aa3ca690de37948cb227caf7abee14cf5ee9bde97fd8e9486f049c7f2e9d4d",
-      "en": "Story Event Bonus Content\n- \"Ai-Love Escape★\" arrangement -\n\nDuration / 01:48\nComposer / 梯拓哉 (Cygames)\nArrangement / 古見千桜子(Cygames)"
+      "en": "Story Event Bonus Content\n- \"Ai-Love Escape★\" arrangement -\n\nDuration / 01:48\nComposer / Takuya Kakehashi (Cygames)\nArrangement / Chisako Komi(Cygames)"
     },
     {
       "entry_id": "7929d227bf1f7ef3416d3956616641d44634ad34bdbe7920b67f2faa0a86493f",
@@ -108,11 +108,11 @@
     },
     {
       "entry_id": "09c611ad7cf6a85d4081e3de51452325921e7112a1fb8510728ba141743ae696",
-      "en": "Purgatory Rebellion Boss Battle\n- \"Yes! Precious Harmony!\" arrangement -\n\nDuration / 02:49\nComposer / Sosuke Takao(F.M.F)\nArrangement / 中川峻彰"
+      "en": "Purgatory Rebellion Boss Battle\n- \"Yes! Precious Harmony!\" arrangement -\n\nDuration / 02:49\nComposer / Sosuke Takao(F.M.F)\nArrangement / Toshiaki Nakagawa"
     },
     {
       "entry_id": "31da6b82ed476cf4cf8971630849054d679258fa009948ef69ebfd68ae5aa2d9",
-      "en": "Character Theme\n\nDuration / 01:47\nComposer / 中川峻彰\nArrangement / 中川峻彰"
+      "en": "Character Theme\n\nDuration / 01:47\nComposer / Toshiaki Nakagawa\nArrangement / Toshiaki Nakagawa"
     },
     {
       "entry_id": "cec0a9933c04bc4231a96e16f0d9d1e9700fd4b1a0b8a877ae0394bf0ec1af7a",
@@ -132,7 +132,7 @@
     },
     {
       "entry_id": "51fa27bfb90de06e0717b832dc2eb31a20860ac7b862b680824a99219ed915b9",
-      "en": "Story Event Theme\n- \"Dance in the Fragrance\" / \"アルケス錬金堂\" arrangement -\n\nDuration / 01:37\nComposer / 山本真央樹, Yamato Koide(Cygames)\nArrangement / Yamato Koide(Cygames)"
+      "en": "Story Event Theme\n- \"Dance in the Fragrance\" / \"Alces Atelier\" arrangement -\n\nDuration / 01:37\nComposer / Maoki Yamamoto, Yamato Koide(Cygames)\nArrangement / Yamato Koide(Cygames)"
     },
     {
       "entry_id": "eb948a4fa1eae03c33bfb58a4e4823866d0517bd07aabd64fdf2b15609b963af",
@@ -140,7 +140,7 @@
     },
     {
       "entry_id": "8d51fa12b7c9b01c749dd665b14327b8f9c482a3d361ef441a81cdfb91a0c206",
-      "en": "Character Song\n\nDuration / 01:24\nVocals / [[G_F_1098]](日笠陽子)\n　　　[[G_F_1132]](鈴代紗弓)\n　　　[[G_F_1059]](青山吉能)\n　　　[[G_F_1088]](井上ほの花)\nLyrics / 児玉雨子\nComposer / 山本真央樹\nArrangement / 山本真央樹"
+      "en": "Character Song\n\nDuration / 01:24\nVocals / [[G_F_1098]](日笠陽子)\n　　　[[G_F_1132]](鈴代紗弓)\n　　　[[G_F_1059]](青山吉能)\n　　　[[G_F_1088]](井上ほの花)\nLyrics / Ameko Kodama\nComposer / Maoki Yamamoto\nArrangement / Maoki Yamamoto"
     },
     {
       "entry_id": "dac3547c6d369a6535beaa9e14330bd9d7b3267f7c167f3adbceb7ac7bed80b9",
@@ -148,7 +148,7 @@
     },
     {
       "entry_id": "4106f2dc4fdb48a6c251c2ed92bc96d6f792de79fd3efa358a0b809e7b985137",
-      "en": "Story Event Bonus Content\n- \"Dance in the Fragrance\" arrangement -\n\nDuration / 02:01\nComposer / 山本真央樹\nArrangement / Enarak(Cygames)"
+      "en": "Story Event Bonus Content\n- \"Dance in the Fragrance\" arrangement -\n\nDuration / 02:01\nComposer / Maoki Yamamoto\nArrangement / Enarak(Cygames)"
     },
     {
       "entry_id": "7bcdcb01a1968023fd54f36d88484b67439229b7af4a3bc75bd2bf72102143d0",
@@ -176,7 +176,7 @@
     },
     {
       "entry_id": "c63737cb9ebb7793f6c3506d2fa4333652b499d48575cd4daea313b7122a9f6f",
-      "en": "Character Song\n\nDuration / 01:20\nVocals / [[G_F_1122]] (ファイルーズあい)\n　　　[[G_F_1135]] (石見舞菜香)\n　　　[[G_F_1102]] (花井美春)\nLyrics / 岩井彩夏(Cygames)・Haruka Sato(Cygames)\nComposer / Shuhei Sekine(Cygames)\nArrangement / Shuhei Sekine(Cygames)"
+      "en": "Character Song\n\nDuration / 01:20\nVocals / [[G_F_1122]] (Ai Fairouz)\n　　　[[G_F_1135]] (Manaka Iwami)\n　　　[[G_F_1102]] (Miharu Hanai)\nLyrics / Ayaka Iwai(Cygames)・Haruka Sato(Cygames)\nComposer / Shuhei Sekine(Cygames)\nArrangement / Shuhei Sekine(Cygames)"
     },
     {
       "entry_id": "a832059347222989f1b8efc01b4a5050b200bb79041f9bfa214f4e7c6ee7747e",
@@ -196,7 +196,7 @@
     },
     {
       "entry_id": "47b143b6bc9098dd179c55f5eca511a45680c7c8e65f4e0b9e1be0b2006edc13",
-      "en": "Ultimate Alchemy\n- \"アルケス錬金堂\" arrangement -\n\nDuration / 02:05\nComposer / Yamato Koide(Cygames)\nArrangement / Enarak(Cygames)"
+      "en": "Ultimate Alchemy\n- \"Alces Atelier\" arrangement -\n\nDuration / 02:05\nComposer / Yamato Koide(Cygames)\nArrangement / Enarak(Cygames)"
     }
   ]
 }
