@@ -1,0 +1,206 @@
+{
+  "workpack_id": "battlepass_BattlePass_p02_g0003_018abe34b928",
+  "binding_sha256": "018abe34b9283100287016f144055e8718a54df84ea3a838860a6d27d9f22317",
+  "translations": [
+    {
+      "entry_id": "12b4d70dff0bc166ca2aa309d4d77400afb8c769030f39db795eecffaa96395d",
+      "en": "Challenge the boss 10 times in Abyss Battle."
+    },
+    {
+      "entry_id": "6057ede7467470f643509b43c851b80e1f2a98560a221a7607bee57393256672",
+      "en": "Challenge the boss 20 times in Abyss Battle."
+    },
+    {
+      "entry_id": "fb4f1829b10637ca8735f0318b96fa24984fae286e69220bd46fffacb0f4e9a6",
+      "en": "Challenge the boss 30 times in Abyss Battle."
+    },
+    {
+      "entry_id": "76eeae2d69d1232fecd6c069eb10c48ed885e87aa0a099bc1a15ebc348f1c234",
+      "en": "Challenge the boss 40 times in Abyss Battle."
+    },
+    {
+      "entry_id": "265651bbb97d19dbc1d826115741ca9765fad3011ae1847b2cc192493aa8d7fc",
+      "en": "Challenge the boss 50 times in Abyss Battle."
+    },
+    {
+      "entry_id": "ad8fde1eaa2e0eee6fb2d74b80247abc285a607fbd82d10b203dc4ab8ec5bda4",
+      "en": "Challenge the boss 60 times in Abyss Battle."
+    },
+    {
+      "entry_id": "df82cef463385c19ed9ac4f5543e9694ee2ef79f8f97e932b8d4545f80d5b93d",
+      "en": "Earn 1 billion points in Abyss Battle."
+    },
+    {
+      "entry_id": "a08c2e512e26597a28aec964d0a5d173f3690d5a0e460089e505fe91e7bfe478",
+      "en": "Earn 5 billion points in Abyss Battle."
+    },
+    {
+      "entry_id": "ed71ef7f2232ffde7af3edd04ece7167b72361fd5718250a81bfe5a6184855f0",
+      "en": "Earn 10 billion points in Abyss Battle."
+    },
+    {
+      "entry_id": "24beb1266c59eab1cecab584f3b3266d7c8b3181fa0a5927ce2e0c52d575eeb7",
+      "en": "Earn 15 billion points in Abyss Battle."
+    },
+    {
+      "entry_id": "14dacd3f295dd8f6a8a82b8944e150b5bac781d9ced3063b699b87e28a6992f1",
+      "en": "Earn 20 billion points in Abyss Battle."
+    },
+    {
+      "entry_id": "535819585d4dc2b0a4f5415ad13901e68cb3d0598e894bb085dd2362603ff8e4",
+      "en": "Earn 50 billion points in Abyss Battle."
+    },
+    {
+      "entry_id": "bc6ba3c52b4ebb4e6fa2bdb685e056799fbbe625146db51bc62b9093a47d4ed2",
+      "en": "Clear Event Quests 10 times in total (excluding reruns)."
+    },
+    {
+      "entry_id": "543ca19392b4d6c5a64963acaf992dcc88926ee82945838dd7a2c8090ee20ae7",
+      "en": "Clear Event Quests 30 times in total (excluding reruns)."
+    },
+    {
+      "entry_id": "92888d088e4146457230026a59fe6460250555b051b855d1d9efc0ca22b1057e",
+      "en": "Clear Event Quests 50 times in total (excluding reruns)."
+    },
+    {
+      "entry_id": "d5e9d4fec4337a41dbe0a5af2ba89894c8f4d797ee6ee743fbcfce2562580eb9",
+      "en": "Clear Event Quests 100 times in total (excluding reruns)."
+    },
+    {
+      "entry_id": "5d234da3802d7b22006007556168717cec859b18a8dc9baa2ee0fcd1276feb2f",
+      "en": "Clear Event Quests 150 times in total (excluding reruns)."
+    },
+    {
+      "entry_id": "139b427a747d53c9529e854b5656f59895c582a9cf9037fc82f70baa19e6fd8e",
+      "en": "Clear the Story Event Boss Battle (SCENARIO) (excluding reruns)."
+    },
+    {
+      "entry_id": "aebf800c777ab89ef7969155275f640c978d350d7816d28d8521ed4a94964d3d",
+      "en": "Clear the Story Event Boss Battle (SPECIAL) (excluding reruns)."
+    },
+    {
+      "entry_id": "4633cf516a960f090ecb8ea24137bea82d170b274f4098f9aa6ad534d333e9b8",
+      "en": "View the final episode of the Story Event (excluding reruns)."
+    },
+    {
+      "entry_id": "6b886f375c4280e3d5629fae769bf9f8148b35afa146730f046e70e77922ab13",
+      "en": "Clear Boss Battles 30 times in Elpis Demon Battlefront."
+    },
+    {
+      "entry_id": "cbb97dacde2b92b21e9bc0fd27ffb3351de2307352648b1b0e8d1fde43d54dd6",
+      "en": "Clear Boss Battles 75 times in Elpis Demon Battlefront."
+    },
+    {
+      "entry_id": "84e4bb7934ee235a2cc907087e9db80d6a514606158fb48fe0dab2c75d99a1d7",
+      "en": "Clear Recollection Battle - Supreme in the Recollection Battlefield 3 times."
+    },
+    {
+      "entry_id": "ca2a9eb2047636d14631e3af855794c22c238f7bff00dd4e404ecad78db510b3",
+      "en": "Clear Recollection Battle - Supreme in the Recollection Battlefield 6 times."
+    },
+    {
+      "entry_id": "da74df1c14c6d476e5eb1cb3dd4da76ecc713466cb6454a8c220099f8d18393a",
+      "en": "Clear Recollection Battle - Supreme in the Recollection Battlefield 9 times."
+    },
+    {
+      "entry_id": "1f4a23f57302e37e129b68c1a3b3e216c185b0a8caac3ed93d9c9e4cf722c8f3",
+      "en": "Clear Recollection Battle - Supreme in the Recollection Battlefield 12 times."
+    },
+    {
+      "entry_id": "30a99d2842f4d9c00db20cc68c1dbaa3ef9468c6d4a09236dfe66b8a61ef670f",
+      "en": "Clear Recollection Battle - Supreme in the Recollection Battlefield 18 times."
+    },
+    {
+      "entry_id": "95c6fa027adea14abfbadc43704626d462a1ab55e22ce7a830afea0ea0a4a7ac",
+      "en": "Clear Recollection Battle - Supreme in the Recollection Battlefield 27 times."
+    },
+    {
+      "entry_id": "96f7f68cbe8141ed9895042d13c3486cbf3908f288656e459f6ceabbcf2219c6",
+      "en": "Earn a total of 9 stars in Battle Stadium."
+    },
+    {
+      "entry_id": "2bd7b85dd05934db2cd312576ff95f416c902f105c6db2aecf6ac93bbcfbb15b",
+      "en": "Earn a total of 18 stars in Battle Stadium."
+    },
+    {
+      "entry_id": "9da1b4c3d86e3d4f0626e75fc7525ed6604a6385d8c0026298683da25e63f17c",
+      "en": "Earn a total of 27 stars in Battle Stadium."
+    },
+    {
+      "entry_id": "560570c2f08b0dc8ab5ddf4a7f6b0252cbc78461322f7407a363d8665df97dd8",
+      "en": "Earn a total of 36 stars in Battle Stadium."
+    },
+    {
+      "entry_id": "123edc6de9db8ae50ba80804037c38fd6a8f28fbf4287d349a51057e08f90977",
+      "en": "Earn a total of 45 stars in Battle Stadium."
+    },
+    {
+      "entry_id": "3b30acac21be8faec1841c56e5f7ad206744ad3c9827061717e52198d38d08e4",
+      "en": "Earn a total of 54 stars in Battle Stadium."
+    },
+    {
+      "entry_id": "526b01974fd9cf404899bf3de6b61fb33badd2293899eade63099deb56ccc69c",
+      "en": "Defeat bosses 5 times in total in Raid Battles (all difficulties count)."
+    },
+    {
+      "entry_id": "a378677279c0f0b58d8acc90626d7e78cd78d38fec08d05cf10f41dffdf926ab",
+      "en": "Defeat bosses 25 times in total in Raid Battles (all difficulties count)."
+    },
+    {
+      "entry_id": "4784ebd0933b4f99560e799a5d6f2b2865c161455b54626163c90eb18eb3b41f",
+      "en": "Clear 10 battles in the Special Dungeon."
+    },
+    {
+      "entry_id": "8eb59879f839e4dbc2b8ba1254c42b60770a54104620b9dc26fe51e6c4197800",
+      "en": "Clear 20 battles in the Special Dungeon."
+    },
+    {
+      "entry_id": "8a6ff83eefd717eb0ae9e4f3d6ec97245d47ce108af6e7c1c2d528c6ed04bd48",
+      "en": "Clear 30 battles in the Special Dungeon."
+    },
+    {
+      "entry_id": "bbfb32470f4fa58c5c91b353334924efeec2da4fe88b0780b0ca6e9cb056c080",
+      "en": "Clear 40 battles in the Special Dungeon."
+    },
+    {
+      "entry_id": "b0fc9e10009bc5c3050f7febaf84d8a53abae8c089369aaa3ee544b7247e103d",
+      "en": "Clear 50 battles in the Special Dungeon."
+    },
+    {
+      "entry_id": "147522757417f0b0a6182c71150eb02e72a3c885db8fdd830cbbbcdb4e09c48c",
+      "en": "Challenge [[G_F_1020]] once in \"End Vision: Phantom Dragon Showdown.\""
+    },
+    {
+      "entry_id": "d0063820871c1529a4e7f84f8af3dceea261de1bc5430f909b587c4d05612b5f",
+      "en": "Challenge [[G_F_1053]] once in \"End Vision: Phantom Dragon Showdown.\""
+    },
+    {
+      "entry_id": "3551b809c312eb3e0bf6cfb6415fdcc23d656ad88859df074ac823f2eb0af491",
+      "en": "Challenge [[G_F_1190]] once in \"End Vision: Phantom Dragon Showdown.\""
+    },
+    {
+      "entry_id": "1c38f790789d7a66619bdcda901e51418ada2929823a0747921a6b88351bf118",
+      "en": "Challenge [[G_M_1188]] once in \"End Vision: Phantom Dragon Showdown.\""
+    },
+    {
+      "entry_id": "687b9056a91dd0829a6358428c6eeadf88e9e0b6d5d961f1d83ec03149439937",
+      "en": "Challenge [[G_M_1041]] once in \"End Vision: Phantom Dragon Showdown.\""
+    },
+    {
+      "entry_id": "d0ea56cf94540672daef4f07c28ab1970f68f68e3de24a9d726770fa0ac4b910",
+      "en": "Challenge Vision Empress and Sol Dragon once in \"End Vision: Phantom Dragon Showdown.\""
+    },
+    {
+      "entry_id": "6d738124b2be9e253ebd23b6df97c41c21be06efc2f2b377968683f4b63db4c4",
+      "en": "Clear 10 Main Quests (including Part 4), Event Quests, or Side Quests."
+    },
+    {
+      "entry_id": "11cb06b71884b067d95d9430f9ca2e8e671024ebcd83309390b6e9a787551abf",
+      "en": "Clear 10 quests in the Part 4 Main Quest \"Stormy Landosol.\""
+    },
+    {
+      "entry_id": "4b1989fc5c0d6dda245cf3831c640d8d30c468afe15b0ac06e501eb2562339e0",
+      "en": "Clear 30 quests in the Part 4 Main Quest \"Stormy Landosol.\""
+    }
+  ]
+}
