@@ -1,0 +1,198 @@
+{
+  "workpack_id": "dawnlabyrinth_DawnLabyrinth_p09_g0003_2806ef3e4969",
+  "binding_sha256": "2806ef3e49694a95ef548aad6a63abe4dcefadbf01bbf604af11886d369e597f",
+  "translations": [
+    {
+      "entry_id": "32090c020fb1932e0e4fc9ace383ce10689a9723312f0733dbaef63eba21ccfe",
+      "en": "Earth Destruction"
+    },
+    {
+      "entry_id": "6e3576501a7c48f1c0c002e48929c0936504720bf285d524e81d117e459a5511",
+      "en": "Gauntlets containing the core energy of the earth, sleeping deep within the Labyrinth.\nEach swing seems capable of destroying the world, greatly enhancing normal attacks."
+    },
+    {
+      "entry_id": "bc74b3dcc913ee958e5756ff4adb74e6fedd095744d8863381f875a820fab507",
+      "en": "Normal Attack Enhancement +90"
+    },
+    {
+      "entry_id": "055e9ce49c64a801c9cf6ee07eb189cfa7de0b0f06bbd9a7c42d647fad2fb644",
+      "en": "Judgment Arrow"
+    },
+    {
+      "entry_id": "0b20e7f84aefbb44de5ccd44e8ffb28c04fc13e2e88a4a50fc8f391154415254",
+      "en": "A sacred bow that judges sinners, sleeping deep within the Labyrinth.\nIts chosen wielder receives the blessing of the divine wind and pierces an enemy's vital spot in an instant without mercy."
+    },
+    {
+      "entry_id": "f4b4282560af4378aa8902f34e2eaba4a829208525ac3d4798fbdaa46570feac",
+      "en": "Physical/Magical Crit Rate +30%"
+    },
+    {
+      "entry_id": "bfaefc1f78abd27d0aa7ac8744392070030111033c9f68a3e9e5b4e0710127c1",
+      "en": "The Harvest"
+    },
+    {
+      "entry_id": "cfbf3f20ed3d77637ce6cd0359898bc927a33b14ec2742f4dbf0236699f5e50d",
+      "en": "A golden great axe sleeping deep within the Labyrinth.\nThe souls of its harvested prey fuel its blade, making it shine ever more brilliantly."
+    },
+    {
+      "entry_id": "b2a80056fbe1a8dc8aae0cb892e1be2417659e7026d7b56d85aabb0d25017f81",
+      "en": "HP Absorption +30"
+    },
+    {
+      "entry_id": "193f6808f957c336aeb40e961d6aa0b482f6bccfa4463177c4ca92f6cb4bc5e5",
+      "en": "Celestial Age"
+    },
+    {
+      "entry_id": "4284bdbe84c40a7c1aeede527f86c2bc4ce2c75b6bf82a903ddd0a16e41dfbe9",
+      "en": "An eternal relic left in the deepest part of the Labyrinth.\nPassed down among holy knights since the divine war, it shares its immortal power and memories of battle with its wielder."
+    },
+    {
+      "entry_id": "85dbd434ac9ac64a4303eb493b813fd6772a4ce8853b8919e1ca48ffe4861307",
+      "en": "Normal Attack Enhancement +500\nHP Absorption +50"
+    },
+    {
+      "entry_id": "87cc774d920f185bbf5df731474f4d50bb136b5eb9f036dfa79c94c89ea42739",
+      "en": "10% chance to get 1 ★3 Labyrinth Relic"
+    },
+    {
+      "entry_id": "2ad6499a84223951b1d4059762d23e79d2ecc68be32863ef6ad018282368c675",
+      "en": "One last round!"
+    },
+    {
+      "entry_id": "06d2a9712c88c8485c558a85f40d298f315bfc88a000d5e3f60732a3a374e498",
+      "en": "50% chance to get 2 All-Select Signs"
+    },
+    {
+      "entry_id": "b39b069095feb5ac0513bd41214ac30cee1f4a20daa254ce0ccda7be3573feb5",
+      "en": "Hehe~\nJust a little longer..."
+    },
+    {
+      "entry_id": "218f91948cc451bcd73ecc918dc4ad1f11209ae0b52b92c8659b319b555a722f",
+      "en": "Random Role Select Signs ×2"
+    },
+    {
+      "entry_id": "7c15a7211e38fa1d314a0529399d52bf785ee8300cdb63b185d2ae3135e8452a",
+      "en": "You can't eat that much!"
+    },
+    {
+      "entry_id": "a8e00a4fd54dbcad965dffbe7fc1014adca6179723b067b2c203cfbc64779049",
+      "en": "50% chance to get 8,000 Alpha Lupi"
+    },
+    {
+      "entry_id": "2c3510c55d5b83e222100940dc9754802a47af5c84d2d00ed39274789c329f70",
+      "en": "I haven't lost once today!"
+    },
+    {
+      "entry_id": "50e6f628385e6c0250f6b0adbbf390035428180f1d907878f6df3d2504309ef1",
+      "en": "Maybe it's time to stop..."
+    },
+    {
+      "entry_id": "ca13985c3dab0d389ab657efb389869a4a5ad5fa0bcfc03d11dfffebad5e0c5b",
+      "en": "Ultimate Awakening Amulet"
+    },
+    {
+      "entry_id": "5b6b17cce7e23eae9a2afeced4978e1f1ce431d5cd3ac6328aee7e40ca6a3c08",
+      "en": "An earring that seals the power of the blazing sun, sleeping deep within the Labyrinth.\nIt awakens latent potential to its limit and greatly increases enhancement power."
+    },
+    {
+      "entry_id": "0137233855469d1a531ac46d3c0027ba8a83df2ba7e6a4dc4a27a2057c653813",
+      "en": "Buff Enhancement +90"
+    },
+    {
+      "entry_id": "6b69493f63c804c3a7e7bce98a5c7e4d26863d1d46fa5ba85e2e9792ebea3637",
+      "en": "Argyrus, the Blade-Repelling Armor"
+    },
+    {
+      "entry_id": "efadf4cc5c913caf53b28aecd441c8c64697beb5b29bef978e6b500e226041d1",
+      "en": "Platinum armor sleeping deep within the Labyrinth.\nIts white dragon-scale plating gathers the power of allies, enabling a peerlessly powerful strike."
+    },
+    {
+      "entry_id": "0b688a4236afa758781b1141d36f67de683ec390a9111d6169e41ea87c0fedfe",
+      "en": "Physical/Magical ATK Up\n(15 × the front character's Physical DEF)"
+    },
+    {
+      "entry_id": "435899456fa5b6219eb52a02f5c993c327b8daf9fa7de2970d01bc1232c9c98d",
+      "en": "Scarlet Blossom Granat"
+    },
+    {
+      "entry_id": "58b28d1113504c4cb7cbdcd2a405f990b9d3a01636d6c2bc5f0abeb3b256cc0f",
+      "en": "A dress crafted as a symbol of opulence, sleeping deep within the Labyrinth.\nThe blessing of its deep-red flowers converts the wearer's absolute magical power into attack power."
+    },
+    {
+      "entry_id": "d03d622f9f1d651809fb15a001c32549ac7d6a268be904f8092fddc83139c6b7",
+      "en": "Physical/Magical ATK Up\n(15 × the front character's Magical DEF)"
+    },
+    {
+      "entry_id": "3ed2ce18acbe2b1bce1b9f5e9efafd4ac9419a0d4842d783faa0cae2eb011b5f",
+      "en": "Gloria, Radiant Emperor Dragon"
+    },
+    {
+      "entry_id": "e9f7546ef05ed1bb8fa66fb584a2cddfd8232ea82d3a3f94f38c99a46054907b",
+      "en": "A greatsword imbued with the power of the light dragon, sleeping deep within the Labyrinth.\nEach swing recalls the wings of past glory and releases an aura of ultimate supremacy."
+    },
+    {
+      "entry_id": "66e248159edf600155ad716221578dc335812c79e84f755a2c17790a0a5e93b4",
+      "en": "Physical/Magical ATK +60%"
+    },
+    {
+      "entry_id": "5fd47cae0528d50e0ac02d42eb24f32c2ff2047f4ba72d45eb597ccccbc753ba",
+      "en": "Hanadeshiko of Graceful Blossoms"
+    },
+    {
+      "entry_id": "fb77f57496fe3def896b3bb7712d6961eb97a9cf715ceaebc325a5e8977738e7",
+      "en": "A sacred armor passed down in the eastern lands, sleeping deep within the Labyrinth.\nIts crystal-clear sheen grants the wearer the blessing of flowers and strengthens their defenses."
+    },
+    {
+      "entry_id": "8694e4b7290155f4ed99c2cbe9ca1f441ac8562545470d636b6daffa18b560cd",
+      "en": "Physical/Magical DEF +30%"
+    },
+    {
+      "entry_id": "22b90c4260dac3d05abcc3c012b2140daeb93983d2674a070529e5bb45aa6f96",
+      "en": "Zenith Blade, Crown of Heaven"
+    },
+    {
+      "entry_id": "08a98995f58663110cd030b710eab28ea4ca278af18a68bf1cbdcf01f2b30724",
+      "en": "A peerless, undefeated greatsword standing in the depths of the Labyrinth.\nWhoever takes it from its pedestal gains the omnipotence of one crowned by the heavens and the strength to rout a thousand armies."
+    },
+    {
+      "entry_id": "37d9307f01404429e99c5cbe436aacf0ff64596a2faa409efff4f4eef3163ee2",
+      "en": "At battle start, deploys a Physical/Magical ATK Up field (current value +50%)"
+    },
+    {
+      "entry_id": "3af13f574a74e44538848365377c12e714368df2268232599251c4f205320851",
+      "en": "Fairy Spirit Staff: Healing Light"
+    },
+    {
+      "entry_id": "735fa1bb7bf5090619319f6f6775b009494d7a165d312154ff9d71e37a8a5ec4",
+      "en": "A staff sealing the radiance of fairies, sleeping deep within the Labyrinth.\nInfinite vitality pours from its jewel, and its amplified healing power relieves all suffering."
+    },
+    {
+      "entry_id": "6469f57f8419810c2d86a460c672e14e845dc6e151a1d9207ee8cf7d63dc3d0f",
+      "en": "Healing Enhancement +30"
+    },
+    {
+      "entry_id": "a4fe10b80d37587440b3390e17eac0558f5d86a2b12949047e74a27fcb20e331",
+      "en": "Springing Life Ring: Abundance"
+    },
+    {
+      "entry_id": "ebfd3e7335708fb30b792bbf022b759360f5874fa3e2349ddd9bff527253c07f",
+      "en": "A verdant ring sleeping deep within the Labyrinth.\nIt recalls a paradise overflowing with abundance and grants the wearer boundless vitality."
+    },
+    {
+      "entry_id": "b79dede14df138c016fff568df47b57805e2a9613a35a9024d52b0f2483ed9eb",
+      "en": "HP +30%"
+    },
+    {
+      "entry_id": "655bb0a4812c0f4393a62c5c279cb880e3d3be182309d0a6972a64e1a4241af6",
+      "en": "White Radiance Armor: Rampart"
+    },
+    {
+      "entry_id": "3b6b4f7fbb6d9d14bd4461a90b4ccf2f5c2e843ca58ca68c95ba12230724b541",
+      "en": "Platinum armor radiating a brilliant white light, sleeping deep within the Labyrinth.\nIts manifested wings respond to the wearer and deploy a barrier that blocks physical attacks."
+    },
+    {
+      "entry_id": "4d4b7d15c5afb5916d9af50e0aa3bd4e84fcf630d2b3e3175fbf0866f2e3cfd3",
+      "en": "Every 15 seconds, deploys a Physical Nullification Barrier (nullifies damage equal to 1,500 × Guard stacks)"
+    }
+  ]
+}
