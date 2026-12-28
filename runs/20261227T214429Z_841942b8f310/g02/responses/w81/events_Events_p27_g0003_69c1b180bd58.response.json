@@ -1,0 +1,38 @@
+{
+  "workpack_id": "events_Events_p27_g0003_69c1b180bd58",
+  "binding_sha256": "69c1b180bd585a32844b28916d46c1a60d9409800808b6aea6b1640a9a7bedce",
+  "translations": [
+    {
+      "entry_id": "9e18d4e39005978b1d5f58a02458518fc7eb6381a08e69a6aec22ba87d4678f5",
+      "en": "Defeat Burst Time Rabe once (Very Hard only)."
+    },
+    {
+      "entry_id": "88c0733c26f156f5bd69d69b05a9b5515dd1ed974ef6cff498bed49fdc93f1d1",
+      "en": "Complete Homework 5 times (all difficulties)."
+    },
+    {
+      "entry_id": "bfa4e1c54ea64487bf8c4cfa8a52fb830637d947a3cd8e5ea74745a543c69508",
+      "en": "Complete Homework 10 times (all difficulties)."
+    },
+    {
+      "entry_id": "b42ec8f007ab4739d87e618f4546c793b5236dcfd18888d19324771177fc50be",
+      "en": "Complete Homework 15 times (all difficulties)."
+    },
+    {
+      "entry_id": "fad7e98834cbd2d3b2cb963d1d7e8a8d7eb6c11e5bebd6b7f35234899cc8fff3",
+      "en": "Complete Homework 20 times (all difficulties)."
+    },
+    {
+      "entry_id": "0064e51040787ef3369074c3931e4934734f0e05188fa671f48284ae5054f8f8",
+      "en": "Complete Homework 25 times (all difficulties)."
+    },
+    {
+      "entry_id": "4ce0ee9b72d25b39a4d9efa6ddaebeef58f3a99cfa6c03930415593aaf380531",
+      "en": "Complete Homework 30 times (all difficulties)."
+    },
+    {
+      "entry_id": "ad262e3e4a4fb197396c60eb4d2be299a869478da74dfee88d7799c8bb8d8291",
+      "en": "Defeat Dr. Giggle once (Very Hard only)."
+    }
+  ]
+}
