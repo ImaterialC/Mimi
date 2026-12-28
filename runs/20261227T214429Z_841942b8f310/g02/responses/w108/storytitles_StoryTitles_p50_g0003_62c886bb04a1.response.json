@@ -1,0 +1,206 @@
+{
+  "workpack_id": "storytitles_StoryTitles_p50_g0003_62c886bb04a1",
+  "binding_sha256": "62c886bb04a139f55370aa5d0ae5126e3c4c043935686da515172bfd10fd525b",
+  "translations": [
+    {
+      "entry_id": "4b5f47f4c96a3c3ce65781ae6dcedabad71b89d4821c9b4c5b601d1d65a02eb7",
+      "en": "[[G_PL_1142]] Episode 2"
+    },
+    {
+      "entry_id": "7c93b03d6998f240e877dd538dabbc30c7fa3649312501d3e2a6365e7650fb48",
+      "en": "An Extra-Sweet Life Together"
+    },
+    {
+      "entry_id": "69455777acfdc5e6ad94d6499c10ea9c7131fb6ea059bde72abdfcfd2cf5488c",
+      "en": "Episode 3 of [[G_PL_1142]]"
+    },
+    {
+      "entry_id": "46033d5828d20c503c3b0c61139aa7c6e346cb3bac1c906b77a71714025315b4",
+      "en": "[[G_PL_1142]] Episode 3"
+    },
+    {
+      "entry_id": "8379304e8f7591c76b3653bbf014e4faf7125d64e4e73bae3828e0d2c0807714",
+      "en": "A Sibling Triangle"
+    },
+    {
+      "entry_id": "f4a566ab1e7c2894016320a45a3b242b0b7f169e7a567cb0197ebc2318741d26",
+      "en": "Episode 4 of [[G_PL_1142]]"
+    },
+    {
+      "entry_id": "bb90d218070fcdbca010c8cbb4fc00e1cbec78c6aedda0f24f0020cb7016ac59",
+      "en": "[[G_PL_1142]] Episode 4"
+    },
+    {
+      "entry_id": "46c70f6cb671845c72bb9be28d9f201b1d027bf84a23c2f3f361ce44a90ffe8d",
+      "en": "A Home Built on Bonds"
+    },
+    {
+      "entry_id": "a46b69e5440a5fae6e3f1301b01232e4e73c8f0ccc5e5dc40492d44f6c5045b9",
+      "en": "[[G_F_1023]] (Princess) Episode 1"
+    },
+    {
+      "entry_id": "d75551bdd5265a1e60609d2482c489f7f251ab057beabb618a191dd1868f4c03",
+      "en": "Joining Hands Once More"
+    },
+    {
+      "entry_id": "80e187c78d30e0f6edff94e86fe01eb3d24b32a5b95498c913c6bd578f779479",
+      "en": "[[G_F_1023]] (Princess) Episode 2"
+    },
+    {
+      "entry_id": "1bf332a150dea909bcba352ebac11bce571bc2b4b1037a4e63232085049a6c6a",
+      "en": "[[G_F_1023]] Returns to Landosol"
+    },
+    {
+      "entry_id": "f311033b24b00ae0cc0e22b044eb3aaae48a5b0aeb15105fefe695e3b1562f30",
+      "en": "[[G_F_1023]] (Princess) Episode 3"
+    },
+    {
+      "entry_id": "57560f54c0422b763845b42ef977831293e441bfd15eeac94ca5d89a5c2ac24c",
+      "en": "[[G_F_1023]] Trains with Her New Little Sister"
+    },
+    {
+      "entry_id": "147b3ea8a6cc5bff1de382db045031554c84969ab2c214159459580eaa9df24b",
+      "en": "[[G_F_1023]] (Princess) Episode 4"
+    },
+    {
+      "entry_id": "3a4ad8ebeafe0f4b05b0dec8437c81f5861573561ceada564b9897637284255e",
+      "en": "Melting Ice"
+    },
+    {
+      "entry_id": "39e551b39e5ebd62a689f34f24b19b521beb6b68f496fb3a1fdd841e90f1f0ad",
+      "en": "Spica"
+    },
+    {
+      "entry_id": "40d14538b0e0e1ecec110b947b1e1165dfeede7e591dd43fcccc6913271b03f8",
+      "en": "Spica's Tale"
+    },
+    {
+      "entry_id": "e3f4a6fe97a024a28f414e1d3c1d272c4490af91151ea8d849ad58b7176d2ac5",
+      "en": "Obedience Outside, Defiance Within"
+    },
+    {
+      "entry_id": "a76b3db4f0e352587e07f27b93879f522eaa5597b42e3cafa0ca25c7674736f2",
+      "en": "The Legion's Schemes"
+    },
+    {
+      "entry_id": "be0cc6bbd083630ad892633fb3ef919b6bad480e15d33be3f0e8324e221346fd",
+      "en": "Bone Calamity Strikes"
+    },
+    {
+      "entry_id": "52e6c04cbfd77455cd28f0aa06bc4696e612d7a436da174bc6fcc070d19c04fa",
+      "en": "A Jade Tombstone"
+    },
+    {
+      "entry_id": "e4f53bc11a9c482d0fdaa0ecbe7e307c27a4e6cab7b1890744f1404cdda3a92d",
+      "en": "By Your Side"
+    },
+    {
+      "entry_id": "f85a8d36a3734233a7a94f885bc8da78b29f30aa15c8f1555c82fd0e69b123f5",
+      "en": "Aurora of Purification"
+    },
+    {
+      "entry_id": "bfb4928489c01466d3d7955f13f08c1112d7d12fc0c9df5b705a268ce65bb408",
+      "en": "Sarendia Cram School"
+    },
+    {
+      "entry_id": "83df71db4c211258d2e418f441bb39f9cf88f7fcd5151041dd23572836644983",
+      "en": "Reunion and a Promise"
+    },
+    {
+      "entry_id": "f3f2e322265b96590f41ef14977c9f30e785437fcd1a6f846f570a325435766d",
+      "en": "Signs of a Storm"
+    },
+    {
+      "entry_id": "efc5f4eb800ad6a9a5af84ead22332bd25bf5e749df641f69f9938faee936662",
+      "en": "A Search in the Tower of Sol"
+    },
+    {
+      "entry_id": "43701b7444a9b7f8910d2e6880f4be3011399ba1b0d225aa62f80caf081a175e",
+      "en": "The Clinging Clutches of Evil"
+    },
+    {
+      "entry_id": "6b80da5c71ad5ac0d5fa41ec726add018e55448af9d869e815f0251948cf58e7",
+      "en": "[[G_M_1037]]'s Wish"
+    },
+    {
+      "entry_id": "e4a9731a0377ce0e074fe2fdc0c4301ce015f03ddea1fbef579fcfa530aadc5c",
+      "en": "Help from a Crepe Shop"
+    },
+    {
+      "entry_id": "4b3d4071e313a9bf619d7bda28f6e732fce985063663964abea4a8b86242570c",
+      "en": "The Targeted Piece"
+    },
+    {
+      "entry_id": "103a8a388fe718e4be2542f491b80e4bb1bd1582711f6e495ead9b3b8a86baa3",
+      "en": "Medicine"
+    },
+    {
+      "entry_id": "576a3e72fd85119392da86918544bca63ef061229d5f8efe678ae304e7227ae8",
+      "en": "Recurring Memories"
+    },
+    {
+      "entry_id": "87726a83ef0e3eb6c00375afb51ea99e2ac62f58e2df6930d5095b5002072ac0",
+      "en": "The 'All-Purpose Doll'"
+    },
+    {
+      "entry_id": "d62fc750ef224f956aeff4c202d356ae955fa5026e99e65a4cab99586e3259ed",
+      "en": "A Dream of Sudden Change, an Illusion of Revival"
+    },
+    {
+      "entry_id": "b2f205d97e23acd45026ee0e1458ab9a9cbba31fa4c1c47e1007640988d2277c",
+      "en": "Awakening"
+    },
+    {
+      "entry_id": "05c38c43af17246ac48587cb44262a665daf1c1c1af9f5587afc98c1fb7dd746",
+      "en": "Skirmish"
+    },
+    {
+      "entry_id": "007a39837bf8c5f45023c1695d623c9649c3bb6f11ce732e7e4f9c9b9f747fd7",
+      "en": "Queen Labyrinth and the Silent Dragon"
+    },
+    {
+      "entry_id": "6bc26ab468441bfc489455d686aac05e3827a6e4b5f13e734995ee3a5278fe65",
+      "en": "The Pitfall of Ingenuity"
+    },
+    {
+      "entry_id": "e9d1fce36e215811a8386b1e5b668655413f774b0ce57ad1f3a93ba7a28aeac0",
+      "en": "Another Awakening"
+    },
+    {
+      "entry_id": "880679c57dd24ea446b7f0d1aa1e2aa1b539fa13e8ecdbb8d3225b37a8ad472f",
+      "en": "And the Next Target"
+    },
+    {
+      "entry_id": "48dee1375eb3261d9a2418a392682419b09b397a8f803ea3dacfa6ba9754d0fa",
+      "en": "Could This Be Youth?!"
+    },
+    {
+      "entry_id": "d11225e33af6641f758bf48581131a7ec2754a6ae8b68e8dcbc625611d9dd144",
+      "en": "Official Duties and a Trial School Visit"
+    },
+    {
+      "entry_id": "0e3d4a7c4b847b4645a611c2e30afc2f0ad7ba1b5e9489605e6660c08d150080",
+      "en": "[[G_F_1001]]'s Dilemma"
+    },
+    {
+      "entry_id": "e2979fa288d4c6b01335ece4515b1d6293fb1d7216add80a7ebf81cc597c83ed",
+      "en": "The Alluring Pool Opening"
+    },
+    {
+      "entry_id": "e47816198ab0e24a27c741bf3c7b698f9f725c427a275486e62132f843fe6b0b",
+      "en": "Evening at the Academy"
+    },
+    {
+      "entry_id": "30003073548e07b184914b44db2716807b2b37d5627435fb8de03837ed007226",
+      "en": "Find the Mind-Control Device!"
+    },
+    {
+      "entry_id": "80d332aab9172be4dcd8b00afe500855729a27f9b4cd8b1f446a110fa9e43cce",
+      "en": "The Last One"
+    },
+    {
+      "entry_id": "a1b5fa6fc6d077d10911b7189a9ca42d73face258a431b6fa3c947d0b6239a1e",
+      "en": "As a Teacher"
+    }
+  ]
+}
