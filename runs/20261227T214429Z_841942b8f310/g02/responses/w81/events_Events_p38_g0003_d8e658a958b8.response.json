@@ -1,0 +1,14 @@
+{
+  "workpack_id": "events_Events_p38_g0003_d8e658a958b8",
+  "binding_sha256": "d8e658a958b8e9d0c010e0772b3f5cc1806612a6b5f5f62ea4d29cb98b724c08",
+  "translations": [
+    {
+      "entry_id": "9c69c894fa5082a0c488546489ea0d99bcb2460e78330c56c9fa79a0f9de7af7",
+      "en": "Defeat [[G_F_1113]] once (Normal only)."
+    },
+    {
+      "entry_id": "6e4ab214892dbec0ccb3db2fd5c4bad8596703ec3d2addd583e39140573be00c",
+      "en": "Defeat [[G_F_1113]] once (Hard only)."
+    }
+  ]
+}
