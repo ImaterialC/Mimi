@@ -1,0 +1,198 @@
+{
+  "workpack_id": "dawnlabyrinth_DawnLabyrinth_p07_g0003_79eba882ef8b",
+  "binding_sha256": "79eba882ef8b4dddfde4f79fdf5db1e0eef32ca482534597dc791bbba2c1cdec",
+  "translations": [
+    {
+      "entry_id": "9a2451f01d3cc5c8d3f76457d19be6dbd1a7d7df88d9c1e9d07b2d7385d6a436",
+      "en": "Kurenai Katana"
+    },
+    {
+      "entry_id": "7b0addbe1cb505520cc934a6920a07c682d4683366a2b01f92890a7293bf2ae6",
+      "en": "A katana-shaped relic found within the Labyrinth.\nIts beautiful blade reflects autumn's crimson leaves and further enhances critical strikes."
+    },
+    {
+      "entry_id": "96e3bceab80012bf27240223fba149143bd1a6a983e777b92c8e500cf1ed70ad",
+      "en": "Physical/Magical Crit Damage +20%"
+    },
+    {
+      "entry_id": "475b808b839a7e06739b583524fec61c77ee360d5e192caa92a0b45b18c603b3",
+      "en": "Rupture Gauntlets"
+    },
+    {
+      "entry_id": "5a98be85b51ae828e08005681d2924c0bb9f573572a4e4fd1f36bdb87a179143",
+      "en": "Gauntlet relic found within the Labyrinth.\nIt lets the wearer unleash a sharpened, powerful strike."
+    },
+    {
+      "entry_id": "b2e795de1620b55f29d94c68e3ded8cd7ce35896a855d857ae05218457bb8e7e",
+      "en": "Normal Attack Enhancement +60"
+    },
+    {
+      "entry_id": "94d84382a44fbc4cf03b925920e8b8b8d0dbb97007c77386d60077b31c85473e",
+      "en": "Sky Strike"
+    },
+    {
+      "entry_id": "6a6a2a1b1bd078ef2858c55967e67a4f686a07a7d9153c187474596bd9766ef2",
+      "en": "A bow relic found within the Labyrinth.\nIt grants the wearer the power of a fierce gale, making it easier to pierce an enemy's vital spots."
+    },
+    {
+      "entry_id": "acf2ea34955b90babccb5f3c3f5110fa67d9c50be297901e80a4b25740f972dc",
+      "en": "Physical/Magical Crit Rate +20%"
+    },
+    {
+      "entry_id": "94b846f4c6ab25b0b1b9d873f61c95ccbf9e4b93480f64a018bb35cb5e4a3dc4",
+      "en": "Inhale Axe"
+    },
+    {
+      "entry_id": "7662037f70f6d8a0c1eb50f1fe0ca0abd7ceecbc46b1c00b298f2614508e9759",
+      "en": "An axe relic found within the Labyrinth.\nIts strikes drain a prey's soul with the slightest graze."
+    },
+    {
+      "entry_id": "e80ba3540da511613913c53e5d33e6d9f150e706f6009e4b02f66685f2269bc6",
+      "en": "HP Absorption +20"
+    },
+    {
+      "entry_id": "693d3db18a314f7a46b220adc0aefbdf585c18d7a6f2b58bcd2de00abdd116c7",
+      "en": "25% chance to get 1 ★2 Labyrinth Relic\nThen proceed to the next event"
+    },
+    {
+      "entry_id": "7cf94dd91e7c6862277880f55b5550f2529ea23f5eb28d8223b4bd5b28403d6e",
+      "en": "One more try!"
+    },
+    {
+      "entry_id": "21e782923fb77522ea44f719eca0235dab130e36192d84f3746fba4c3c2d3947",
+      "en": "I'm still not full yet☆"
+    },
+    {
+      "entry_id": "87d86c36583a215f53733fa883f68242a3a523ac2d18a1ad43828a9b25535387",
+      "en": "Random Role Random Signs ×2"
+    },
+    {
+      "entry_id": "1cfa45c910398d2519c8a26b70ef524b12d6dfe8d7339130abd24d5d03563852",
+      "en": "Isn't that enough?"
+    },
+    {
+      "entry_id": "b673199f6795833908d7eaee71d89295933afdab41b6c0921c128f730d4af3e9",
+      "en": "50% chance to get 4,000 Alpha Lupi\nThen proceed to the next event"
+    },
+    {
+      "entry_id": "5dc84f2dfd5f8ad9871e0ace8bf11a47571206b0a4eed83e47788dbd56c38181",
+      "en": "It's our lucky day!"
+    },
+    {
+      "entry_id": "ab61b7fe56b1a7e4ba5ea9c8a47b5d3a9d9ad15f26a86343b58723d1495f43f9",
+      "en": "Challenge complete"
+    },
+    {
+      "entry_id": "512b3cc3c9a845bb6799dda1727dd1044f709e1d2bfbad7f02ce1ff1c63b22b7",
+      "en": "Maybe we should stop around here..."
+    },
+    {
+      "entry_id": "a9367f9601676c3ad9b14a60ec4536d122f7b808a1029580b32bdad946bfda55",
+      "en": "Evolution Earrings"
+    },
+    {
+      "entry_id": "be13970cb033c5d304416bb710ac6792a5222f2321c49c19665fc5027b5a0b08",
+      "en": "An earring-shaped relic found within the Labyrinth.\nThe magic stone's power amplifies enhancement effects."
+    },
+    {
+      "entry_id": "46c63fd7fbf1bbcacb0c9b1c79898d905a5f9ea4720a434f879b1b813bbbdeff",
+      "en": "Buff Enhancement +60"
+    },
+    {
+      "entry_id": "0ed81b746afdb9f163e5ffb0dfdaa2c40b3810a80c778f8f1bd0b09c84a7971f",
+      "en": "Crimsonsteel Armor"
+    },
+    {
+      "entry_id": "51e230c3034832fdd63b73d1b57d10f942950a630fbcd7c8d513dedf747f6958",
+      "en": "An armor relic found within the Labyrinth.\nThe blessing of crimson steel converts defensive power into attack power."
+    },
+    {
+      "entry_id": "bab9e707661b2fa5e4c3d31f5df474036dcd0975add698700e89d4cf0cfb61c1",
+      "en": "Physical/Magical ATK Up\n(10 × the front character's Physical DEF)"
+    },
+    {
+      "entry_id": "d27acdcc8787f3ecc5e032beedca51c92fa48ee52bf190f919a66bf92a94dc1a",
+      "en": "Terra Dress of Holy Ward"
+    },
+    {
+      "entry_id": "cc1ab66575f3057d570903645106b1b11dc0b803153681ca429a16659d039160",
+      "en": "A dress relic found within the Labyrinth.\nThe spirits' blessing gathers power from the anti-magic barrier."
+    },
+    {
+      "entry_id": "09658e81bf4236ea75e061f4f5c819c2bc30b7c48d2b46f82e9eee46a275ae04",
+      "en": "Physical/Magical ATK Up\n(10 × the front character's Magical DEF)"
+    },
+    {
+      "entry_id": "e4204695ec2756503c655a7067aea27bd49f52292b730270f7b01e0f451c2f3b",
+      "en": "Flame King Greatsword"
+    },
+    {
+      "entry_id": "8ed6b908411b1471fcb8920c200fb12cf49c4b61912dc8c143f107193b221a5a",
+      "en": "A greatsword-shaped relic found within the Labyrinth.\nIts surging flames greatly enhance attack power."
+    },
+    {
+      "entry_id": "1a61c7cbd7beaf6cdf8890688b0f4d38292954d03d406a752f30cd4d538de1ce",
+      "en": "Physical/Magical ATK +40%"
+    },
+    {
+      "entry_id": "a84c4d191846cda0e7db038797c9febe71c5a208db6a087405c9f6d4b379a713",
+      "en": "Cherry Blossom Bastion Coat"
+    },
+    {
+      "entry_id": "dd51426641418b24fada4207a5fb1d4bb51f11e9fa9067beb7dc2273b1f3e3dd",
+      "en": "An armor relic found within the Labyrinth.\nLike a thousand-year-old cherry blossom, it grants the wearer steadfast protection."
+    },
+    {
+      "entry_id": "0e4512e40ffc446490df63163e49a8f8bb4d96e3bd9d32e85c96e264ad433bbb",
+      "en": "Physical/Magical DEF +20%"
+    },
+    {
+      "entry_id": "3eeb3d50bfda9c683175182a7966807ac5b3a65692c3ea2a504f91e9d9d0326f",
+      "en": "Genesis Verdant Staff"
+    },
+    {
+      "entry_id": "c8cf6fdf97ad656d2ffa8e805602309726480e197523367896c990b921d6c191",
+      "en": "A staff relic found within the Labyrinth.\nIt bestows the blessings of a great tree and grants the wearer healing talent."
+    },
+    {
+      "entry_id": "c10ce19574b72758841b0de7f08d8ff9bba1fe67d79cf80150bf1943e75ff495",
+      "en": "Healing Enhancement +20"
+    },
+    {
+      "entry_id": "ac3f089cda48a620fb2f2b4ce639819fe351b5a7b466cd58a042b40a66ef7097",
+      "en": "Sky-Life Guardian Orb"
+    },
+    {
+      "entry_id": "bc2604634fe8582632897007a9da41427800c6f3a1f93b5bf908d444543a24e4",
+      "en": "A ring-shaped relic found within the Labyrinth.\nIt envelops the wearer in heavenly protection and amplifies their vitality."
+    },
+    {
+      "entry_id": "4cc6d19f5025e1acf018ad0f5d530caafba7137a425edc940b03ed51d76b5493",
+      "en": "HP +20%"
+    },
+    {
+      "entry_id": "5193b3f7b56e7ef994f3973dec7dd64bc435f0e5c29517502f0cb649db75194c",
+      "en": "Steel-Plated Armor"
+    },
+    {
+      "entry_id": "8506bf2161a780a385ecf23abc44c633baef81b4c3f46611d7e81e3c1881e169",
+      "en": "An armor-shaped relic found within the Labyrinth.\nThe finely forged steel protects the wearer from physical attacks."
+    },
+    {
+      "entry_id": "b061ce352749e393a1a4b5fc80b478cff8879452f1a42f6fc34aee0eb39bdd3a",
+      "en": "Every 15 seconds, deploys a Physical Nullification Barrier (nullifies damage equal to 1,000 × Guard stacks)"
+    },
+    {
+      "entry_id": "d032d5f284d12d2198ab3b641ef6609b2f0723ef97dbe4c6b189d5a82e04b73c",
+      "en": "Magic Guardian Armor"
+    },
+    {
+      "entry_id": "6b350c94bdf339d4a5f36ea3774cee04f293060b50facd4749d74864f68d059b",
+      "en": "A robe relic found within the Labyrinth.\nWoven with the vines of a sacred tree, it protects the wearer from magic."
+    },
+    {
+      "entry_id": "e482d7504dd9948b22477139c6950196d40627543f247cb326232ac2123aed86",
+      "en": "Every 15 seconds, deploys a Magic Nullification Barrier (nullifies damage equal to 1,000 × Guard stacks)"
+    }
+  ]
+}
