@@ -1,0 +1,206 @@
+{
+  "workpack_id": "equipment_Equipment_p23_g0003_c7816eba7fdc",
+  "binding_sha256": "c7816eba7fdc851122aa849d8fdf06bcd87d762c6c2f65489035424763be36c3",
+  "translations": [
+    {
+      "entry_id": "da6ddcad1662566fb8182d842f3137cb44ce78789f072a99acf5f6cd0cd4c110",
+      "en": "Sword of Michael"
+    },
+    {
+      "entry_id": "94bec652080ae41a4c5c6555315d21553fae204901ff588ab57e658892ceaf0c",
+      "en": "A holy sword once wielded by warriors dispatched from the heavens. Its divine blessing envelops not only the blade but also its wielder, granting the strength and courage to stand against evil."
+    },
+    {
+      "entry_id": "870a4544b43dac38fc6aab9fd7fcba1c2ebe242073efc36b5b00c223dd0db19f",
+      "en": "Fairy Radiant Sword Achilleana"
+    },
+    {
+      "entry_id": "e0e254a031dcaad6f35c5592a726271f7494e2aaaa718cdb610746f04ab1118d",
+      "en": "A sword beloved by a hero of the Fairy Realm, a dimension separate from the mortal world. Its blue, shining blade cannot be broken by any amount of brute force and delivers its full, lethal power to the enemy."
+    },
+    {
+      "entry_id": "0b6a6485d92aef6480a15e43fa5b0f9efadb6240ef16f9bd89129630cbe3c08d",
+      "en": "Banana Secret Sword"
+    },
+    {
+      "entry_id": "1651b644f26a02df502a457a3df9140194c53b2a64a11cc3c774a8c786138356",
+      "en": "A sword made from a gigantic fruit native to Gio Teogonia. Its many layers of peel boast greater hardness than metal, giving the blade a distinctive presence."
+    },
+    {
+      "entry_id": "648cba01e4afa1cc79b6d0632f453dca0c8415eeb259d03c0df6f824e0e3a8d3",
+      "en": "Automaton EX Sword"
+    },
+    {
+      "entry_id": "dd7aad73415f2f979c404dcac70cac624ca9be36fb1aeb52b8ca35f3302bf365",
+      "en": "A greatsword made to bring out the full potential of the Machinefolk. It has been adapted for use by other races as well, allowing its explosive firepower to be wielded freely."
+    },
+    {
+      "entry_id": "28b1bd4a2cd324b495bf613e16a5d39aaf2fc705879a9a9d816619615678dc4d",
+      "en": "Barbarian Bone Sword Kentro"
+    },
+    {
+      "entry_id": "f9ddee99f9621b72845fe57bfbf2fbfd8e3d675e4dec514b7ada4295d89ee8cf",
+      "en": "A sword made from the hard bone plates of a mysterious monster living in Gio Gehenna. Its powerful vitality lets the plates keep regenerating even after being severed, preserving their sharpness."
+    },
+    {
+      "entry_id": "eb1821de7edcc79b51e52416fec5ec5af850ba7737afb2d6c40f9ddf97733200",
+      "en": "Ice Claymore R"
+    },
+    {
+      "entry_id": "43e4f48ef1b6426e28e78e69952f4a7184a2aa5677028228262b628ed4670fc5",
+      "en": "The Ice Claymore, further strengthened with an immense amount of Mana. Its blade has surpassed its limits in toughness and can cleave through any foe."
+    },
+    {
+      "entry_id": "d3254426922419c993173a277c0d9d111012de7cd8dad54bee75f72705dabcce",
+      "en": "Chaos Blade R"
+    },
+    {
+      "entry_id": "257b2a3be96750f0e30006ea8f883b819a0f980dbec55df0ac2abf85c555d352",
+      "en": "The Chaos Blade, further strengthened with an immense amount of Mana. Its blade has surpassed its limits in toughness and can cleave through any foe."
+    },
+    {
+      "entry_id": "1a88ba48ebd3fc76000eb97d1104358a6f0d58c0822600ea84db9878b7d1fac0",
+      "en": "Lightning Blade R"
+    },
+    {
+      "entry_id": "b6df56ca6e7293da0641bf92a7a221a38dcdb8bb729ac19bd01b4621fb627c96",
+      "en": "The Lightning Blade, further strengthened with an immense amount of Mana. Its blade has surpassed its limits in toughness and can cleave through any foe."
+    },
+    {
+      "entry_id": "a72eadf1cc186e64ef5411f76260ec21aa9ca49d90f3738703dfa145b4b245d3",
+      "en": "Heaven-Opening Holy Sword R"
+    },
+    {
+      "entry_id": "9e1a7b24baa4cbf2a1effe481cef6fdd427189fa56b98a802b32c31602ccf8ee",
+      "en": "The Heaven-Opening Holy Sword, further strengthened with an immense amount of Mana. Its blade has surpassed its limits in toughness and can cleave through any foe."
+    },
+    {
+      "entry_id": "5cd67642dcbd94ee3cf0243b7c2211f4cbd8f08fed3aad7cb3d730d7bb3bf4c5",
+      "en": "Sinful Greatsword R"
+    },
+    {
+      "entry_id": "27b2a7ecf8d433e4a611be8701f277a7204dbb87f5102408bf4c8e3982a4a69c",
+      "en": "The Sinful Greatsword, further strengthened with an immense amount of Mana. Its blade has surpassed its limits in toughness and can cleave through any foe."
+    },
+    {
+      "entry_id": "9fa55b4a4ab0b8f0dccdc968d58a5fb5842fc82c50f2ee8144ed4e81c4f39358",
+      "en": "Divine Harbor Sword Aqua Ruler R"
+    },
+    {
+      "entry_id": "a81deca2d8f7c2d99c8a48b267632cc993a308387f288f28388335f1969eb635",
+      "en": "The Divine Harbor Sword Aqua Ruler, further strengthened with an immense amount of Mana. Its blade has surpassed its limits in toughness and can cleave through any foe."
+    },
+    {
+      "entry_id": "5d8c3cd40c0f5170875f339d4a344cb3fa266d20518c4673cc64b7d376bd089e",
+      "en": "Conqueror King's Radiant Dragon Sword R"
+    },
+    {
+      "entry_id": "e24829873b2944fc9a89787047667925d3d8d569b6a356e3865dafa3966c6fc4",
+      "en": "The Conqueror King's Radiant Dragon Sword, further strengthened with an immense amount of Mana. Its blade has surpassed its limits in toughness and can cleave through any foe."
+    },
+    {
+      "entry_id": "d629af9ecb37e75c699117bba5caeca8370b7909686ceb43a7f66235fbc60eb7",
+      "en": "Blade of Lucifer"
+    },
+    {
+      "entry_id": "586b10658293f69c128d3926cc33a15f9f3cd4c62e597d5bd1b3f49042f917be",
+      "en": "A sacred blade once wielded by warriors dispatched from the heavens. The halo that appears on its guard can temporarily elevate the wielder to the same plane of existence as an angel."
+    },
+    {
+      "entry_id": "382767020623c3fb4fa09e3b789ec3a9a372d0b73d17d663eb6622e479f61184",
+      "en": "Fairy Dancing Blade Patroclus"
+    },
+    {
+      "entry_id": "bd9588efee7cb5aed7ffe6ae43383baa267c1483d9a426fadfcd3b4403e48c27",
+      "en": "A blade beloved by a warrior of the Fairy Realm, a dimension separate from the mortal world. Its edge combines strength and lightness, moving freely like a butterfly dancing in the wind to slice through an enemy's vital points with ease."
+    },
+    {
+      "entry_id": "6fc61ea7ec0bb77bd0fdb208e091f5903ff0fe4213ba64446b932ae784b3c1be",
+      "en": "World's Finest Melon Blade"
+    },
+    {
+      "entry_id": "e39ca9547311504df8383a22c2a29ba5f13007e2b209c07f798c8cbc899b65a1",
+      "en": "A blade made from a gigantic fruit native to Gio Teogonia. Grown near a gemstone vein, the fruit absorbed abundant minerals, forming a hard, razor-sharp edge."
+    },
+    {
+      "entry_id": "da84e0ebd84be8284baf714a52f8ec7236ee7ddb1f1a8833c6352536016f4aac",
+      "en": "Automaton EX Katana"
+    },
+    {
+      "entry_id": "07681531657337e2d99ca4faccc41c3e8cdd4817e2054ab003a04bd99a64e7c3",
+      "en": "A katana made to bring out the full potential of the Machinefolk. It has been adapted for use by other races, but its excessively sharp blade of light is extremely difficult to handle."
+    },
+    {
+      "entry_id": "087a169dce7efb2f5a125fc62211bf58986e08bce5cf302ffa61094ce7e704fd",
+      "en": "Scale-Slaying Great Katana Miragaia"
+    },
+    {
+      "entry_id": "23a6d8164d559d054606a934f1201688dd61b617f835ba8a8e33dd97deb1343d",
+      "en": "A great katana made using the scales of a mysterious monster living in Gio Gehenna. Hardened and sharpened by its harsh environment, the scales can slice through anything with the slightest touch."
+    },
+    {
+      "entry_id": "619b4c7e4290c764ae898501adada295186047374a4a06ea87290e51c140329f",
+      "en": "Hawk God's Radiant Sword R"
+    },
+    {
+      "entry_id": "f6c44cd8ca02fd2058b93cca9722b8fb7fba2f32f7cd293a635270582e931f67",
+      "en": "The Hawk God's Radiant Sword, further strengthened with an immense amount of Mana. Its blade's edge has surpassed its limits and can cleave any foe in two."
+    },
+    {
+      "entry_id": "7ef18dccbf9a4a03b4845bc5e07ac8e83503a5338ee09337f9278439ae94db96",
+      "en": "Phoenix Blade R"
+    },
+    {
+      "entry_id": "393c11ade2428e508b205379c15a9f65bb1efec9b44b738dcd6921c6b67f3233",
+      "en": "The Phoenix Blade, further strengthened with an immense amount of Mana. Its blade's edge has surpassed its limits and can cleave any foe in two."
+    },
+    {
+      "entry_id": "2782558fdf474cda0aa49685a87da413969e35d2d2c2514a9ca9525a6c346dd7",
+      "en": "Hundred Blossoms White Cherry Blade R"
+    },
+    {
+      "entry_id": "379f2c0f58c7e1d359cdb00aba7ad036479c091515fdda69126aa25151b6c002",
+      "en": "The Hundred Blossoms White Cherry Blade, further strengthened with an immense amount of Mana. Its blade's edge has surpassed its limits and can cleave any foe in two."
+    },
+    {
+      "entry_id": "ea2f4cdcdd0deca4f3aae969412a9808dd84e185fcca89b1ea80883ad5778289",
+      "en": "Azure Blade of Calamity R"
+    },
+    {
+      "entry_id": "5ffc73f079eede43386f0531de88353b32a6a6eda3971bd5efb253cd96510cc4",
+      "en": "The Azure Blade of Calamity, further strengthened with an immense amount of Mana. Its blade's edge has surpassed its limits and can cleave any foe in two."
+    },
+    {
+      "entry_id": "dd7a87210981d253c33a2d11a43f1dd58657956d69f1734f832d8222da05264b",
+      "en": "Demon Sword Blood Crow R"
+    },
+    {
+      "entry_id": "81626ecb4d12cc9be7d66b701f719ae69bbefd2c08b3d84ac9f26be45585df98",
+      "en": "The Demon Sword Blood Crow, further strengthened with an immense amount of Mana. Its blade's edge has surpassed its limits and can cleave any foe in two."
+    },
+    {
+      "entry_id": "00141ddcf9dd96a8db6892af81daa62b359b55bbda2a73c13ae9fe4d8bbd6073",
+      "en": "Flame God Sword Ignis R"
+    },
+    {
+      "entry_id": "973a16ae28fa47ae7d30ba1c3c3dc0076cdbd5adae779f7086537930b4b006e8",
+      "en": "The Flame God Sword Ignis, further strengthened with an immense amount of Mana. Its blade's edge has surpassed its limits and can cleave any foe in two."
+    },
+    {
+      "entry_id": "55f42a387b2e9053e2f36272d0f9332f6c7f6185bb0ad8e416f5bd73b0df464a",
+      "en": "Verdant Wind God's Katana R"
+    },
+    {
+      "entry_id": "94c1022e4b34e229b46dc8214778e9d5af170ef66b5dfb94d3655f38162edb84",
+      "en": "The Verdant Wind God's Katana, further strengthened with an immense amount of Mana. Its blade's edge has surpassed its limits and can cleave any foe in two."
+    },
+    {
+      "entry_id": "c608dd7e38e1328301bfdc3a5c7de02d799053bea6d095af5f904274055d12ab",
+      "en": "Edge of Satanael"
+    },
+    {
+      "entry_id": "8a9fb6373def46b5d586762cdb755e3190e074676585e908653ea98b37c9bf0d",
+      "en": "A sacred blade once held by warriors dispatched from the heavens. As light as dancing feathers yet harder than any substance on the surface world, it delivers a keen, devastating strike."
+    }
+  ]
+}
