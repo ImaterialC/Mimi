@@ -1,0 +1,206 @@
+{
+  "workpack_id": "minigames_Minigames_p10_g0003_ed1ca9cfac18",
+  "binding_sha256": "ed1ca9cfac1859d0a8c12e0df76c67b63aeb36121c5dee843feb90290a5ba99f",
+  "translations": [
+    {
+      "entry_id": "5c4d62a84cb3e510715c75d53ab3ba85435571d93df2e17c5ff8a5402dc198d3",
+      "en": "Greatly boosts speed and jump for a medium duration (TP Gain Rate: Small)."
+    },
+    {
+      "entry_id": "7ba99be94f82a8d510562c73d3bc25a9a0d18f140303010b2a5a596c349e96f1",
+      "en": "Greatly boosts speed and jump!"
+    },
+    {
+      "entry_id": "14c46467831f1501a20219038aeb24d8bb3b5fcce19cdcfa3703da8a7cb7e5e1",
+      "en": "Is this the reward for completing the training, or a punishment for not giving it your all...? I'm a little torn over which to give you."
+    },
+    {
+      "entry_id": "c3dc18edef7931c7a7f4984eabd278fc7b677ea72a69f6bc7be4415405646608",
+      "en": "[[G_F_1084]]'s Pudding"
+    },
+    {
+      "entry_id": "36d858d7ac6b9432c31082297ee3dcce89590b96691004aaf9db28a79d25472e",
+      "en": "It's pudding made for someone who never takes off their black armor. I tried to make a firm pudding, but it turned out rock-hard, nano."
+    },
+    {
+      "entry_id": "7185a76a46a3417fbf04aa906425cf1f680ce25210a79a44d2ef75f095b7373b",
+      "en": "It was too hard to bite, so I swallowed it whole. Somehow, my body feels tougher now. I feel like I can protect everyone, nano!"
+    },
+    {
+      "entry_id": "4ef8475e14990f0c377d4b61d424fd7267bd3a6d5607fae1568f8f0c19222a16",
+      "en": "Inferno Shield! Nano!"
+    },
+    {
+      "entry_id": "60edf2b3f1c5a8f8c8b83c743da5e534b8cc7d855450d98ab775cbefa7ead89d",
+      "en": "Sacred"
+    },
+    {
+      "entry_id": "6a32bed34b9c97cb95d926164ef0abeb51f6cac1bbda8be18b40deab7d407187",
+      "en": "Moderately boosts speed during the round (TP Gain Rate: Small)."
+    },
+    {
+      "entry_id": "6a060d7dd6e996884a8707eeca22f5131feb049e4d776b6f368dfc465b99edea",
+      "en": "Moderately boosts speed for the round!"
+    },
+    {
+      "entry_id": "ec07c18de25a228f0e4be2b1d13e98ecf7ab25907cd0a667d0eba4000bc96169",
+      "en": "That was quite a good performance. This is thanks to all your hard work and, above all, my excellent training as your instructor. Isn't that right? *Giggle...*"
+    },
+    {
+      "entry_id": "16422de41bdb1553251302629558d3b68a329d7fc0b9d6409b2c392278d83b0c",
+      "en": "[[G_F_1093]]'s Pudding"
+    },
+    {
+      "entry_id": "622a6d0a16e6bbcaa40241bbbb06fac48f8aca547f8ac2200f4f6bccdc54a057",
+      "en": "It's pudding made for the one who's always teasing you. I used a slightly unusual spice to capture that teasing nature, nano."
+    },
+    {
+      "entry_id": "dfe89b0f323ecf9da07a26249373799c37a4509cde2749822ec0b162c14bfc1d",
+      "en": "The spice pops and crackles in your mouth for a whole new texture! Those little popping bits keep [[G_F_1118]] on her toes, nano!"
+    },
+    {
+      "entry_id": "578447f58ca504dc776ac6aced812b96f3c1153c0d44d049c06c43e63ede3292",
+      "en": "Being with you throws me off... Nano. Wait, was I the one teasing you?"
+    },
+    {
+      "entry_id": "97ad9a11cbff1d9cbbc8251909174cda2f93df930ffc8e69a9a6384659038125",
+      "en": "Excellent"
+    },
+    {
+      "entry_id": "b7cda71c0ef9c7ec179ab33f7cd469ab9e677a7797b4f0b56ca6985f0a9e99b2",
+      "en": "Briefly boosts speed by a huge amount (TP Gain Rate: Extra Small)."
+    },
+    {
+      "entry_id": "473e95335b1dafef9fdda0be4e498137ec4c50c65de86e7e2c41722c59f7022e",
+      "en": "Greatly boosts speed for a short time!"
+    },
+    {
+      "entry_id": "2c4c306de827779bcadd37f15bf830c97b0b286759834b8313b1c4a42dcbbafa",
+      "en": "You've made enough progress to earn a passing grade. But if you want to reach even greater heights... I'll gladly put you through more training."
+    },
+    {
+      "entry_id": "f7ae4c91fe2314629834a22129022e96e20fdbcfe11b38fb9a0a7170a3440987",
+      "en": "[[G_F_1106]]'s Pudding"
+    },
+    {
+      "entry_id": "701dc878689d3770846475d1ce3c5df81df2df4e22ff4e3049b71e01f40cf162",
+      "en": "It's pudding made for a tiny one in the Royal Knights. They're small, but apparently quite capable, so I gave it a rich flavor, nano."
+    },
+    {
+      "entry_id": "417a4e8ddf0babe6bcf0bbf722ecd53eff679921a91509fd48a92fdc09a71cb8",
+      "en": "Mmm... Despite appearances, it has a rich, punchy flavor that fills my whole mouth, nano!"
+    },
+    {
+      "entry_id": "3a0e64b3f2651999735f9b65fa701cb8c34f8ecf79099a358277e9a47def47af",
+      "en": "Tiger Hero Bomber! Nano!"
+    },
+    {
+      "entry_id": "009b4e5474970a079963fa5c5b0c6c2de5f22816ba123a9c0c7c292e473e8860",
+      "en": "First-Class"
+    },
+    {
+      "entry_id": "ff9632f0e5ea5329efe335341c46167a2f9fe01b11cd6fe5d2d18964fe3e6751",
+      "en": "Moderately reduces the opposing racers' speed during the round (TP Gain Rate: Small)."
+    },
+    {
+      "entry_id": "4b62731038c2880607a01cab39a04ad05a196eed54a1d923dcbe9b60b7be2a19",
+      "en": "The opposing racers slow down dramatically!"
+    },
+    {
+      "entry_id": "5a3baa0b6364b2eecf6c3c7eb60532f4e0cf871471bdd647d0f3570cfb9902f2",
+      "en": "You were once so inexperienced and unreliable, but you've grown beyond recognition. I see... So this is what makes being an instructor so rewarding."
+    },
+    {
+      "entry_id": "058ddc8464e29d033a3b598e2f85b7fd18a26fe7e44cec1250440a7f6299578f",
+      "en": "[[G_F_1035]]'s Pudding"
+    },
+    {
+      "entry_id": "3239a086ae9408f91732ae2f8c905c30da11205388af51b3bc6d4abddb6b294f",
+      "en": "It's a really cool pudding, nano. It looks a little low-energy, too. Is it okay if I eat this?"
+    },
+    {
+      "entry_id": "ee538228779d73f7df19ef1b932b131e035ec4c179513736f9dd24e5035fb949",
+      "en": "It looks cool, but it tastes so gentle! Somehow, it makes me feel nostalgic..."
+    },
+    {
+      "entry_id": "3aa1405f7e06cbdc816d41e0268e829d1f19f0046dab2afe7f7d2f559371d80e",
+      "en": "Well, works for me, I guess? Don't ask me, though, nano."
+    },
+    {
+      "entry_id": "94915197bf9ef789d3c7810ee42417fe4783e4231fb75bf2d76e9ad8f5a4c5de",
+      "en": "Marvelous"
+    },
+    {
+      "entry_id": "6a96c939e128425bf8a6c5dd74a383bb3ff78c226c2207ea971afb9e51cf6c4d",
+      "en": "Briefly deploys a barrier against obstacles (TP Gain Rate: Large)."
+    },
+    {
+      "entry_id": "4252b96c7790e6cfba874fc8744ea2389fcbb3b760ba66ec63abec8126157dc8",
+      "en": "Deploys a barrier against obstacles for a very short time!"
+    },
+    {
+      "entry_id": "d8106c5df1b08e8270537fa5e8995a753fc30ed4a14bd11259bbb6da38e00156",
+      "en": "I never expected you all to show such strength that even surpasses my predictions... I'm impressed. You're no longer worthless maggots. Hold your heads high as fully fledged knights."
+    },
+    {
+      "entry_id": "f544b985507bdc4f5a9d24def9b49486809fc6393d031e3c910de51770e5a5a9",
+      "en": "[[G_F_1034]]'s Pudding"
+    },
+    {
+      "entry_id": "128957d8e056f3a61bb36be62bb107aca92b8fdafd4b551d08baada51a365b2c",
+      "en": "I decorated it beautifully! It's colorful and looks delicious. This one seems promising, nano!"
+    },
+    {
+      "entry_id": "a401eac6a7a767be082a5026cfc3e6b4403a961182748883808d937946e6cce3",
+      "en": "It has such an unusual texture... Chalu... Choru... Cheru? It's all chelu-y! But what even is \"cheru\"?"
+    },
+    {
+      "entry_id": "a467c54b51df8481b15f0771bdde186fc12eab0b482623963d6acad29aac6d04",
+      "en": "Puu-rin★, nano!"
+    },
+    {
+      "entry_id": "0c5c86525be7c1269b5cd8dfe23b42858cb2835dac5580ef095206b56a32091e",
+      "en": "Super"
+    },
+    {
+      "entry_id": "20db338350095fac5b54b0a1c70f7a40566106c83540fc816970f925b26dabf1",
+      "en": "Briefly greatly reduces the leading opponent's speed (TP Gain Rate: Small)."
+    },
+    {
+      "entry_id": "35e7ac8e4d29f3f88f8c5d67af56cb320adfa0fe9549675aa455fc6a5e0030ef",
+      "en": "The leading opponent slows down dramatically for a short time!"
+    },
+    {
+      "entry_id": "bab70963964a8cef750d9c52dbf3d91e6edfc6fae110ab21d9f615a1f1487ade",
+      "en": "Hehehe, excellent work. I knew you all could do it. After all, you're outstanding recruits from Eriko's squad, trained by none other than me."
+    },
+    {
+      "entry_id": "d6c510c65b1ad0c7390a8f1be713a5d542cf52269ec8ab0ced422e606abe147c",
+      "en": "[[G_F_1033]]'s Pudding"
+    },
+    {
+      "entry_id": "044e1124d171aec683fbeae50954b0dafaf06ff6a79d45336ac40e5941500ae4",
+      "en": "It looks perfect! Whoever made this must be a genius! I can't wait to eat it, nano!"
+    },
+    {
+      "entry_id": "650f94b9a47b531cd985ad4628ae89ab667cdeace907cb92035e65dd197bdfb8",
+      "en": "The taste is strangely sweet and sour... I've never tasted anything like it. Could this flavor be...?"
+    },
+    {
+      "entry_id": "5f24555d356322d49db89e5e1c2bf3d6c3e3b0bd6fd3d847fa5b3fb27a21aca7",
+      "en": "In a word, is this the taste of youth?"
+    },
+    {
+      "entry_id": "fd5f4a1dd5d0d2af8b040c852eacad39ef3fdec914ed0701027e27286d57a63e",
+      "en": "Flying"
+    },
+    {
+      "entry_id": "4f1c354c09578a58d47aaaab004b3de740d552f93756a4bbc14c799ee21d06ac",
+      "en": "Slightly boosts speed for a medium duration (TP Gain Rate: Large)."
+    },
+    {
+      "entry_id": "0e11ad063754b47630173330590df6f5422a984545872f95593f4a568ef06211",
+      "en": "What a wonderful result...! Today shall be etched into history as the day [[G_F_1063]] surpassed her limits, thinking of that beloved one...!"
+    }
+  ]
+}
