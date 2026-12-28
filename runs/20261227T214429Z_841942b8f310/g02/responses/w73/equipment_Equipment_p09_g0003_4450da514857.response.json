@@ -1,0 +1,206 @@
+{
+  "workpack_id": "equipment_Equipment_p09_g0003_4450da514857",
+  "binding_sha256": "4450da514857ee4ee3aeb4120d7cf79cc2d644efc26796eb21cfd0e333aa5001",
+  "translations": [
+    {
+      "entry_id": "cec144ac0bba7d62e2f2cc2d5fac785dc24f8138cf56e67cfbfa517ace92c36e",
+      "en": "Variant Mast"
+    },
+    {
+      "entry_id": "3cbe8e6e43a82b8347acc3b202948e18c1e327db3d063ae8975e857285e2db8b",
+      "en": "A greatsword installed aboard every ship in an expedition fleet bound for an unknown continent. It is so sturdy that, in an emergency, it can even serve as a replacement for a broken mast."
+    },
+    {
+      "entry_id": "f762f6699eef61ad4fe94fae73f4d6208a47b5bd706630ce69be20b0ac7c5681",
+      "en": "Imperial Maple Blade"
+    },
+    {
+      "entry_id": "ee1036fb08c212cb9a532f7618e5fcef9026c2a2df7e379c91a4f5466c71d00b",
+      "en": "A massive sword crafted by a Togoku artisan who encountered Landosol's culture. Its blade is as broad as a wall; once raised, it can channel the life force of a great tree with deep roots."
+    },
+    {
+      "entry_id": "87d3fd8386dabe2fe67542284f931662b217ffb10a4821b36ad7ed3df87e891b",
+      "en": "Demon Scar Blade"
+    },
+    {
+      "entry_id": "eba737555b9e7b33bfffa8524656f051a7454a573b22d2355bd9f5d533de80f3",
+      "en": "A katana washed ashore from another world known as the Demon Realm. Its blade has a sharpness impossible in this world and can easily cut through even the sheath meant to protect it."
+    },
+    {
+      "entry_id": "734422ed4f4183155c4ea7c9ddfa68d09d49a17a5674580721bb54ef9ace09fb",
+      "en": "Takumi Hachi Sashimi Knife"
+    },
+    {
+      "entry_id": "54bd2d6964c323c84b2b807d9b2a27f04203294ecdb0e078ccc9b0f067915718",
+      "en": "A kitchen knife once used by the famed culinary brigade. A masterwork forged by a Togoku swordsmith, it is sharp enough to fillet a gigantic tunny in an instant."
+    },
+    {
+      "entry_id": "4be12d9a5362ce17a3491b156df0b3b9a955f226303e18508e7b98d34cc2a052",
+      "en": "Fisherman's Sword"
+    },
+    {
+      "entry_id": "9b7a3ba04e2671d3ce463e5919988d1cee9ccab4d1cd1cc3e65444b45242fc8c",
+      "en": "A fishing rod made by the sailors of an expedition fleet bound for an unknown continent, by modifying a sword. Its added hook and line trace an unexpected path, drawing out openings in the enemy."
+    },
+    {
+      "entry_id": "1db0d4ee5732cf00a05a7029e8dba63faafe19b8b40e93f3955a445c5c086c6c",
+      "en": "Great Masterwork: Crimson Ichimonji"
+    },
+    {
+      "entry_id": "3e03434109f243c611ef250760bda6f8db789c39f3c1d588bdf84a3715233dfc",
+      "en": "A katana crafted by a Togoku artisan who encountered Landosol's culture. Its keen flash is as graceful as an autumn breeze, dyeing the vision of all who stand in its way crimson."
+    },
+    {
+      "entry_id": "d01dddbcf990c991cb2f6dbf8d6cd0b79b306d4c6772a5ef0516853bff6895d2",
+      "en": "Gouma Claw Blade"
+    },
+    {
+      "entry_id": "9166ef35c03df768b469ea6ba2edfc8186949ce5eef7e662e31c8d55192959fa",
+      "en": "A dagger washed ashore from another world known as the Demon Realm. Wounds made by its oddly shaped blade, impossible to manufacture in this world, never heal and torment the victim endlessly."
+    },
+    {
+      "entry_id": "c8ef130e1bbc9b539e6604f6c3e90bbb1908608b631d10d433daf3ad74533349",
+      "en": "Couteau d'Office"
+    },
+    {
+      "entry_id": "2309d1c97816d3fc81d07e0bfd09d47bb3e8a02a613aa44a23f013fc9444b0e0",
+      "en": "A small knife once used by the famed culinary brigade. Though decorated to resemble tableware at first glance, it slices even hard armor as easily as butter."
+    },
+    {
+      "entry_id": "9c3e73d4f482dc5a75b460b9cf14856d78e5ef3697a6d37be2d2cd7948d9ffaf",
+      "en": "Great Lantern Blade: Alexandria"
+    },
+    {
+      "entry_id": "753975ac55c0595a2d78d961a07d1dd63dd7abdf91fd4db5cb503ff0fb6c9e69",
+      "en": "A dagger issued to the landing party of an expedition fleet bound for an unknown continent. Its powerful light can be used to send signals or blind enemies in battle."
+    },
+    {
+      "entry_id": "d73143a77e8066ee828865038cd4124aa154d4318755a4b9beb69f05205a97cf",
+      "en": "Assault Maple Claw: Leaf"
+    },
+    {
+      "entry_id": "cdda777af902f7c2401f4ac9fb2a2fec04b6fe1fff7f4ed6e7534348ac4540ba",
+      "en": "A short blade crafted by a Togoku artisan who encountered Landosol's culture. Its slashes dance irregularly like falling leaves, slipping into the slightest opening like an autumn breeze."
+    },
+    {
+      "entry_id": "cfd557c31dbac90d646a6ad8d2bad19b1c73ff30ae50a2ab46e423030b50216f",
+      "en": "Demon Punishment Fist"
+    },
+    {
+      "entry_id": "bd71676e5900d2b54bc806f652ce86910414508bc15a1a20b19bd6c3109e942b",
+      "en": "Gauntlets washed ashore from another world known as the Demon Realm. Existing in a different dimension from this world, they slip past any defense and strike an enemy's vital points without fail."
+    },
+    {
+      "entry_id": "da3b17ac4c91cf8ce265b0a8b3d5e5ea7195d79b9f1607099af7a971112b495f",
+      "en": "Iron Guanyin Five-Hundred Kettle"
+    },
+    {
+      "entry_id": "2f657909cb9d19aa7b243e60eca0a0320bce20a817ce4aae2c649f06984c43da",
+      "en": "A kettle once used by the famed culinary brigade. Its performance changes depending on the liquid it holds, healing guests and allies while delivering a heavy blow to enemies."
+    },
+    {
+      "entry_id": "df0ec8c3b84e7cd87421c71ccdddcf6bfda8f7769dc53d27e4d46066211ed3e2",
+      "en": "Pirate King's Prosthetic Hand"
+    },
+    {
+      "entry_id": "9a2d2cabbfefe9c94b60084a98e46794013d2a7c30e76e4270fe317deb8c1c15",
+      "en": "A grappling claw once favored by the first captain of an expedition fleet bound for an unknown continent. Its rugged, ferocious appearance preserves the legacy of the days when its owner sailed as a privateer."
+    },
+    {
+      "entry_id": "0462918bfc40ec1d180c84f426ef05bc50b5d4eb12aae92dadf0eb12def8aaad",
+      "en": "Crimson Frog Gauntlets: Maple Fist"
+    },
+    {
+      "entry_id": "ea5146c82452129bcdf53851fc3ec0d3406837d64c23817e3859efca9d58ee34",
+      "en": "Gauntlets crafted by a Togoku artisan who encountered Landosol's culture. Their vivid crimson is not mere decoration but a warning color: everything they touch is equally shattered and left to decay."
+    },
+    {
+      "entry_id": "303789400018572168ed096442ed56dda2222455c4252802fcd9d9b593aa45fe",
+      "en": "Diablo Maschera"
+    },
+    {
+      "entry_id": "6d92ac3e03898e18347c88ca5d848da74cf458cd3dedeb34d9cc922de0cd6168",
+      "en": "A bow washed ashore from another world known as the Demon Realm. Made from a material of unknown flexibility in this world, it moves on its own and occasionally seems ready to devour its wearer."
+    },
+    {
+      "entry_id": "a8468d55394ebf717cb0724eceae943a093f115cb8355704e1b724d39eee17f7",
+      "en": "Squeezer Bow"
+    },
+    {
+      "entry_id": "9bc93aa74b6700e40885da69e586f31971d8b187dd48574835483079230f7a55",
+      "en": "A bow once used by the famed culinary brigade. It can also fire liquid-filled syringes, making it possible to decorate even a gigantic cake."
+    },
+    {
+      "entry_id": "e01fa2ee56e1609b3ffa350cd53043d21f2b93d88f12f350cad48f97301c7858",
+      "en": "Sailing Shooter"
+    },
+    {
+      "entry_id": "0804d5241543efad6100e4d422490ee33ea537015fb81ee47a9a4af3ae87bb50",
+      "en": "A crossbow used by the archers of an expedition fleet bound for an unknown continent. It can be loaded with fishing harpoons as well as ordinary arrows, making it indispensable during long life at sea."
+    },
+    {
+      "entry_id": "fa867b30f90ee2528c8c379140e8e5c15561f3fc2689a6a25baa7d1f72538c32",
+      "en": "Nishiki Autumn Bow: Ivy Maple"
+    },
+    {
+      "entry_id": "07de998c44acb06a237a81e6097b24baa31b52b803bd3fe7fd9957d7e373b4fd",
+      "en": "A bow crafted by a Togoku artisan who encountered Landosol's culture. The twists in the ivy used for its string make arrow trajectories complex, so mastering it requires considerable skill."
+    },
+    {
+      "entry_id": "5e4a890eea2731cecad6e17d9e3078f8114f1a5bf1f70f738a5a9e3a8352da25",
+      "en": "Devil Dominion Lance"
+    },
+    {
+      "entry_id": "bd2730abbcd6c9846971b5d9e773bf0f25684f8667687a4605fb75eaa163f381",
+      "en": "A spear washed ashore from another world known as the Demon Realm. It is wreathed in a force field whose nature cannot be understood in this world, leaving its wielder feeling as though they are being controlled."
+    },
+    {
+      "entry_id": "a9588e3bc99fc0b88f0d4f777f7ef7f2c7dceb17917cfa2f087fb8ea83005ceb",
+      "en": "Lance of Forcetta"
+    },
+    {
+      "entry_id": "f7a4bca14478f7194cc46e4f7268a610651509963367faa064b748f5334d42a3",
+      "en": "A spear once used by the famed culinary brigade. It feels as comfortable in the hand as fine tableware and can be handled delicately like an extension of the arm for thrusting, slashing, or hooking."
+    },
+    {
+      "entry_id": "fa6963847725fa799089beddd4ae5b1e983154a6d8758ed40ee589958766879c",
+      "en": "Twin Oar Lance"
+    },
+    {
+      "entry_id": "f9ca23de7ad8e03ecb1ad8b7b9c2649089915f0af45cdfbe0ed9dfa98e1e48fb",
+      "en": "An oar fitted to the small lifeboats of an expedition fleet bound for an unknown continent. For its well-trained sailors, removing it and using it as a spear is child's play."
+    },
+    {
+      "entry_id": "b34b2080e79abefe7cba7160c08621239af241dcb06ac8a1085ecfca700f3f8f",
+      "en": "Akisame Crimson Sunshade Spear"
+    },
+    {
+      "entry_id": "98fca2b8ba37b243b2279bd30e6917d897d0cd734870c9a19691034a873c901d",
+      "en": "A spear crafted by a Togoku artisan who encountered Landosol's culture. It doubles as an umbrella; when opened, it can ward off any attack."
+    },
+    {
+      "entry_id": "6ea1854c5564795aa2eb4e9a28494f2ab682bbf187dafd7f972231fd674ecfc0",
+      "en": "Demon's Destruction"
+    },
+    {
+      "entry_id": "d50c4e1ba1855f3d436ce7d01a53a7ce71f124b2a6996725ce8a87934569c9a6",
+      "en": "An axe washed ashore from another world known as the Demon Realm. It is extremely heavy, made of an ultra-dense material that does not exist in this world, yet shows signs of having been wielded with one hand."
+    },
+    {
+      "entry_id": "874537021972b930a91b38ad1c5377c0c03c92383d6fa67a99c63b5080d83307",
+      "en": "Meat Mallet Axe"
+    },
+    {
+      "entry_id": "2900011087bcac5d88544638964d4430343c1695dd7ccc68899b071bcb82c2eb",
+      "en": "A blunt weapon once used by the famed culinary brigade. Though designed to tenderize the meat of enormous monsters, it also wreaked havoc on the battlefield, not just in the kitchen."
+    },
+    {
+      "entry_id": "8b048156b457a25c613eecac1de6ccb1d0b6e2b40e7f3193fb5621ab7178e2d3",
+      "en": "Great Anchor Axe"
+    },
+    {
+      "entry_id": "b15e6cb1724dddf362007075559a6130a7a33804889938c2e7d779e0b5fdbc9c",
+      "en": "A massive anchor wielded by the powerful crewmen of an expedition fleet bound for an unknown continent. A single swing can suppress not only enemies but even raging storms, bringing peace to the fleet."
+    }
+  ]
+}
