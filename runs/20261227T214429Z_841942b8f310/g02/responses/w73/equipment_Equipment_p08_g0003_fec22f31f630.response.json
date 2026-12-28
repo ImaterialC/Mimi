@@ -1,0 +1,206 @@
+{
+  "workpack_id": "equipment_Equipment_p08_g0003_fec22f31f630",
+  "binding_sha256": "fec22f31f630ff900e00d7ff16234c21ca7ea08aba0609571766fdf4571c1217",
+  "translations": [
+    {
+      "entry_id": "d32fffd9b74d56bbbc39bb4013844467016e006c203bb819c6d9c0425a13f05a",
+      "en": "Cursed Demon's Robe"
+    },
+    {
+      "entry_id": "76e110f899ebcf116a6476c958a927644df7f98fc92e2b628055c9f70adb37a9",
+      "en": "A robe washed ashore from another world known as the Demon Realm. Made with a method of construction that cannot be analyzed in this world, it will continue to emit magic forever once worn."
+    },
+    {
+      "entry_id": "529b80fc3c92e5ba59c3cc14b2687f10cf31eb51f7bd64769cdf5efeec3feb8e",
+      "en": "Hoplon Cymbal Shield"
+    },
+    {
+      "entry_id": "fab8957afcc6da2f6be6b34ae879f004f08a9425578021c4d2a254204c6140cb",
+      "en": "A round shield favored by a warrior who was also a renowned performer. Each time it blocks an attack, its magnificent ringing sound inspires the wearer and awakens their hidden power."
+    },
+    {
+      "entry_id": "30652d6f553ffe235953e019372e5cba9ff943d2365fef39a5eb3d0f44da7556",
+      "en": "Blue Rose Shield"
+    },
+    {
+      "entry_id": "f36b3ad5e10bf6ec9f62f8901b16f4deebef810025866bfce6ea92c058daa50f",
+      "en": "An unbreakable greatshield crafted by an artisan enthralled by an empire's mythology to recreate a divine relic. True to the blue rose crest, its miraculous hardness repels every attack."
+    },
+    {
+      "entry_id": "77ced0c4a05b2e7231d69d5738ce7bfc46586c1618e667f6833ae2faa0149079",
+      "en": "Alpan Dance Pumps"
+    },
+    {
+      "entry_id": "5990b75629b2bc0a43d07cebdaf64fe3a5b8cd31f908a5aaf5a8b5fd57a6f98a",
+      "en": "High-heeled shoes made for warriors who offer sword dances to the gods. Strings ring out with every step, producing a valiant melody that stirs the wearer's fighting spirit."
+    },
+    {
+      "entry_id": "6f569bad475fd6e9da3eb6675ee337b0c518b533bcd26a2d7f2fce25727a8451",
+      "en": "Diablo Greaves"
+    },
+    {
+      "entry_id": "f97cf8f822448fd0298f58677b89302ab9b61b63828e559163afb79e14a493c1",
+      "en": "Greaves washed ashore from another world known as the Demon Realm. Crafted with impossible precision by this world's standards, they grant leg strength beyond the wearer's control."
+    },
+    {
+      "entry_id": "1f867196dfe2e8201d3463548874b5d59172cd1cff9fdb03108e7c11cb5840a3",
+      "en": "Oasis Ahaldiah"
+    },
+    {
+      "entry_id": "04244c7f8e95704c48f4f8bdc58beac15f517682c1f477a79c5bb466c4332691",
+      "en": "Legendary shoes discovered in a ruined desert city. Made with lost technology, the patterns engraved on their soles gather the power of the earth veins and grant the wearer immense magical power."
+    },
+    {
+      "entry_id": "6ac02dce29791206c499f1e13d2cb8398c793795d18289886d8f55aab5ba0a0c",
+      "en": "Desert Wind Turban"
+    },
+    {
+      "entry_id": "e89721d42680bf1a6c509ef562dc12a62ccef8fb18abc219a29cf4034792f233",
+      "en": "A legendary headwrap discovered in a ruined desert city. Made with lost technology, it gathers the natural energy drifting through the air and converts it into vitality for its wearer."
+    },
+    {
+      "entry_id": "922159be5b37c5513427ef47eec7fd49fee63a23a13714adc6b70d98a11eba69",
+      "en": "Variant Demon Horn"
+    },
+    {
+      "entry_id": "5a631286edb9b8d2563cf18bf941f0ae69487cda3d929313b84a4ef216872021",
+      "en": "A browpiece washed ashore from another world known as the Demon Realm. Made using materials from a creature unknown in this world, it draws out the wearer's inner beast."
+    },
+    {
+      "entry_id": "9e0cf27faaba590c243d506cf2e7425f45bbfb61bd7f12bd64da4d4c4a372335",
+      "en": "Magic-Melody Tambourine Casquette"
+    },
+    {
+      "entry_id": "c3367f045b875886cc7164663ba3de9e94d729b38cc00394ad6de0dc7c71093f",
+      "en": "A hat made from a tambourine that was passed down and played for hundreds of years. Each time it is struck, the wearer's defense, excitement, and magic power all rise."
+    },
+    {
+      "entry_id": "345d4dcca470f48efcac85ad1dffc81734434b5b50f39b97ee9fa2ab862e0b5e",
+      "en": "Rose Sorcerer's Banquet Hat"
+    },
+    {
+      "entry_id": "6580bef89f60d97858cafc2bb3109ffe8f8e34a67a86ab94cc38935ff08715c9",
+      "en": "A magical hat crafted by an artisan enthralled by an empire's mythology to recreate a divine relic. Its undulating, petal-like brim protects its wearer and sharpens their concentration."
+    },
+    {
+      "entry_id": "66a46b8dd887d48adf3c713d2fd2412071182d5f263b130db4a589122286cc1a",
+      "en": "Envy Demon's Horn"
+    },
+    {
+      "entry_id": "8c530b84a509e7a77d85a9be9b304aa5a490673f7ca98b8627552c0f42f9d5e8",
+      "en": "A hat washed ashore from another world known as the Demon Realm. It incorporates a spell formula never discovered in this world, raising the wearer's magic beyond its limits."
+    },
+    {
+      "entry_id": "23695456b93a082ff2ea4c6e75c9c0115514eb8cf9ad3b92e5a51f4ddb28c397",
+      "en": "Ice Pillar Ring"
+    },
+    {
+      "entry_id": "bcfdf24c3d1a116453ae5292842e31d0007162662e8eb89fa555ee6565e6cbad",
+      "en": "A ring made from an icicle that formed at the entrance to a vast cave called the Ice Wolf's Jaw, deep in the heart of the great snowfield. It awakens an aggressive urge to fight like a ferocious wolf."
+    },
+    {
+      "entry_id": "999695ec5b208dccefd61a01e47377091b889fed1e2cc74b0d03eedb0c878999",
+      "en": "Xylophonia"
+    },
+    {
+      "entry_id": "eec6f5078e6c0e8a3c1ff480560ce112389ed626f70ea7655fab9e43c7422dc0",
+      "en": "Wooden earrings made under the revelation of the God of Music. The wooden tones that ring with the wearer's movements are said to awaken their inner wildness and heighten their fighting instincts."
+    },
+    {
+      "entry_id": "607ea928de011fd79e1deaa4f952e6face0abb5a093bf64a457418fc9d5c2cdc",
+      "en": "Ancient Ruby"
+    },
+    {
+      "entry_id": "cf1fcffa01097056e04a3b03aa9f807a4787edab96a49a7e128d85c92d9bf7fa",
+      "en": "A fierce-looking bracelet discovered in a ruined desert city. Made with lost technology, the blessing of the scorching sun that burns the desert stokes the wearer's survival instinct and fighting spirit."
+    },
+    {
+      "entry_id": "383aae052910f253ab8d74f6a109738d932a47d676a78d44343bbb5e71e3a673",
+      "en": "Rose Rouge Pendant"
+    },
+    {
+      "entry_id": "46e02faa85cae116b5c9ef45629f7afc10f0b73bfe9deaaf8214727c3d855ab5",
+      "en": "A crimson rose pendant crafted by an artisan enthralled by an empire's mythology to recreate a divine relic. Its passionate red blossom makes an inexhaustible fighting spirit bloom in the wearer's heart."
+    },
+    {
+      "entry_id": "5d18a64a00d9f50b1a4880fdde267f5da906763fde7465cf44b31fbdb6308877",
+      "en": "Green Aurora Ring"
+    },
+    {
+      "entry_id": "8c455923fc1bd7c6375a00ce431cc5f2a6e5fbf037377a48be2b5c563fd49989",
+      "en": "A ring formed by crystallizing the faint glow of the aurora that colors the polar night sky. The majesty of nature strengthens its wearer's vitality and is said to help them survive any natural disaster."
+    },
+    {
+      "entry_id": "24d522741725f3ba588653d4fdcc0030992520873ed71c83d998e3819944cea3",
+      "en": "Timpania"
+    },
+    {
+      "entry_id": "58026fc565723597e44d9e77c234b18815a5a9377abf46f6d9bbef9a9f226fde",
+      "en": "Small metal drum earrings made under the revelation of the God of Music. The ever-ringing drumbeat inspires the wearer and grants powerful vitality and an indestructible blessing."
+    },
+    {
+      "entry_id": "d6e35cd494c07be62fd970f1546897d5423f8d2af97111091e9dd520c0da7a32",
+      "en": "Ancient Emerald"
+    },
+    {
+      "entry_id": "70ffc66d6a3307a0a4d567be15ba0570a4e80d5d7cdb6185a44ef7d6066ae187",
+      "en": "A majestic bracelet discovered in a ruined desert city. Made with lost technology, it still grants its wearer the magnificent life force of the lush green world that once covered the earth."
+    },
+    {
+      "entry_id": "42de0a5818969193884276b24458cb31540b15d9ec600c241f4cce3356531f02",
+      "en": "Rose Verte Pendant"
+    },
+    {
+      "entry_id": "9348ab245056d4f3270f48eb2cd0e17f008db23e83ff5cb3b785fdc1a3f9cbc5",
+      "en": "A green rose pendant crafted by an artisan enthralled by an empire's mythology to recreate a divine relic. The magnificent green flower nurtures its wearer's vitality and protects them."
+    },
+    {
+      "entry_id": "19efd820d37a843f0c781be4ef5cfec25d970a369c84c2ea4fcd130c5c384c91",
+      "en": "Snowflake Crystal Ring"
+    },
+    {
+      "entry_id": "e9fca04db118931a580be8515ef66cc8226dea83b3507bb4edd91c5eabb470b7",
+      "en": "A ring made from an ice flower said to bloom only once every thousand years. Its special crystal arrangement demands delicate handling, but it raises the wearer's magic to its utmost limit."
+    },
+    {
+      "entry_id": "84152c0bf4bb428a87e03edcfc99b2539d067c18c29b1c758428b1bf1fe8477b",
+      "en": "Divine Hymn Score"
+    },
+    {
+      "entry_id": "de711aabfe8af0216c538533afabbb209860362e2c1b955fd55b62fa28dae0ad",
+      "en": "A tiny sheet-music book made under the revelation of the God of Music. It records the music of the heavenly gods and grants its wearer overflowing inspiration and inexhaustible magical power."
+    },
+    {
+      "entry_id": "a4cc4e987e1787dc128de0965fd7c8d193a869e60839c62327b3bce0937527de",
+      "en": "Ancient Sapphire"
+    },
+    {
+      "entry_id": "71a594a239f114353319a20bf9a93fee7ba851ff5686de6578f64b279366cf60",
+      "en": "A pristine bracelet discovered in a ruined desert city. Made with lost technology, the blessing of cool sacred waters supplies stable magical power in any environment."
+    },
+    {
+      "entry_id": "eb4085e54fff5ab8139a12995d128623bc17a447062d9fafc822a3c570ddd387",
+      "en": "Lapis Rose Pendant"
+    },
+    {
+      "entry_id": "e587b39cbc8f9d45df3533e63ee2af98cd1ad29e764092df066f499de0a4cffd",
+      "en": "A blue rose pendant crafted by an artisan enthralled by an empire's mythology to recreate a divine relic. Its cool, blue blossom forcibly awakens the wearer's talent for magic."
+    },
+    {
+      "entry_id": "babc7035e42e881ba0c969718b0130893af91c24ee6aea00f2e7df1a5b5e4536",
+      "en": "Demon Victim Sword"
+    },
+    {
+      "entry_id": "ce1bea82a67581a83efd6d6562df908c9e11eb2f81130a9d61afd5f6a99f48b7",
+      "en": "A sword washed ashore from another world known as the Demon Realm. As though it defies this world's laws of physics, it turns even a lightly swung attack into a deadly blow."
+    },
+    {
+      "entry_id": "3fa0c72f56efa29d63b4d985e08a391f721fd15d33b721c740584132b6a1c991",
+      "en": "Secret Blade: Furaigaeshi"
+    },
+    {
+      "entry_id": "087f1c2c7fba94e7fffaa103614d165ebdbf05718b0b8d4bb3e3ed6e4c0f53c5",
+      "en": "A sword once used by the famed culinary brigade. Its spatula-like slots keep any object from sticking to it, allowing it to slice everything with effortless elegance."
+    }
+  ]
+}
