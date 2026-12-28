@@ -1,0 +1,206 @@
+{
+  "workpack_id": "abyss_Abyss_p01_g0003_4e91a9ffd3e5",
+  "binding_sha256": "4e91a9ffd3e5a3d4a5aa1cfb725c29509668d6c9688a830ac49d81eba45f4ebb",
+  "translations": [
+    {
+      "entry_id": "7442c75247dd0a981870cfc7dcfe5765a1265d257c4a1f91b437c2685db2f0fa",
+      "en": "Massive Fire Attribute Bonus"
+    },
+    {
+      "entry_id": "17bbeaa22c4ef056a6606ec53138676cb4ffe6d15d74a43217156f90d2a0d950",
+      "en": "When at least 4 Fire characters are in the party, their attribute bonus is strengthened. Attribute bonuses for all other elements are nullified."
+    },
+    {
+      "entry_id": "d6b981337e9fbcbc0af7199c9e3e7a2c360831541e784906879fc158a94af349",
+      "en": "HP Absorption Down"
+    },
+    {
+      "entry_id": "320abfbca5ba34e4386452af3dd71bc498fdd311c3be9a4885fdcb4325b5edf4",
+      "en": "At battle start, greatly reduces all characters' HP absorption."
+    },
+    {
+      "entry_id": "509f0aeb72425369b1a9d309007d89e2190b2c2a2427697c5454ee3993ee79cb",
+      "en": "Boss Magic Damage Reduction"
+    },
+    {
+      "entry_id": "bcff688c1a8fd1324de837a8b43a986dd52d27d56458fbe14877478f6f47522a",
+      "en": "At battle start, the boss monster gains 20% magic damage reduction."
+    },
+    {
+      "entry_id": "4f409c9e5eedde46af691bdd5f400d80e52074bedd54d8ee74b2816fcd7a791c",
+      "en": "At battle start, the boss monster gains 50% magic damage reduction."
+    },
+    {
+      "entry_id": "bb1c5c6ee2f72b86e7df5029f32f883e1355d1d699ac631a92e6e56c1b1a5a9b",
+      "en": "Start-of-Battle TP Recovery"
+    },
+    {
+      "entry_id": "b83e060f16cb6dd9e947f85b77233e54faa39347fe38e9eac6690186890bef52",
+      "en": "At battle start, the boss monster moderately increases the TP of all enemies."
+    },
+    {
+      "entry_id": "71fddf90ba2d3275289d9770d6e393700d55ed39e9d8e5cf707d29f54857760c",
+      "en": "At battle start, the boss monster gains 70% magic damage reduction."
+    },
+    {
+      "entry_id": "1386e12a935db302e031661c34062639c4fc6234c1785f9decb382c819f5051e",
+      "en": "At battle start, the boss monster gains 100% magic damage reduction."
+    },
+    {
+      "entry_id": "bd689a14aef6babf5fd40da96c4e0aff727223f818bb028d3810769ffc22bed6",
+      "en": "Boss Physical Damage Reduction"
+    },
+    {
+      "entry_id": "646606393e5c60040d535d79e2e00724e6a625de25fb14cc2b08a0e02e946b3e",
+      "en": "At battle start, the boss monster gains 20% physical damage reduction."
+    },
+    {
+      "entry_id": "76c6861597859ff2f3b9150ca55d6f9e3bb46f257454871fc3f5b974ce050f17",
+      "en": "At battle start, the boss monster gains 50% physical damage reduction."
+    },
+    {
+      "entry_id": "db09fc1b4b37375af5224c94b5506dc6258918732dede872c9ec487cdb94b447",
+      "en": "At battle start, the boss monster gains 70% physical damage reduction."
+    },
+    {
+      "entry_id": "585e5740209b4279ef0f0f834e69e62c9ed60ae2c79b3adfcafdf9790d3a1559",
+      "en": "At battle start, the boss monster gains 100% physical damage reduction."
+    },
+    {
+      "entry_id": "1e6398b66c0656f7126705f06f558d85d1d0bfd03146ea5c9899d3e36a3dde3b",
+      "en": "Start-of-Battle Attack Boost"
+    },
+    {
+      "entry_id": "b6bdbcb227fc9fcc53d50c026d6b65471f16636622d08c23b242a92c855c4572",
+      "en": "For a set period after the battle begins, moderately increases the boss monster's physical attack."
+    },
+    {
+      "entry_id": "d7b3968410e48719a0239f86bed95b8e67d9ce5843d9faff6bf55d8148ed84b6",
+      "en": "TP Recovery"
+    },
+    {
+      "entry_id": "8d037de98306399198e1ab115697a13fa443dcd0415c0cf005914b06d388e42e",
+      "en": "At battle start, massively restores the TP of all monsters."
+    },
+    {
+      "entry_id": "7c2b7e50b915998b970595c6b38ea577d2f493ef9606e5a184b7c6ef89ce4cd8",
+      "en": "Shadow Physical Attack Boost"
+    },
+    {
+      "entry_id": "37411522f947342a41d2cf6dca5baef68dac6c15d8982fce4bdd87d955ac1a3f",
+      "en": "Greatly increases the physical attack of all Shadows."
+    },
+    {
+      "entry_id": "cebed50f4fb35066859a34a872f7a7f2b008f7a932ab3fefaadfb54915ad93da",
+      "en": "Shadow Magic Defense Boost"
+    },
+    {
+      "entry_id": "75e7347e30553a27dd2d5eb5bf3e3901b823f4a74efe155a29dd19bfed33e16c",
+      "en": "Greatly increases the magic defense of all Shadows."
+    },
+    {
+      "entry_id": "e3de348185a55555a20f6d048757a46345aab157d09617ac8f4decdd9c304918",
+      "en": "[[G_F_1091]] (Halloween), [[G_F_1107]] (Christmas), and [[G_F_1066]] (Magical) Shadows gain Unique Equipment, and [[G_F_1114]]'s Shadow becomes 6★."
+    },
+    {
+      "entry_id": "d126dfabc43241f4343c307807cbe85fa0555f94f48ca990dd6aa94e633ce075",
+      "en": "Start-of-Battle Physical Defense Boost"
+    },
+    {
+      "entry_id": "1a50c2a9d109ba14bcd7d98493b54b63480192cc66d7e99620dafb85c0dc849a",
+      "en": "At battle start, the boss monster greatly increases the physical defense of all enemies."
+    },
+    {
+      "entry_id": "9df27063bbbe3135896687e43ffda8ea766ecd1d0e661078c4bcaf378a1731fe",
+      "en": "Start-of-Battle Magic Defense Boost"
+    },
+    {
+      "entry_id": "88faf25119f026390fc7300970e2688ee211dd271d5b6376eb6025cb26b26cb8",
+      "en": "At battle start, the boss monster greatly increases the magic defense of all enemies."
+    },
+    {
+      "entry_id": "da6781ec358996e1d220cb2bbc14872fa2262b7c03ed65db427f3660b66c1545",
+      "en": "[[G_F_1049]] and [[G_F_1028]] (Summer) Shadows are added."
+    },
+    {
+      "entry_id": "c01242b06e6eb9a4d390c4df8bdaebb25fa1643d7cfa98d1b2112b916d43a4bf",
+      "en": "[[G_F_1049]] and [[G_F_1028]] (Summer) Shadows become 6★."
+    },
+    {
+      "entry_id": "23c915f98881148546265b9abd0b6f66482dae3a64e029e15d96f7945e0077a9",
+      "en": "Battle duration is set to 45 seconds."
+    },
+    {
+      "entry_id": "b3c31e3c4bc62620a244fffae300f25f517a6b77dd81f9f85bcc7df84f0ffafd",
+      "en": "TP Reduction Nullification"
+    },
+    {
+      "entry_id": "a6c9ec94f989fac4a8cb280ef96031d044554dfd04f068b2653df917a50b93ca",
+      "en": "At battle start, all monsters gain 100% resistance to TP reduction."
+    },
+    {
+      "entry_id": "b72eea740fe494b5f6fff890fac7bb0376c617dde62042eeb22ca83626207626",
+      "en": "Shadow Max HP Boost"
+    },
+    {
+      "entry_id": "d84e1fc8279d5973ca5855e7836ddd9dd54069411543af1333525006ad18e3d9",
+      "en": "Greatly increases the max HP of all Shadows."
+    },
+    {
+      "entry_id": "f77310dc84f30e8885444da15dea8f2c741b3cd39d863d237199627248cf0bf6",
+      "en": "Massive Water Attribute Bonus"
+    },
+    {
+      "entry_id": "2678c7dec2dd676f72148f5dd1ff921f09be4f342046933312c73c99e3318481",
+      "en": "When at least 4 Water characters are in the party, their attribute bonus is strengthened. Attribute bonuses for all other elements are nullified."
+    },
+    {
+      "entry_id": "843f2c089d3bdd41f375f13c87683a0f2b1f67a087496d6fc3b090e96e72bb84",
+      "en": "A Curse Relic is added."
+    },
+    {
+      "entry_id": "9f6763aba1ee4828f6d8b53532e89e5d9dbe620ef779f9043bc27f703005a1b2",
+      "en": "Start-of-Battle Magic Damage Reduction"
+    },
+    {
+      "entry_id": "de8c09e1d8594c8f20d6d0f581a2656e571222a86018a9daa0e64b173905a9bf",
+      "en": "At battle start, the Curse Relic grants all allies 50% magic damage reduction."
+    },
+    {
+      "entry_id": "e931f7a11b2c028ff4b891d137a35589f1fa3e8354f49b7d2e0c614bf13ead55",
+      "en": "Monster Enhancement"
+    },
+    {
+      "entry_id": "c2cfc58399db37f6a985796f37055e299434fa9351ec887837e1c5f90650ad0f",
+      "en": "The Curse Relic's skills are enhanced."
+    },
+    {
+      "entry_id": "2e8566064230f0ea68241bc2337ad5fb51394e70f9379d36fca6f407b775343e",
+      "en": "At battle start, the Curse Relic grants all allies 75% magic damage reduction."
+    },
+    {
+      "entry_id": "9bfe33e596184cb2df1fb8865c4b50f2b0766b039c467771aacdeccc403cf1a2",
+      "en": "Party Size Limit"
+    },
+    {
+      "entry_id": "e7a602f788ed78d41f46ee000e693e108a9ba339bf53fd88b26037b87f729371",
+      "en": "The number of characters that can be deployed is reduced to 4."
+    },
+    {
+      "entry_id": "873949150f1eab097ab535efb1c88279ea55b2d0a934e3fba0aba6b9bc3e7704",
+      "en": "A Heal Relic is added."
+    },
+    {
+      "entry_id": "9b338181b55a8134469f91820d462f22fd5ccf79be30072f5e0ad758827e1bf8",
+      "en": "Start-of-Battle Physical Damage Reduction"
+    },
+    {
+      "entry_id": "823661b1bf1fea832128c2f1b51d4451f636e0f86ab604cbe39ecfb99f3e2e7b",
+      "en": "At battle start, the Heal Relic grants all allies 50% physical damage reduction."
+    },
+    {
+      "entry_id": "bc75cb6a877efcdf9405ee5dd0a1483cba2fe5bcc76016d9a1496ef257dfbe44",
+      "en": "The Heal Relic's skills are enhanced."
+    }
+  ]
+}
