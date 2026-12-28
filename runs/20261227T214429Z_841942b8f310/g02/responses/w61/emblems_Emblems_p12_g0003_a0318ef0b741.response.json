@@ -1,0 +1,18 @@
+{
+  "workpack_id": "emblems_Emblems_p12_g0003_a0318ef0b741",
+  "binding_sha256": "a0318ef0b7413a9fd28620dab86ded3aab48f967514ee461c4f42388696c6a0b",
+  "translations": [
+    {
+      "entry_id": "de2d578a0575bedac319719c00c6e8dc9448239bd576b4fc312963f75e66d3bb",
+      "en": "A Summer Game I Won't Give Up"
+    },
+    {
+      "entry_id": "3e7ef27409f6b700cae2f3812ae40280724d5f24dd1ffa11d833221c6bf6396e",
+      "en": "Champion of the Summer Game"
+    },
+    {
+      "entry_id": "98b045c0b575de88e78d4c7815e56d3afca3e447f4abddb5d20364303632fd90",
+      "en": "Memories with Myuu-chan"
+    }
+  ]
+}

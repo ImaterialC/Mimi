@@ -1,0 +1,42 @@
+{
+  "workpack_id": "emblems_Emblems_p10_g0003_31abc1b2588a",
+  "binding_sha256": "31abc1b2588a06ab9225f36f69bfc7638e08262f907e4166d5794db6afc1edca",
+  "translations": [
+    {
+      "entry_id": "99e4f4c1f254410ead534b287e26eae88dda91d1dc47ce99b0af41ace24541b7",
+      "en": "[[G_M_2015]] Home Run"
+    },
+    {
+      "entry_id": "c5894d26af035118feb937a09ca3d10928bf800db1f9c9ed80f9def8cd676f0e",
+      "en": "Beachside Rookie Cleanup Hitter"
+    },
+    {
+      "entry_id": "5bd948b383079077136f3024a914e43ea73022dd00c9aafba76e9d9e581e0ad5",
+      "en": "Beachside Slugger"
+    },
+    {
+      "entry_id": "7adad23b4b47ad16fc9e532cabb7e977897e4f8fa85704a7d3335450b740253e",
+      "en": "Beachside Steadfast Cleanup Hitter"
+    },
+    {
+      "entry_id": "5764d0ab073c738ee7ca2e0279f02003e45926f83ae0957be3112506622bd1ae",
+      "en": "Beachside Home Run King"
+    },
+    {
+      "entry_id": "256fda8607018ab6999d6e919c5be803e06ea81b1e6516d0970ebbdf81386fc3",
+      "en": "Anti-Beast de M Defeated! (Normal)"
+    },
+    {
+      "entry_id": "0fb7c9ea9c965fa6ff7f604ccd847362be14e486227938d4786951195b25a2d9",
+      "en": "Anti-Beast de M Defeated! (Hard)"
+    },
+    {
+      "entry_id": "7c36e5bbe62c154952ec2dfb9c4312456cb410228fda98aa9d51e35ba667ecdf",
+      "en": "Anti-Beast de M Defeated! (Very Hard)"
+    },
+    {
+      "entry_id": "01ea32ca26308345f489936d969f9fac46f4d5186039370ef532278f35387c49",
+      "en": "Anti-Beast de M Defeated! (Special)"
+    }
+  ]
+}

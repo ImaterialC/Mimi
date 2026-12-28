@@ -1,0 +1,38 @@
+{
+  "workpack_id": "emblems_Emblems_p14_g0003_87f233460f8e",
+  "binding_sha256": "87f233460f8ed2d2a93ba44686e72e14f3e5a193f038cd3324006a6205d12234",
+  "translations": [
+    {
+      "entry_id": "e33162305aaa54ee896b68a6db6209a061c1ad92c0bcd53e5237269e0ad02c24",
+      "en": "May This Be a Year Filled with Happiness"
+    },
+    {
+      "entry_id": "de3c54ebccb4d90f8511023bda6a3cdc172772b185ee1824f255c5bbbdac17f1",
+      "en": "The [[G_F_1063]] Squad's Secret Weapon"
+    },
+    {
+      "entry_id": "748a4495d413b6fb19e969d7dd70e182fec0d71798bfd846ed1397d0491d2c36",
+      "en": "The [[G_F_1105]] Squad's Hidden Gem"
+    },
+    {
+      "entry_id": "2521dc097ea46ec214a8defc3fec764434a0ed475a4bce305637c0820b74b435",
+      "en": "Graduated with Top Honors"
+    },
+    {
+      "entry_id": "8a53278e6a3639be3192af17dd85e074b3a8bf3ae476de78afa0f1bfaa58f288",
+      "en": "Grand Arena Annual Pass"
+    },
+    {
+      "entry_id": "c84ffffac4963b57d8dfec9e6230f84800f4c8c9fc7dd71178a3b16fabd13c5e",
+      "en": "Works for Me, Right?"
+    },
+    {
+      "entry_id": "a4faeecd4e31cdd278a7657f5ef2fba8e15c0e7f81f63b58402543fb8cdfdcec",
+      "en": "Yep, Great Work, Summer!"
+    },
+    {
+      "entry_id": "8e6da8e4f930e8efac54734b15d892739b04e0213f4edfd5c2ae866e9c5feccf",
+      "en": "You Did Really, Really Well!"
+    }
+  ]
+}
