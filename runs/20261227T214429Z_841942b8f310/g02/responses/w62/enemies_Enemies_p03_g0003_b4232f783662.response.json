@@ -1,0 +1,206 @@
+{
+  "workpack_id": "enemies_Enemies_p03_g0003_b4232f783662",
+  "binding_sha256": "b4232f783662885155993b42a9cf69163c29d999e8930b21ae06dd1abfe1a556",
+  "translations": [
+    {
+      "entry_id": "e5b106e186dd7c3c6b74b92a820d48fcd79bd5764ac574268c1b39c44a701bc6",
+      "en": "Clone (Red)"
+    },
+    {
+      "entry_id": "9a24db76f8b0dd86407c6d95601f8061f452e276ae193f169f9cc278b7803cd6",
+      "en": "Bomb Mochi"
+    },
+    {
+      "entry_id": "337f31cd13a390dd23239c82c0723a498c179b3affb0ef7f9de970625873e02d",
+      "en": "Mini Robo-Lima"
+    },
+    {
+      "entry_id": "643f47a04ace176596728bb42fa2c4950feac9b78d0a0dd49f7a9e19f9a0e822",
+      "en": "Kerai"
+    },
+    {
+      "entry_id": "f54763b8e101313d4bdb26b15ab3daa7769078d6452b7be39508dffe414cff57",
+      "en": "Bomb"
+    },
+    {
+      "entry_id": "9bc9307112597ace152ffacd40b6eee20cddb09dc7fa7dc00c3dabd3b814f9d8",
+      "en": "[Physical] DEF Down\nA guardian of memory that protects the Sanctuary alongside the Shadows. It gives trials befitting those who seek true power."
+    },
+    {
+      "entry_id": "6f0023b1936adb84e3c525ec0dd4cd893ed1f1b5f781517a93aa00137f05fae5",
+      "en": "[Magic] ATK Down\nA guardian of memory that protects the Sanctuary alongside the Shadows. It gives trials befitting those who seek true power."
+    },
+    {
+      "entry_id": "fab334346434421725ffbbfd447efa1e7d7f8af80715a6823037b516e0c4a3f2",
+      "en": "[Magic] AoE attack\nA guardian of memory that protects the Sanctuary alongside the Shadows. It gives trials befitting those who seek true power.\n\n[Skill 1]\n• Poisons all enemies.\n• Reduces all enemies' HP absorption.\n• Reduces the amount of HP all enemies recover."
+    },
+    {
+      "entry_id": "f7538ee3907297ab48466496a7c0affe35ae8ccc4d1fb4d6271b93e1927f8c6e",
+      "en": "Treat Relic"
+    },
+    {
+      "entry_id": "839bb10f68230cb5b68d18b79b8a2bed370ee1266dde331642546793bc929075",
+      "en": "[Physical] Continuous recovery for all allies\nA guardian of memory that protects the Sanctuary alongside the Shadows. It gives trials befitting those who seek true power."
+    },
+    {
+      "entry_id": "368b4948eb5f3b0a7bcf61c71365638a142939bbabf6ace18e685cff99da4331",
+      "en": "[Recovery] Continuous recovery for all allies\nA guardian of memory that protects the Sanctuary alongside the Shadows. It gives trials befitting those who seek true power.\n\n[Skill 1]\n• Grants continuous HP recovery to all allies except itself.\n• Grants continuous TP recovery to all allies except itself.\n• Increases P.DEF and M.DEF for all allies except itself."
+    },
+    {
+      "entry_id": "05ad57245ff025de6659edb07de255bdb8d06eaf04887a7acae16a9409c3b4e5",
+      "en": "Resat Guard"
+    },
+    {
+      "entry_id": "515fb46892d0b95cf0a62c9a09a97f7caa7bdcd20e6dc7c8d47b862783d63b40",
+      "en": "Clay Doll"
+    },
+    {
+      "entry_id": "47db2ab010fc9b646f7a455a721029bd2e0b66500d35822ee1853eca1a227b2d",
+      "en": "Flag-Bearing Minion"
+    },
+    {
+      "entry_id": "263ad936b890090fc69b51d78db3753e78abd0330ae38632f4794950ffa0501b",
+      "en": "A special monster in the form of [[G_F_1107]] (Ranger).\n\n• Deals massive physical damage to the enemy directly ahead and inflicts Stun.\n• Deals minor physical damage to the enemy directly ahead and knocks them back slightly.\n• Deals moderate physical damage to the enemy directly ahead and slightly increases own P.ATK."
+    },
+    {
+      "entry_id": "98c0e3d704e81dc972a2d51a93199487058d49fa20147b6b3153e36ec0db6c6e",
+      "en": "[Physical] Mid-range attack\nA centipede monster that waits beneath the sand before finishing off its prey with its massive jaws."
+    },
+    {
+      "entry_id": "99b35d671ed26a42236e0b98a8f949f3d79751cbf581608a12a5b6ab755d8745",
+      "en": "[Physical] Melee attack\nA monstrous bird with a beautiful voice. It lowers its prey's guard before hunting them with its sharp talons."
+    },
+    {
+      "entry_id": "c75bdf638098cfb7fd42c918d6d95f457e64a76c7cbcba9c194f743dd10c77ab",
+      "en": "Cupid"
+    },
+    {
+      "entry_id": "ccaa60c94afdd8f51a0374d415a0962482798abfaafd2dbf425742f8489f83f7",
+      "en": "[Physical] Physical/Magic AoE attack\nA guardian of memory that protects the Sanctuary alongside the Shadows. It gives trials befitting those who seek true power."
+    },
+    {
+      "entry_id": "a3cfb1263031eacdd16c3aa2c1ac5a08b8e4e5488d5f766c84a51a7603145267",
+      "en": "A special monster in the form of [[G_F_1063]].\n\n• Deals massive physical damage to the enemy directly ahead. If this skill defeats the enemy, greatly increases own P.ATK.\n• Slightly increases own P.ATK.\n• Deals moderate physical damage to the enemy directly ahead and inflicts Poison."
+    },
+    {
+      "entry_id": "35a553341bee9da83f562c2e51c620de0b681704e3d63aa93a50a9102a8f4d83",
+      "en": "A special monster in the form of [[G_F_1080]].\n\n• Deals major physical damage to the enemy directly ahead and deploys a physical absorption barrier on itself.\n• Moderately restores HP to the ally with the lowest HP.\n• Deploys a physical nullification barrier on nearby allies."
+    },
+    {
+      "entry_id": "458e58744c65f5c1a3679d52f874b94591f4eec7e6035a9d76ebd36a3400a105",
+      "en": "Clone"
+    },
+    {
+      "entry_id": "30bb96969aaf3353375d83f84f2edc1981dc20001f278d815a08d9445ecf5586",
+      "en": "A special monster in the form of [[G_F_1098]].\n\n• [Taunt] Slightly increases all allies' P.ATK and greatly increases own P.DEF and M.DEF. Also taunts all enemies.\n• Deals minor physical damage to all enemies in the forward area and inflicts Stun.\n• Moderately restores HP to all nearby allies."
+    },
+    {
+      "entry_id": "f4880baf57324b8b71ec88d097d29f22afc55336eeda358dba83f01e8703dffa",
+      "en": "A special monster in the form of [[G_F_1119]].\n\n• Deals massive physical damage to the enemy directly ahead. Also equips the Heavenly Severing Sword until its TP runs out.\n• Deals minor physical damage to all enemies in the forward area, inflicts Stun, and knocks them back slightly.\n• Slightly reduces the P.DEF of all enemies in the forward area."
+    },
+    {
+      "entry_id": "6c6bf2342bf4afc1a014b427954c4ad860574b151bed49eea923246fe36bcbcf",
+      "en": "A special monster in the form of [[G_F_1068]].\n\n• Deals massive physical damage to the enemy directly ahead. The first Union Burst after battle begins deals greatly increased damage.\n• Deals moderate physical damage to the enemy directly ahead.\n• Greatly increases own P.ATK and P.CRIT."
+    },
+    {
+      "entry_id": "e3d51e3ba6d06a947a3497d75610958900cd7319de674b9f016cb377d74651bd",
+      "en": "Shikigami"
+    },
+    {
+      "entry_id": "052a492b2d418b6691dd241699d347f9dc88701da2ed1ddebc7ed62900c9e16c",
+      "en": "A special monster in the form of [[G_F_1005]] (Fallen).\n\n• [Summon] Deals major physical damage to the enemy directly ahead. This skill's damage increases based on the number of own Shadows. Also creates two of its own Shadows without using a Union Burst. The created Shadows put it into a Flight state.\n• Greatly increases P.ATK for all allies in an area centered on itself.\n• Deals major physical damage to the enemy directly ahead and slightly reduces their P.DEF."
+    },
+    {
+      "entry_id": "1b482bc5048916de0f74c576c50bb74577e5d51a453baa6bd7757a39048bb217",
+      "en": "A special monster in the form of Quria (Fallen).\n\n• Deals moderate physical damage to the enemy directly ahead and moderately restores own HP. This skill's damage increases based on the remaining HP of allies other than itself.\n• Deals moderate physical damage to the enemy directly ahead and moderately reduces their P.DEF. This skill's damage increases based on the remaining HP of allies other than itself.\n• Grants continuous HP recovery and [Blessing of the Fallen Angel] to the ally other than itself with the lowest HP. While [Blessing of the Fallen Angel] is active, takes all attacks aimed at that ally, reduces physical and magic damage taken by itself, and nullifies incapacitating effects inflicted on itself."
+    },
+    {
+      "entry_id": "ab86f3b9fd6b9e3e248d8c7e74f2ee6f61354849d68491e040e150679adacc8d",
+      "en": "[Physical] Damage reduction\nA guardian of memory that protects the Sanctuary alongside the Shadows. It gives trials befitting those who seek true power.\n\n• Grants physical and magic damage reduction to all allies. Also grants invincibility to allies other than itself who have taken damage, and increases their P.ATK and M.ATK."
+    },
+    {
+      "entry_id": "cbf44373717bbf4a93cea6d8a1b3e62b684cb9db181d16b5559722a38b0a3f33",
+      "en": "[Magic] Long-range attack\nA guardian of memory that protects the Sanctuary alongside the Shadows. It gives trials befitting those who seek true power.\n\n• Ignores enemy Taunt and deals 50,000 fixed magic damage to the farthest enemy. Each use shortens the time until its next skill."
+    },
+    {
+      "entry_id": "fe1d2ff19c8bcdbd0cbfd4d577caaf12a93f9c96473dc23af46feaa8368542b1",
+      "en": "[Magic] Long-range attack\nA guardian of memory that protects the Sanctuary alongside the Shadows. It gives trials befitting those who seek true power.\n\n• Ignores enemy Taunt and deals 1,000,000 fixed magic damage to the farthest enemy. Each use shortens the time until its next skill."
+    },
+    {
+      "entry_id": "06165a3c78818ba9fb59073b39f1533180e90d0d0949beff4e196fe1eddac57a",
+      "en": "Gemstone Spider"
+    },
+    {
+      "entry_id": "1f02bbfbf0a0d5b2ee31c4e2b31471feb9e6d6a52bc4231b8e73a6f0d1184e5b",
+      "en": "[Physical] A minion of [[G_F_2090]] that swarms in hordes.\nIt wells up endlessly from beneath the earth and binds its prey in silk.\n\n• Deals major physical damage to the nearest enemy.\n• Inflicts Bind on one random enemy.\n• Each Gemstone Spider defeated reduces the count until the Demon Spider obtains its golden thread by 1. Defeated Gemstone Spiders then respawn. In addition, the lead Gemstone Spider knocks back all enemies."
+    },
+    {
+      "entry_id": "69dc52d1f0c05b76e12fec78d313796aedc835332e4a20b9129057617aed4471",
+      "en": "[Physical] A tragic Gemstone Spider drained of its life force and stripped of its luster, then made to serve as a sacrificial pawn.\n\n• Deals physical damage to the front-most enemy.\n• Inflicts Bind on one random enemy (ignores summoned units)."
+    },
+    {
+      "entry_id": "c9662c392ae51efebe838317df43317e2327bf20966fc76f25485b16be52483a",
+      "en": "Buzz Knight"
+    },
+    {
+      "entry_id": "6328f12bf64cfdc3940145d4964bc32c0cca806b11182be4c5dc1c4a5dc72ec5",
+      "en": "A special monster in the form of Quria (Fallen).\n\n• [Flight] Puts itself into a Flight state.\n\n• Deals moderate physical damage to the enemy directly ahead and moderately restores own HP. This skill's damage increases based on the remaining HP of allies other than itself.\n• Greatly increases own P.ATK, deals major physical damage to the enemy directly ahead, and moderately reduces their P.DEF. This skill's damage increases based on the remaining HP of allies other than itself.\n• Grants continuous HP recovery and [Blessing of the Fallen Angel] to the ally other than itself with the lowest HP. While [Blessing of the Fallen Angel] is active, takes attacks aimed at that ally, reduces physical and magic damage taken by itself, and nullifies incapacitating effects inflicted on itself."
+    },
+    {
+      "entry_id": "70272828c581119e1baba4308db33875396448c5cc5f2df9253e117d7386b75d",
+      "en": "[Physical] A guardian of memory that protects the Sanctuary alongside the Shadows. It gives trials befitting those who seek true power.\n\n[Skill 1]\n• Increases own damage over time effect.\n• Deals physical damage to the front-most enemy.\n• Grants physical damage reduction to all allies.\n• Grants magic damage reduction to all allies."
+    },
+    {
+      "entry_id": "8c4f3698fa8ac50769336f98bf405865eef98f5b79a2818f177d9beb6a4c1a91",
+      "en": "[Physical] A guardian of memory that protects the Sanctuary alongside the Shadows. It gives trials befitting those who seek true power.\n\n[Special Effect]\n• Ignores Flight.\n\n[Skill 1]\n• Reduces all enemies' P.DEF.\n• Reduces all enemies' M.DEF."
+    },
+    {
+      "entry_id": "24d5b051838342839274f55cc7f55e68c53a8aa9b0c13affb7960cbd33b31037",
+      "en": "[Magic] A guardian of memory that protects the Sanctuary alongside the Shadows. It gives trials befitting those who seek true power.\n\n[Special Effect]\n• Ignores Flight.\n\n[Skill 1]\n• Deals magic damage to one random character.\n• Deals magic damage to one random character.\n• Deals magic damage to one random character."
+    },
+    {
+      "entry_id": "3fb82aba9feb7f3da784063c36af26dd910a063457b700a1a3f290fef8b0785d",
+      "en": "Burst 1"
+    },
+    {
+      "entry_id": "3e8480bbbf51b26459da745b1cd092513f1f45d5578b654a50b25d8dc5a10e7f",
+      "en": "Burst 2"
+    },
+    {
+      "entry_id": "24ecfb96a62c173ae52e079ea213ce86c0335ef6a575414133eec01dd958a1e2",
+      "en": "Burst 3"
+    },
+    {
+      "entry_id": "ee27a40c01fa80f829a6d60fe30622659651ebcfb92fa623ad583f038512fb03",
+      "en": "Burst 4"
+    },
+    {
+      "entry_id": "b4f69ad9c7de5db56f1124b8ea2fb2f5463bff14fd08623852065ae416e13832",
+      "en": "Burst 5"
+    },
+    {
+      "entry_id": "891424f29809d5e5916809c714c1f6a3b867a4bc36bdb26588b422ce567cac9c",
+      "en": "Burst 6"
+    },
+    {
+      "entry_id": "64c01dacfb75923a1eff1db425b65e8ec7c103666ccdcfe8b60134c0c5050844",
+      "en": "Burst 7"
+    },
+    {
+      "entry_id": "6dde3f626d8a307429c56a73cde7f6d0a9cc0f462405724a90ba83752ccc7f2d",
+      "en": "Burst 8"
+    },
+    {
+      "entry_id": "d3c4c091e33b02a6162c60a78f1724d91a1fc777badc1ab2f64a80bc250eaeb3",
+      "en": "Burst 9"
+    },
+    {
+      "entry_id": "173c36700544d0d9115461b4692aebe031b866ef80227a541b5a53c2089bd680",
+      "en": "Burst 10"
+    },
+    {
+      "entry_id": "5de102e035835bfea9b7aa0f4b65d29bda342a3cec4450a6a03e44de37118709",
+      "en": "Burst 11"
+    }
+  ]
+}
