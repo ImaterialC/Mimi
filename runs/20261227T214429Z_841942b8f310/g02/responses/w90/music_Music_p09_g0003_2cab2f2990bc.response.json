@@ -1,0 +1,206 @@
+{
+  "workpack_id": "music_Music_p09_g0003_2cab2f2990bc",
+  "binding_sha256": "2cab2f2990bc70f00c14e285a3e63e0ec9a67753dd297a6f50bb5f936a150866",
+  "translations": [
+    {
+      "entry_id": "7a1ae0c4ba4b9d0183d6d8aa05b89d5e61672145bbe94ac8fa69e114b2b6d3f6",
+      "en": "A Battle-Hardened Foe, Met Here at Last"
+    },
+    {
+      "entry_id": "e014b9ecfd29cab44900a0d7f9cd8107c0edfd7a281ae378b073caaa708fe031",
+      "en": "追憶の戦域\n\nDuration / 01:18\nComposer / Enarak(Cygames)\nArrangement / Enarak(Cygames)"
+    },
+    {
+      "entry_id": "3e35ded7d359b5d04663b698d43f20f987ebc481ecf3324b7bf8d8a65a12669b",
+      "en": "Story Event Theme\n- \"Tonight, Beneath the Mistletoe\" arrangement -\n\nDuration / 03:26\nComposer / Tatsuya Yano\nArrangement / Yamato Koide(Cygames)"
+    },
+    {
+      "entry_id": "8bd2ca32eab39150b497b2b1c6d760a05148f6c71171767b18873dfc9323f95b",
+      "en": "Story Event Boss Battle\n\nDuration / 01:37\nComposer / Yamato Koide(Cygames)\nArrangement / Yamato Koide(Cygames)"
+    },
+    {
+      "entry_id": "3c124d495ae440b3ba46f62bfa71288a87f40dc6aab83124f1ab516f17bdaaf6",
+      "en": "Tonight, Beneath the Mistletoe"
+    },
+    {
+      "entry_id": "aeb7c7007142eaf6c2ec926d081d841f041b656f3a76907e206f0db7edfcc8b0",
+      "en": "Character Song\n\nDuration / 01:31\nVocals / [[G_F_1127]](河瀬茉希)\n　　　[[G_F_1057]](伊藤静)\nLyrics / 結城[[G_F_1042]]\nComposer / Tatsuya Yano\nArrangement / Tatsuya Yano"
+    },
+    {
+      "entry_id": "bfe697fa4beede651745e2823e07a11d98d40ecb9fd8a00a4b09cd3f130c9aac",
+      "en": "Abyssal Hunt\n\nDuration / 01:24\nComposer / Hayato Matsuo・Ren Tsukagoshi・IM.Lab\nArrangement / IM.Lab"
+    },
+    {
+      "entry_id": "bbb3c3b80913b71fec7feef6c91447381fc8dc6419b97c0736da7b41df9f4ea1",
+      "en": "Into the Deepest Abyss"
+    },
+    {
+      "entry_id": "f765934cb36aa13ceeabda334fcce7a166df5afa8c3c32d1a9947652f4eb1fda",
+      "en": "Abyssal Hunt\n\nDuration / 01:56\nComposer / Ren Tsukagoshi・Hayato Matsuo\nArrangement / Ren Tsukagoshi"
+    },
+    {
+      "entry_id": "2651a34b68b6ea33165ee72e1d498b7964da25c9fd133f8acc8456c3470ec7d8",
+      "en": "Story Event Theme\n- \"Tiny Twin Stars!!\" arrangement -\n\nDuration / 01:21\nComposer / Hideshi Kanayama (Dream Monster)\nArrangement / Yuichi Okamoto(Cygames)"
+    },
+    {
+      "entry_id": "39dc15fed7f22c6483011a89550faf8fb8239a132f4b460cdcf54431e3e15591",
+      "en": "Story Event Boss Battle\n\nDuration / 01:35\nComposer / Yuichi Okamoto(Cygames)\nArrangement / Yuichi Okamoto(Cygames)"
+    },
+    {
+      "entry_id": "a25fb8f21e9e78ef49671bac523c249ca62a1c28eea9ae53d0363b912160b570",
+      "en": "Tiny Twin Stars!!"
+    },
+    {
+      "entry_id": "893a11dd14080d6bf1ba3299690beaf229144dcc7099f4ac1e7184df397ffa04",
+      "en": "Character Song\n\nDuration / 01:34\nVocals / [[G_F_1120]](水橋かおり)\n　　　[[G_F_1031]](辻あゆみ)\nLyrics / Hideshi Kanayama (Dream Monster)\nComposer / Hideshi Kanayama (Dream Monster)\nArrangement / Hideshi Kanayama (Dream Monster)\nBrass Arrangement / 佐藤厚仁 (Dream Monster)"
+    },
+    {
+      "entry_id": "1c56d1cac7ac4c3c4aed5649f022945961c3c853ddf0808b7bae9cb5d2e4635b",
+      "en": "The Silent, Ever-Frozen Underworld"
+    },
+    {
+      "entry_id": "30808b384c1006e20dc328e5921922dbb420ac45c8fd57555a259dda0d110e11",
+      "en": "Main Quest\n\nDuration / 03:09\nComposer / Kenta Higashioji\nArrangement / Enarak(Cygames)"
+    },
+    {
+      "entry_id": "8a1540fa0c66be41fd9c156118b32c496b9a121f0b8d566fcbd067341ee468f0",
+      "en": "Battle of Gio Nivlhel"
+    },
+    {
+      "entry_id": "bc9df8b41522d446777201a97ec56fd18ce4b09add98a8eff134d82ea1775fb9",
+      "en": "Main Quest\n\nDuration / 01:36\nComposer / Enarak(Cygames)\nArrangement / Enarak(Cygames)"
+    },
+    {
+      "entry_id": "6491448ae9f2e47cdb421a44f0bbb9a6f80848ce96fae493a6827a3b878b4316",
+      "en": "Formidable Foes of the Silent World"
+    },
+    {
+      "entry_id": "d4ba22a32f1b511664e2a9a5e5c769f856edc8444a57263bef8b2705ad863103",
+      "en": "Main Quest Boss Battle\n\nDuration / 01:57\nComposer / 守谷勇人\nArrangement / 守谷勇人"
+    },
+    {
+      "entry_id": "31d0906cab7fff5a1051054add3bef63d5ec9e954a029c1ce7f342a606fd60f0",
+      "en": "Character Theme\n- \"The Silent, Ever-Frozen Underworld\" arrangement -\n\nDuration / 02:54\nComposer / Kenta Higashioji\nArrangement / Kenta Higashioji"
+    },
+    {
+      "entry_id": "445ded933d8efdd9b92b673055f239f160fea98d4b55c2a6969969d14c7893a8",
+      "en": "Three Demon Princesses"
+    },
+    {
+      "entry_id": "def3d7c320a5c3526f2ae06a6235703688a2144aaf1cb5a11fafef73a96d0b1c",
+      "en": "Character Theme\n\nDuration / 03:24\nComposer / Enarak(Cygames)\nArrangement / Yuichi Okamoto(Cygames)・Enarak(Cygames)"
+    },
+    {
+      "entry_id": "991dec84d59fb6bbaea353e9161552a7ba80589c6eae3a7834340be2494b04f7",
+      "en": "Dive Astrum: Seven Wishes and the Echoes of Creation"
+    },
+    {
+      "entry_id": "ce5109e5a717eccd54f4766cd3b553c619123814c8ca8805566d639cf5fdef01",
+      "en": "Story Event Theme\n- \"Phosphorus\" arrangement -\n\nDuration / 03:13\nComposer / Koji Takeshi\nArrangement / Yamato Koide(Cygames)"
+    },
+    {
+      "entry_id": "b3ca74b3aa48ecb6d1ae21f0f0d82121f0581455871f285cafeaecf5f3acf594",
+      "en": "Story Event Boss Battle\n- \"Clashing Fighting Spirits\" arrangement -\n\nDuration / 01:44\nComposer / Tsubasa Ito\nArrangement / Yuichi Okamoto(Cygames)"
+    },
+    {
+      "entry_id": "17521bb06b82065c5f18062846f2223bf5b9c6ecafd10fbc233ad66b808720b7",
+      "en": "Story Event Boss Battle\n\nDuration / 02:24\nComposer / 中川峻彰・西木康智・Tsubasa Ito・\n　　　Kazuhiko Sawaguchi・Kenta Higashioji・Takaaki Utsumi・\n　　　Kan Irei(Cygames)・Yuki Shirai(Cygames)\nArrangement / 中川峻彰"
+    },
+    {
+      "entry_id": "731641c211c7eb80e5c50aab4870990f3dc8a5338c8b72d2403036988178ea61",
+      "en": "Character Song\n\nDuration / 01:30\nVocals / [[G_F_1101]](相坂優歌)\nLyrics / カイザー恵理菜・Koji Takeshi\nComposer / Koji Takeshi\nArrangement / Koji Takeshi"
+    },
+    {
+      "entry_id": "0fd70d3185dc5e600f86d8150b36cb49fee9ed43ffe67c388e8663ec4e881a84",
+      "en": "Story Event Bonus Content\n- \"Phosphorus\" arrangement -\n\nDuration / 01:30\nComposer / Koji Takeshi\nArrangement / Ren Tsukagoshi"
+    },
+    {
+      "entry_id": "e191d144800b2f648cdda2dffa6df79a8824b027004a9fa237e82473917f7ad7",
+      "en": "Through the Silent World"
+    },
+    {
+      "entry_id": "e9ac6f653bce8a66a81bd022a6e9a45d1a0678eec6af854cfc1b66d4ac313c3f",
+      "en": "Caravan\n- \"Precious Journey\" arrangement -\n\nDuration / 01:39\nComposer / Kenta Higashioji\nArrangement / Yamato Koide(Cygames)"
+    },
+    {
+      "entry_id": "be2beb5570a58dd0792cd81af16ff13f1e1012b54d936e4c3726b98c4ebcdd42",
+      "en": "Character Theme\n\nDuration / 01:59\nComposer / Tsubasa Ito\nArrangement / Tsubasa Ito"
+    },
+    {
+      "entry_id": "e0a5d89e00657c22af43b97a2eaa5620cc515dc07b28367cdca3bdd3587b0652",
+      "en": "Character Theme\n\nDuration / 02:55\nComposer / Kenta Higashioji\nArrangement / Kenta Higashioji"
+    },
+    {
+      "entry_id": "108f8d20554845a1018e1e69538492da3f5ca0627f4d39230fb5054a70facc79",
+      "en": "Character Theme\n\nDuration / 04:14\nComposer / Yuki Shirai(Cygames)\nArrangement / Yuki Shirai(Cygames)"
+    },
+    {
+      "entry_id": "73e337875fb9520675c647ca997b89aed39565c9aac76048ba74c5bcf277cd6e",
+      "en": "Character Theme\n\nDuration / 01:53\nComposer / 西木康智\nArrangement / 西木康智"
+    },
+    {
+      "entry_id": "e157b265d9b50223e1d344164e0b2f23cecda3274bb652ff1aa44f6f924c969a",
+      "en": "The Leaping King"
+    },
+    {
+      "entry_id": "e9eb93dfc854725af93ed0434d7f4a4e7c3a8d5c293f544718200937713aafca",
+      "en": "Character Theme\n\nDuration / 02:05\nComposer / Kazuhiko Sawaguchi\nArrangement / Kazuhiko Sawaguchi"
+    },
+    {
+      "entry_id": "911249a16ae5303c3a6696f4f073006c9808d16ce04499536f2bfb2dddfeb627",
+      "en": "Great Guidance"
+    },
+    {
+      "entry_id": "ecce4d7e2e8218d05b3d76dff97748bb4f129e77c194a2e98e5f6199922998e8",
+      "en": "Character Theme\n\nDuration / 02:21\nComposer / Takaaki Utsumi・Kan Irei(Cygames)\nArrangement / Kan Irei(Cygames)"
+    },
+    {
+      "entry_id": "a449d6d4e8b92cf457ce90d5d6fcf89d27d039921e3b2732760c41e6c5e1d9a9",
+      "en": "Character Song\n\nDuration / 01:31\nVocals / [[G_F_1123]](種田梨沙)\n　　　[[G_F_1100]](東山奈央)\n　　　[[G_F_1040]](早見沙織)\nLyrics / 利根川貴之\nComposer / 利根川貴之・坂和也\nArrangement / Dr.Usui・坂和也＆Wicky.Recordings"
+    },
+    {
+      "entry_id": "a6a353aef72094bf2f9ed753f77132d0ee58fdec2204bf903af268ff61c37264",
+      "en": "Andante with You: When Twin Prayers Resound"
+    },
+    {
+      "entry_id": "04f464d190125ab9e763be7d2d01cbd33b722c7cae5ecaa5c5de51ff74df9747",
+      "en": "Story Event Theme\n- \"Star-Seer's Prayer Song\" arrangement -\n\nDuration / 01:21\nComposer / Enarak (Cygames)\nArrangement / 吉川美矩"
+    },
+    {
+      "entry_id": "c4a5592b325607b46b2d810a3c2f008b772aa4e7f0680d693fe301b4aa1701ac",
+      "en": "Story Event Boss Battle\n\nDuration / 00:50\nComposer / Yuichi Okamoto(Cygames)\nArrangement / Yuichi Okamoto(Cygames)"
+    },
+    {
+      "entry_id": "0114594164808991d3889c8521cd21e541478e540f41384fe28758454b7bfda0",
+      "en": "Star-Seer's Prayer Song"
+    },
+    {
+      "entry_id": "a758e65654f3a7b11d49f4ee01029b737054532928c5efcada1d5069479e0ecc",
+      "en": "Character Song\n\nDuration / 01:30\nVocals / [[G_F_1090]] (福原綾香)\n　　　[[G_F_1036]] (原田彩楓)\nLyrics / Enarak (Cygames)\nComposer / Enarak (Cygames)\nArrangement / Enarak (Cygames)"
+    },
+    {
+      "entry_id": "c0ad3532f8b1badd8589479b57bf6e1886119fc287891413a3111aa453ced408",
+      "en": "Story Event Bonus Content\n- \"Star-Seer's Prayer Song\" arrangement -\n\nDuration / 01:58\nComposer / Enarak (Cygames)\nArrangement / 多田彰文"
+    },
+    {
+      "entry_id": "86475706395fecb2380eedcbbd37ddcb06f8aa1e97c1c1215a5ecaa54947aede",
+      "en": "Star Beast Showdown"
+    },
+    {
+      "entry_id": "c42732c25b695dda1c710f54a3e3641ab160146b6aa1c0827271d414b64410fd",
+      "en": "Clan Battle\n\nDuration / 03:06\nComposer / Kenta Higashioji\nArrangement / Kenta Higashioji"
+    },
+    {
+      "entry_id": "6b3c40cdb1becec7ae00e4961df1df8df3961db30493487d8981786f273dc449",
+      "en": "Super Alloy Maiden Gigantic Roche: Sortie! 4.1 Seconds Before Landosol Explodes!"
+    },
+    {
+      "entry_id": "dd83164c1ad93011791cd10accc5d8adfbf904139ca8e641e27a18ca367e99d1",
+      "en": "Story Event Theme\n- \"AI! Courage! Gigantic Roche\" arrangement -\n\nDuration / 01:11\nComposer / 千葉梓 (Cygames)\nArrangement / Yuichi Okamoto (Cygames)"
+    },
+    {
+      "entry_id": "f53085848ed3010a1a765580de976172a20205c58e75b5cb58499302118612f5",
+      "en": "Story Event Boss Battle\n\nDuration / 02:59\nComposer / Rina Tayama・千葉梓(Cygames)\nArrangement / Rina Tayama"
+    }
+  ]
+}
