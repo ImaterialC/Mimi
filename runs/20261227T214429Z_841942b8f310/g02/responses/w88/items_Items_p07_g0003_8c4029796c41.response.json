@@ -1,0 +1,118 @@
+{
+  "workpack_id": "items_Items_p07_g0003_8c4029796c41",
+  "binding_sha256": "8c4029796c41d8599ea6abeb4792dbc12578e9ca53527a1315b94ec5339300e2",
+  "translations": [
+    {
+      "entry_id": "7e03f1b1bcd262d91825b11573434ce72ac893957dfb5628b39e7f8c0fece117",
+      "en": "Caravan Coins (Season 10)"
+    },
+    {
+      "entry_id": "32275e506710afe515e7ee8a308a429346b968714f672b7ff3b1edd4eec8f27b",
+      "en": "A special currency obtained by cashing in Treasure. It can be used in the Season 10 tab of the Caravan Shop."
+    },
+    {
+      "entry_id": "aa001d6e2f43039c353b67ab320f304eb88681ee75006a15ca19a63687e990fe",
+      "en": "Caravan Coins (Season 11)"
+    },
+    {
+      "entry_id": "e7bb1b7928a9f914cae0ef329a470c1e7d8f00d46946b049a6aea1511c6e4c92",
+      "en": "A special currency obtained by cashing in Treasure. It can be used in the Season 11 tab of the Caravan Shop."
+    },
+    {
+      "entry_id": "9dc86cec6d320250541de4ede6801f5eba5b28c97e6fada48d0d678424f01e49",
+      "en": "Caravan Coins (Season 12)"
+    },
+    {
+      "entry_id": "c6539977179aa61f78317e6fee548210798177c556e45dda953bbc90d9485e4b",
+      "en": "A special currency obtained by cashing in Treasure. It can be used in the Season 12 tab of the Caravan Shop."
+    },
+    {
+      "entry_id": "95479913774148677d59ea88e6b602e4c24b1756b5f0ca0679c355648bc8365e",
+      "en": "Caravan Coins (Season 13)"
+    },
+    {
+      "entry_id": "0513cd5a51bb1a6603c5f9e4d510cf2a57553b8e474cf0f8d8ae87433d8a80f3",
+      "en": "A special currency obtained by cashing in Treasure. It can be used in the Season 13 tab of the Caravan Shop."
+    },
+    {
+      "entry_id": "9adb6c1905e661f659142ee033736215ccfe0d2cbe51fef26c81462c745d4119",
+      "en": "Caravan Coins (Season 14)"
+    },
+    {
+      "entry_id": "485570ff5c1e1d75d6d06e41eae8cf702d531d9f1b42bd2a158ad90da77684e7",
+      "en": "A special currency obtained by cashing in Treasure. It can be used in the Season 14 tab of the Caravan Shop."
+    },
+    {
+      "entry_id": "00c332b3ba935de3796e470010ccc38f2b88e59aa8f0d5f0792481e69c7371be",
+      "en": "Campaign Coins"
+    },
+    {
+      "entry_id": "aa496c014664a2c0fe67ae468ca9c9572b11155ab3ff081a3c489c02851412a0",
+      "en": "A special currency available for a limited time. It can be used at a dedicated shop."
+    },
+    {
+      "entry_id": "9a4f472e98a418d037a8a268c38684f39d1a1b6b6c5dbf1a42ec745ec093351b",
+      "en": "Dice"
+    },
+    {
+      "entry_id": "aaa7f7829044d752c72c1fbd86f81871da7466cb63d954bf73b4b92407e4607d",
+      "en": "Dice used in the Caravan. Move forward by the number of spaces shown on the roll."
+    },
+    {
+      "entry_id": "b5f9ca5c80212a741823d3e83947cc65acc80d00af3eea9e6c7c9aa3321e7582",
+      "en": "Astral Sphere Box"
+    },
+    {
+      "entry_id": "ff77355f44ddf30e95ac764682fa73de0ff92a340e18096640390b329feedf69",
+      "en": "Contains Astral Spheres of every element."
+    },
+    {
+      "entry_id": "5084d9d2a78a8eb8901fcb25c5595e055a3384bbbf424f02f37e0a0654d60280",
+      "en": "Random EX★5 Equipment Box"
+    },
+    {
+      "entry_id": "8fa1daa2bd94b47d9f8be8c68e5575df3ae5bc196704f88511f3cfa9414d1486",
+      "en": "Contains a random piece of EX★5 Equipment."
+    },
+    {
+      "entry_id": "b145d102895eb0c5a3047fc58ac5b13ec5591b14165c9cb201b0e70762e82dae",
+      "en": "Labyrinth Passport"
+    },
+    {
+      "entry_id": "ae39c90de0d93e83a67e34f7a661d2c5c661242315f932e735f3219405c6d913",
+      "en": "A ticket consumed when claiming rewards in the Dawnworld Labyrinth."
+    },
+    {
+      "entry_id": "a468fee73af5908040691bcd08ef71c01bb42ba133b7a8a79dc9e8631b3136dc",
+      "en": "Labyrinth Coins"
+    },
+    {
+      "entry_id": "733e56ed7216d4b108d1f582f378ec6199f73cd5e69abd50e4fc2bd92e8881a0",
+      "en": "Special coins obtainable only by those who challenge the Dawnworld Labyrinth. They can be used at the Labyrinth Shop."
+    },
+    {
+      "entry_id": "5c50ae8130e943abb766a0d4d43e3399cf971b8999505ba477b07be4f1b85ca0",
+      "en": "Equipment Box"
+    },
+    {
+      "entry_id": "6503a5a616e9303d9a75f0cd0b80e34756ba198d2b9c0847f82e2b617ea8453e",
+      "en": "Contains a specific piece of equipment."
+    },
+    {
+      "entry_id": "910ef4b1e56997ab6d2f058ab81f95b34283cd57ced26727016559e4d5127464",
+      "en": "Ore Box"
+    },
+    {
+      "entry_id": "f322fc9c20350c15d5b9893a99dbe276adaf02f4fbd5b904a7c11fcb57931d48",
+      "en": "Contains gold-, silver-, and copper-grade ore."
+    },
+    {
+      "entry_id": "36cc93820d70132de634d8b4059b2a261be95b31cd3bd7aa19ab25f5830e8ade",
+      "en": "Connect Orb Box"
+    },
+    {
+      "entry_id": "92f05a18ec688d2855ed8aedaa913f67e62995c692cecfc1f5ea8da6d88be244",
+      "en": "Contains Connect Orbs: Arts, Soul, and Guard."
+    }
+  ]
+}
