@@ -1,0 +1,182 @@
+{
+  "workpack_id": "events_Events_p47_g0003_4ac36e6dfdbc",
+  "binding_sha256": "4ac36e6dfdbce020bbd2a3c6b9f7d1458a7ae28251bf3fbdec65ac72da175de9",
+  "translations": [
+    {
+      "entry_id": "0503596a20a089151622d33b8a85e9f0752a407bdde99077c3af8b3f9b1357c3",
+      "en": "Defeat 1 Comeback Hero Gino (VERY HARD only)."
+    },
+    {
+      "entry_id": "52a6336b820c3849ad8870d81d45e3c9b8528529d027408e3f05b09e3faaffbb",
+      "en": "Defeat 1 Comeback Hero Gino (SPECIAL only)."
+    },
+    {
+      "entry_id": "9e76870a4c3315c75de66525daa8f8941aa49a01237226d6d1cae244ec61beb9",
+      "en": "View the entire Grand Dream Park Guide."
+    },
+    {
+      "entry_id": "574560cc1934c0c5a007fcdf1bcb4f20f7e5387d0ac84c2e4759213df7ae5672",
+      "en": "Defeat 1 Midsummer Berserk Slime (NORMAL only)."
+    },
+    {
+      "entry_id": "a573a4b3d530a79d70e21bdef35a8300eaebea1e6c5346f07638e3ff2efe306a",
+      "en": "Defeat 1 Midsummer Berserk Slime (HARD only)."
+    },
+    {
+      "entry_id": "6886fa35be49b7b3c3f71b4c6df742acc671a660af07edf79927ac6e637d9c58",
+      "en": "Defeat 1 Midsummer Berserk Slime (VERY HARD only)."
+    },
+    {
+      "entry_id": "f523b4501986a07632f66d089415e1e80a7e94f23fc0deaac6f18546c9394ca3",
+      "en": "Defeat 1 Midsummer Berserk Slime (SPECIAL only)."
+    },
+    {
+      "entry_id": "2d26fbb2bd88b0da216fbc22c93eca81baa3279aad67c32a2bd3bc1f625db0ea",
+      "en": "Restore every photo in Summer Photo Fixes."
+    },
+    {
+      "entry_id": "0c63763e103ec98917fd996dc049b0f8433a3a9801253c9058ede7668ca09368",
+      "en": "Defeat 1 Chaos Generator (NORMAL only)."
+    },
+    {
+      "entry_id": "48430d00be0609c9db0aa2f090248a9f565a1f5ca3c07ea15114df2b435bbafa",
+      "en": "Defeat 1 Chaos Generator (HARD only)."
+    },
+    {
+      "entry_id": "93f2603581a1a6df5625f194588f87c59ed52ef263623921e8879a092658693a",
+      "en": "Defeat 1 Chaos Generator (VERY HARD only)."
+    },
+    {
+      "entry_id": "2add639c7f4be6c118498d764bb9dc60da40696241b98d16db10951bbd656545",
+      "en": "Defeat 1 Chaos Generator (SPECIAL only)."
+    },
+    {
+      "entry_id": "5162a2f2cd65e95d4aef9c9524229dbca46d72e9d87e25d4224c093c2cbfb49b",
+      "en": "View all of the Memorie of the Water City story."
+    },
+    {
+      "entry_id": "cf204fae1f2c3e9a56fe4683ef933223fd4800beaa878117e9872989136f7b9c",
+      "en": "Defeat 1 Memory-Eating White Whale (NORMAL only)."
+    },
+    {
+      "entry_id": "f6c5546463809cd60dd95925d328b7cc1046c7697bdc24b580a1f3b93258b77a",
+      "en": "Defeat 1 Memory-Eating White Whale (HARD only)."
+    },
+    {
+      "entry_id": "5338c4f4913eba47954b5d65563bd5831670df4c652364890cb56c563ca87821",
+      "en": "Defeat 1 Memory-Eating White Whale (VERY HARD only)."
+    },
+    {
+      "entry_id": "7c4bd44dc5d6259cb83415930f050651fe01907731f3fbdbfb48bd6b41b0a873",
+      "en": "Defeat 1 Memory-Eating White Whale (SPECIAL only)."
+    },
+    {
+      "entry_id": "65240fcba210906bf8f5b15c9d3b4a93336da017f1effcc82b1a84d7589f8413",
+      "en": "View all of Everyone's Radio Exercises."
+    },
+    {
+      "entry_id": "31e977953496a1b2c721c5448719858f499c9252ee113022f2a700bbca3b871f",
+      "en": "Defeat 1 Venom Hydra (NORMAL only)."
+    },
+    {
+      "entry_id": "26357b136570ad2fd619a0848d0d198b4a1747ca968458ce246ab82676b408cb",
+      "en": "Defeat 1 Venom Hydra (HARD only)."
+    },
+    {
+      "entry_id": "305c0b8ce765ac69cf835cd83ef76b15a0fe5bdc8564dd1af2d00869fd692264",
+      "en": "Defeat 1 Venom Hydra (VERY HARD only)."
+    },
+    {
+      "entry_id": "b70ec3a131b7568b61449466990a3df57848d585fcef58e2676c13f5bd2abb25",
+      "en": "Defeat 1 Venom Hydra (SPECIAL only)."
+    },
+    {
+      "entry_id": "8cd79ed24fdd0fda77a47ed377eab8b1d618c0469a28506064ac27833fb0e2de",
+      "en": "Defeat 1 Hyper Dash Joe (NORMAL only)."
+    },
+    {
+      "entry_id": "44f6e0c1e71a1a2769ee6919afb8cda2902d1ee178afb9afb6fbc9ef571b713e",
+      "en": "Defeat 1 Hyper Dash Joe (HARD only)."
+    },
+    {
+      "entry_id": "a3bbd2c29eb10390379525a574fba8035238cf19aa5a20182dacc48e46b8699b",
+      "en": "Defeat 1 Hyper Dash Joe (VERY HARD only)."
+    },
+    {
+      "entry_id": "040d0f95887fc51f76a24303bedffc28b1031f71da43cdbf3f263335145b46d6",
+      "en": "Defeat 1 Hyper Dash Joe (SPECIAL only)."
+    },
+    {
+      "entry_id": "521a48b291f3baa8dea9244cd2f4286bf4d527fd74e96a81a2b389bd93dc43c3",
+      "en": "Raise your machine's total power to at least 10,000 in \"Clash! Destruction! Illegal Tank War!\""
+    },
+    {
+      "entry_id": "668e08ed56fd1522131d69a1cc372c29544ff64cf07947e189fcc145770a8081",
+      "en": "Obtain 50 parts from [[G_F_1102]] in \"Clash! Destruction! Illegal Tank War!\""
+    },
+    {
+      "entry_id": "fea6013f61d89b9ce04fbfcefd980c553e97fee461227245854b533159fb8dce",
+      "en": "Clear Stage 50 in Quest Mode in \"Clash! Destruction! Illegal Tank War!\""
+    },
+    {
+      "entry_id": "015c838fa2dfd54d0035289c898649532c4786f7ab35a18f6ea20bbca7e80b30",
+      "en": "Defeat 1 Ghost Kid Velory (NORMAL only)."
+    },
+    {
+      "entry_id": "c13a7fd1506be706aac3b75d1f7230293c83e04c7867a2603fd2acb1f1f42733",
+      "en": "Defeat 1 Ghost Kid Velory (HARD only)."
+    },
+    {
+      "entry_id": "71103bedba2655d2fae7c1af5d203554cb0d9d626e3ab38397d7bb9f32c2647d",
+      "en": "Defeat 1 Ghost Kid Velory (VERY HARD only)."
+    },
+    {
+      "entry_id": "621bfe046baa4d248f204d7fb503a1e6106f22af3d009e2f2f919b8161dd8831",
+      "en": "Defeat 1 Ghost Kid Velory (SPECIAL only)."
+    },
+    {
+      "entry_id": "f13218ffbe536e3c5acc15984cbaad24438d2328c00a41d997c0a644531a91f0",
+      "en": "Defeat 1 Cursebound Serpent Medusiana (NORMAL only)."
+    },
+    {
+      "entry_id": "9df6c98d9fe4137bd73cb7eb3884710e3a4bce7c4675a9384fd32b15725a1752",
+      "en": "Defeat 1 Cursebound Serpent Medusiana (HARD only)."
+    },
+    {
+      "entry_id": "6b4a3b4f9ceb5954a8c68522d2eefe3a009798cb8020a1c3f560c7b713374eb3",
+      "en": "Defeat 1 Cursebound Serpent Medusiana (VERY HARD only)."
+    },
+    {
+      "entry_id": "2b7b50eabc465786049d6ada406c9f6ff00988886d4db12c44605edecd7ea008",
+      "en": "Defeat 1 Cursebound Serpent Medusiana (SPECIAL only)."
+    },
+    {
+      "entry_id": "4cd3e5d21704ca373e25717fee93554a54ed60939bdff84c96276636a6c76911",
+      "en": "Support Saga City through a hometown tax donation."
+    },
+    {
+      "entry_id": "48e0c8cc0e0cf3073293ab8f69af4fedccee3ad40f230f4b7b76d73b3befba69",
+      "en": "A shrine where wishes are offered and purified. Here,\n\"wishes made manifest\" that failed to come true attack people,\nso [[G_F_1123]] and the others were asked to guard it.\nThey took the job to earn money for New Year's gifts."
+    },
+    {
+      "entry_id": "30aacb1b2e67195496c2fcd9f9f7bee6367405cdd6fb269fd1b633981d9af70e",
+      "en": "The shrine grew hectic with worshippers, but the group\nkept working while encouraging those in need to help one another.\nA \"wish made manifest\" searching for its parent appeared,\nbut [[G_F_1100]] and the others soothed it like caring parents, purifying it."
+    },
+    {
+      "entry_id": "bea3bfc194d2a73c3cdedfeb4a28a2de8ad3a8d32c3603932ac44dd269312cf5",
+      "en": "To wake the protagonist, who remained asleep and would not stir,\n[[G_F_1029]] and the people of Landosol did everything they could.\nThey tried some rather extreme measures to wake them,\nbut their efforts still produced no results."
+    },
+    {
+      "entry_id": "c2efab2ef3b02efb4a323f2085c0f347e0e6a0525acd6df0c62936a2f8929046",
+      "en": "The Gourmet Guild's Guildhouse was crowded with visitors.\n[[G_F_1023]] and the others resolved to fulfill the wishes\nand promises they had made, but were stunned by the\nschedule, far more packed than they had imagined."
+    },
+    {
+      "entry_id": "6f4a47cb20b6fae245136f1436bdf4903810492a0cd8bd7e8be927a0fa8eeecd",
+      "en": "[[G_F_1028]] and the others returned to Landosol.\n[[G_F_1001]] and the others awaited their loved one's awakening.\nIn worlds beyond one another's reach, each continued\nsearching for what they could do and the answers they sought."
+    },
+    {
+      "entry_id": "5c2ffab3631c3e35654ab32dd943df658da25ecdfbbb4ffed4abfa85d4c72153",
+      "en": "To resolve the crisis unfolding now, [[G_F_1001]] and the others\nclimb the Tower of Sol. They have no doubts about their path,\npressing on for the sake of those dear to them,\nno matter what may await them beyond."
+    }
+  ]
+}
