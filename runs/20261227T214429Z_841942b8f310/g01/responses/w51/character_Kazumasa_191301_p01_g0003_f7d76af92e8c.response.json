@@ -1,0 +1,10 @@
+{
+  "workpack_id": "character_Kazumasa_191301_p01_g0003_f7d76af92e8c",
+  "binding_sha256": "f7d76af92e8c2b80c1c96c2605f12cf6f2458ef10363a4325aab2a9c0c4d2bb2",
+  "translations": [
+    {
+      "entry_id": "6ae840ca72dedb3c691e60aa9565660aa603a9dbaf9bb346c0ecd5d90099b552",
+      "en": "[Physical] A hapless fisherman beloved by everyone in his fishing town.\nHis Union Burst inflicts a powerful Stun, but if his HP falls to 50% or below,\nhe tumbles onto his backside.\n\n- Fight using his normal attacks and Union Burst."
+    }
+  ]
+}

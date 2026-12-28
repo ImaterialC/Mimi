@@ -1,0 +1,84 @@
+{
+  "workpack_id": "skills_units_p01_g0003_a0a92bb830a0",
+  "binding_sha256": "a0a92bb830a03f0b6e2aa63d0c24d05bad724986ebeac711f62da70580fad484",
+  "translations": [
+    {
+      "id": "sk_2242b6abefe1",
+      "clause_en": [
+        "Deals {1} P.DMG to one enemy.",
+        "Deals {2} P.DMG to one enemy.",
+        "Restores own HP by {3}.",
+        "Deploys a field that increases P.ATK by {4}.",
+        "Deploys a field that increases P.CRIT by 150."
+      ]
+    },
+    {
+      "id": "sk_55a631feafcd",
+      "clause_en": [
+        "Deals {1} P.DMG to one enemy.",
+        "Deals {2} P.DMG to one enemy.",
+        "While the field is active, restores 75 TP to all allies."
+      ]
+    },
+    {
+      "id": "sk_c49ebd9c27aa",
+      "clause_en": [
+        "While the field is active, deploys a physical damage nullification barrier that absorbs {1} damage.",
+        "Deploys a physical damage nullification barrier that absorbs {2} damage.",
+        "Increases own P.ATK by {3}.",
+        "Increases own P.CRIT by 400.",
+        "Increases damage dealt by own physical critical hits by 15%.",
+        "While the field is active, reduces all enemies' P.DEF by {4}."
+      ]
+    },
+    {
+      "id": "sk_a7427717de7e",
+      "clause_en": [
+        "While Absolute Ice is active, deals {1} P.DMG to one enemy, ignoring 50 P.DEF.",
+        "While Absolute Ice is active, deals {2} P.DMG to one enemy, ignoring 50 P.DEF.",
+        "Deals {3} P.DMG to one enemy.",
+        "Deals {4} P.DMG to one enemy."
+      ]
+    },
+    {
+      "id": "sk_3efbeacb071e",
+      "clause_en": [
+        "While Absolute Ice is active, deals {1} P.DMG to one enemy.",
+        "While Absolute Ice is active, deals {2} P.DMG to one enemy.",
+        "Deals {3} P.DMG to one enemy.",
+        "Deals {4} P.DMG to one enemy.",
+        "While Absolute Ice is active, reduces one enemy's P.DEF by {5}.",
+        "Reduces one enemy's P.DEF by {6}.",
+        "While Absolute Ice is active, increases damage one enemy receives from critical hits by 8%."
+      ]
+    },
+    {
+      "id": "sk_1ad72fc02db6",
+      "clause_en": [
+        "While Absolute Ice is active, increases all allies' P.ATK by {1}.",
+        "While Absolute Ice is active, increases all allies' P.CRIT by 180.",
+        "While Absolute Ice is active, increases damage dealt by all allies' physical critical hits by 9%.",
+        "Increases all allies' P.ATK by {2}.",
+        "Increases all allies' P.CRIT by 120.",
+        "Increases damage dealt by all allies' physical critical hits by 6%.",
+        "While Absolute Ice is active, restores own HP by {3}.",
+        "While Absolute Ice is active, restores own TP by 600."
+      ]
+    },
+    {
+      "id": "sk_f07c8a6ac5d6",
+      "clause_en": [
+        "Increases own TP gain by 30.",
+        "Changes the battlefield environment to Absolute Ice.",
+        "Increases damage dealt by physical critical hits for both enemies and allies by 10%."
+      ]
+    },
+    {
+      "id": "sk_6ccf3ab9b44b",
+      "clause_en": [
+        "Taunts all enemies.",
+        "Evades all attacks for a set period of time."
+      ]
+    }
+  ]
+}

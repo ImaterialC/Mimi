@@ -1,0 +1,18 @@
+{
+  "workpack_id": "skills_Skull_Father_(Summer)_427101_p01_g0003_d5ac8ccd2db0",
+  "binding_sha256": "d5ac8ccd2db0ff67a579af73b2bb5d3be2ed7aa7dc76fd0946d00fa586c5eb2a",
+  "translations": [
+    {
+      "entry_id": "4daa4447c89390821bef7ef403baac225cd3af32ce75337b80c01b45e816fa6d",
+      "en": "Laughing Skull"
+    },
+    {
+      "entry_id": "53f31631e80affbc3307b0000ea867dcbade4a53981828bc9ade1bbf43394754",
+      "en": "[Taunt] Taunts all enemies, then evades all physical attacks for a set period of time."
+    },
+    {
+      "entry_id": "cc090f0abde2df1854af617b006bd6a9a7db329a6c3367ce8581f89a8efdb7df",
+      "en": "Geist Chain"
+    }
+  ]
+}
