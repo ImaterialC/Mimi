@@ -1,0 +1,206 @@
+{
+  "workpack_id": "enemies_Enemies_p01_g0003_76cd903790e1",
+  "binding_sha256": "76cd903790e1892ab993b16ac03185be1d90b198d4b8ec3cde7528df6bb7349d",
+  "translations": [
+    {
+      "entry_id": "37239c82a72dd424d657563841acbfa320c26f5555ebe7c7a82e60d07a252a8c",
+      "en": "White Sun & Black Moon Guardian Statue"
+    },
+    {
+      "entry_id": "031a1840620ad556f6c9c55fe39328c677712708df2363b85fe66a75a6337a38",
+      "en": "Black Moon & White Sun Guardian Statue"
+    },
+    {
+      "entry_id": "048cd55a938454afc2db4ef4fa420f86b20b3c4427d4dec3249143dccf3c7658",
+      "en": "Physical"
+    },
+    {
+      "entry_id": "f8cdd8e094ad62ccf155a1801a3229562fd85400e92e8686c29b80a2a0f50333",
+      "en": "Greatly boosts P.ATK for 90 seconds after battle\nbegins"
+    },
+    {
+      "entry_id": "68ac81229c1d1f2b34e71702e2d22ab69065e3d23b4fec770835b98033e92b94",
+      "en": "Magic"
+    },
+    {
+      "entry_id": "b9520b22ef0ec6568c19199549a0d71cac49c5bdf8bc8f00d0297fa58c90f31c",
+      "en": "Massively boosts P.ATK for 90 seconds after battle\nbegins"
+    },
+    {
+      "entry_id": "88f12750b7ed67a13e70891221903ad9c29cd0e253145f264d061146957db464",
+      "en": "Greatly boosts M.DEF for 90 seconds after battle\nbegins; grants incapacitation immunity"
+    },
+    {
+      "entry_id": "55fac3c7d2376749f5e777a734b1b69c6da67d58923f1f55ee5f831fc0d1d10a",
+      "en": "Once during the first 90 seconds of battle, restores HP instead of being KO'd when HP reaches 0"
+    },
+    {
+      "entry_id": "5d40e94d25399be5934bbbb2dfe0b692118f8baa52338b24613f9cb5b0def95b",
+      "en": "Physical/Magic Nullification Barrier for 90 seconds after battle\nbegins"
+    },
+    {
+      "entry_id": "a32f1f4e5b9a069917da4f29f7ea971923677a2cd0d173c5b9de13ec4facacf4",
+      "en": "Immune to Attack Power Absorption"
+    },
+    {
+      "entry_id": "0de4f4667a79473bd4450fe4f7cadc9a632fee63ed7137fca80dbedc5398dac9",
+      "en": "Attacker"
+    },
+    {
+      "entry_id": "ee3306abd13a9aaddd4d326c94b2ffbc1ecae0a9940820d7ae8761f5c9b0909d",
+      "en": "Greatly boosts P.DEF for 90 seconds after battle\nbegins; grants incapacitation immunity"
+    },
+    {
+      "entry_id": "eaa4e9435b00d0a8e884c62073eb75a33d5ab097758e862e3345b878666df45f",
+      "en": "Breaker"
+    },
+    {
+      "entry_id": "a02ccc7756adb6ad0967dca02ea2b0a0003d6e02bf368187d9d5e42042c63208",
+      "en": "Massively boosts M.ATK for 90 seconds after battle\nbegins"
+    },
+    {
+      "entry_id": "349f7aa956e11aa608b43727e45ebc08d0f273e799d4385029239bf87d90f500",
+      "en": "Buffer"
+    },
+    {
+      "entry_id": "62b6c553da7fdad2e215d37c9177c97e03411fff1f952dbd7b78436edcd11b56",
+      "en": "Debuffer"
+    },
+    {
+      "entry_id": "8b45aee201b8f3de4d14fbe1d945d084cebb01f52589b8c1ed1629ebe18192f6",
+      "en": "Booster"
+    },
+    {
+      "entry_id": "fa21adc714762358d28a5ab3e5a275031887ea352e652e21c0a4417d20b8e088",
+      "en": "Healer"
+    },
+    {
+      "entry_id": "c1ba79a3d77aabc9f10a0735d8651157eceed535335a9c9617edd0ced9e59bf4",
+      "en": "Jammer"
+    },
+    {
+      "entry_id": "47a9e2dc16a6ed382e3e5a9be890e3bfb59c435362387666e948f69984f2b03a",
+      "en": "Boundary Thunder"
+    },
+    {
+      "entry_id": "5f11b852bb30889953852823b9b537d888cf8abcb29f95b6ac2e01bf1a87bb3a",
+      "en": "Slightly increases magic damage. Whenever a character that uses physical attacks acts, deals proportional damage based on that character's max HP, up to 99,999."
+    },
+    {
+      "entry_id": "2e4e59e428c7ad48edac2bd806cef1c18c9af44d7359a1c5c285092f1c7dd4b8",
+      "en": "Hundred Flowers in Full Bloom"
+    },
+    {
+      "entry_id": "e4b707706451ba4707a6b62908758bf4d1e1d59fc0838a4656ec3337716204b3",
+      "en": "At set intervals, restores a moderate amount of TP to all enemies and allies."
+    },
+    {
+      "entry_id": "7df63100dccd40f24028e556b527e2652ac32065d85b80d0a7e02045d7fe663e",
+      "en": "Blazing Sun"
+    },
+    {
+      "entry_id": "0de2a7aa839268a7ff833038fc2b696dbf363e14dd506bf6d5373f2fbad6d740",
+      "en": "At set intervals, deals proportional damage based on max HP to all enemies and allies, up to 200,000. Also increases damage over time inflicted."
+    },
+    {
+      "entry_id": "40fad0c2de43578b68c8144fd7fbf8782971f572da7e30fbcff8073252365fe3",
+      "en": "Bountiful Autumn"
+    },
+    {
+      "entry_id": "6dadacbc3bbcecd9154e5a942f6ecea4b3382a6bf22f0d40f560c9ee52c500e3",
+      "en": "At set intervals, increases P.ATK, M.ATK, P.DEF, and M.DEF for all enemies and allies. The amount increases based on the combined number of enemies and allies."
+    },
+    {
+      "entry_id": "bb0a56e1a84f205df4eae8a5c7f0cdef19734e8348ddad6b672b7aa3bde1e36a",
+      "en": "Bitter Cold"
+    },
+    {
+      "entry_id": "1f084f41f6f45040a16538fd19eea6e45b6b46dfe6ee6cce9b73f2e3cb0ad361",
+      "en": "Slightly reduces action speed for all enemies and allies. This effect stacks with other action-speed-changing skills. At set intervals, inflicts Freeze on characters whose action speed is below its initial value."
+    },
+    {
+      "entry_id": "ec2e2e766d96e56e01643c3fd69cf333e0e656ae223968c1f3ffbb933713f97d",
+      "en": "Magic-Disrupting Dust"
+    },
+    {
+      "entry_id": "f5a1b7e4e1cf0b14be65c716b43c98ffdbf234bc88ca52888386dc9e7ee10e37",
+      "en": "Slightly reduces magic damage."
+    },
+    {
+      "entry_id": "2047864582c2a912972775498a92e1ed133a881e83a219d6b17c426d0f2e932f",
+      "en": "Thundercloud"
+    },
+    {
+      "entry_id": "085144b0b9c70c041159972fb00a08f8097cfbc4690661fdcc29451ce3768785",
+      "en": "At set intervals, deals magic damage to all enemies based on their max HP. Characters below 50% HP are also inflicted with Paralysis. This damage does not restore TP, and the status effect is applied even if the damage is nullified."
+    },
+    {
+      "entry_id": "2338a14b359b692d75066d95543b33f357ba2d6303781496470af6e27aa43d48",
+      "en": "Storm"
+    },
+    {
+      "entry_id": "6b1acb34c81cf0fe48c25f4046cf35a38a2c1653edf303b57d6bb8da32ef967a",
+      "en": "At set intervals, knocks back all enemies."
+    },
+    {
+      "entry_id": "a6fb4987a75f6c1a9ee780dc6bda584ae6409f5ca8b06f76342f14b4d6483187",
+      "en": "Heavy Rain"
+    },
+    {
+      "entry_id": "24557aa67139733837b5c3a04cfd55019e65ccbe7fc8ebed2346955a7387a37e",
+      "en": "At set intervals, slightly reduces all enemies' action speed until the end of battle. Also slightly reduces their P.ATK and M.ATK until the end of battle."
+    },
+    {
+      "entry_id": "252887cc46128c5a321ee6c43d24c37572ce270e08119e8b1a99f6f9cbb73289",
+      "en": "Absolute Ice"
+    },
+    {
+      "entry_id": "282a4c2ee048cb3c5c4e2b8d1d7679a0df84c17f7a15f2e278a5a6b5cb8a22ae",
+      "en": "Slightly increases damage dealt by physical critical hits."
+    },
+    {
+      "entry_id": "c8eeb158d7ba69d61e5c028675b47e48616ec660a3549049240aa30b06c2a404",
+      "en": "At set intervals, deals magic damage to all enemies based on their max HP. This damage does not restore TP."
+    },
+    {
+      "entry_id": "a737939f513c7e5a0b2bd3b93c4e61644918c80756a2552b2beeafd246eb6235",
+      "en": "Single Target"
+    },
+    {
+      "entry_id": "d04a96871d561e6a9d40c39b7343786027f1895856614a6a870591355f85d60d",
+      "en": "AoE"
+    },
+    {
+      "entry_id": "8c34165d1bffaaf2ce695677e2d4ed43da4341cae1b781f50b7998cb739956f9",
+      "en": "Ominous Flame"
+    },
+    {
+      "entry_id": "dfc35bd5f8cc8ff11be1812b73342fd7dc14911e6325e0a6072bdc3fd00011aa",
+      "en": "Extends the damage interval and duration of status ailments that deal damage over time."
+    },
+    {
+      "entry_id": "55791ddafebe11da58872344d6d6360fad581044274016f902ec105464d3ca17",
+      "en": "Mana Vein"
+    },
+    {
+      "entry_id": "320b756ee68c46157d05f3217a9ee4f86506f464052badd2ac3ee2cc452f8944",
+      "en": "At set intervals, increases P.ATK and M.ATK for all enemies and allies. The amount increases based on each target's current P.ATK and M.ATK."
+    },
+    {
+      "entry_id": "827dba6226a06270ae86d917c5ba23d86c58acd94fb40bb737678ab65537fda3",
+      "en": "Dazzling Realm"
+    },
+    {
+      "entry_id": "645aaf3cbfe5550c8f3ed5d79142d0955eb210bfd4d443ba7722bb009f88a7fd",
+      "en": "At set intervals, restores a small amount of TP to all enemies and allies."
+    },
+    {
+      "entry_id": "761c423dd43ee27d077f30b595395e281358c5e2703257d95cb672d2b8a96684",
+      "en": "Action Speed Down"
+    },
+    {
+      "entry_id": "a75c44fd1a71d13f35675f41d7831f674ac28927a15481a8a3c2cee87721b00c",
+      "en": "TP Down"
+    }
+  ]
+}
