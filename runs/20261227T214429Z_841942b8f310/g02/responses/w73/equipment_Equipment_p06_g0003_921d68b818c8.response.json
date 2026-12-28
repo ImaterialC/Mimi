@@ -1,0 +1,206 @@
+{
+  "workpack_id": "equipment_Equipment_p06_g0003_921d68b818c8",
+  "binding_sha256": "921d68b818c8debd6bd93b90d028db31e58acd81f53a3781ed9e096809450b97",
+  "translations": [
+    {
+      "entry_id": "c919b26e34efa95b602afd3b5789e6d57f2999df7829f21162ce9e78b47038ce",
+      "en": "Rockin' Chain Bangle"
+    },
+    {
+      "entry_id": "efe919c4d6ddfdeb6d19708a76eefffd5833d761175d091c3bfb0afc0a61bf42",
+      "en": "A bangle imbued with the soul of a mage who ruled fierce battlefields through strategy. Its gem is filled to the brim with magical power, granting the wearer's spells tremendous destructive force."
+    },
+    {
+      "entry_id": "42f6a1497ca6091efcd19bf080db5bfc2b667a33ecdc60c1a6ac50db4d6e96c3",
+      "en": "Glace Blade"
+    },
+    {
+      "entry_id": "0405b42871704990193669d61f4b2e827efcc55c1a56b17ee90170f861567d7f",
+      "en": "A greatsword carved from an eternal mass of ice that has never melted since the age of the gods. Its overwhelming brilliance and hardness let it cleave down any foe in a single blow."
+    },
+    {
+      "entry_id": "f224556d7b18ac067ce0cd69d08b6520e3fff5973cfd33d551e92ab7599ebc03",
+      "en": "Grande Pianios Greatsword"
+    },
+    {
+      "entry_id": "8e71b10ebfe918bbcb8b89a12866e504666149801dde359e57694939c2764199",
+      "en": "A greatsword cherished by the captains of the famed Martial Orchestra. Its immense weight makes it difficult for an ordinary person even to lift, but its blows strike down foes with a thunderous clash of steel."
+    },
+    {
+      "entry_id": "6a5cc9f13bf330af2fd010166b6ed842174e9b3586ff8e5b2397ba432f7340ba",
+      "en": "Oasis Guard Blade"
+    },
+    {
+      "entry_id": "4313b49594fe225ec8dc573d072b27c639d7708bad550035b007deb923759df3",
+      "en": "A legendary greatsword discovered in a ruined desert city. Forged with lost technology, its curved blade has an exquisitely balanced center of gravity that turns every attack into a deadly blow."
+    },
+    {
+      "entry_id": "210bb0cd4dfb5713f3ef0e5fb0d1f46ee4def976ea072d88a67f0f5af7034696",
+      "en": "Rose Imperial Sword"
+    },
+    {
+      "entry_id": "9427adf334ca7bae46ddc09d463db5bd14c2a2a730bec9842e5565e99446677b",
+      "en": "A sword crafted by an artisan enthralled by an empire's mythology to recreate a divine relic and protect the realm. The deep violet rose blooming on its hilt and its guardian's fighting spirit will never fade as it strikes down foes."
+    },
+    {
+      "entry_id": "ceda7abfdea9dc34c9d91da4388edb2d8aaf8dbd219251b6d2603bef1f3becf4",
+      "en": "Glacier Edge Katana"
+    },
+    {
+      "entry_id": "5e7c854fa44c0f55585fd85c49b2aab6be89c928ec20ee58a257d72fb4b03a0d",
+      "en": "A katana forged over generations by master smiths, using ice from a glacier where the gods dwell. Its absolute-zero edge slices cleanly through any material and freezes the cut surface."
+    },
+    {
+      "entry_id": "a422c6bb08700906fb90db16111973dc66f2c7695e3517425c411b12f5b4714c",
+      "en": "Geltuna Sound-Creation Blade"
+    },
+    {
+      "entry_id": "926df8e25076bc873f4d6baf6f3c0be2618b94703ff12ad63b7a3960cce352af",
+      "en": "A musical katana passed down by the famed Martial Orchestra. The sound of wind whistling with each slash resonates, forming an ultimate blade that cuts through all things and leads its wielder to victory."
+    },
+    {
+      "entry_id": "3c7c27e26485ef78129fdd5df27ecc1cae5e237b4045de428ae45e84d002bca6",
+      "en": "Quicksand Shamshir"
+    },
+    {
+      "entry_id": "38b96e26dc79cbf4f6d2dd4ff80561d62f0304bbe8a62d02d51d60d2fd13c1be",
+      "en": "A legendary curved sword discovered in a ruined desert city. Made with lost technology, its curved blade slips effortlessly past any defense to slice through an opponent's weak points."
+    },
+    {
+      "entry_id": "0704dc8b28ddebc1001a01ab3301da036766d4c4b1aa3331b572ba3f38d7ae31",
+      "en": "Cruel Rose Blade"
+    },
+    {
+      "entry_id": "a8783555ba5c6831366c1e9183638c26b5a576570caff68418ac33010bc28794",
+      "en": "A bewitching katana crafted by an artisan enthralled by an empire's mythology to recreate a divine relic. It drinks the blood and life of its fallen foes, staining its blade and rose an ever-brighter crimson."
+    },
+    {
+      "entry_id": "499a172d2ecd60d0bd6cfb2cbeb0e04ccf327bd5156516c3f07cd2101a159f69",
+      "en": "Styria Icefang Dagger"
+    },
+    {
+      "entry_id": "41806d3a6e241dce9e6156eaa09144062f24668faf094de90153f7ae5de41c76",
+      "en": "A dagger with a blade fashioned from an icicle that formed on a sacred mountain's cliff and endured for centuries. Exposed to wind and snow, its rippling tip finds its target's weak point and delivers a freezing strike."
+    },
+    {
+      "entry_id": "5a1aa1eebc5d14e4808b4e59c00b02bc20dcf4b2965c39fc79893aa6b3fb0462",
+      "en": "Clefton Soundblade"
+    },
+    {
+      "entry_id": "eae096152cc92e943e34e215ce2eeece6f31cd73060f7f09a235fb1c051685eb",
+      "en": "A dagger favored by a composer and spy who belonged to the famed Martial Orchestra. Its exceptional silence is said to stir its wielder's fighting spirit and creative drive with every swing."
+    },
+    {
+      "entry_id": "a348b7a45e0d7c71f91e23cba698b6aedddc649eef422dce20f3aca28d15863c",
+      "en": "Dark Desert Edge"
+    },
+    {
+      "entry_id": "dd49efe2da4b98b4eda418f1f81c3b11231c3abb3027451d81f547e6f55ad470",
+      "en": "A legendary dagger discovered in a ruined desert city. Made with lost technology, its easy-to-handle, double-edged blade is extraordinarily hard and strikes an enemy's vital point with deadly precision."
+    },
+    {
+      "entry_id": "12dfb56f9694f8135fa16916fd69ade44dc937ba3a7838836fb08aea0daf2b67",
+      "en": "Thorn of Roses"
+    },
+    {
+      "entry_id": "186cc8edf9cc5305d8a99d7568cc3e9fe2eaaf6ba74e0b323f628ee18ec7867d",
+      "en": "A deadly hidden blade crafted by an artisan enthralled by an empire's mythology to recreate a divine relic. Its exquisite ornamentation lulls foes into carelessness before its concealed, razor-sharp thorns pierce them."
+    },
+    {
+      "entry_id": "9a64cbc4e28e59cf72dc31ae8866bf94b957240237b622abf393a4781fec3d13",
+      "en": "Glace Knuckles"
+    },
+    {
+      "entry_id": "cdfffa3c70b1cc7ab6a59b8fb786591936af3d8cbdca7dcef1e1179c6a344cd9",
+      "en": "Knuckle guards carved from spirit ice said to be far harder than diamond. The ice covering the forearms releases a chill with each strike, freezing targets in place before crushing them."
+    },
+    {
+      "entry_id": "70dfe80d9c8c2bcc3e44f1018c79c71f9f1b7a35b21563e79e1f934cabc4d82b",
+      "en": "Viora Fist"
+    },
+    {
+      "entry_id": "ce2ef5832dff707de20149b340aed65ba769957c2209907ee81138d5ffb09ca6",
+      "en": "Gauntlets once worn by a martial artist who served as a guardian of the famed Martial Orchestra. The strings stretched to match the movements of the fists resonate with each punch, sounding as though they are playing a song."
+    },
+    {
+      "entry_id": "7802a636d95c6cdc04aa758bc4eaeb502792d90841de281414f85625d4aaeb54",
+      "en": "Heritage Jamadhar"
+    },
+    {
+      "entry_id": "34f270dbb17988e11bd6c045066f46ce507abef532b08a1e11b3901812cc71ff",
+      "en": "A legendary punch dagger discovered in a ruined desert city. Made with lost technology, it lets a master deliver powerful thrusts with effortless freedom, like an extension of their bare hand."
+    },
+    {
+      "entry_id": "0e9736735bf574b2c47f3c3af97c85ce527752f408ec1ebc9e85a0f20332395b",
+      "en": "Rose Petal Knuckles"
+    },
+    {
+      "entry_id": "a5f151570ab241068f241c00367855a4d236e60ec1505e71155b73e22ea8f4df",
+      "en": "Knuckle guards crafted by an artisan enthralled by an empire's mythology to recreate a divine relic for the nobility. When the crimson knuckle blades trace a rose crest, any foe will fall."
+    },
+    {
+      "entry_id": "afb8b511d4db519078e97430c6f8660daac240dce15187b1b6d7fd6717bc9da8",
+      "en": "Conhelacion Ice Bow"
+    },
+    {
+      "entry_id": "e41ace00387749e6e6c4d33967d16ba99ac5ee3c423896dee5ab4a38607940c6",
+      "en": "A greatbow carved from a massive block of ice in the crevasse walls dividing the snowfield continent. Wreathed in absolute cold, its arrows pierce targets like a hailstorm."
+    },
+    {
+      "entry_id": "7739a0e2fe36a206040621468e33035601e3daedd7e3a0f73a9930a9a9c88fe9",
+      "en": "Snare Arc Bow"
+    },
+    {
+      "entry_id": "808549b01342964ca4f79a798a765a28589666ab3fe2e684d5c64810ea18a7cf",
+      "en": "A bow used for generations by the famed Martial Orchestra. As an arrow flies, a drum resonates and unfolds a protective barrier around the wielder, shielding orchestra members and spectators alike."
+    },
+    {
+      "entry_id": "1d6a5f0e45dbd12bd7614ad13b29dadb21ffbc696e0e50c2e2931a9f8eaadeae",
+      "en": "Oriental Hurricane Bow"
+    },
+    {
+      "entry_id": "ea894d42f148b543f4f4a3d990689752882db543b6c692e6ff963a24a29e110e",
+      "en": "A legendary greatbow discovered in a ruined desert city. Made with lost technology, the twang of its string as it looses a keen arrow creates an invisible wall of wind around its wielder."
+    },
+    {
+      "entry_id": "750edc48e0081ce1ab50007af3e5490bb11c726a531ed154beb55f66410c8a13",
+      "en": "Bel Arc Rose"
+    },
+    {
+      "entry_id": "5b3fe5c94e7722229ec3c022565623623be2fe8f2e3bde46a907d0a5448d5e50",
+      "en": "A magic bow crafted by an artisan enthralled by an empire's mythology to recreate a divine relic: an unfailing shot. Those targeted by this bow will always find a magnificent crimson rose of blood blooming on their chest."
+    },
+    {
+      "entry_id": "4139e7ef3ac3c299f7859d909079b1aebf4a8a67e15347470b06d1e0ae585766",
+      "en": "Snowstorm Spear"
+    },
+    {
+      "entry_id": "28cc6c151553f8e3c3ebbc42fbd8704738180fea05198d6dae19ca56d355a1a3",
+      "en": "A spear tipped with a sharp icicle formed and honed amid a snowstorm that has raged for millennia. Forged by nature's fury, its blade has immense killing power and utterly devastates its target."
+    },
+    {
+      "entry_id": "8adbe5bef6084bc363e0c6047501852f6bc14ac3a3e3dfabef0b077ce10ac88d",
+      "en": "Trom Spear"
+    },
+    {
+      "entry_id": "34bdd5774a4024dd93e8f80fa57755cc901727a91e8e015dd2e552ea50fcd606",
+      "en": "A heavy spear used by the vanguard of the famed Martial Orchestra. Despite its complex transformation mechanism, it is exceptionally sturdy and lets its wielder switch freely between offense and defense to confound foes."
+    },
+    {
+      "entry_id": "8d0eb218fb63314c396ed6b568d28d05ee025d04cf8880a05180e563caacce72",
+      "en": "Wind Legacy Spear"
+    },
+    {
+      "entry_id": "457a84bd162f2d43bb29ef7338c78331c337d71a3342d898289abe0e2fbf57ee",
+      "en": "A legendary heavy spear discovered in a ruined desert city. Made with lost technology, its specially shaped spearhead catches and entangles enemy attacks, enabling an impregnable fighting style."
+    },
+    {
+      "entry_id": "910d2cc3f33d86b175e1498b464c3c8e4a980e95df8ee7a82fddd450df39a0c6",
+      "en": "Lance of Carolla"
+    },
+    {
+      "entry_id": "c87d6c458acf904b5cc5dc8ebff94871e75425d5e1127cf7661c870f68186c8f",
+      "en": "A mighty lance crafted by an artisan enthralled by an empire's mythology to recreate a divine relic of the knightly god. Its overlapping spearhead, like rose petals, can never be broken."
+    }
+  ]
+}
