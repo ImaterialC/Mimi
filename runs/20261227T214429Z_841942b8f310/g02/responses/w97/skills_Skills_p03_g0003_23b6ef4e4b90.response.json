@@ -1,0 +1,202 @@
+{
+  "workpack_id": "skills_Skills_p03_g0003_23b6ef4e4b90",
+  "binding_sha256": "23b6ef4e4b902a7851db21900152792f1975f16c0f0413f483b3f59ca85efa5c",
+  "translations": [
+    {
+      "entry_id": "d9d19aa7fa0c0e2a77e2e00067fff2a05a3843b8248ba662380062aa660ca8ba",
+      "en": "Battle Physical Offense/Defense Boost"
+    },
+    {
+      "entry_id": "0e0df0005130e522dde3d631ab9a470e4a555e8bc8a78aee5690c2e7cb862efe",
+      "en": "For 90 seconds after battle starts, increases own P.ATK and P.DEF by 3%."
+    },
+    {
+      "entry_id": "f572b9aa578f5d9572389f199a1c0e16e87bdf2209a6f609cf83eaa7748553f5",
+      "en": "Battle P.DEF Slight Up"
+    },
+    {
+      "entry_id": "6f346564b19816dfeb6d73dfcc532f1577eb43597e187de312edbcdb8bb1d8b7",
+      "en": "For 90 seconds after battle starts, increases all allies' P.DEF by 10%."
+    },
+    {
+      "entry_id": "963a09ba918e548018449d89b49d74b5c1a164f5b7da7c2b93b68f8959b7e043",
+      "en": "Start-of-Battle Physical Damage Reduction Granted"
+    },
+    {
+      "entry_id": "d5d93db0eeacb98d4590ea81c609c2c1fe4f69ff22b936220efa2f5e383df808",
+      "en": "For 24 seconds after battle starts, grants self 8% physical damage reduction."
+    },
+    {
+      "entry_id": "a84fa478b81108067c74d98f16d879ecabd3d6d200cdc56ee851ddb62fe28f69",
+      "en": "Battle Magic Resistance Boost"
+    },
+    {
+      "entry_id": "52c82d2e05196ffeb706d025a7a7a122f5a26e01a6a913a3a39c52333c03f9f3",
+      "en": "For 90 seconds after battle starts, increases own M.DEF by 3% and grants self 3% magic damage reduction."
+    },
+    {
+      "entry_id": "4e9898f50b4d0ac05f6e0313cecf9aa8593aed40456a46a2baaa3674f4c8bf5e",
+      "en": "Battle Enemy M.ATK Moderate Down"
+    },
+    {
+      "entry_id": "5df07e0fa7ecc6e38b2867c1af724987f0ad63805e5d5129382fd876ed7dc72e",
+      "en": "For 90 seconds after battle starts, reduces all enemies' M.ATK by 5%."
+    },
+    {
+      "entry_id": "89f801846753faae8ea7338163636b54a30de56754120fb919ddf1c0c5cece4c",
+      "en": "Mid-Battle Critical Boost"
+    },
+    {
+      "entry_id": "e0a46a3cd932f37b7a61117e43a9754f4bfa4fc776567c56ac6fc89c4c792c0e",
+      "en": "When battle time remaining falls below 45 seconds, increases all allies' P.CRIT and damage dealt by critical physical attacks by 3%."
+    },
+    {
+      "entry_id": "d3a8c8c205ce187a9c38d9dfbe73e625f0053c6786d215ad2ab72cee8e4cbc39",
+      "en": "When battle time remaining falls below 45 seconds, increases own P.CRIT and damage dealt by critical physical attacks by 20%."
+    },
+    {
+      "entry_id": "3dbe351efa1bcd0ecb8e9604506725e07db9421cacf8e83deae7d2a8eb373599",
+      "en": "Battle Enemy P.DEF Moderate Down"
+    },
+    {
+      "entry_id": "f51febe3e8ceac8af8c6b8e3cf5182b717cd13a11f7dd1a72fe2876464001fbb",
+      "en": "Mid-Battle P.ATK Moderate Up"
+    },
+    {
+      "entry_id": "6cd30d7bf028666148170205c73425d47ec98dddf5a766042f0cb4d18dd579fa",
+      "en": "When battle time remaining falls below 45 seconds, increases all allies' P.ATK by 5%."
+    },
+    {
+      "entry_id": "c611c26946e814dbf24c7e9b004409b63f28c78c6952e167a44805ba20758962",
+      "en": "Battle Damage Boost"
+    },
+    {
+      "entry_id": "abd5242a69f729def801375753b1714317561a112d64f452f583a59e018e5a72",
+      "en": "For 90 seconds after battle starts, increases own P.ATK and damage dealt by critical physical attacks by 3%."
+    },
+    {
+      "entry_id": "466beab37fa7bd58a01ed91801d7a2cf4cdb821de8ec46afc7fb32434beb1bdd",
+      "en": "For 24 seconds after battle starts, increases own M.DEF by 5%."
+    },
+    {
+      "entry_id": "eff0bb50ff9d4ade6639df71a3e8aad08c03e3e60e47073f13b54fb38c634e5b",
+      "en": "Mid-Battle P.ATK Major Up"
+    },
+    {
+      "entry_id": "348f46bb855bc53309fc0fda1c34319ddee23397a5218da410a9354c0cb001c4",
+      "en": "When battle time remaining falls below 45 seconds, increases own P.ATK by 20%."
+    },
+    {
+      "entry_id": "aa9ce2d3b6704636099453da80b5a668315306bb84f694714ef51bf00ec5d7c6",
+      "en": "Start-of-Battle Damage Boost"
+    },
+    {
+      "entry_id": "83d21f28825a1fe0ce8f8ca2c6ff17862498dd86c92b0eb3d7f660526395ee05",
+      "en": "For 24 seconds after battle starts, increases own P.ATK and damage dealt by critical physical attacks by 5%."
+    },
+    {
+      "entry_id": "9d22ccf86e9efb0204dc47fc491c79a599d401014e97d16f1f695f176cb54614",
+      "en": "Battle Enemy P.ATK Moderate Down"
+    },
+    {
+      "entry_id": "e4cf2064b64104a885b4313a708fc78f889919d3b81a4af5be7987baaa60a101",
+      "en": "For 90 seconds after battle starts, reduces all enemies' P.ATK by 5%."
+    },
+    {
+      "entry_id": "1b044d0d174d88255c27954121d3050e54dfe76ce30ce7aeade1b6f0c2cba8ea",
+      "en": "Battle Critical Boost"
+    },
+    {
+      "entry_id": "8ac47871e4097a7921c824f61a65d415c2cab515c1ba82266919e17ca0b96c8a",
+      "en": "For 90 seconds after battle starts, increases own P.CRIT and damage dealt by critical physical attacks by 3%."
+    },
+    {
+      "entry_id": "22fcdb952d4921bd0b0e5414bfadb42ff3ac2999ced51ac9575b105e579a8b8b",
+      "en": "Battle M.DEF Slight Up"
+    },
+    {
+      "entry_id": "3af16d92332213d8cfd6e846d081ed0044f385c0283538f10089b93077609449",
+      "en": "For 90 seconds after battle starts, increases all allies' M.DEF by 10%."
+    },
+    {
+      "entry_id": "721a689d997ee8f906db6a4e098e635bc281d8490e54a51a9f7a3347c011c705",
+      "en": "Start-of-Battle Magic Damage Reduction Granted"
+    },
+    {
+      "entry_id": "c1b65c9edca0a0610afb023874440a12cac455071789a84c34195ec4bce7688c",
+      "en": "For 24 seconds after battle starts, grants self 8% magic damage reduction."
+    },
+    {
+      "entry_id": "e16aa577dec4d1e62fe05cfc6b6422e3080a926725e2809f29d2cc32ea9f178e",
+      "en": "Battle DEF Slight Up"
+    },
+    {
+      "entry_id": "81599d6259ecf50cf47f75df5b25bad9e9a1855a1e07e81c2d88eb168af0476d",
+      "en": "For 90 seconds after battle starts, increases own P.DEF and M.DEF by 3%."
+    },
+    {
+      "entry_id": "c865c146ea42322221e88e771d2f35b3491e8ddc098190c95f0b96e714414f69",
+      "en": "Battle Physical Resistance Boost"
+    },
+    {
+      "entry_id": "6366ab5ef526a00f420841c66fbb2477f9cce550e0d25bbb47d0376699b0b3db",
+      "en": "For 90 seconds after battle starts, increases own P.DEF by 3% and grants self 3% physical damage reduction."
+    },
+    {
+      "entry_id": "b9334e2750932c9ab7adc651c12910cfd25b2ed09b3e9eb03aad3b170515197c",
+      "en": "For 90 seconds after battle starts, increases all allies' P.DEF and M.DEF by 10%."
+    },
+    {
+      "entry_id": "dbc017d4f3d1b99715ec1aed8b35158c8cec016a124fce57a80cd53155e03371",
+      "en": "For 90 seconds after battle starts, increases own M.ATK by 3%."
+    },
+    {
+      "entry_id": "a561efff25096a0ec48833f3661ce50bf896d61bd5220b4b8ae1046421269b12",
+      "en": "For 24 seconds after battle starts, increases own M.ATK by 5%."
+    },
+    {
+      "entry_id": "47776e9d7f59edc49ddb4a314efa025fee7daa0d8e33b26cb457bd92118c0067",
+      "en": "For 90 seconds after battle starts, increases own M.CRIT and damage dealt by critical magic attacks by 3%."
+    },
+    {
+      "entry_id": "a65e24bdc86411c7366a310a8d10c8640269cc0c1d6384612e5926ccd3c9292f",
+      "en": "For 90 seconds after battle starts, increases all allies' M.ATK by 10%."
+    },
+    {
+      "entry_id": "20c7b38d3a945c808a8955b39b9fd4c0e7cd93f8d7e7da810f92a389913aa2e6",
+      "en": "When battle time remaining falls below 45 seconds, increases own M.ATK by 20%."
+    },
+    {
+      "entry_id": "9746945b2716133288f084841f955eb8a6c77a02b4df590b61a91ad7cb59ee0d",
+      "en": "Battle Magic Offense/Defense Boost"
+    },
+    {
+      "entry_id": "58c8a24c4a29ab2f641acbe53f1a0d4d3402b9dc12ace1c768a18b2af0f90653",
+      "en": "For 90 seconds after battle starts, increases own M.ATK and M.DEF by 3%."
+    },
+    {
+      "entry_id": "6333b27d13f7e20838d9f9abfcc57ff05248c067df97fb6aadfe3c2fbc123710",
+      "en": "Battle Enemy M.DEF Moderate Down"
+    },
+    {
+      "entry_id": "95e1d40b085db97ff4b8f2e3f18542bd12a53c459fe194c056953a8151a47276",
+      "en": "For 90 seconds after battle starts, reduces all enemies' M.DEF by 5%."
+    },
+    {
+      "entry_id": "bdda64e32e6a005055d13b4ddbfb40c35388de01f775b0e0ec03cec76f2c180a",
+      "en": "Skeleton Breath"
+    },
+    {
+      "entry_id": "3f59bc6aaba2758186ae960834cc81dd75376226f55e8ec8bbc662f05e558e02",
+      "en": "Deals massive M.DMG to one enemy directly in front."
+    },
+    {
+      "entry_id": "37f556752f449f5b5df1d860793bc6bd542fcbcb4a32a7f014806c72476d0dc8",
+      "en": "Crystal Pillar"
+    },
+    {
+      "entry_id": "4ca329bdea6623645a6825956346ec8e694d284af0c1b05a72893b4107dd8af3",
+      "en": "Deals moderate M.DMG to one enemy directly in front."
+    }
+  ]
+}
