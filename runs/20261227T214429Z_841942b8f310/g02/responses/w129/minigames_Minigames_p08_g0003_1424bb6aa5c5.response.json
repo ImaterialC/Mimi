@@ -1,0 +1,202 @@
+{
+  "workpack_id": "minigames_Minigames_p08_g0003_1424bb6aa5c5",
+  "binding_sha256": "1424bb6aa5c55b8954edf78ba7f496959979e8674c06547b3f2e9f25c727c6e0",
+  "translations": [
+    {
+      "entry_id": "4c929c78dd00f881fe89d2380b58bfd60912dd4fde11e7ee859d80616e275ceb",
+      "en": "Beachside"
+    },
+    {
+      "entry_id": "3111a7dec0fe1fa65bf886f4999ebd32d64b36477cb84325eb9169c517be68ba",
+      "en": "Pinnacle"
+    },
+    {
+      "entry_id": "a4772aa28fd25486028155e38a6bd558756a2f8bc92136fd3487531b352a541f",
+      "en": "Full of Energy"
+    },
+    {
+      "entry_id": "bb2eef85f0c03d8c5fb9820afd332389c6160b121574cc668ce4fdc24c521aec",
+      "en": "Racing Through Endless Summer"
+    },
+    {
+      "entry_id": "cf072666332b005c333535e0416da241723ee727649a96f8b1362e09428d14b3",
+      "en": "Muscle"
+    },
+    {
+      "entry_id": "ff1eb8af8fe85ac188e8432fe853a42f29eb6c9b584a70d6b3073c32f74d78cd",
+      "en": "Strongwoman"
+    },
+    {
+      "entry_id": "23123d232579da4df8c828ea25a39ea56ede71ebd2882fbb18a02368d03e964d",
+      "en": "Of Golden and Silver Waves"
+    },
+    {
+      "entry_id": "7c508fa738f0215b5a6a1b04a4aa60d6907ec53e8ec4de78ddf98b17d606a122",
+      "en": "Revolutionary"
+    },
+    {
+      "entry_id": "f21941aaf7c4a4da5d185398513d5fef517b013f14df86a2f1a18165020e2da5",
+      "en": "Born to Be"
+    },
+    {
+      "entry_id": "09b1e20f6fb33b568a9e57dc9e8f1368d1bd8ee090f6ceeffe42f5470cc22aa8",
+      "en": "Big Star"
+    },
+    {
+      "entry_id": "f129f5bf2aa5ec8f1f876fe5d5dcfc95af3086526c75fa21a1a690a80427a5c6",
+      "en": "Troublemaker"
+    },
+    {
+      "entry_id": "f6cf6354b45794755eeb5b3f1df39eaea4e79cc2f68587dc39cd2b748e3dcf60",
+      "en": "Fantasista"
+    },
+    {
+      "entry_id": "24884cf1b58639fb8d09751db1f7bad068924f9240ed655b17ac74758fc44649",
+      "en": "Unknown Quantity"
+    },
+    {
+      "entry_id": "cac143e0e1e2729e4692ebd4355a18c2647c086948a859a7d2625958afc10b6d",
+      "en": "Superstar"
+    },
+    {
+      "entry_id": "6245abaab23b8caf1febc93a189ab6cd22660673be8e3f96f34984bd9b8bab63",
+      "en": "Insanely Good"
+    },
+    {
+      "entry_id": "a0931366271e40cdef60b58cc359faef04502d7c11fe5e79029c4eef52bb0df4",
+      "en": "World Champion"
+    },
+    {
+      "entry_id": "145877091d92f793f65c3592ad8198406a69931cf9c8f8e538812173b5fd88ad",
+      "en": "Don't Give Up"
+    },
+    {
+      "entry_id": "6fa21d88f262b20d098fc94ef0860be0a1e0104b75696f913a668f035aae99e8",
+      "en": "Legend"
+    },
+    {
+      "entry_id": "adf4cbde4279ea6e2964df1c6fab89fb608791b6e93d742bd8d2f0b814a10f11",
+      "en": "Lightspeed"
+    },
+    {
+      "entry_id": "b7388415e9a2947d2900f89bdb78de3ad6225d9c9115e35665c54f513d72a666",
+      "en": "Superhuman"
+    },
+    {
+      "entry_id": "e50c0cfc1ca0eb15c856c879af7848b1606af9db46671f16f5fedfd6d739a563",
+      "en": "Professional"
+    },
+    {
+      "entry_id": "bfc7f523dce38a34a7bf091de85ff17f8942e71438b45c4f1c30e298dad75fee",
+      "en": "Top of the"
+    },
+    {
+      "entry_id": "5db2e912dc9bec292ce04c603ef0d789eb744e2f3a604ec7a0a03301033a1420",
+      "en": "Gold Medal"
+    },
+    {
+      "entry_id": "424876c24b87c79f4c49b73cb6f50d268d173dfbe320efe63e82259e20403639",
+      "en": "Treasure"
+    },
+    {
+      "entry_id": "5ed2ec94c46a94fabd0e80015a6bc9708d52ab58b31cae013f7d90758cc7864e",
+      "en": "The Best"
+    },
+    {
+      "entry_id": "66ee5e8e543e82a5ed5d499e47c85f47a79ccc6d2bada197b8320af72e89fb53",
+      "en": "Grand Master"
+    },
+    {
+      "entry_id": "1d4ffbfc734af1b632bae3a2a2397f0c16611a8be75ef28dad02f342aa76d895",
+      "en": "Perfect"
+    },
+    {
+      "entry_id": "1995b9f25b77b5e12aedb91bbe6bb4498552b6f49cccf4344f7093432238aff6",
+      "en": "Hero"
+    },
+    {
+      "entry_id": "a8902ef0c7845c3b501c28f34a7fbde12760097084f0ab4f79413ace063db9e5",
+      "en": "Once-in-a-Century"
+    },
+    {
+      "entry_id": "097baf74146e8bc9e6097e807885d8d7749ea146bbf254492fbd091d20a53a51",
+      "en": "Conqueror"
+    },
+    {
+      "entry_id": "1c349efff8cfbc5b1221d32c86ed1d5e7d1318be0cf5b7f9c3a28793f93835db",
+      "en": "Legendary"
+    },
+    {
+      "entry_id": "f66fad6f6a90973c8620131b31e979ea9203c58bc4ab0673c4680007db8e05b5",
+      "en": "World-Class"
+    },
+    {
+      "entry_id": "ba390891f62f075ec7de78eef285112bfc3cb4d27e39910c8799f94b5e7d5179",
+      "en": "Of the World"
+    },
+    {
+      "entry_id": "8efea1848caed8ec5489c345ca177f928f68af84ddd1d3421e56c1c512cf9911",
+      "en": "Congratulations on completing the training. Knowing when to give praise is part of an instructor's duty, after all. Or would you prefer to be scolded? *Giggle.*"
+    },
+    {
+      "entry_id": "25e3658239e7baa9cad90cc7f0d2f5bd4517846e8be45a07c233d35e8ab5d5a2",
+      "en": "[[G_F_1028]]'s Pudding"
+    },
+    {
+      "entry_id": "84bdcfa343b35d3fd1880ef0e511600e0f40132082af61108dc8c23fc85aecce",
+      "en": "It's a princess pudding! I tossed in as many different foods from the shop as I could. I can't wait to see how it tastes, nano."
+    },
+    {
+      "entry_id": "36dba234a46bb115b72f5ee5ff81f6068ce9fd8da2e0411ae8115ca287a16b82",
+      "en": "It's the best pudding ever—so delicious you can't stop once you start eating! There's no one who can stop [[G_F_1118]] now, nano."
+    },
+    {
+      "entry_id": "c6b9402c2ddbbac79b48d3cb8111467419127916d1b2ee2199c7dd591d6c051e",
+      "en": "Yabai desu ne☆! Nano!"
+    },
+    {
+      "entry_id": "8eeb47f380b7d13759d71d45a377d09b3b56abf006b72700a8f670ec5ce572ac",
+      "en": "Athletic"
+    },
+    {
+      "entry_id": "e640180eaee5b5dedc21ab66be9c14600b4f141e2747dfb6f56e041142a1f8bc",
+      "en": "Let's get every item in the \"Premium Collection\"!"
+    },
+    {
+      "entry_id": "21dd31ef00007a6712b4429655200b7b59a3dfe30c37074f97ee9d2eef1fad29",
+      "en": "You've collected every item in the Premium Collection!"
+    },
+    {
+      "entry_id": "049718c1a0f4944587ed1afccee958e146e4e7f5845eaabb9104eebf686d29ec",
+      "en": "Even grueling training seems short once it's over, doesn't it? Honestly, I still haven't had enough of a chance to cut loose... Oh, never mind. *Giggle.*"
+    },
+    {
+      "entry_id": "6268862cc7d3c8a7a2ae233534cc65293e3af36ff504be3aa03f2fe6da596451",
+      "en": "[[G_F_1029]]'s Pudding"
+    },
+    {
+      "entry_id": "cb9f8037c724b0b1bea737ebc49b0339b9d040b51612b4a3a36c364ea89a841d",
+      "en": "It's pudding made by someone who's always by your side. It seems like it'd gently accept even [[G_F_1118]]'s selfishness, nano."
+    },
+    {
+      "entry_id": "4c09b1bd59c6d0c4a458050d9c5e51b5e17fd10ada8d3cee50d03cfbb5f1fe48",
+      "en": "Somehow, it makes me feel so kind and gentle... A flavor that stays with you from morning until night..."
+    },
+    {
+      "entry_id": "1afbb161096a2fe86c22a4e3ead05187a1aa020e48bca98bca40f25c3418ed7b",
+      "en": "[[G_M_2001]], nano!"
+    },
+    {
+      "entry_id": "a2650a1e237c016e0b5055ad5b3b22d1f7a0c27e94aa5b35ef0da7f33d0d7e96",
+      "en": "Great"
+    },
+    {
+      "entry_id": "076e817e176fe0ddef6b5c3d6072ff95ab02390d0fb5a89f8bb86c7ec13a6fee",
+      "en": "Briefly deploys a barrier against obstacles (TP Gain Rate: Large)."
+    },
+    {
+      "entry_id": "09c6e826d518dcbf4ba21aab961b50be36c050da9f3da296818341ee3ccc0e8d",
+      "en": "Deploys a barrier against obstacles for a short time!"
+    }
+  ]
+}
