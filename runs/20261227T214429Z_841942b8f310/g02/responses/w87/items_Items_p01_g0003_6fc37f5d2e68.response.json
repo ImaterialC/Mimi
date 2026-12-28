@@ -1,0 +1,198 @@
+{
+  "workpack_id": "items_Items_p01_g0003_6fc37f5d2e68",
+  "binding_sha256": "6fc37f5d2e6856175a247f5553d0d1c9acd462c278da48ac5d04f95e8f62e9b8",
+  "translations": [
+    {
+      "entry_id": "98f95159978f77b68bcb6e42d3518a3d4969398bca996321e01899d7df5f5812",
+      "en": "Random EXP Potion Box"
+    },
+    {
+      "entry_id": "6ba747467583a9702a07bc8c8e363e28bc200459bfa64e58550334416c839444",
+      "en": "Obtain a random EXP Potion."
+    },
+    {
+      "entry_id": "64e0a4204fad8edefa77c962af184341e7f3d020c0aea0fb7a094b5e1e8a9a19",
+      "en": "EXP Giga Potion"
+    },
+    {
+      "entry_id": "da697fd0de70e0b3185e364cd8afec28fdaf792e8baead12d9d0611b8129eeb0",
+      "en": "Using this to increase a character's level grants 37,500 Character EXP."
+    },
+    {
+      "entry_id": "dac8f58173d7127e1b81c3cbaf90092109a10e5e9d33468a1832b68349f3734c",
+      "en": "Grow Sphere / Lv. 180"
+    },
+    {
+      "entry_id": "dad12d79b00a7c84b48df36fe5ba0a57e9495eaee8a2b7ab427f981b08b66a5a",
+      "en": "A Grow Sphere usable on any character. Raises a character's stats to Lv. 180 / Rank 19."
+    },
+    {
+      "entry_id": "2047ea0036372d44067a9d09ad380c3eff9913a474310b18de6a48c849e17694",
+      "en": "Grow Sphere / Lv. 215"
+    },
+    {
+      "entry_id": "f3b97053baf0ca52416876c506b59a329de1eb87dc9fba98f3351b0b3527dfed",
+      "en": "A Grow Sphere usable on any character. Raises a character's stats to Lv. 215 / Rank 23."
+    },
+    {
+      "entry_id": "e8d86a1502808c6a2dbf733f5ffc7f2b288363b492023af3983529efb8b588b2",
+      "en": "Grow Sphere / Lv. 250"
+    },
+    {
+      "entry_id": "754114e8587c0e1dd7072823980abf5279266a3154206b4ca78249fccc5f5271",
+      "en": "A Grow Sphere usable on any character. Raises a character's stats to Lv. 250 / Rank 26."
+    },
+    {
+      "entry_id": "48c0bf5c30f6b93d07c4a6c5c2b8cfab47f78482f62ca3871ee54783e54ac10b",
+      "en": "Grow Sphere / Lv. 100"
+    },
+    {
+      "entry_id": "4ad66e6acfce30377e360f5e446a9fa5c743053d3e07d787bff2b900124b10e9",
+      "en": "A Grow Sphere usable on any character. Raises a character's stats to Lv. 100 / Rank 12."
+    },
+    {
+      "entry_id": "1c92ffaa24f67aa72ac8a29e9984ca6062a6a07d2b0581bba656aa20dcf3e3f2",
+      "en": "Grow Sphere / Lv. 260"
+    },
+    {
+      "entry_id": "69d512b9833ed6252f8d8488866566176585336af8c08d2c8aff648687378f94",
+      "en": "A Grow Sphere usable on any character. Raises a character's stats to Lv. 260 / Rank 28."
+    },
+    {
+      "entry_id": "d12ce908ec5ed93ae21fbad8ab73660e89c4a981d9d7b738854e64e9f706e5d4",
+      "en": "Grow Sphere / Lv. 280"
+    },
+    {
+      "entry_id": "3cf28413703c81b6d1690074254ffb65b7b9f7f30db0bbf371ba0e9a090d9de5",
+      "en": "A Grow Sphere usable on any character. Raises a character's stats to Lv. 280 / Rank 29."
+    },
+    {
+      "entry_id": "faecacab489bc9760ea2a630a01fb300603ec5f9d4c7c7759605c4624fe63deb",
+      "en": "Unique Equipment 1 Grow Sphere / Lv. 240"
+    },
+    {
+      "entry_id": "e35052cb2c0eceac027883006ade4b7ad3480ab460d40d79818834afa69d1541",
+      "en": "A Grow Sphere for Unique Equipment 1 that can be used on any character. Creates Unique Equipment 1 and raises it to Lv. 240."
+    },
+    {
+      "entry_id": "a5573ee481c577160829561c5d8c821de1aa284447c2b5d119d54c9b47c251c7",
+      "en": "Unique Equipment 1 Grow Sphere / Lv. 270"
+    },
+    {
+      "entry_id": "4b2db38effecd60fe1a417116c9babaebf2d850a448c5f81862e718725202a82",
+      "en": "A Grow Sphere for Unique Equipment 1 that can be used on any character. Creates Unique Equipment 1 and raises it to Lv. 270."
+    },
+    {
+      "entry_id": "ff8b24c4cadd37631dbc9bcb20cdd94b2100521920a3552e6dc737a77866296e",
+      "en": "Unique Equipment 1 Grow Sphere / Lv. 290"
+    },
+    {
+      "entry_id": "734f765ffbfea82244807a82d307d0964657629d571f01c09e225e9c22db9e98",
+      "en": "A Grow Sphere for Unique Equipment 1 that can be used on any character. Creates Unique Equipment 1 and raises it to Lv. 290."
+    },
+    {
+      "entry_id": "129f8d6d531e35e696fd2f49704bf6811e43146ec52dc40150611a005baa429e",
+      "en": "Unique Equipment 1 Grow Sphere / Lv. 340"
+    },
+    {
+      "entry_id": "66804ef214eadf15e80480e82c3b6d7f78a0be726dbea7cbf8f3435fbc42d702",
+      "en": "A Grow Sphere for Unique Equipment 1 that can be used on any character. Creates Unique Equipment 1 and raises it to Lv. 340."
+    },
+    {
+      "entry_id": "f24f9c95798ed9e5579484f55ee026459b3a83c8ece28c854dc6fda0c20d5998",
+      "en": "Fast Ticket"
+    },
+    {
+      "entry_id": "2cdd4c2878fdda7fc8c61e6e3948a7ed2958898cc164fa6989f457900723b3bf",
+      "en": "A ticket that shortens the time required for Adventure quests."
+    },
+    {
+      "entry_id": "b18ce10ead3787279ccfc61155bbde253f20717c9125a53e5ed1ca4b6dfe7f70",
+      "en": "Mastery Ticket"
+    },
+    {
+      "entry_id": "a8bb9b73f2d10e7258b156cc5710559681961fb6a5a5bc771d1e3feed65e7145",
+      "en": "A ticket that lets you perform one pull in the Mastery Gacha."
+    },
+    {
+      "entry_id": "ec97d931f03d49761cecddf6d396bdfce9e515cd2c527d13477bd5b713a02a70",
+      "en": "Zodiac Ticket"
+    },
+    {
+      "entry_id": "95b460c3f77f635d9943a9f9e18be1feb6a1df7ee9ac51fd13c4cb2b57d95479",
+      "en": "A ticket that lets you skip the play time of quests cleared with a ★3 clear rank without consuming Stamina."
+    },
+    {
+      "entry_id": "29ce994ae1086e8f82548ca557699c478bb3c9610bc6c9fa9aca0427c75fe46d",
+      "en": "Guaranteed 3★ S Dash Gacha Ticket"
+    },
+    {
+      "entry_id": "b6efff0dc4e7d8cdd6cb194adf8585a181901cd760b559cf45c679f7ee11fa0f",
+      "en": "A ticket that lets you perform 10 pulls in the dedicated Gacha. The 10th character is guaranteed to be 3★."
+    },
+    {
+      "entry_id": "ba5f85111ff21d0fe2114191af069d131c0aa331d470500cedd9c534da8470da",
+      "en": "A ticket that lets you perform 10 pulls in the dedicated Gacha."
+    },
+    {
+      "entry_id": "f662a112a0170000c1f71433665f1722ce78ced71eff236fc997a99df918669c",
+      "en": "Astral Sphere (Fire)"
+    },
+    {
+      "entry_id": "bcb2c46aeaf1b97d0fb69ee459324508b8522fcfd48d4bf5ae6f7c271f8e4e13",
+      "en": "An orb crystallized from the fire attribute of Astral, the power that makes up the world. Use it to awaken the corresponding attribute."
+    },
+    {
+      "entry_id": "eb0d9a7b6bc34d77873cd79f6e30bed83d8da7e6980e39245e441ac68bbc016a",
+      "en": "Astral Sphere (Water)"
+    },
+    {
+      "entry_id": "ad877165132825177b37c8c2ea20586a27b0cf3db1aed6bc942086cfeeb9cd3f",
+      "en": "An orb crystallized from the water attribute of Astral, the power that makes up the world. Use it to awaken the corresponding attribute."
+    },
+    {
+      "entry_id": "be113dcbf4eac0391d211d848fb2cd54d2f7d813577209e03a5a79b079d59133",
+      "en": "Astral Sphere (Wind)"
+    },
+    {
+      "entry_id": "b7c7ed15528689ca36f4ed548480efccd101ff54c35378d554ba87604e34155f",
+      "en": "An orb crystallized from the wind attribute of Astral, the power that makes up the world. Use it to awaken the corresponding attribute."
+    },
+    {
+      "entry_id": "25a3f2bfa3a82b340e0e258d5e847791fd1638801a6bc84ff1cf460a17c37387",
+      "en": "Astral Sphere (Light)"
+    },
+    {
+      "entry_id": "2e133d6b1d78360c1fdded3d89f19fee5e798b35f89d4ae72c474b21c6dfd55d",
+      "en": "An orb crystallized from the light attribute of Astral, the power that makes up the world. Use it to awaken the corresponding attribute."
+    },
+    {
+      "entry_id": "528559730e0e33110ebab635bdb6554a394f4b70d809300e5422e40e5b324833",
+      "en": "Astral Sphere (Dark)"
+    },
+    {
+      "entry_id": "828004471084d611d6fd06aba5f017bd258102cba886b2ae333954ddffcc7e93",
+      "en": "An orb crystallized from the dark attribute of Astral, the power that makes up the world. Use it to awaken the corresponding attribute."
+    },
+    {
+      "entry_id": "6bf2c1b3637b646e8a1fd52b651eba21b9390c72f4c142aae2f76391885285ff",
+      "en": "Astral Shard"
+    },
+    {
+      "entry_id": "6b998ad4da7abbb22940d8b9daaa1ba655b60b7021ae3b4889d4aa807cb3041f",
+      "en": "A crystal of Astral, the power of an attribute that makes up the world. Its latent attribute is still undifferentiated and unstable, so when awakened, it releases immense attribute power."
+    },
+    {
+      "entry_id": "6a14bf25269f44b253e79ec6d5fac2d658db00fb0fc5d414f87108a8c22f645d",
+      "en": "Master Piece"
+    },
+    {
+      "entry_id": "e38c3675394060dee9ca85bd5efe5d33ece6187d1a4c343de9cd6260ab158fae",
+      "en": "An orb formed when Astral manifests. Made of an unidentified substance, it somehow lets the Princess Knight enhance and expand her authority when used."
+    },
+    {
+      "entry_id": "9dbd203878f845985ddfa4185e78210ab33083f3ee2f4ac3fc239642955006b1",
+      "en": "A fragment of a Master Piece created through Astral's manifestation. The fragments attract one another; gather several and they combine to form a Master Piece."
+    }
+  ]
+}
