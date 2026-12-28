@@ -1,0 +1,206 @@
+{
+  "workpack_id": "emblems_Emblems_p04_g0003_6a41f5fe95fc",
+  "binding_sha256": "6a41f5fe95fc8c73482b3b5563ab8b7b1c2f9ee253e5c020835221c8500095e9",
+  "translations": [
+    {
+      "entry_id": "006f9915e2531f3cabb48978b954875c9dc1f9cf6e5936a402f6f92b435fd704",
+      "en": "A Little Sister's Heart That Pierces the Holy Night"
+    },
+    {
+      "entry_id": "c9f1229311075731136c6bcb25e9939ce52f87c850884c9270988acc525d851c",
+      "en": "[[G_PL_1144]]"
+    },
+    {
+      "entry_id": "08464801efec34d8a1f2a99453b239f8a85e2cfbfa245f42d11adcc6e19ebeb6",
+      "en": "Lyrical's Best Friend"
+    },
+    {
+      "entry_id": "ea9b5f4b597121a6458c29330b8c668c2d4036d8c14fd9861185d4d3403c4983",
+      "en": "[[G_F_1039]] (New Year's)"
+    },
+    {
+      "entry_id": "14925b39cb7419a9ce54dd150a4b84ff5602413e84dce594947beca8fc9a8e10",
+      "en": "Big Sis Dancing Beneath the Clear New Year's Sky"
+    },
+    {
+      "entry_id": "293dcc0e79f38ae8d2401c548339873feeb066c7ca08093be96e94b30ede5a6b",
+      "en": "[[G_F_1023]] (New Year's)"
+    },
+    {
+      "entry_id": "bbbde1e9eb991a29d59085692615b25643fd8dd7b3d38fe9a41ede45fa4c9057",
+      "en": "Ice Dragon Girl in a New Year's Kimono"
+    },
+    {
+      "entry_id": "feb55dd24b752e9d8571e3adee1a2f073fa80b3b87865cd4e7904aeaa374238e",
+      "en": "Azure Songstress Who Heals and Protects"
+    },
+    {
+      "entry_id": "89a2448a1f34b3cc079a5db03c7f103a816e62b35aa8108514e094fb5f009418",
+      "en": "[[G_F_1012]] (New Year's)"
+    },
+    {
+      "entry_id": "afa8609ff88e7036dc87a8b1bf77a158e7b903d929e4489cda48ffb85146b912",
+      "en": "Ruler of the New Year"
+    },
+    {
+      "entry_id": "99c74669d3a3ff6f0df0f78fd5393c92cb79c9e1d040b59e945be76af9e8035b",
+      "en": "[[G_F_1028]] (Overload)"
+    },
+    {
+      "entry_id": "52ce8933fd2ad12b30b19e71f88ef39d00dec0a1f366ded147565de14ecc5603",
+      "en": "Princess of Bonds Who Receives Our Feelings"
+    },
+    {
+      "entry_id": "230bb1866f58f870d120334f33f48f8d518ce1229468184a5c0d0dcb67f9ff9e",
+      "en": "[[G_F_1030]] (Overload)"
+    },
+    {
+      "entry_id": "00b7c3b2501124ecc25597caeba8f2491e83f0f9ce1c46d8450f939e37a70348",
+      "en": "Queen Labyrinth Who Transcends the Unknown"
+    },
+    {
+      "entry_id": "4ba02c289a352ee68a231116f3dc2c885e6452c08dbc1144b09512041f119962",
+      "en": "[[G_F_1033]] (School Festival)"
+    },
+    {
+      "entry_id": "4956fa9b3439c448e6bcf18d3ef88fb2a640952d97955d5c26354fab1fd6d8c0",
+      "en": "Rising-Star Artist"
+    },
+    {
+      "entry_id": "6bde935e4f7c687f3caecc4c15e3e0327ffc61e203d6bbc14bdb161a4636421b",
+      "en": "[[G_F_1001]] (Overload)"
+    },
+    {
+      "entry_id": "3360d31b01cb639022f749f7e2ac9a2d490fa6194faf3734b3d3de390c8fd3be",
+      "en": "Don't Make Me Worry, You Dummy"
+    },
+    {
+      "entry_id": "a5c78d193b77cec016a3b5bba784c5664f0029d43bd7a36652f64f0701a445c7",
+      "en": "Silent Singer"
+    },
+    {
+      "entry_id": "f9e6477bb1e4717b337ddf90eee16ba0ba9bfa751b0d62d5f3c67af2f911abdd",
+      "en": "[[G_F_1073]] (Stage)"
+    },
+    {
+      "entry_id": "a863f37f747ec2f5e1885b63d9e813c3c9496800759f8ecd20584c106fbe9e6d",
+      "en": "Dreaming Little Actress"
+    },
+    {
+      "entry_id": "20018520d689658700f8d530633ddaa9bb822a9795cf8c30650638ddd83893aa",
+      "en": "Princess in Love with Midsummer"
+    },
+    {
+      "entry_id": "dc072a4706fb77971260206a5c2df0622ca551722d79b8906a2f9b4a051001d6",
+      "en": "The Radiance of the Sea of Stars for [[G_M_2001]]"
+    },
+    {
+      "entry_id": "d22684590a803e1e087872651c65ccdede710e63766f15770c5ff5f5f39f40f0",
+      "en": "Black Cat Girl Drifting in Paradise"
+    },
+    {
+      "entry_id": "f3d6e4c49863d912ae95aa886a9a1ab92920320c49d20b75431060b9f5d63339",
+      "en": "[[G_F_1110]] (Stage)"
+    },
+    {
+      "entry_id": "eff7d7bd3cd18e81f5f39fd6e58b33c439acc180cb5d06f58131d93f59372cff",
+      "en": "Elegant Lady-in-Training"
+    },
+    {
+      "entry_id": "b66ad849cb4a5afa928d5a3992122b6e73a71107c51cb261b5fbd579d98fff9e",
+      "en": "[[G_F_1050]] (Phantom Thief)"
+    },
+    {
+      "entry_id": "a9492f9227c80400e107c8aa087a58ed4d44fbdaabd1752872d180c23c3aceec",
+      "en": "Invisible Thief"
+    },
+    {
+      "entry_id": "13ed1f2c87a3c3ae2fe0a90995e3acbef90625e4830c46a971e7cb73ea0f0001",
+      "en": "Delusional Ecstasy Girl"
+    },
+    {
+      "entry_id": "d5fecee9fbbc4c18105012e907894ebb9c68c4a3d444557540a57b158fb751b9",
+      "en": "[[G_F_1058]] (Phantom Thief)"
+    },
+    {
+      "entry_id": "bb41fb88226ffb34ee3cc7f7c0b1f6bda7c6482eded288eff07e174dd1bf7741",
+      "en": "The Great Phantom Thief"
+    },
+    {
+      "entry_id": "8a2e620162f49f6c9523366f35dc341d468cc372e3a55eb888f4614dda10751d",
+      "en": "[[G_PL_1140]]"
+    },
+    {
+      "entry_id": "2be6e68b26844a92bc7b8236ca820e299bcc1dbe9b4f26f7962593507fa403fd",
+      "en": "Bond with [[G_PL_1140]]"
+    },
+    {
+      "entry_id": "8a3aeaadad95bd5adf2578ad78b8d58024af35aa7922b4c5123de59355c14ec2",
+      "en": "Noble Friends"
+    },
+    {
+      "entry_id": "f6cf9471bf133c938115c1834db06a08be0ee519d07b7744e3cf36d3f6fd3d48",
+      "en": "[[G_F_1082]] (Pirate)"
+    },
+    {
+      "entry_id": "64934777519f5fa41f8128c45f23b74f1df8c5e34fdb77bca0606cd9551f3169",
+      "en": "Fortune-Teller of the Calm Night Sea"
+    },
+    {
+      "entry_id": "f075896b7dfa96290d1a08af57d5041c238d157c0ed36c4a4a519ed20101b4fd",
+      "en": "Laid-Back Slow-Lifer"
+    },
+    {
+      "entry_id": "f0e514320ec54250c5e675d056561c7ca0dd11faed2e861b198fdb2561525818",
+      "en": "[[G_F_1055]] (Pirate)"
+    },
+    {
+      "entry_id": "cabfa3783b87a72d6b560298a8dda37123cbfdd7ecb24af84f0a466470fa001f",
+      "en": "Captain Hecate"
+    },
+    {
+      "entry_id": "a8e6cfed4d8902994e885e86ea05abf18a3a8661c7d8e9345cac7f7479426e58",
+      "en": "[[G_F_1043]] (Camping)"
+    },
+    {
+      "entry_id": "6038e48b6d480c0ea9c09ecde66bab8f45252dff59fdd11f2ca215dfe872e287",
+      "en": "Camping Meister [[G_F_1043]]"
+    },
+    {
+      "entry_id": "bb0dae6f6dfb3be2d72625688f7462c9a8380c51e2558211c0754263397c8567",
+      "en": "[[G_F_1124]] (Camping)"
+    },
+    {
+      "entry_id": "486a63acf3d7c167e61b4bb348c2db8fc46e57623e2e51b2308a6dd3d726b74f",
+      "en": "Camping Drinks Are the Best!"
+    },
+    {
+      "entry_id": "308ae99c978b6b0c6595cf1ae039bd1d89c8a973a3bc25b0d89954ff121e4a2a",
+      "en": "Pudding Heaven"
+    },
+    {
+      "entry_id": "c28245286f764083c1c253cb497a6457f6682ff89818e67f50b95b236b7ce9ba",
+      "en": "Vampire Princess and the Dragon"
+    },
+    {
+      "entry_id": "10bff9a99bc2edd0219877f4b3fad210ece12d50c11c919ee4a3c2b241d734f7",
+      "en": "[[G_F_1100]] (Summer)"
+    },
+    {
+      "entry_id": "63354218bcd04c73e158c9d87274b596fcc7b3bc656ff1300d9b71ec848f913a",
+      "en": "Heart-Pounding Summer Cat"
+    },
+    {
+      "entry_id": "4c44895a1b4f038eb39eb6a2e3ea4250eebef947b21372896fac5854ca344867",
+      "en": "[[G_F_1040]] (Summer)"
+    },
+    {
+      "entry_id": "8e5c851c126a5b5f055aa80abb49d82356a9ab02716a5bf60747fcd05be35548",
+      "en": "Swordswoman Dancing on a Midsummer Shore"
+    },
+    {
+      "entry_id": "f23ce7a74ebdab9b279f3bc2d0aa1efe467a5c5124d323b4a35df9e388d17bef",
+      "en": "Holy Mother of Healing and Guidance"
+    }
+  ]
+}
