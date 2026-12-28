@@ -1,0 +1,206 @@
+{
+  "workpack_id": "exequipment_ExEquipment_p10_g0003_81bbd40c0eda",
+  "binding_sha256": "81bbd40c0eda19947cd9231045aa021251bd300e20015551af7f92081cae6c77",
+  "translations": [
+    {
+      "entry_id": "31e1654b30fefa5c9081797dad25e86296865e97b38f2101a79cbf595049ec28",
+      "en": "Dawnwind Bangle Alpha Strict"
+    },
+    {
+      "entry_id": "c55fe6fecbded61a4577751a0e5bdba89397b104ae0d7a60faeb652cf7f30c91",
+      "en": "A bangle-type piece of equipment created for testing in the early days of LoA's development. Designed for durability testing, it greatly amplifies Wind-element defense."
+    },
+    {
+      "entry_id": "ba8b531383f7412619c340136d9ec056d21cac33d95dce052df1863444a778c6",
+      "en": "Dawnlight Bangle Alpha Strict"
+    },
+    {
+      "entry_id": "406d7c752f8b676bb91a07bdd60e9267ee542740bc00c7f033edb520d97652ca",
+      "en": "A bangle-type piece of equipment created for testing in the early days of LoA's development. Designed for durability testing, it greatly amplifies Light-element defense."
+    },
+    {
+      "entry_id": "eb985596fdec99d9fabe7c20fb917d5aba28dbba948fbe336874281e7322e1da",
+      "en": "Dawndark Bangle Alpha Strict"
+    },
+    {
+      "entry_id": "f37c6aad1f11bbfd79afa88ad51644d24f4a4c9a055bc119520b3f5fca2c0425",
+      "en": "A bangle-type piece of equipment created for testing in the early days of LoA's development. Designed for durability testing, it greatly amplifies Dark-element defense."
+    },
+    {
+      "entry_id": "43d19f7bf3cacc0adb423df22542ccad5369f584f1362ba72480f3c353784a38",
+      "en": "Demon Spider Radiant Ring"
+    },
+    {
+      "entry_id": "a4ecb2536c98b5b4ac3df0fabed7f1944f0400285935926f25e3d947b720505f",
+      "en": "A ring recovered by the hero who severed the remaining threads of the Six Calamities' Demon Spider. Having awoken alone in the darkness, Ruto reaches out in search of a warm light."
+    },
+    {
+      "entry_id": "6025bd296989034713477d580f1758fc8a88f06ed1659a1ccb71114ca887e611",
+      "en": "Wooden Bangle"
+    },
+    {
+      "entry_id": "dbfa389adac8a2e55bb5a4685d4923a6aa09966cac98d2d880326deb9d687c39",
+      "en": "A wooden bangle decorated with glass beads. It carries a wish for health and well-being, making it a popular gift among ordinary citizens."
+    },
+    {
+      "entry_id": "418083ded6494754d8bb5afe60da71888d2a5e1bb37a95ecb50147b86348965a",
+      "en": "Gold Anklet"
+    },
+    {
+      "entry_id": "42bce7bad80ddbe1b5422c307cdf04d4d74efdcc810b11793eae20d01a3b5e4e",
+      "en": "A luxurious accessory: a pure-gold bangle set with jewels. Owning one is a status symbol, and it bolsters the owner's courage."
+    },
+    {
+      "entry_id": "0342403123d7acd9b5d6625eb2f330065c0894945fe5012c12587666f7334fc1",
+      "en": "Warrior's Bangle"
+    },
+    {
+      "entry_id": "9bd42384e23ae2f4aba83f4ee12d47736b9103ab85a3bd9bce0251e717583be6",
+      "en": "A bangle designed to serve as protective gear in actual combat. Its sturdy construction is further enhanced by magic that increases the wearer's resilience."
+    },
+    {
+      "entry_id": "d9d5f3e918a5bd2563a0c5a73a5f998df5b2abfce2edf7a5c2b2f2b8f37eba5e",
+      "en": "[Clan] Wisdom of the Bishop"
+    },
+    {
+      "entry_id": "b2dbaa51d4edfcab263589fb9136348c00c8f8c37c821d1e4bbd3c23907e6fd2",
+      "en": "A bangle crafted from iridescent ore by a skilled artisan. When its wearer makes a heartfelt wish to protect someone, it responds by manifesting a sacred blessing."
+    },
+    {
+      "entry_id": "ea7b4302b5149df0758a7be4656c50fc9d65930b2f87984939a61d8c74bb35fb",
+      "en": "Nature's Breath"
+    },
+    {
+      "entry_id": "f2c4c95553c90b8b9a55aceea16e137db9e284595d30a283545b8e48263961bf",
+      "en": "A bangle set with a gem imbued with the magic of nature. Its wearer gains the power of trees and earth, along with the means to protect themselves from every kind of disaster."
+    },
+    {
+      "entry_id": "4afb9a5a90778e506336390b4691746903c7af28f38abc2d7e3eb305e411ede6",
+      "en": "Glory of the Mercenary"
+    },
+    {
+      "entry_id": "aec951fae1fc4a3bf89049dfeaaaf2ac2692a16ae3f69712794ee85664e5029e",
+      "en": "A bangle belonging to a mercenary captain who amassed a fortune fighting in countless wars. Its lavish design catches the eye, while layers of enchantments grant it overwhelming defensive power."
+    },
+    {
+      "entry_id": "ddae2b1be09ef77501ceafec9efa1b0a08130702c2859b2985001ed0fe5b7b42",
+      "en": "[Clan] Wisdom of the Bishop"
+    },
+    {
+      "entry_id": "78d2867899096d13bbaf5349d7020b5bfe9d072f02ae91c30a94dd379e06f69e",
+      "en": "A bangle crafted from iridescent ore by a master artisan who poured their heart and soul into it. It responds to the wearer's resolve to protect someone they love, granting the power to repel evil with holy light."
+    },
+    {
+      "entry_id": "fa510227242abe5e9b3ed26360055dfd6316cd98d7b51eddb41672c6f7c98a7e",
+      "en": "Remembrance Ring: Divine Glyph"
+    },
+    {
+      "entry_id": "0c8249387c8e005b4baa3526140e835eff0b02335568383aa7ba0b42dad37bfc",
+      "en": "A bangle inscribed with records of ancient history. Letters appear in response to questions, granting its owner lost wisdom and helping them forge a path to the future."
+    },
+    {
+      "entry_id": "87b57dc077669d0027679931936fea5d013c163f34f4a3df9fb43c3393e6cdd4",
+      "en": "Dawnfire Bangle Alpha Dominant"
+    },
+    {
+      "entry_id": "f6aaf738cba3e487ab71b36d1aacdfbf9c72a85ee7bdec58c1d1890bb85a9ff5",
+      "en": "A bangle-type piece of equipment created for testing in the early days of LoA's development. Designed for maximum-value testing, it greatly amplifies Fire-element attack power."
+    },
+    {
+      "entry_id": "60a4d0628acc3d5a7c78044809e19742d0a7d8128b85f36f4e73fb4a98afcdce",
+      "en": "Dawnwater Bangle Alpha Dominant"
+    },
+    {
+      "entry_id": "d5618364772b4dc8dba98e1d41b5a6af32073b536f684d3cb5efa4c717815846",
+      "en": "A bangle-type piece of equipment created for testing in the early days of LoA's development. Designed for maximum-value testing, it greatly amplifies Water-element attack power."
+    },
+    {
+      "entry_id": "30363e56280e946a2f58683382b956c38cc390e18f1324d3eb40e744b01d7e89",
+      "en": "Dawnwind Bangle Alpha Dominant"
+    },
+    {
+      "entry_id": "07f7b08c0828bb4e7db9597d989177fcb6c70b1f597c111fd3887da7657ca7b9",
+      "en": "A bangle-type piece of equipment created for testing in the early days of LoA's development. Designed for maximum-value testing, it greatly amplifies Wind-element attack power."
+    },
+    {
+      "entry_id": "2aae732dcfbf6603334fc55d06786dce713ccad0d9dc14b6d31a854f3b270162",
+      "en": "Dawnlight Bangle Alpha Dominant"
+    },
+    {
+      "entry_id": "f7ff03b61120a735d268142f824e467f8dc39cb1f705c75cdf2e4ea30d2dd3d8",
+      "en": "A bangle-type piece of equipment created for testing in the early days of LoA's development. Designed for maximum-value testing, it greatly amplifies Light-element attack power."
+    },
+    {
+      "entry_id": "d025ff7b6ef8cc8e026979a75f610f647787665b63fd6aee07cbd6a5a5e5b313",
+      "en": "Dawndark Bangle Alpha Dominant"
+    },
+    {
+      "entry_id": "318ba92aa88d885a2948f4f6ec82279e883f238638eefeeb524439c7212fbd40",
+      "en": "A bangle-type piece of equipment created for testing in the early days of LoA's development. Designed for maximum-value testing, it greatly amplifies Dark-element attack power."
+    },
+    {
+      "entry_id": "60f349c3c4b6f2df987bbf39796bc2f78a1fcdcd8d781f60cb717dc40707b238",
+      "en": "Dawnfire Bangle Alpha Eminence"
+    },
+    {
+      "entry_id": "d8e8034cfdc87c5bd3746a518205abd46e8eb3b7cd38995c8c7986336adb20a2",
+      "en": "A bangle-type piece of equipment created for testing in the early days of LoA's development. Designed for durability testing, it greatly amplifies Fire-element defense."
+    },
+    {
+      "entry_id": "1e403d4166de2b27e09a8edda9d6d37fe4e29d726389f207d421d790315d3816",
+      "en": "Dawnwater Bangle Alpha Eminence"
+    },
+    {
+      "entry_id": "6bdbe2ede2161cbf72c9ff749fda1d5e5f7c784bf0530ec2f18abd8609058e40",
+      "en": "A bangle-type piece of equipment created for testing in the early days of LoA's development. Designed for durability testing, it greatly amplifies Water-element defense."
+    },
+    {
+      "entry_id": "de65364a151b17e853ad1364e33fac5ca4861e3228b8505a71ad103a867b5bdd",
+      "en": "Dawnwind Bangle Alpha Eminence"
+    },
+    {
+      "entry_id": "d69ebb4e45a72e893dff17db49258a3542c1ec666a22f2e8648086fe61282c77",
+      "en": "A bangle-type piece of equipment created for testing in the early days of LoA's development. Designed for durability testing, it greatly amplifies Wind-element defense."
+    },
+    {
+      "entry_id": "6d82099f182044341f2f84fa780e99cd394977b743cd24a83d123372c46d01d4",
+      "en": "Dawnlight Bangle Alpha Eminence"
+    },
+    {
+      "entry_id": "8804efbf747e2a79cc64a44606065c5d56d4c7aad0d8ea3e9576f1343d753cb1",
+      "en": "A bangle-type piece of equipment created for testing in the early days of LoA's development. Designed for durability testing, it greatly amplifies Light-element defense."
+    },
+    {
+      "entry_id": "f8fde23644b75f205c1e5242b73b1fedf086aa4fefeeade2bbdf45e082da58c3",
+      "en": "Dawndark Bangle Alpha Eminence"
+    },
+    {
+      "entry_id": "f6c8fb2e1b0ca550e77297a4a6fe26d028a1bda529817bc05af7ddca21512a37",
+      "en": "A bangle-type piece of equipment created for testing in the early days of LoA's development. Designed for durability testing, it greatly amplifies Dark-element defense."
+    },
+    {
+      "entry_id": "0a45ef618a80364eb4e937655404a7c51a0d3615805806d7ab9997d127166558",
+      "en": "Centaur Ring: Alnasl [R]"
+    },
+    {
+      "entry_id": "70e61fd69a26f96902cf542f98c28819705aa95f4a6d05ad7182e47e03c0c735",
+      "en": "[Replica] A bangle faintly imbued with the authority of the Star-Beast Princess. It holds power rooted in the cosmos beyond the stars, and reveals its true worth within the domain of Sagittarius."
+    },
+    {
+      "entry_id": "7c49f7e59f786bdf45e798bba522f210cc136d906d447057b5690f1d91fb9957",
+      "en": "Centaur Ring: Alnasl"
+    },
+    {
+      "entry_id": "2eea443d6a8e0a4041bc900bb1af0fa117a27738d1705225f3629e39aedcce07",
+      "en": "[Origin] A bangle imbued with part of the authority of the Star-Beast Princess. It holds power rooted in the cosmos beyond the stars, and reveals its true worth within the domain of Sagittarius."
+    },
+    {
+      "entry_id": "26345cfb8a7f1743b969f4429061783276bc2dbb9acad97c210eaaea7c1f864a",
+      "en": "Demon Spider Bond Ring"
+    },
+    {
+      "entry_id": "93342c0722fcb1fbdc43ff79eab565fadbc1ded2c06e66d9b8ce0a8710bd36e7",
+      "en": "A bangle recovered by the hero who severed the remaining threads of the Six Calamities' Demon Spider. Having lost his dominion and become an empty vessel, Ruto gradually finds his heart filled by new encounters."
+    }
+  ]
+}

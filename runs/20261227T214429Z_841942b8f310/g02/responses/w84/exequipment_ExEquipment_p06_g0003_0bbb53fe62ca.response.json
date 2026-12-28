@@ -1,0 +1,206 @@
+{
+  "workpack_id": "exequipment_ExEquipment_p06_g0003_0bbb53fe62ca",
+  "binding_sha256": "0bbb53fe62ca17e1f5e443b7fa2c09210ea4ac3895c73ffa3419b791ff2b4f2c",
+  "translations": [
+    {
+      "entry_id": "476d3c495a679537174fdc7812dea1efbc760a17ad74a93c0cc9a7622ca822ed",
+      "en": "[Clan] Hope of the Wizard"
+    },
+    {
+      "entry_id": "7af9b87377e8a61c89f6c3e932e6d9a96a22caa543c6e29702ad083a8aecfd91",
+      "en": "A staff crafted from iridescent ore by a master artisan who poured their heart and soul into it. It channels the power of bonds into its orb, unleashing magic of overwhelming might."
+    },
+    {
+      "entry_id": "b2117fa4bfcecf2e40cf64fe04afbad122a2bc6f6c502b253e15b05fa1fdf4fe",
+      "en": "Blue Nova"
+    },
+    {
+      "entry_id": "3f5cd3c7b353c2c69365f42beb53cee69ad6566b31dda1209e74fee70f3482ba",
+      "en": "A staff imbued with the vitality of a star. A single swing triggers an explosion like the birth of a new star, said to incinerate foes in an aurora of light."
+    },
+    {
+      "entry_id": "d724a7d87e00449c7bda951888003eff43c88c5ef0c23177bddf4b561582b332",
+      "en": "Nilakantha"
+    },
+    {
+      "entry_id": "ca7f801b4c491581e35302200b75e01bad68306c38816f3ac3d2fa2d947213e9",
+      "en": "A staff born from the battle against the Wrathful God of Destruction. It unleashes divine flames that burn away everything in this world, its crimson blaze painting the world scarlet."
+    },
+    {
+      "entry_id": "8c37b7503b79db7741e00208b8c872bc28e61901c62baf777066935bb2cf379e",
+      "en": "Divine Eye Staff: Amenomihashira"
+    },
+    {
+      "entry_id": "aa4bedadb59412479703eaed78ad1dbb637de0313afdc163de97b13d170b4d92",
+      "en": "A staff bestowed upon the hero who shattered the echoes of [[G_M_1041]]. As the Final Flame draws near, they rise from solitude, their strength honed alone, to reclaim their convictions and dignity."
+    },
+    {
+      "entry_id": "4e8de65978b0ffb98cf2d18d0c3b97630a89317611e49e8f57627659229699f4",
+      "en": "Viz la Lune"
+    },
+    {
+      "entry_id": "bf3113b47b46550b7183a297bd1b503554b6f10d88530e5a8240c65e1f1ea529",
+      "en": "A staff worthy of a true hero who overcame adversity and turned the impossible into possible. Its torrent of immense magical power manifests their love for their companions as spells, pushing back despair."
+    },
+    {
+      "entry_id": "f6e1741fd34debde9f5ba46e44613a951bd00a25bbb93d279f6dea9443104338",
+      "en": "Guiding Primer"
+    },
+    {
+      "entry_id": "de54a522491d10842fa8f0fc637001709a817e8a6cc45e73e5e2c694e7e9f499",
+      "en": "A grimoire for apprentice mages, covering basic magic. An ideal introductory text."
+    },
+    {
+      "entry_id": "8a6f9b06dd31e21e1d8b9f85fd43abcbaaf72f7d2c20115504a65258e820e937",
+      "en": "Book of the Black Witch"
+    },
+    {
+      "entry_id": "a756a908dfbfb57e8c2682c826392bfb8c93b65f44bd70a91d915ac7b64f8c88",
+      "en": "A tome containing many intermediate offensive spells. Practical yet easy to master, it is widely read by mages."
+    },
+    {
+      "entry_id": "e834fb14f30af695563117c691efd3d275279ac1ca1e6fcd1411c617cf18deac",
+      "en": "Healer's Bible"
+    },
+    {
+      "entry_id": "02da0aafe3cd186517fb0f8667e87177822611366b27d8d9b7e551f778fdd54d",
+      "en": "A book devoted primarily to healing magic. Popular even among ordinary citizens, it can treat minor injuries and illnesses all on its own."
+    },
+    {
+      "entry_id": "5db73eb6da9666dff99ee096cb8bc3a82e3c26bb75fe74b44f8536b47b611c57",
+      "en": "Compendium of Special Magic"
+    },
+    {
+      "entry_id": "eca8c880dd5e2983c595d2915220681d349869a3445fe7df1fa5d5e186c358fb",
+      "en": "A book of esoteric magic. Though it falls outside the basic schools, it teaches many specialized spells that enhance the user's abilities."
+    },
+    {
+      "entry_id": "c5edca3747739f220ddbb487c6704fa42378ae209b5f21640960a4bd88a4879f",
+      "en": "[Clan] Wish of the Sage"
+    },
+    {
+      "entry_id": "15f32720e17e195dc4fa5440a05cf4ad5036bff187a2059cc0a41713f3baac81",
+      "en": "A grimoire crafted from iridescent ore by a skilled artisan. The more deeply its wielder cares for others, the more power the ore gains, allowing them to wield a wide variety of arcane arts."
+    },
+    {
+      "entry_id": "a3874458727963e87b5219fcc8cd9f2f88b1548c7a518be3449b4bf730dbb9f9",
+      "en": "Red-Eye Wisdom"
+    },
+    {
+      "entry_id": "84380873905df9d8276f8c989bfcb290c5dafa5a6d205750872611b2ee21cd61",
+      "en": "A grimoire set with a sinisterly glowing red gem. It is said to drain the caster's life force in exchange for powerful magic, so it must be handled with care."
+    },
+    {
+      "entry_id": "9e952234a3761dfcfb6acc6256672e2f4a3510127e1339fed232bd8dfce430d2",
+      "en": "Scripture of the Savior"
+    },
+    {
+      "entry_id": "6aa4292d417fd5ef6987b087d64eb2810d66687219e26bea67f9401a6618e574",
+      "en": "A book recounting the tale of a holy healer who tended to all the wounded without distinction. Its story is said to grant readers a compassionate heart and the miracle of healing."
+    },
+    {
+      "entry_id": "4d45818c2847dd94dea6664a633b850a838c3ed4f180425aae99db615f56b10d",
+      "en": "Trickster"
+    },
+    {
+      "entry_id": "f74ec533df62e38387666a3b1fb48c7f32651d87994ef36530c331c7281592a0",
+      "en": "A memoir left by a peerless street performer. It describes ways to adapt magic for street performances, and its flexible approach sets it apart from conventional grimoires."
+    },
+    {
+      "entry_id": "fc44530e790337da4763614d43b2155f50d513618b7480e62421fd10342e8826",
+      "en": "[Clan] Hope of the Sage"
+    },
+    {
+      "entry_id": "870c14b3e81692f5e649082bd08583f1484ae4dfd8def9e81da2518c5ac1d056",
+      "en": "A grimoire crafted from iridescent ore by a master artisan who poured their heart and soul into it. It responds to the bonds between people, granting its wielder wisdom and the ability to wield every manner of arcane art."
+    },
+    {
+      "entry_id": "a072b494a5035a4bc4bcb367347ecaf18837d2bd3760be24ec14124f817dcba2",
+      "en": "Amazing Arcana"
+    },
+    {
+      "entry_id": "5e330a0469e0df3e39f84c502bd2845190ff6492c8a1ff49667e529a2a3f7335",
+      "en": "A spellbook preserved in the legends of an ancient kingdom. It describes magic of every element, which mages of old used to rout entire enemy armies."
+    },
+    {
+      "entry_id": "a71a5545e9ad4ad3e6c703e71b36f639629ce8bf00e38e8a66c6bd7b21db755f",
+      "en": "Divine Eye Revelation: Furu Kotofumi"
+    },
+    {
+      "entry_id": "8c2e6e2dc2cd6f2fe31c833df8d6ae281fed8cacda1ed988a4114517bddc8678",
+      "en": "A book bestowed upon the hero who shattered the echoes of [[G_M_1041]]. What lies beyond the path to supremacy, where defeat has stripped everything away? The future reflected in their eyes remains shrouded in uncertainty."
+    },
+    {
+      "entry_id": "a013a5f6d739804a803b6b1104a501366eee67a6d2520e6d1333f2a9caa0ba23",
+      "en": "A Full Moon Must Wane"
+    },
+    {
+      "entry_id": "b1d0d4ec1a611281158a07563f50e64a9844771529c8b727002aca5738a65c12",
+      "en": "A sacred tome worthy of a true hero who commanded overflowing power and rewrote their destiny. Its authority, imbued with overwhelming wisdom, gives form to the vows shared with companions and builds a radiant age of prosperity."
+    },
+    {
+      "entry_id": "68c54069f18c22796e68c57b86809fa4ade5dc4d553e2ec086719a5c12d8f8a9",
+      "en": "Popular One-Piece Dress"
+    },
+    {
+      "entry_id": "b3031a3c0234ecc4a8f7b122f53186ab2cebd2cc0e94f9366a5e9631f02968fc",
+      "en": "A popular one-piece dress in a bright color. It's an ordinary garment in every sense, but its breathability and comfortable feel are highly regarded."
+    },
+    {
+      "entry_id": "13167f6ad7edc3ef89d8160ad7cb7f7f870db30c1c0efd5e7a35beaf90ffc1d7",
+      "en": "Young Leaf Cloak"
+    },
+    {
+      "entry_id": "c8b01484dacc67b8d572509b4ec9010bae0ba2565530b50e71b521eaa16a9ad5",
+      "en": "A striking cloak in a bright shade of green. Its water-repellent fabric makes it suitable even in the rain, and its easy care has made it popular with all kinds of people."
+    },
+    {
+      "entry_id": "81b1dc9c77c4238699a04f904f1436a068917d5a05a06fbf330cc050aa16402e",
+      "en": "Thief's Cloak"
+    },
+    {
+      "entry_id": "37c90a5dc80ec029841267f6152ef8655dbaa9865fd9908b62bd9b7a1e0de159",
+      "en": "A cloak designed to blend into the deepest night. It is made from special fibers that make no rustling sound, making it a favorite among thieves."
+    },
+    {
+      "entry_id": "df7c6993b7bff7fa0b65dcd1f34904d0a528d7b1f340d8992043a722aec995c2",
+      "en": "Far Eastern Travel Attire"
+    },
+    {
+      "entry_id": "f4e5d735856e7db6e0247575909b5f3c1d15e86c512e20d3703232a0de563add",
+      "en": "A traditional travel outfit widely worn in a distant eastern land. Its loose fit is comfortable and makes it easy to draw a sword when the need arises."
+    },
+    {
+      "entry_id": "54387954bb53a6688f550cf443b8d2eb472ef03c2ec9a76b33916967cfc368bb",
+      "en": "[Clan] Honor of the Wanderer"
+    },
+    {
+      "entry_id": "8b3778f7756dfb1e4692ebcd18875b491481bdb9165ab5243b4bd2aa1bdf358c",
+      "en": "Clothing crafted from iridescent ore by a skilled artisan. It responds to the wearer's resolve to protect others, guiding them toward the right path on their journey."
+    },
+    {
+      "entry_id": "5c59c9d3fb8463eaf22c89c4cde58f61eb12940f1f81ae0aaf8bd167bbf7b542",
+      "en": "Noble Beast"
+    },
+    {
+      "entry_id": "9ade81a3b099179a961c912a774c066c6069ed1ecfe6d5bb78904b8535b4756b",
+      "en": "An outfit worn by nobles for duels. Its exquisite decorations catch the eye, but the fabric is made from the hide of a powerful monster, making it far sturdier than ordinary armor."
+    },
+    {
+      "entry_id": "42d2a25857a266c061c8f8855b6aeb845b36f0c831c7dd42e662da47dad09118",
+      "en": "Shadow of Rose"
+    },
+    {
+      "entry_id": "ca4b9500ad9178c33f836fe9f8ba9b4ea5be601b3289254839a1b07cb80b2fb8",
+      "en": "An outfit said to have been worn by a notorious phantom thief. Its flashy decorations reflect the thief's confidence that they could still pull off a successful heist despite standing out."
+    },
+    {
+      "entry_id": "fddba1a6b5708980013d0d27e1eaa4f52d062b05f5918470c912c99e9b9fc58f",
+      "en": "Cherry Blossom Azure War Garb"
+    },
+    {
+      "entry_id": "65155bf0a2d473a06afc2b4c94823f2c91763d9a72287eb211fff0a4f4e511c8",
+      "en": "A battle outfit distinguished by vivid cherry-blossom pink and sky blue. Wearing it grants swordsmanship as fluid as drifting petals, bringing victory without a cloud in sight."
+    }
+  ]
+}
