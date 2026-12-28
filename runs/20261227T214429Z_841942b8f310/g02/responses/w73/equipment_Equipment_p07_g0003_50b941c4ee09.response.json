@@ -1,0 +1,206 @@
+{
+  "workpack_id": "equipment_Equipment_p07_g0003_50b941c4ee09",
+  "binding_sha256": "50b941c4ee09f5b75c00d8f6b6fc072a85bbf16bd9d701ff9dca9f8383cd5693",
+  "translations": [
+    {
+      "entry_id": "9c0477c3181a243f34203a27da83474d2ff5d5d51f2d7a4ea76bf72608b8804b",
+      "en": "Icebreaker Axe"
+    },
+    {
+      "entry_id": "df2233476663fc3c03eda871afc2a86b28fa365dc91181389ab4956124d34de7",
+      "en": "An axe whose blade is a thick sheet of ice formed on a sacred spring that perpetually gushes below freezing. Its sturdy blade delivers tremendous attacks and can also serve as a shield."
+    },
+    {
+      "entry_id": "20424d9ce51f786ffa97e10b574346265f010c6efea7ddf49a6ba2bb12efe6b9",
+      "en": "Buster Horn Axe"
+    },
+    {
+      "entry_id": "2a77dc7ed96285b21c26517c28424ee797cd1b76df61eaa9685164c16a91462e",
+      "en": "A mighty axe used by the vanguard of the famed Martial Orchestra. The wielder's body heat passes into it, making it ever hotter and harder until it can unleash a lethal blow."
+    },
+    {
+      "entry_id": "af07224d2437d7005e8263757042db8a15546618ecfb68131536cfb70c514975",
+      "en": "Oasis Phas"
+    },
+    {
+      "entry_id": "047959c18de1f989ec70a9032d86c65b6ded18a2a081742303979c0c86467895",
+      "en": "A legendary great axe discovered in a ruined desert city. Made with lost technology, the lavishly used jade greatly boosts the wielder's strength and vitality."
+    },
+    {
+      "entry_id": "dd0a395542dbb44a989c0a1b1a0e178bc52b4258f093bc9ad2c6062f86f56738",
+      "en": "Rose Crusher Axe"
+    },
+    {
+      "entry_id": "cbe5dffb0e715185dba33af4b8ac5f0aa63302f9999a4f5e5a0794447fb2b28c",
+      "en": "A mighty, world-shattering axe crafted by an artisan enthralled by an empire's mythology to recreate a divine relic. Its thick blade, engraved with a rose crest, has turned crimson through countless battles."
+    },
+    {
+      "entry_id": "20ea9ab77c57e93c6454bdfb872461c2a647ca4a9d46e4dd7d8f5603eecd5865",
+      "en": "Pargos Frost Wand"
+    },
+    {
+      "entry_id": "9b37fbfdba72fb3b351614cfa68a508372b3c1b89d61f0afc3f3470e8c72ab15",
+      "en": "A magic wand built around a special ice crystal said to form only at absolute zero. It powerfully amplifies magic, but is consequently extremely difficult to handle."
+    },
+    {
+      "entry_id": "2c2164b1230fff06e4da714f71d193b7b83826a8310a02d453298c0c6039b921",
+      "en": "Accordia Absolute-Sound Staff"
+    },
+    {
+      "entry_id": "51d6d81dfa4ac14b17bb558473d5af9a0799317db875df2967fc962d5b09c852",
+      "en": "A magic staff made for the sorcerers of the famed Martial Orchestra. By channeling magic into its keys and playing them, the wielder unleashes spells matching the melody, with power over heaven and earth."
+    },
+    {
+      "entry_id": "1bfa1b48973617ba8015694e9481d06c5f07faf381382d774d2a1ed3e48ffb2b",
+      "en": "Ancient Sand Wand"
+    },
+    {
+      "entry_id": "d496a9f5537eeaa40f58f490046829db1acbf31460c8c8c8069fc90d689783f3",
+      "en": "A legendary magic wand discovered in a ruined desert city. Made with lost technology, the indecipherable ancient spell carved into its red stone explosively increases the power of magic."
+    },
+    {
+      "entry_id": "bce0db08872244fdb56563b72e44666235b37562f52d6217b55996db5527f0a0",
+      "en": "Rose Stamen Wand"
+    },
+    {
+      "entry_id": "436022e9d18de92e38a3258ce4aa1f012e8db4e5d2f62d22ca6d0f9b84ed0838",
+      "en": "A wand of ruin crafted by an artisan enthralled by an empire's mythology to recreate a divine relic. The rose blooming inside its jewel is a meticulously engraved three-dimensional magic circle."
+    },
+    {
+      "entry_id": "1a68959d9641cfb13313aac78e80547f025cc5f81045e5f75e4f76cc1105e461",
+      "en": "Frostwood Staff"
+    },
+    {
+      "entry_id": "fa8ac8fd10f84d769aa221604efb2620c375cd1e217f172fbe463f69bd1815a8",
+      "en": "A holy staff made from a branch of an ice-spirit tree that grows in the harshest frozen lands. Its vigorous life force remains even in staff form, protecting its wielder as though it were alive."
+    },
+    {
+      "entry_id": "67ef90afdd1f93c0ede65cb3373d8928d74de2241e60be85f9cbeeafd9f8dfba",
+      "en": "Altema Clarion Staff"
+    },
+    {
+      "entry_id": "49c8c0fb48d0227d2eb8ecee6d4eb4427300fd8ad6c67ece2b974cc017ea905d",
+      "en": "A staff cherished by the guardian cleric of the famed Martial Orchestra. The healing field created by breathing a prayer into it protects the wielder from every obstacle."
+    },
+    {
+      "entry_id": "bda4f687b8941051944724e54bb565c4865d01716ea9fecfd47da3591c9d6ce1",
+      "en": "Desert Rain Cane"
+    },
+    {
+      "entry_id": "011df144098df3813ada84e0784d3f1fe2878d0f6d7f2d6b222de3fc9bcdeb7d",
+      "en": "A legendary short staff discovered in a ruined desert city. Made with lost technology, the mysterious waves radiating from its fan-shaped head create a barrier to protect its wielder."
+    },
+    {
+      "entry_id": "f1704e7852c0d753aa51e1742aa81ad171f81aa0c39a0e06149af3871cf919dd",
+      "en": "Rose Pistil Staff"
+    },
+    {
+      "entry_id": "4aa256f72737f50a81a97d5d0f08b66575a069234e515ef327eea3c779916622",
+      "en": "An undying magic staff crafted by an artisan enthralled by an empire's mythology to recreate a divine relic. Its barrier of entwining thorns protects its wielder from every danger."
+    },
+    {
+      "entry_id": "dab891ae97cd058eeb0855be5f9cbe34e227d1bfac63278d9c1b15539fa4a535",
+      "en": "Cembalon Keyed Armor"
+    },
+    {
+      "entry_id": "370c2e465b76843bc414a69f4ac1085294940dd063b42430a7eff37102f50c57",
+      "en": "Armor said to have been made by a legendary master craftsman after receiving a revelation from the god of music. Its exquisite, sturdy construction combines strong defense with ease of movement and became a model for later artisans."
+    },
+    {
+      "entry_id": "c1c2972cab8905e5635d556a631e7981f1a6796013693f5b585ec1d20a8d3ff3",
+      "en": "Desert Cross Mail"
+    },
+    {
+      "entry_id": "6fabd4c584ad0bc8fcf596fe3c20b80753e66e2a8e70247c3c7a606c0b91199f",
+      "en": "A legendary suit of light armor discovered in a ruined desert city. Made with lost technology, this masterpiece perfectly balances mobility and defense despite its ornate appearance."
+    },
+    {
+      "entry_id": "6e02e3f987827e2db281e1e0a9164313f72b1314859da723f2de78432d00bee7",
+      "en": "Rose Empress Mail"
+    },
+    {
+      "entry_id": "11f6f70f5b15c443759aaf8762b9ac3a431b9d2e8c064e9d987004d216683ab7",
+      "en": "Formal armor crafted by an artisan enthralled by an empire's mythology to recreate a divine relic. The beautiful purple blossom, fit for an empress, grants its wearer the power to walk the path of conquest."
+    },
+    {
+      "entry_id": "6de30df70fadf8e71fc0513ac0402ae2da63e86d02612ca1d57a7286fbb97134",
+      "en": "Demon's Pain Mail"
+    },
+    {
+      "entry_id": "fa88a40bb65d0f79bd05350bc5ebf258d7b472c165dbed57e2b5cfaf3fae43dd",
+      "en": "Armor washed ashore from another world known as the Demon Realm. Made with technology whose principles are unknown in this world, it forcibly draws out power beyond the wearer's latent abilities."
+    },
+    {
+      "entry_id": "a701b7b2c0e69f9e24ae531e9c850666aecbc017b33cd6313c1037d42518bbe8",
+      "en": "Brass Horn Armor"
+    },
+    {
+      "entry_id": "4614eb8a44a1cbb486c82934fbc155d958ebb6ea817bc09cb3cdb550478ab545",
+      "en": "Heavy armor made by a renowned instrument maker as a gift for a knight he admired. It converts attacks against it into sound and disperses them, protecting its wearer while playing a tune."
+    },
+    {
+      "entry_id": "6cb2526dda05a5e85dc75be3c7015c4aa552c2824bd8db0fd7d2a759ad9e4827",
+      "en": "Oasis Blue Plate"
+    },
+    {
+      "entry_id": "4302194db3f85b922f7bcd1d05f1fc66963a8a4de074ccc1639306caf19c4a9e",
+      "en": "A legendary suit of heavy armor discovered in a ruined desert city. Made with lost technology, it completely protects its wearer not only from enemy attacks but also from the harsh desert environment."
+    },
+    {
+      "entry_id": "ba70ee92e12051dc780fb7287779cf25154ce054c391d75f4d6284a402df2026",
+      "en": "Rose Dame Plate"
+    },
+    {
+      "entry_id": "0a5c8a58873710b9af54070ca200734664ef5425c95fe22bdb51586c8512de19",
+      "en": "Impenetrable heavy armor crafted by an artisan enthralled by an empire's mythology to recreate a divine relic. The deep-purple bloom protecting the empress will never fall, no matter what happens."
+    },
+    {
+      "entry_id": "9499673e7ceecbb65b3c0eb508446a68c64a64874d7ae9e76f76f0d243dc9a70",
+      "en": "Demon's Bind Armor"
+    },
+    {
+      "entry_id": "03765513ce33b79fec38898eac47cf04348b0ec5957e8fe1ed04fbe8d2d510ff",
+      "en": "Heavy armor washed ashore from another world known as the Demon Realm. Made from a material impossible to produce in this world, it tightly encases the wearer's entire body like a set of restraints."
+    },
+    {
+      "entry_id": "44ad6772e13463989c3fbf35bbe13d81daf9c8c8c24319deaefa72d3fe23e097",
+      "en": "Desert Shade Cloth"
+    },
+    {
+      "entry_id": "bcae2e8118f6c2ad82f089bc83cad4a0b49d6987ba609889f3d4f6423d76f0da",
+      "en": "A legendary garment discovered in a ruined desert city. Made with lost technology, its magic-woven fabric gives its wearer the vitality to keep fighting even in the harshest conditions."
+    },
+    {
+      "entry_id": "fe1e03e342fe84ec3c69a7df245e99cd1d4eeba971ae9f3822f60d3ea37d29c7",
+      "en": "Rose Priestess Dress"
+    },
+    {
+      "entry_id": "c484eff66af59dbc853e63d3c9a6368f4be1c854240ae4f6da00b2c57b929c3e",
+      "en": "A sacred-dance outfit crafted by an artisan enthralled by an empire's mythology to recreate a divine relic. Its delicate flower crown, blessed by the gods, gently envelops its wearer."
+    },
+    {
+      "entry_id": "b2a9b5996c78e3f0ecba0413e55c3a4867b03f26371a800eff7637855c768726",
+      "en": "Musica Score Attire"
+    },
+    {
+      "entry_id": "604c7c1f9740644dada63a1337fd84906b36fd421d9595f2a87bdbd867d0062e",
+      "en": "Special magical attire favored as a stage costume by a sorceress renowned as a songstress. The charmingly arranged musical notes on each part of the outfit enhance the wearer's magic."
+    },
+    {
+      "entry_id": "f4d50b8450f8278365c3880ee7d59461a8e087fe21f2d22b8e42461517569748",
+      "en": "Orient Breeze Robe"
+    },
+    {
+      "entry_id": "33e76dfaf4e970416b7292566825df7019eaa0eb60318b0ab1de78fe7a944b7d",
+      "en": "A legendary ceremonial robe discovered in a ruined desert city. Made with lost technology, its elegant ornaments are enchanted with a blessing that dramatically increases the wearer's magic."
+    },
+    {
+      "entry_id": "cd3bb188198e2158cd03b756cef1ec76d71691b6a3d8a35398ec9b2737f67003",
+      "en": "Rose Baroness Dress"
+    },
+    {
+      "entry_id": "0d136b4a60d75e10824520c56f22bacb71325be2f27e330640c9dc6c5a26b89d",
+      "en": "A magical dress crafted by an artisan enthralled by an empire's mythology to recreate a divine relic. Its bewitching crimson petals release thorn-like magic that pierces foes with brilliant force."
+    }
+  ]
+}
