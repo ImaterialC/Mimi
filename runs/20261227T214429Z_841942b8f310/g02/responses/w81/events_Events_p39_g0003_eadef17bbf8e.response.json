@@ -1,0 +1,134 @@
+{
+  "workpack_id": "events_Events_p39_g0003_eadef17bbf8e",
+  "binding_sha256": "eadef17bbf8e9aa0445ef91036371c7b474a42063740420c96fb0b5359b1cdd2",
+  "translations": [
+    {
+      "entry_id": "ebc570aaeb6caa7aa5693c1a4f8dd150202c7ea17f4c142b64bb23b8da759b66",
+      "en": "Defeat the Shadows of [[G_F_1024]], [[G_F_1107]], Rin, and [[G_F_1079]]."
+    },
+    {
+      "entry_id": "fca02621f57dc330b3518434345c17e65e9814963f97daead63d80f7f179aeec",
+      "en": "Defeat the Shadows of [[G_F_1038]], [[G_F_1050]], and [[G_F_1100]]."
+    },
+    {
+      "entry_id": "0f351137ef9bdfd2ae057f56b0e339fb4ec2a07b0775730b874466055eff90f8",
+      "en": "Defeat the Shadows of [[G_F_1126]] and [[G_F_1044]]."
+    },
+    {
+      "entry_id": "d5b9d4c787e4517551c4d1ea2096b38347521ffd423d9d6b593a27383f061046",
+      "en": "Defeat 35 Ghost Minions."
+    },
+    {
+      "entry_id": "bd56192ffa8e62154b847620c6f14f5c6596bf936e0fd3fe4c138003db385cd2",
+      "en": "Defeat the Shadows of [[G_F_1045]], [[G_F_1124]], and [[G_F_1078]]."
+    },
+    {
+      "entry_id": "e35201bc7bc23746aa0ed0a33cdbb7c954173519b175cbb50521e0e75763283f",
+      "en": "Defeat 35 Wild Horns."
+    },
+    {
+      "entry_id": "f88a63cf3bd048891d703478aa56bbd2487aa3d5a564ed7221aeab6dab844f1c",
+      "en": "Defeat General Horn."
+    },
+    {
+      "entry_id": "4e0d68a39d3d3c06c95d9802be9911dc9ef7c0c92c2c8f3cb71a17784e2a569d",
+      "en": "Defeat General Horn within 5 attempts in Special or Exhibition battles."
+    },
+    {
+      "entry_id": "5049e1db11789adc71a3c265787594070fe0d026c337107a0aa587071ff3856b",
+      "en": "Clear Mode 1 of the Black Wind Spirit."
+    },
+    {
+      "entry_id": "7bd598923a9841c5eaddd53a7d00101295ac8effc99ced5682d3a60abdf2e614",
+      "en": "Defeat the Shadows of [[G_F_1029]] and [[G_F_1123]], along with their support monsters."
+    },
+    {
+      "entry_id": "7b39a3473157d5ed3683ca7c81c1f60c49847cd621d87705d4ccf8ab354b7864",
+      "en": "Defeat the Black Wind Spirit."
+    },
+    {
+      "entry_id": "e38c0de3b09966e1d5d5fc7bd2ce4868826e2dbcc22f85a0162514e638914085",
+      "en": "Defeat the Black Wind Spirit within 5 attempts in Special or Exhibition battles."
+    },
+    {
+      "entry_id": "272e46f6bd68ee1bbd11d980c6c6bcd9a90e36f582ace014ad56a421e04ac805",
+      "en": "Defeat all support monsters in Mode 1."
+    },
+    {
+      "entry_id": "a1d11a7427339682cf3b212b1fb9de1a66f2a31694cbace797ff2a0e9b18353f",
+      "en": "Defeat the Gatekeeper and the Shadows of [[G_F_1058]] and [[G_F_1068]]."
+    },
+    {
+      "entry_id": "f227ef14e78f7b1376c24993f5d1cfc7ab2a5cbf5a1f35809db48ee33388bc7d",
+      "en": "Defeat the Shadows of [[G_F_1043]], [[G_F_1115]], and [[G_F_1089]]."
+    },
+    {
+      "entry_id": "1eed88c99ae00d09f9559b1527588125954a5842ace25000bed3b3a962332fb3",
+      "en": "Complete 40% of the remaining Summer Vacation Homework."
+    },
+    {
+      "entry_id": "1723bbd2bef0c8cb651ce4c530ce5f513bb796ad935e91ec35627e33b19a7ef8",
+      "en": "Complete 70% of the remaining Summer Vacation Homework."
+    },
+    {
+      "entry_id": "aec81eabdf75f77fe51cf90058b8411e19a6e01def6b931248d99644b95e6dc2",
+      "en": "Complete all remaining Summer Vacation Homework."
+    },
+    {
+      "entry_id": "17c37b8c67b1251c50811fcdf95d4cfebd81a2dbeca0b825aa555ebf2ec249a2",
+      "en": "Clear a Special or Exhibition battle within 5 attempts."
+    },
+    {
+      "entry_id": "ab35f1a7575b5f9de5598f88c7381faf6305d9c6e0b24977f67e49f86ea2d0d5",
+      "en": "Defeat 30 Song Jellyfish."
+    },
+    {
+      "entry_id": "7109d409d9fca0330b8756e2caec84dc97cad2285e4faeb9da7a2cfdac3cc5fa",
+      "en": "Defeat the Shadows of Carmina."
+    },
+    {
+      "entry_id": "4a2cc6797efeba91304654f14fe6ac1b6fe4af2d5f2a8ea5ab3818015fee6adf",
+      "en": "Defeat the Shadows of [[G_F_1114]] and [[G_M_1027]], along with their support monsters."
+    },
+    {
+      "entry_id": "da11953057e3ff78b2ed8faa70684ec3c4e3831055989d8de08c8be7ef0ea426",
+      "en": "Defeat 40 targets."
+    },
+    {
+      "entry_id": "4a670898630dc0c4f67d60a85d2d7b42e85bd02c0dfaea76e3361c4832308779",
+      "en": "Defeat the Shadows of [[G_F_1065]], [[G_F_1095]], and [[G_F_1085]]."
+    },
+    {
+      "entry_id": "ec4efd2307a49a4b6bd3c39f565131f52d05666d84f8f7bf826fc51a619f2bb5",
+      "en": "Break Anti-Beast Trinity's barrier."
+    },
+    {
+      "entry_id": "13ade4fcb3560d679d0fb774110723d7f3191369c67e967feca38f0604893a9a",
+      "en": "Defeat the Shadows of [[G_F_1118]], [[G_F_1107]], and [[G_F_1038]]."
+    },
+    {
+      "entry_id": "63d51816f5151cb34732eed208bccb456eb309c68d4c3b48d780bf260eee5b1d",
+      "en": "Defeat 20 High Orcs."
+    },
+    {
+      "entry_id": "186d028a1d4fd991f13a4b8bb4169dda1a49230ca266e1b45b78b7ef9d47c567",
+      "en": "Defeat the Golem and Blue Golem."
+    },
+    {
+      "entry_id": "51a6c7df44a2a030da5bdda54307d07114cacd779b08add2bf6fa48dd2b2ce43",
+      "en": "Defeat 10 Shadows."
+    },
+    {
+      "entry_id": "d5691804f7e444e3f6a6fc906edf8f08b75c90b40e0e5b9f3cf36813e5426396",
+      "en": "Defeat the Greater Golem."
+    },
+    {
+      "entry_id": "54a48413323592b5cd1bdacf68bb662396301ed570ff0a93fc87f37ed75548ec",
+      "en": "Defeat the Shadows of [[G_F_1028]], [[G_F_1001]], [[G_F_1029]], and [[G_F_1023]]."
+    },
+    {
+      "entry_id": "abacbd97972ff3f3f73fec91aaef1b2846262e01bc7f7b642d46179523ede0ec",
+      "en": "Clear Mode 2 of Overload Force."
+    }
+  ]
+}
