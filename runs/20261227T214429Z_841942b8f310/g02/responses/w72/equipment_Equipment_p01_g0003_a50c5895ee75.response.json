@@ -1,0 +1,206 @@
+{
+  "workpack_id": "equipment_Equipment_p01_g0003_a50c5895ee75",
+  "binding_sha256": "a50c5895ee75bf70407e55bf2d8704bd871b93a6d5bc7556c4aee1672091bfc3",
+  "translations": [
+    {
+      "entry_id": "e815943123de8a87ad463e84a4680dae89f247a7580e5c76b18049a61de5c588",
+      "en": "Divine Rabbit Greatsword"
+    },
+    {
+      "entry_id": "c7165873e0fd8c9233d4d8d10de5890d77cecb42bc613f9e8734ad8966dd8ac3",
+      "en": "A sacred sword imbued with the power of the divine rabbit, emissary of the earth. Its adorable blade unleashes a flurry of overlapping slashes like a swarm of rabbits, said to dispatch foes in an instant."
+    },
+    {
+      "entry_id": "45a7e61587d61c01ba55f812d951ccfb90da342a215c3b6e119e41f60dbfabb1",
+      "en": "Prosperity Carp Divine Blade"
+    },
+    {
+      "entry_id": "108055b37e0b4c063099d84006358e6c0fec38a4822099f904b6c0cf1067c05b",
+      "en": "A sacred blade wielded by the priestess who calmed the raging water god. Its beautiful edge resembles a divine fish swimming through the heavens, and its sword arcs dance like a kagura performance—so captivating that even the gods are enchanted."
+    },
+    {
+      "entry_id": "801cc7876f21e5eccee1fffbabaa5f19381db2d0ed0749fafb51f32ce195e339",
+      "en": "Netherblade: Crow Tengu"
+    },
+    {
+      "entry_id": "4cb798998e95a32ebba36d491339f47b95163a93505c0ffd9dd44c8340dc2037",
+      "en": "A jet-black demonic sword imbued with the magic of a black-winged spirit bird who governs death. When merciless, gale-like slashes streak from its black blade, said to slay even gods, all life returns to the netherworld."
+    },
+    {
+      "entry_id": "0fedde62fe60a38a3aed497ed5fd3f8d953714fd0d703153053ed593b1aad055",
+      "en": "Sky-Piercing Gauntlets: Rhino Strike"
+    },
+    {
+      "entry_id": "40994aba478ea1f15825f9924dcdfb1bc77f15cf7534510c31288642f290f9f1",
+      "en": "These gauntlets are said to be the transformed form of a spirit beast of the wilds. In the hands of a skilled warrior, they grant the body and mind a toughness surpassing forged iron, bringing the wielder to the threshold of martial mastery."
+    },
+    {
+      "entry_id": "c1c5d8f7bcd70113fe615cd5a009e0a4e0e01af26e2ba6c9500d6e372690da59",
+      "en": "Heaven-Piercing Falcon Bow"
+    },
+    {
+      "entry_id": "073521a24c377dbb3dc6d9d53ec0841bda95d0f93e35fd925d6875b1337a3d4b",
+      "en": "A hunting bow inhabited by a spirit that soars through the heavens. No target can withstand an arrow loosed with raging winds swirling around it; a wielder recognized by the spirit is even said to be able to summon a storm."
+    },
+    {
+      "entry_id": "4ce3049211ad1263e468235d9adf9712b6189543d876a8604d2ecab4e9714692",
+      "en": "Sacred Deer Spear Almabenard"
+    },
+    {
+      "entry_id": "84e89ef78e95a32ebba36d491339f47b95163a93505c0ffd9dd44c8340dc2037",
+      "en": "A spirit spear modeled after the sacred beast that guards the divine realm. Said to command the lifelines found in nature, a single strike can make new life sprout from a barren land of death."
+    },
+    {
+      "entry_id": "1f49f095bb5fb006f0c8de39131da830a771d0519d8e1c5222080f390cfa3a5c",
+      "en": "Flame Bear Emperor's Claw Axe"
+    },
+    {
+      "entry_id": "faef67fe479b0c7719c9b0e420dc1073ce8cf747c913b2239474ef908c408c78",
+      "en": "A battle axe inhabited by the soul of a fire bear once revered as a mountain god. Its scorching swing resonates with that soul, bringing abundance and prosperity to allies, but ruin and decline to those who oppose them."
+    },
+    {
+      "entry_id": "174f8f54a76ed0b5e4c8d794a70b5eb4f265811c9357fe29feee798eb5501a72",
+      "en": "Black Serpent Hellfire Staff"
+    },
+    {
+      "entry_id": "bda32d75dad5dae0fc66ec168bcf5e23848f4f1eff5f8718ca07012bf64d3be6",
+      "en": "A magic staff engraved with the soul of the serpent sovereign from myth. Its unleashed inferno coils around foes and burns without end, until even their souls are consumed."
+    },
+    {
+      "entry_id": "b4085742286bda86598968fb606ed8f8100df78de52103adac061dbdcc256a1f",
+      "en": "White Serpent Holy Water Staff"
+    },
+    {
+      "entry_id": "dc0ad5e171adce15937480018ece6df399472c787b94c39bf16a3830656888dd",
+      "en": "A sacred staff blessed by the serpent queen of healing from ancient myth. The holy water it endlessly creates is said to wash away every wound and illness—and even the fate of death itself."
+    },
+    {
+      "entry_id": "099a966019b31e26dfea9032d18efa45a67ca24d8020d9ff7c59ccaa8fd8b406",
+      "en": "Holy Light Lily Plate"
+    },
+    {
+      "entry_id": "282e4a0a51bbb6c636e4df6282cf645570f9fba537d970fa1f221de1732f468a",
+      "en": "White armor blessed by the heavenly white lily, which embodies purity and dignity. Its elegant fragrance repels all impurity and cloaks the wearer in a dignified air that remains unshaken by anything."
+    },
+    {
+      "entry_id": "f96787ed86bdcc24b185c5f92160c68ce221fd10a0c135b0432e91c449a09f93",
+      "en": "Crown-of-Thorns Armor"
+    },
+    {
+      "entry_id": "82259ecf5ef2f8c43652fe3057c62ee1f9722d6f5f00990647b2afdd5b40b26f",
+      "en": "An emerald-green suit of armor made from a mighty cactus that endured a parched wasteland for millennia. Its blessing repels every form of thirst and protects its master forever from the unending flames of war."
+    },
+    {
+      "entry_id": "7af10c2f830b0e60891c022b2c1ae27d368e464b3bfd63d9f50bcff80b473b49",
+      "en": "White Mist Pure Blossom Attire"
+    },
+    {
+      "entry_id": "6e2e1a8e9aea27a1f5d0b6914918aab3f15af66d12c46e360c26b05c6e65f52d",
+      "en": "A delicately dyed sacred robe into which a white-mist flower fairy poured her heartfelt prayers. Its blessings of happiness and holiness keep every calamity and impurity at bay, bringing peace to the wearer's body and mind."
+    },
+    {
+      "entry_id": "56667319c258aa5f0a34e398d828eb720c2e3df57f6bf6d74147626737d2ead2",
+      "en": "Crimson Heaven Tulip Dress"
+    },
+    {
+      "entry_id": "823f61ab236e9569c0aa36ca2660affcfbc538fbdb4ffd451192976dc53f4c6f",
+      "en": "A deep-red dress woven from the petals of peony lilies blooming in the crimson heavens. The blessing of these passion-bound flowers grants the wearer an indomitable spirit, able to overcome any crisis."
+    },
+    {
+      "entry_id": "e5d860610231a9deb0f20d03ad131159ffbec9f1e9514e7833fc4dce6363f696",
+      "en": "Heavenly Lotus Halo Shield"
+    },
+    {
+      "entry_id": "45afecd99f439af5df262233ed08a34d873c91c5c50e0b271a52971b79d6f8ee",
+      "en": "A round shield of sacred lotus that brings purity to a chaotic world. Its pattern, etched with prayers to ward off evil, is said to protect its master even at the cost of sacrificing its magnificent petals."
+    },
+    {
+      "entry_id": "7fbd061d096be5f64d882ed35bfe8004c462886033bc721cf1067054a4bd9c16",
+      "en": "Pride of Roses"
+    },
+    {
+      "entry_id": "b328188527bdf4287ce85ba0308b639da328bf4067d999588974a7610762b69d",
+      "en": "Dress heels once favored by a princess hailed as the Rose Princess. Their bewitching allure is said to have captivated and corrupted even angels and gods of love."
+    },
+    {
+      "entry_id": "6ae5a01629f26a0e574b473336c62de2157f8532ac7bd192551b93b7a33d54e2",
+      "en": "Red Bird Clarion Brooch"
+    },
+    {
+      "entry_id": "39c9eff093c55dd0c809921ab714e66808527dee5cb54226927c8f7126fc6cbd",
+      "en": "A trumpet brooch said to bring victory in battle. When its spirit bird emblem reaches the battlefield, it flies about as if alive, playing a lively rhythm that guides the wearer to triumph."
+    },
+    {
+      "entry_id": "51c4d6092ac21551aaff981a04b04ed59196cc21a76bc2981d218e6126ef53f4",
+      "en": "Verdant Melody Harp Brooch"
+    },
+    {
+      "entry_id": "da88f4220bc8055bcc6a4e266e674be5a1752ac52518644d90c6fedd22ed2098",
+      "en": "A harp-shaped brooch said to hold the power of a sacred tree. Its healing melody evokes the lush gardens of the heavenly realm and repels any calamity."
+    },
+    {
+      "entry_id": "776e9fe9dc3b27aea344c764e6c1c86421a03536a128305d1ccd4005b150007d",
+      "en": "Blue Night Nocturne Brooch"
+    },
+    {
+      "entry_id": "0b7b08c34e35ce2fe168304afca46ecfe91c40cf37b77bd5f39dda51d310ab06",
+      "en": "A brooch filled with the radiance of a blue night. Its graceful nocturne banishes wicked thoughts and purifies the mind, drawing out the wearer's hidden potential."
+    },
+    {
+      "entry_id": "3fc5012bfc6250603126323bdbc467448c045a7986b113c1f88603573d727ec9",
+      "en": "Radiant Sword Adamas"
+    },
+    {
+      "entry_id": "4046b593dc37ba52c94d62cd66e1963d6f1f7ee72df9a14ffec5ed2046bf218c",
+      "en": "A jeweled sword said to have been carved and forged from primordial diamond. Its light never dims, no matter how many ages pass, and its unbreakable radiance forever drives away evil."
+    },
+    {
+      "entry_id": "f6ed266b2f254e6c46f665af7231dfa26625c31736ad8866805bb9ffa96b0a05",
+      "en": "Chocolate Stick Blade"
+    },
+    {
+      "entry_id": "706d225a15a165df7ef86cd0014aedc8575ac3ae5d0e4926527c09af5e838385",
+      "en": "A venerable chocolate sword passed down in the Land of Sweets. Despite its sweet appearance, it boasts a keen edge and is an object of desire for adventurers."
+    },
+    {
+      "entry_id": "3e435be2ca14fbc241c9aede2fd46cecb83a48b27e290103d2ae2956ecc43aaa",
+      "en": "Blazing Summer Sun Sword"
+    },
+    {
+      "entry_id": "13a5ec3de804e6dbf3932e336b7a8d14538103ef1660e72c6db9c8416c466918",
+      "en": "A sword that holds sunlight intense enough to create heat haze. The immense magic hidden within pushes the wielder's strength to its limits and burns all who stand against them."
+    },
+    {
+      "entry_id": "44fc078717ec597b0090f104ce54a89943a339f73e9211ddf2b6a3e1f7ec92c3",
+      "en": "Ruby Blade Scarlet Moon"
+    },
+    {
+      "entry_id": "ca260acd68fc712a19eb7d7af7d91c9eac5e2c8ba4131c85a00d008fd37e139f",
+      "en": "A demonic katana forged from ruby crystal. Its red, crescent-moon blade thirsts for blood and boasts an edge sharp enough to cleave any living creature."
+    },
+    {
+      "entry_id": "b58e55abb11e4b80e33ab6bf309871e375e26d20134691380920dc1e7d923130",
+      "en": "Soft-Serve Schwert"
+    },
+    {
+      "entry_id": "37c5145af86e5d1eb8ef0e9974fa2e1d95e90ff6b343a7d4822165eada23edf2",
+      "en": "A sword from the Land of Sweets with a soft-serve ice cream blade. Its smooth, natural curve allows the wielder to handle it with ever-changing, fluid techniques."
+    },
+    {
+      "entry_id": "bc3c9e3ae452afd7b447fe841e60926b7633c0452f7da9ef65acc9f8de1ad062",
+      "en": "Spring Breeze, Falling Blossoms"
+    },
+    {
+      "entry_id": "7feb8dafcdbccdb90e9042bdeacf3471d84527ea29e4c705277e5009afd44a16",
+      "en": "A blade imbued with the gentle yet majestic wind that sweeps through the forest. Its swordplay flows coolly like petals dancing on the breeze, piercing vital points through any defense."
+    },
+    {
+      "entry_id": "6cbe8593767acb73505e16c8449e41657d8674c65acc42e1bb0bfbb94c12dad7",
+      "en": "Emerald Edge, Jade Wind Blade"
+    },
+    {
+      "entry_id": "ce949b0d4b7a8f719f0a53c2b7e457008acd8d188c3f117a0685f692cbf5c33c",
+      "en": "An emerald jewel sword imbued with the power of the fairy king who rules the wind. It can command the wind fairies, whose gales sweep away every form of evil."
+    }
+  ]
+}
