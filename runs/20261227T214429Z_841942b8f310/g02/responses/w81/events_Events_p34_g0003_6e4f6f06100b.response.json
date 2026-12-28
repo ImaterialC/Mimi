@@ -1,0 +1,34 @@
+{
+  "workpack_id": "events_Events_p34_g0003_6e4f6f06100b",
+  "binding_sha256": "6e4f6f06100b7be069b95bbd245e1574d7f77c9b4d0a417bc9061015cff8d5f8",
+  "translations": [
+    {
+      "entry_id": "bc690254b96bbbaa91860ba037732bc300d06b2d2fa34e086b1aa290312ba546",
+      "en": "Defeat [[G_F_1113]] 5 times (excluding EX)."
+    },
+    {
+      "entry_id": "e83d58aa5149598248aaaaf08d5a16aacf7bd494c0715e8121eb821b8f581fd1",
+      "en": "Defeat [[G_F_1113]] 10 times (excluding EX)."
+    },
+    {
+      "entry_id": "47b579277a41a4cc372656dc2c41b034314fc72af016569153c776d141308cfb",
+      "en": "Defeat [[G_F_1113]] 15 times (excluding EX)."
+    },
+    {
+      "entry_id": "c6f2a8436b374b2c25596f9bafe4e32437aee8db9c1d2874923351b3895b0aa7",
+      "en": "Defeat [[G_F_1113]] 20 times (excluding EX)."
+    },
+    {
+      "entry_id": "0302de7cb8157548a59206b0fda9731ac37e30e2b9010a8c57049482532bcfae",
+      "en": "Defeat [[G_F_1113]] 25 times (excluding EX)."
+    },
+    {
+      "entry_id": "7a2992316660b499fb77979557329b0ea017babbcdb7585feefebfb358111f66",
+      "en": "Defeat [[G_F_1113]] 30 times (excluding EX)."
+    },
+    {
+      "entry_id": "e7da19a6335e2b5d114f4656a4402c995221b628912c0cca2b5c564b6d77fb0a",
+      "en": "Defeat [[G_F_1113]] once (Very Hard only)."
+    }
+  ]
+}
