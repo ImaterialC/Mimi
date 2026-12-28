@@ -1,0 +1,206 @@
+{
+  "workpack_id": "enemies_Enemies_p96_g0003_0b04f6a375dd",
+  "binding_sha256": "0b04f6a375dd000b8093b75ceb7248d5dacde989ba1cffe61fbe13c74854ecac",
+  "translations": [
+    {
+      "entry_id": "fb7165e49bac32d5ad7fd8524c9e4dccf0005b07843ea2aa19f6d4c862adae36",
+      "en": "Try Locker A"
+    },
+    {
+      "entry_id": "f89e2818ff9c7c82057ed0f9b8dd3e5ce47992d7fb1a13c87bb2026a10c85702",
+      "en": "Try Locker B"
+    },
+    {
+      "entry_id": "790549e80663d42063e2151ce8db5176b7a2f0c84752c71f5d16dfc695b288e3",
+      "en": "Try Locker C"
+    },
+    {
+      "entry_id": "70ec021e792fb737098494e585965de1704ec5a95c3d69004287ad89163f5efe",
+      "en": "Storm Jiz"
+    },
+    {
+      "entry_id": "edcc0feed0a4b710af5fe0211bb532c485bc03e137196df52a1dd3d2d3414d5b",
+      "en": "April Abyss Subjugation Battle: Titan Turtle"
+    },
+    {
+      "entry_id": "da10ffa06dd94cc6fea26d6404305fa71045261476a6b2c621b35a433a7ee8c5",
+      "en": "Titan Turtle A"
+    },
+    {
+      "entry_id": "8351becfe2d3f514dad32a51dbed6245724a49cbda5d3afb2a0aa54ac97907f4",
+      "en": "Titan Turtle B"
+    },
+    {
+      "entry_id": "4c599663538fbd627125b55022c0323b5952d4f23db44150e5a7fbd6e6148f39",
+      "en": "Titan Turtle C"
+    },
+    {
+      "entry_id": "f08edf617122730eb28abaf3946b2fe51d8da1334e9602acb89682f6d7ab9501",
+      "en": "Toughgeist"
+    },
+    {
+      "entry_id": "ddbbb3948270221bb8cfb84fed5fabab733450beca87a47ae61c389e92e72cf6",
+      "en": "May Abyss Subjugation Battle: Toughgeist"
+    },
+    {
+      "entry_id": "ab035160611eb7e64d2664bb2a0efea43bc7767c2b28cf3e8bfb0470532fb842",
+      "en": "Toughgeist A"
+    },
+    {
+      "entry_id": "38556cb05da1b2fc175a6c183c185834bcf72bbc926bda1265c9f90611aafc1a",
+      "en": "Toughgeist B"
+    },
+    {
+      "entry_id": "df60f65ffcd2a39ccc6dc37ca9f8abfc2fdc55299d222356550eb8c8504f37cc",
+      "en": "Toughgeist C"
+    },
+    {
+      "entry_id": "a9a39c725332a34c450ed6b9f3355db6d8a3250c23051e9f9f8240710a4d760d",
+      "en": "Baron Fungus"
+    },
+    {
+      "entry_id": "b750fe0dcb42131187c25ba00d4a0850b89c6d8311e1f25c90c1405c7fd32013",
+      "en": "Minion"
+    },
+    {
+      "entry_id": "09c91931d19d1b44b0e968b205a0841476e1b245384a4b7b2104982d8b47f002",
+      "en": "July Abyss Subjugation Battle: Raiden"
+    },
+    {
+      "entry_id": "ef6bd4f22aa59171432cf64c43b381db227125682767b586b0a8a12e4e0e3f71",
+      "en": "Raiden A"
+    },
+    {
+      "entry_id": "47b80b2e23dd92ef657aad88ecb2712206cb07eff927557ac1a52e2d6a3e1322",
+      "en": "Raiden B"
+    },
+    {
+      "entry_id": "0236635b86e9265c5ae8765b5f02812c883c84b6ef05bc4a9fe5d9403101cd4c",
+      "en": "Raiden C"
+    },
+    {
+      "entry_id": "bb1e74b707396667639b0d530791872b84f18a7c7c2f676acb3b8ddb85dfd34e",
+      "en": "August Abyss Subjugation Battle: Obsidian Wyvern"
+    },
+    {
+      "entry_id": "c6386408f1ed10b4e415339287d51a2eb29770b861b684c422583a31c42eeec6",
+      "en": "Obsidian Wyvern A"
+    },
+    {
+      "entry_id": "aaf1d7058d8d005e90c00703f93593f184a6032e308071eed733c4c18dc5679a",
+      "en": "Obsidian Wyvern B"
+    },
+    {
+      "entry_id": "63ec450bee2f10fe1518dbab7e81247b783c9648a846f56b175658f791d89675",
+      "en": "Obsidian Wyvern C"
+    },
+    {
+      "entry_id": "a877e1134dea38def33a8f7bb750f729000acd982f39809c60e13352444870c0",
+      "en": "Treant Castle"
+    },
+    {
+      "entry_id": "f2c07754a57a65ef0e29f0ee09d3f7ede67ccedba2730b42720393adea66bc8f",
+      "en": "September Abyss Subjugation Battle: Treant Castle"
+    },
+    {
+      "entry_id": "377bf6c0c63965c4629d3118371376f86ecfb62b221dcd1d6941881adb96bb84",
+      "en": "Treant Castle A"
+    },
+    {
+      "entry_id": "d03f3e9b676d3fd5984912b4965a3403e2a356d0c38ffa94f6cc1c97d044ad0c",
+      "en": "Treant Castle B"
+    },
+    {
+      "entry_id": "e60ff1bea55114057f98a24df4fd59f3134219c4c07b7a9f95858b5d4f59ff65",
+      "en": "Treant Castle C"
+    },
+    {
+      "entry_id": "ff93cebf7907eb75a7e09f9981ba416b2b2f8845c4d2b523679ff8071c81041b",
+      "en": "Flower Chevalier"
+    },
+    {
+      "entry_id": "1355ba4756e757952e709101bc99f3ef8b306b59e54871b0f8fcecdca28cc37b",
+      "en": "Cursed Mail Rokus (Multi-Part)"
+    },
+    {
+      "entry_id": "174c417f96e4e41bd59e55c75e943d12a5c7ecf42adb6161e46892202982f853",
+      "en": "October Abyss Subjugation Battle: Cursed Mail Rokus (Multi-Part)"
+    },
+    {
+      "entry_id": "64cd191f4606c5ba29b58ba4fa3f47508286f2f1e34fde09e7fa49012c96b271",
+      "en": "Cursed Mail Rokus (Multi-Part) A"
+    },
+    {
+      "entry_id": "fccdbb98c5b474cd25fbf741d61911fd931392a62fbd31b15c2dffd102da31bc",
+      "en": "Cursed Mail Rokus (Multi-Part) B"
+    },
+    {
+      "entry_id": "c97640b7fc965980caf5723f9b1374d08fad4bef06c95177dabd49b48d6035bc",
+      "en": "Cursed Mail Rokus (Multi-Part) C"
+    },
+    {
+      "entry_id": "8429c7d694ee6aa98b1eea7fde5f2f7e10d6995fb6258945f73d5c7c3977d9a3",
+      "en": "Lightning Horn"
+    },
+    {
+      "entry_id": "b03776a4f7657d992ed9d71d11242293d06d7cc718e78546e9f5ba067be29ba4",
+      "en": "November Abyss Subjugation Battle: Sword Cobra"
+    },
+    {
+      "entry_id": "300f695fb778ace2c1e91d62e74b899045233259ceb2fd7cdb37eead28399e02",
+      "en": "Sword Cobra A"
+    },
+    {
+      "entry_id": "5e8dfe712df47c4bc1796c08ef42cf6bdbfe48b306919eb9dd85fdef388ff8c9",
+      "en": "Sword Cobra B"
+    },
+    {
+      "entry_id": "2b0ec898e74e645c48a522ff3536276aa7434b4a8f1b361b97585809837487b6",
+      "en": "Sword Cobra C"
+    },
+    {
+      "entry_id": "fa58ad3c8fe355b6c8cd4968651286a79a142977e3cd8f348f6cab3ddf827cb9",
+      "en": "Basilisk Alos"
+    },
+    {
+      "entry_id": "4f2adfee00eb989dc13ac63cac6e36e91724a7c01eac739c031c51be43d7d99c",
+      "en": "December Abyss Subjugation Battle: Frost Hound"
+    },
+    {
+      "entry_id": "e643ceae598d9bb690c23d25087cb39216ef162ad5d058ee1a78bb2f83d1ee8e",
+      "en": "Frost Hound A"
+    },
+    {
+      "entry_id": "f1d9a7c8edf7b67dcf8142bd07ffc45ce1b3e4c1ad8263ce07f0185885270c0d",
+      "en": "Frost Hound B"
+    },
+    {
+      "entry_id": "5bf1fe14cd28b383b7151bdfa1e802bb4ee2509e3504b74230b4ca0d11518052",
+      "en": "Frost Hound C"
+    },
+    {
+      "entry_id": "df594478147a827e6ad10ef718cdc244e924b8e0f7a450a95730e9d112baaba9",
+      "en": "January Abyss Subjugation Battle: Titan Turtle"
+    },
+    {
+      "entry_id": "367a38cb838aec18d7e9c0d8057bf505d46c5584bf1aa0f655222dfb8f08682f",
+      "en": "Hornet Queen"
+    },
+    {
+      "entry_id": "be033044a66689734a41526ddff9904af5d2ca8e7c84a0fdf49d8b5bf115bac1",
+      "en": "Buzz Knight A"
+    },
+    {
+      "entry_id": "e5a8a2b9b4cb47fecead9e8eae98271d472b7e3e57992766592ddab67cb295a7",
+      "en": "Buzz Knight B"
+    },
+    {
+      "entry_id": "63e9de53f2478f7c281508905052313896dfaecaa1fb446a165ef5c82eb747f2",
+      "en": "Buzz Knight C"
+    },
+    {
+      "entry_id": "8efa22f37bbac6c8d3be0afd77b5793c3622175cfef9db31edc0f49f67697f54",
+      "en": "[Magic] A goblin scholar plotting to claim the power of the Deep Zone for himself. He creates forbidden deadly poisons and steals away all freedom.\n\n[Special Effects]\n- Ignores flight effects.\n- Skill damage cannot restore TP.\n[Union Burst]\n- Removes barriers from all enemies.\n- Deals magic percentage damage to all enemies.\n- Damage increases as the number of enemies decreases.\n[Skill 1]\n- Deals magic damage to all enemies.\n- Reduces the P.ATK of all enemies that use physical attacks (sure hit).\n- The reduction increases as the number of enemies decreases.\n- Reduces the M.ATK of all enemies that use magic attacks (sure hit).\n- The reduction increases as the number of enemies decreases.\n[Skill 2]\n- Deals magic damage to the 2 frontmost enemies.\n- Inflicts Paralysis/Venom on the 2 frontmost enemies (sure hit)."
+    }
+  ]
+}
