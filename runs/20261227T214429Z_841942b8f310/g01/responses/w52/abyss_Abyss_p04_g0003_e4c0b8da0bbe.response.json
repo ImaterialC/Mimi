@@ -1,0 +1,78 @@
+{
+  "workpack_id": "abyss_Abyss_p04_g0003_e4c0b8da0bbe",
+  "binding_sha256": "e4c0b8da0bbe0b4e40c31d5a55900723f6c2010164663b08e55e4e15cf513173",
+  "translations": [
+    {
+      "entry_id": "267c5cb76df1c36765a1ef7c2bfb80b932ed113e1a587202c52bf3ca6fcae07c",
+      "en": "Massive Wind Attribute Bonus"
+    },
+    {
+      "entry_id": "7deba69d4c114d969dfba9728753a34eeb32264fbf9a92988de2bbea796ad1b0",
+      "en": "When at least 4 Wind characters are in the party, their attribute bonus is strengthened. Attribute bonuses for all other elements are nullified."
+    },
+    {
+      "entry_id": "932eb67badd5496c3a22f1091bd176c91e491996545381e1f1dccc696468bb6c",
+      "en": "Massive Light Attribute Bonus"
+    },
+    {
+      "entry_id": "b403add4497ceacddb9beb9102acfcb9603b9dbf0ea40413cd4f4029437897f7",
+      "en": "When at least 4 Light characters are in the party, their attribute bonus is strengthened. Attribute bonuses for all other elements are nullified."
+    },
+    {
+      "entry_id": "261c4f7467ac273f5327a6050fb2c14443eab515aeb787e6d26b71b0100cdb86",
+      "en": "Damage Reduction"
+    },
+    {
+      "entry_id": "56e59e69cc6461607818b0e4a05faf4e883fa92c3ab441e5c42504636cd802e9",
+      "en": "At battle start, all monsters gain 20% damage reduction."
+    },
+    {
+      "entry_id": "4a99956380b31e9204d41ed1872081b5e03392d886dbfc21e1ef2ce01f03c2d8",
+      "en": "At battle start, all monsters gain 10% damage reduction."
+    },
+    {
+      "entry_id": "c5417850bcafc8743c842f10c36429c76de160fe215832fc6f364ed29464b058",
+      "en": "At battle start, all monsters gain 30% damage reduction."
+    },
+    {
+      "entry_id": "7e33fdb7f954faa94df13299990d67c42aad21905fbf41a64b09fce20cf28e37",
+      "en": "At battle start, increases the physical defense of all monsters. This effect is unaffected by physical defense reductions."
+    },
+    {
+      "entry_id": "cc8e5bbc93e9bd1f4550164c13dd72a131723bef6f8e5e6143c5d2863974b072",
+      "en": "At battle start, increases the magic defense of all monsters. This effect is unaffected by magic defense reductions."
+    },
+    {
+      "entry_id": "4ed84f59e10ced9b20ddd6c0bf4a5e3775be618f32efd634dee2089a6d2ea4f6",
+      "en": "At battle start, reduces all characters' HP absorption."
+    },
+    {
+      "entry_id": "2efd70c38e5537f544adeb2511bccddd66917cd8adda9f0d412fc6597efcde78",
+      "en": "At battle start, all monsters gain 15% damage reduction."
+    },
+    {
+      "entry_id": "31f2b5890ba80599f35e4412efd7ae5e29c381544784a582abd0d43f4d272539",
+      "en": "Abyss of Scarlet Flame"
+    },
+    {
+      "entry_id": "3397365e5dc6dc6974507550ec74a5710ad9f86db79263cc690d475272bd349e",
+      "en": "Abyss of Roaring Tides"
+    },
+    {
+      "entry_id": "6348a2ff241f070d9253e535a64019509679e8f065e672b2b09c187a30324e63",
+      "en": "Abyss of Deep Darkness"
+    },
+    {
+      "entry_id": "ab3e8cabc0353e7c710aaeae497f2ddffad4a7f26e18a45712d495134b4bd488",
+      "en": "Abyss of Radiant Splendor"
+    },
+    {
+      "entry_id": "fe0dd240da0f77d86d1da7fd5b404a6d07d20913554c3a3da8c79d9d67648a67",
+      "en": "Abyss of Raging Winds"
+    },
+    {
+      "entry_id": "604ba2c19bf9701708d0fc64d40a60155636ec6ad9343dcc4e1217191e63c5f4",
+      "en": "Outpost Quest"
+    }
+  ]
+}
