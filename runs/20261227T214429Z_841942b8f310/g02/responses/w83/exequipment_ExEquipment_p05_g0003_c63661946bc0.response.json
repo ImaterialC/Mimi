@@ -1,0 +1,206 @@
+{
+  "workpack_id": "exequipment_ExEquipment_p05_g0003_c63661946bc0",
+  "binding_sha256": "c63661946bc0c2ced37503da663adc64c052c1ab142112a73e57c33b77d17da1",
+  "translations": [
+    {
+      "entry_id": "eaadf4cf522c3c3af2c82c02a5fbbf0cb4d02ca63714fe200f05ad1edc404539",
+      "en": "Heavenly Knuckles"
+    },
+    {
+      "entry_id": "ce58db0a41dfdfcd32987178f79fa1fd6a506a53aec75675a1666d061a5af14c",
+      "en": "Iron knuckles forged in pursuit of the ultimate punch.\nA legendary craftsman and mage devoted all their skill\nto creating a weapon powerful enough to send any monster\nto the afterlife with a single blow."
+    },
+    {
+      "entry_id": "c818bc2ed2f39a4fdb9e34d41fb8155d9a8bafcacde2032b49c6596fc846429b",
+      "en": "Gauntlets of Martial Training"
+    },
+    {
+      "entry_id": "b8c1926fe5588550ba0b8228f215b93f680c2e651200085e3fde049eb8cd9818",
+      "en": "Gauntlets granted only to those who have endured\nrigorous training. Once donned, they surge with the\npower of spirits, and their golden fists can pierce\nany bedrock."
+    },
+    {
+      "entry_id": "341a80724e45e17e119a9ed8d572ae6fb70d45a5a0e9bc07c8c558c974def6bf",
+      "en": "Fist of Lingering Flame Feuer Drache"
+    },
+    {
+      "entry_id": "17b48d0cffc13ae4f997804a035c7e99cfb36baab2343dfb8560843cd7cc63b8",
+      "en": "A mighty arm entrusted to a hero who surpassed the\nremnant flame of a noble dragon warrior. Its brave\nfist grants strength enough to slay even heroes and\nbecomes the warrior spirit that shatters a dull fate."
+    },
+    {
+      "entry_id": "d6fb433dfd6c71ef05680e156523597032e6be63922636ff27325c306b2b5df2",
+      "en": "Gagan Ka Chand"
+    },
+    {
+      "entry_id": "a246e316122e1676188431a808c3994cab359ad9ee1c9fd2ff279e7d01e20cde",
+      "en": "Fists worthy of a true hero who drove back hardship\nand brought peace. Their mighty blows, imbued with\nan overwhelming aura, smash every obstacle standing\nbetween allies and the fulfillment of their pact."
+    },
+    {
+      "entry_id": "e4a39e965429e1d7ae470b2d5b1cabf9aa9865728814b4d3339e80301621345b",
+      "en": "Wooden Shield"
+    },
+    {
+      "entry_id": "84c71187885b0d8acefa10ec1152c887ddb4a6cda0ab8874584b3694051704b1",
+      "en": "A wooden shield used by trainee knights in practice.\nNovice knights train with it until it breaks."
+    },
+    {
+      "entry_id": "b8a633478f4b7e6a09bffe64837e8bd3415ae3ea8ea89a1cd9680fbf143db126",
+      "en": "Knight's Guard"
+    },
+    {
+      "entry_id": "8a8c512714eef67157c2685f649ff8c6ba929784d5e0e828ab76c9e3a001ad28",
+      "en": "A simple shield used by ordinary knights. Despite\nits low price, its performance is by no means poor,\nwhich has made it very popular."
+    },
+    {
+      "entry_id": "0a92fb4c53a67b332f39198a07aa6bb8f73b20fda25bb02575bd463c7f739cad",
+      "en": "Iron Shield"
+    },
+    {
+      "entry_id": "590d021c263d3fd26db97686d1af35c315837690f4c26b16f2cef1f9a03691f0",
+      "en": "A standard greatshield. Its price and ease of use\nhave made it a long-standing favorite among all kinds\nof adventurers."
+    },
+    {
+      "entry_id": "483037ecdbe2b11566f4e8fe665c644d4d30fb970d65adfe13bac5d5dd1ca834",
+      "en": "Bronze Buckler"
+    },
+    {
+      "entry_id": "98dc235245e9c567c11414194e009380077be1cec424a694622f2317c8bc466d",
+      "en": "A small, easy-to-handle round shield. Its maneuverability\nmakes it ideal for intermediate users, who praise how\nreliably it can block attacks."
+    },
+    {
+      "entry_id": "fa63b98dad911de2943ad66ce70afe2fee3ed244a6fda2f1b868b07a7e282e9f",
+      "en": "[Clan] Will of the Guard"
+    },
+    {
+      "entry_id": "66d27dc28005b4681fa41714e984e6c64bf76538b96d20788567c67a62db3f96",
+      "en": "A shield crafted with care from iridescent ore.\nThe more deeply its wielder cares for others, the more\npower the ore gains, granting the shield strength\nenough to withstand powerful attacks."
+    },
+    {
+      "entry_id": "15329d750ce9b5263849e9781dd4daf19e4f036349aad61d3ec44eedd29bec4f",
+      "en": "Whitewing Silver Shield"
+    },
+    {
+      "entry_id": "7d81f8ec4d64b74c551bfcfe627f91086eb9f82b0d78837e133f68061ca41780",
+      "en": "A shield beloved by a noble knight. It becomes as\nlight as a feather when it accepts its wielder, but as\nheavy as an iron block when it does not, earning it\nthe name 'Trial Shield.'"
+    },
+    {
+      "entry_id": "0c3033b6f9c82201da8d988edf640f22ddb6cc4c5d343048328683f559a43787",
+      "en": "Crimson Greatshield"
+    },
+    {
+      "entry_id": "2abc9d6fcbd9a7c9ac09bae9ab0c8236240d705dab542b9995a0d296a7f3bb2f",
+      "en": "A greatshield that has seen thousands of battlefields.\nIts sturdy rim is said to be stained crimson with the\nblood of the countless monsters it has slain."
+    },
+    {
+      "entry_id": "4dfbdee4e2408678ace3965767aad91ee82a3be45dbeabe7ed3dc3935af8fbd1",
+      "en": "Storm Guard"
+    },
+    {
+      "entry_id": "29fd896d188232e9b5b92b186b40f686aaec636cfbd7ddfc328a6f7f16edd24b",
+      "en": "A round shield made from a special magic stone imbued\nwith the power of wind. Swords are repelled and arrows\nare knocked out of the air before they can strike."
+    },
+    {
+      "entry_id": "d9c723bf50ea8a2594da25f3567a827383581cb5664a3e8bacc80c8609150dc0",
+      "en": "[Clan] Brave of the Guard"
+    },
+    {
+      "entry_id": "8c09869fb6f6662e6b4ff511e67a7fccd43fae02cb7212e888af1e364069641f",
+      "en": "A shield crafted with painstaking care from iridescent\nore by a master artisan. The bonds between people\nbecome its very strength, protecting its wielder from\nany attack."
+    },
+    {
+      "entry_id": "ca2abd318e47e74ed3f9c08f2dc8f7829039c774d706daf142505afe3349cc24",
+      "en": "Hopeful Blue"
+    },
+    {
+      "entry_id": "d21636153a37a2217c07c61b420b474d039113418ffd17c5de789e197ed2bbc7",
+      "en": "A shield set with one of the world's largest gems,\nexcavated from the ocean floor. It is extremely costly,\nbut its performance matches its price; even a weak\nattack cannot leave a scratch."
+    },
+    {
+      "entry_id": "03ba9ad4ef60242f34b3cfeed830a818dfcbda98b7d6536ff2ab64a92d4edb10",
+      "en": "Hihiirokane Shield"
+    },
+    {
+      "entry_id": "149ff685206efccb93f725a5133801493a6ee20d4bb2d96bf9d82fac52c6f24e",
+      "en": "A shield made from Hihiirokane, an extremely rare metal\nfound in foreign lands. It boasts strength worthy of\nits scarcity and can withstand any attack."
+    },
+    {
+      "entry_id": "a84a58db51dc65c0195423936b4d858ae8a5ee237516437bb8051dd81d684f6b",
+      "en": "Shield of Lingering Scar Absolute"
+    },
+    {
+      "entry_id": "825f0321f3e40182a9af32b2fb1f0a001e5cdbec51ac05728da7b3a7649367cb",
+      "en": "A shield entrusted to a hero who surpassed the\nremnant flame of a noble dragon warrior. Its unyielding\nsoul becomes a fortress that withstands any destruction,\nshaping the future of a hero with a pure heart."
+    },
+    {
+      "entry_id": "0a02b196593e7d990961d87bb6e550f3842c36b811a61f160b6a112c5b03a451",
+      "en": "Mauna Silvul"
+    },
+    {
+      "entry_id": "25fc60402209380d59bfe280a18ee7d274e3aed11737c47bd3d0e406ec00dfae",
+      "en": "A shield worthy of a true hero who devoted themself\nto protecting all people. Its selfless devotion,\nimbued with extraordinary blessing, becomes the\nfoundation of allies' hope and opens a path through\nany desperate predicament."
+    },
+    {
+      "entry_id": "3f3dd3174da07db814b911b63f207134d567eeec83a1d2b139094f8fb38a1c30",
+      "en": "Wood Staff"
+    },
+    {
+      "entry_id": "f036eee317083ba236f62678b48761f036635519b471cd219d29fbca55e8fb47",
+      "en": "A staff made from oak. It is so easy to use that even\nthe greatest mages are said to have begun their studies\nwith one."
+    },
+    {
+      "entry_id": "290c244261d3163c7db0c44b51801f1affceb2a1ecf749a44f0b666519c25d6d",
+      "en": "High Wand"
+    },
+    {
+      "entry_id": "869630e25a14a6f9eaad30134c2a1ed19f3629b8a759569e459bfd16eb00464f",
+      "en": "A staff for wielding intermediate astrology-based\nmagic. It is a beloved standard choice for mages who\nhave completed their initial studies."
+    },
+    {
+      "entry_id": "8084fdaeb959947e980e9d2cb5d9bdf5369838daecaad2eeb34702d51729222d",
+      "en": "Curse Staff"
+    },
+    {
+      "entry_id": "e8230a7e5541b28004f3683bbeda4742466fa59aac0a719a61d21c37b715beba",
+      "en": "A staff made for practitioners of curses. Novices\nmay accidentally turn the curse upon themselves, so\nit must be handled with care."
+    },
+    {
+      "entry_id": "8062b72e1fa01403ec73d958638e9ff2546f96fd41e5bdcfe2b83764e4f60b8f",
+      "en": "Necromancer Staff"
+    },
+    {
+      "entry_id": "633ba5f00e445d09fb3c6f20afc3e342fe05f765ecb808063882672192f38402",
+      "en": "A staff used by necromancers to command spirits.\nMade from the branch of a spirit tree, it improves\nthe precision with which they control the dead."
+    },
+    {
+      "entry_id": "f176ca638bf9870681f15d40f937cb6a7b8d7e4beca212f7b57be9d4381759f5",
+      "en": "[Clan] Wish of the Wizard"
+    },
+    {
+      "entry_id": "7b0b4c864efdc12c0c6fcb35f042b4222b04b544307d2e5140162e3afc217f89",
+      "en": "A staff crafted with care from iridescent ore.\nThe more deeply its wielder cares for others, the more\npower the ore gains, enabling stronger magic."
+    },
+    {
+      "entry_id": "18e6c895550b4fa931afe66ad9c0e5fd7aed4a816bd6321fd67c37b6f163d481",
+      "en": "Tempest Order"
+    },
+    {
+      "entry_id": "2035ec69d5571dce296915ae26b35f845d9c601ccce83847e171b7f56fe2d2b3",
+      "en": "A staff imbued with the power of raging winds.\nThe magically controlled gale sweeps away only the\nenemy forces, bringing overwhelming victory to its user."
+    },
+    {
+      "entry_id": "1b32b74c770974978fdaa2e28f54386c0bffb95431d407d338045d7560e094f8",
+      "en": "Prominence Staff"
+    },
+    {
+      "entry_id": "b66c4dd4be2d8296c279b05a282bca54e4ce0114941ac0922fcc45d5978ce931",
+      "en": "A staff said to contain the power of roaring flames.\nIts attacks can turn a battlefield into a sea of fire\nin an instant, and wielding it requires great skill."
+    },
+    {
+      "entry_id": "bfe47ee09f752749dfdce2a5962ed9dc68021aa5a57cb2559303905de066803d",
+      "en": "High Priest's Holy Staff"
+    },
+    {
+      "entry_id": "f3a9eed67cae45e54bcfebc0a0297d80a8137a734525fd38b92f99f844416727",
+      "en": "The sacred staff carried by the High Priest. More\nthan a symbol of authority, it is said to drive away\nall evil and bathe people in the light of faith."
+    }
+  ]
+}
