@@ -1,0 +1,206 @@
+{
+  "workpack_id": "exequipment_ExEquipment_p02_g0003_35c4b63725ad",
+  "binding_sha256": "35c4b63725adc65be3f44e60847d79433e8edc3f65ecf8cb7727163706cba209",
+  "translations": [
+    {
+      "entry_id": "23d2605992e626e4839872af82eb508ce561255b60d4096255d7dda5cc73cc77",
+      "en": "Stone Sword"
+    },
+    {
+      "entry_id": "e4787348ae9ac44ba6a1f7c1fc7cba47c6b0f112d1c45357be99d19f8ca10914",
+      "en": "A greatsword made from common stone. Its edge is dull,\nmore like a bludgeon than a blade, but it's easy to\nmaintain and favored by roughnecks."
+    },
+    {
+      "entry_id": "c24c86ec874bdc41c31550d4abeec05183f6a387d083759fb503764ec96238fc",
+      "en": "Soldier's Sword"
+    },
+    {
+      "entry_id": "329309cab16dd16bd7f0a02b622a2cbbf8c6f696cdd126ed054166eb30f9b5a9",
+      "en": "A double-edged greatsword adopted by the army.\nIt's inexpensive to produce in large numbers, and its\nstraightforward performance suits any wielder."
+    },
+    {
+      "entry_id": "89f5f4d63d0f7ad4ac8da326dc236e52260f743fa0e91eb30874de0ef8cf422c",
+      "en": "Heavy Blade"
+    },
+    {
+      "entry_id": "3ca2b298612d3b94afc8bb07c219c4e943492b4322acbf5795cc25b7dd1dd25c",
+      "en": "An easy-to-use greatsword suited to any situation.\nIt balances weight and sharpness, making it effective\nagainst armor and popular with soldiers."
+    },
+    {
+      "entry_id": "1839d82e307ca91bfda8771bd10c94df84ac271cd6e323c1f542a22a8f4a6e41",
+      "en": "Silver Ceremonial Sword"
+    },
+    {
+      "entry_id": "c9cae45044f0d27af53b4ba7765045e955d52ccca1b184ef508cb7d205c3396c",
+      "en": "A silver longsword used for ceremonies. It's not\nintended for battle, but its solemn presence helps\nthe bearer steel their resolve."
+    },
+    {
+      "entry_id": "8dacf449f442f6d5dbba37a42e5aecb4524a1fc72bb88bd372f20e30182af2f5",
+      "en": "[Clan] Will of the Hoplite"
+    },
+    {
+      "entry_id": "074b5a0fbe1b3f67b378371e835c75a8d56818fac8a4f848548bc962d0cc1c7d",
+      "en": "A greatsword crafted with care from iridescent ore.\nThe more deeply its wielder cares for others, the more\npower the ore gains, increasing the weight of its blows."
+    },
+    {
+      "entry_id": "aed67c908d8d1a2c2ff04d53d62e5d2f3ac76654d46d152f9286e621a48da7bc",
+      "en": "Icebound"
+    },
+    {
+      "entry_id": "4cf56ea9234aef247c87aebd3059a9f9381fa696f88be756072c9128ecf17eb5",
+      "en": "A sword forged from steel as cold as ice. It is said\nto have been wielded by knights guarding frigid lands,\nand its edge won't chip even in subzero clashes."
+    },
+    {
+      "entry_id": "4445a8d4305a9096a68013c3737629e637d8b6263b27444c9baf60d38a306927",
+      "en": "Dragon Nail"
+    },
+    {
+      "entry_id": "d1e4238be3bfc0a6dbdcb662c6a27e790a44799970013776abbfafcf53304a9b",
+      "en": "A greatsword said to have been wielded by a mercenary\nband that worshiped dragons. Its blade is shaped like\na black dragon's claw and can easily cleave heavy armor."
+    },
+    {
+      "entry_id": "2c7b8f8e79ae68fbee5cfcf91671e1efb7f74e0d5d2b1bb5bd03b475a44fb709",
+      "en": "Sword of Reverence"
+    },
+    {
+      "entry_id": "bbfe0886ad5c7a63e658d82598b0dbf9303e2d6e9b5b61d7614c2da7b2e2b819",
+      "en": "A spirit blade forged with reverence for the divine.\nMade to quell the wrath of raging gods, it is said to\ngreatly heighten its wielder's spiritual awareness."
+    },
+    {
+      "entry_id": "31a6ebdc0129c0ffa14101846c7500b65878e98c4b29633011b70b61d1ebb6d0",
+      "en": "[Clan] Brave of the Hoplite"
+    },
+    {
+      "entry_id": "0ec798623cb0d231f347f03e2fd41d3ad76877a7c6273f0a99d7fed2e038ba92",
+      "en": "A greatsword crafted with painstaking care from\niridescent ore by a master artisan. It bears the power\nof people's bonds and cuts down the malicious in one blow."
+    },
+    {
+      "entry_id": "a78a6e904a3e00eeadfbb38d181a414418779c8c6bbfe5c59ef6f8f45a1aaa80",
+      "en": "Darknight Sword Alptraum"
+    },
+    {
+      "entry_id": "106c3022fec65bebfa7f4534773517060be352e3c4103d7acadd0ae9fc5ab0e3",
+      "en": "A greatsword once wielded by a warrior who won a war\nsingle-handedly. It is said one swing felled hundreds,\nleaving the enemy nation without another dawn."
+    },
+    {
+      "entry_id": "ec8a8aa5916c7d52189bc4abc5670e6ec98756b0d3f79f03f5fff363490bee0d",
+      "en": "Mass-Produced [[G_F_1102:chan]] Wrench"
+    },
+    {
+      "entry_id": "c939490a62d42699e57b5cef74b670b479126bfa8e32e9e192dc0d4cfb97ec3c",
+      "en": "A mass-produced copy of [[G_F_1102]]'s all-purpose wrench...\nIts transformation mechanism has been removed, locking\nit in sword mode, but its moving serrated blade is sharp\nand useful for crafts, too."
+    },
+    {
+      "entry_id": "7fe7bf542a3da82c44a75e0f6f9e8e3dd2ee695a3dcfff2c75bbb7c8971f30f7",
+      "en": "Lingering Regret Greatsword Blau Idea"
+    },
+    {
+      "entry_id": "2b0c2f18a65cb3a27ed7ddc12255bb645a51bd1cb1ed3d49d131bb987e5843a1",
+      "en": "A greatsword entrusted to a hero who surpassed the\nremnant flame of a noble dragon warrior. The warrior's\nconviction becomes a roar-like strike, marking a new\nhero clad in azure-crimson flame."
+    },
+    {
+      "entry_id": "232e680010dc96ec771755f438d823e6d10e7e3fd62b2ca1f0ed8199f107201e",
+      "en": "Blanc Purnama"
+    },
+    {
+      "entry_id": "e7b2a6fac476e86feb8f6fc3cfa7e65f413aa784ff254c4f21cc67c67a2b25d7",
+      "en": "A greatsword worthy of a true hero who overcame even\npeaks reaching the heavens. Its slash, imbued with\nsuperhuman resolve, clears every obstacle before allies\nand stokes their fighting spirit."
+    },
+    {
+      "entry_id": "01b0fc278bcae65985aa5bbddd804f63108a50ceeb8f04b179f0197371c8f9d2",
+      "en": "Iron Knife"
+    },
+    {
+      "entry_id": "238a3f550e69d27d44523418fba28c68cf1fd5f0834240d7a2190f04825ddda4",
+      "en": "A dagger made from standard iron. It's inexpensive\nand modest in performance, but sturdy enough for\nordinary citizens to carry for self-defense."
+    },
+    {
+      "entry_id": "e130bf395b7d32212c9aa084ebad8b04c3dcabe3c18f0212be286c172ea786f1",
+      "en": "Steel Stiletto"
+    },
+    {
+      "entry_id": "aea31410b398a1e80434512c68cb53e56c08b5142e8708a313eedc46da5c6fd6",
+      "en": "A steel dagger used by soldiers on the battlefield.\nDesigned to pierce chain mail, its sharp thrusts can\ninflict truly lethal wounds."
+    },
+    {
+      "entry_id": "15510a22f4c779354327356840cbc232d643760a18dc8918ecf101b5e9e606e8",
+      "en": "Silver Knife"
+    },
+    {
+      "entry_id": "7950d66839649dd4ce54d1df566f02bb0fefec98b8f436c9d7a91dd05bc05ff2",
+      "en": "A small sword made of silver. It isn't very sturdy,\nbut resists rust exceptionally well, so many travelers\ncarry one on long journeys."
+    },
+    {
+      "entry_id": "744e98275eeed70d471633166451c9ed893b302c367e9cb97401911fc73a8a4a",
+      "en": "Bandit Knife"
+    },
+    {
+      "entry_id": "45541d485c252c357a69c103410fe10703e2d264472f7227ff624ab302505819",
+      "en": "A dagger widely circulated in the underworld.\nDespite its low price, its quality is decent, making\nit a popular choice for newly formed bands of thieves."
+    },
+    {
+      "entry_id": "40b5771b1766af0a4a70a5632b79e543876829351731be7214cec1dccc10bddf",
+      "en": "[Clan] Wish of the Ranger"
+    },
+    {
+      "entry_id": "0b2ef0e19929e26e6967a9cfd3d5fe4c688976955b56df97e1afcf5642b7d3b0",
+      "en": "A dagger carefully forged from iridescent ore.\nThe more deeply its wielder cares for others, the more\npower the ore gains, sharpening its point."
+    },
+    {
+      "entry_id": "8760892a59b97930e59f299a0a1840ec690567d95de242065d9954f86391e9fc",
+      "en": "Unade Chevalier"
+    },
+    {
+      "entry_id": "cb0701fe7af4a046e484e889c0e38190e340eac0ec0bf961d94674d7c0d13f63",
+      "en": "A dagger once carried by a knight who swore a\nlife-or-death oath to their liege. The vow imbues it\nwith power, letting its slender blade deliver an\nastonishingly powerful thrust."
+    },
+    {
+      "entry_id": "ed12fe18d0013c0f04b023035f2132064e34cbab4ee66b6b88ca52b8f5ef6411",
+      "en": "Prayer Dagger"
+    },
+    {
+      "entry_id": "c2f35f4c75bd9d4e18793e6061ca481d25f3d004c6cf93398d72b7b7d7926aec",
+      "en": "A dagger carried by those who devote themselves to\nfaith. It is said to grant divine protection to the\nfaithful, shielding its bearer from evil."
+    },
+    {
+      "entry_id": "97d585cfd330b2c9efb022a9ed59559b63ee4a7b098e64655692475263149d4f",
+      "en": "Hidden Edge"
+    },
+    {
+      "entry_id": "040cdce3c15a5607cf457081d81eab478a83b7f4a40388e15dfea274380aae1a",
+      "en": "A knife once used on missions by a mysterious\nassassin. Its edge grows sharper with every life it\ntakes, but legend says it will one day turn on its owner."
+    },
+    {
+      "entry_id": "91887693a3d0fd111baeaef8791051583d9df26b881cff830e44cd1160d28d68",
+      "en": "[Clan] Hope of the Ranger"
+    },
+    {
+      "entry_id": "b0e39b882e9333b3bb324b39e7dcff5a0e80f811e9df3d55097b342465c5e728",
+      "en": "A sword forged with painstaking care from iridescent\nore by a master artisan. It channels the power of bonds\nto cut through every obstacle and open the way ahead."
+    },
+    {
+      "entry_id": "25c7b2085177d47b369e963d98bbe1b943aacfcc6acae7580ee70b9f8998cd81",
+      "en": "Thunderclap Sword Unicorn Volt"
+    },
+    {
+      "entry_id": "d3176469ea8d3559c22283a6ff7e1110cc13fb764d848a83acd4e9c2833401f6",
+      "en": "A dagger made from the horn of a mythical beast that\nembodies lightning. Its wielder is said to command the\nheavens: raise it to summon a storm, swing it to unleash\nlightning and destroy foes."
+    },
+    {
+      "entry_id": "3110bd8f4f7a62c946047f3473c41664398f3943d9fdb1621e65e91a8cfc11ca",
+      "en": "Overlord's Spirit Blade Futsunomitama"
+    },
+    {
+      "entry_id": "dd1c61f90bde6f2a70dd9712372e2adfe433bf6395062c8c01864ed9204e4504",
+      "en": "A short blade bestowed upon a hero who shattered the\nechoes of [[G_M_1041]]. The divine fox who ruled the land\nrebelled against fate and usurped the throne, only to be\ndefeated by heroes and imprisoned deep underground."
+    },
+    {
+      "entry_id": "8c4c5dc543bee4956a9357e3160a26a15c919961af088f407346634bc24ae489",
+      "en": "Pedil La [[G_F_1133]]"
+    },
+    {
+      "entry_id": "81142ce183480a69d589029dbe070c57ca9cd251896326e0ebee16ae292dc68e",
+      "en": "A dagger worthy of a true hero who overcame trials\nand seized glory. Its lightning-fast strikes, imbued\nwith peerless skill, turn allies' trust into brilliant\nlight that drives away the darkness."
+    }
+  ]
+}
