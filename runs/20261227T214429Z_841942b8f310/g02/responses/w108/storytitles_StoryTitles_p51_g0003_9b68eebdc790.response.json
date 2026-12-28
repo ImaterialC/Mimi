@@ -1,0 +1,206 @@
+{
+  "workpack_id": "storytitles_StoryTitles_p51_g0003_9b68eebdc790",
+  "binding_sha256": "9b68eebdc7901eb05ca1aa25425744a39434e4ec088653fa35365a8963b09d8a",
+  "translations": [
+    {
+      "entry_id": "a0e55e732eda52950100b84e9d92a26ea7ba18cf49acf12f97051ddadca7f9d4",
+      "en": "The Stuffed Animal Waltz"
+    },
+    {
+      "entry_id": "08ebebaf2e3cdacf9c2d15d2f4a81c8da7b0de2677781c152e00bc9aa44c6e5e",
+      "en": "The Bell for Going Home"
+    },
+    {
+      "entry_id": "86203e9f4e629b9de3203fa4caf6ec4b1ca8593032d2700d2a9930a300e2f7c8",
+      "en": "An Ominous Morning"
+    },
+    {
+      "entry_id": "1f29a1b5f0253be775519738a51bbe3914d5d66396babc3d5d2915cf1d47e489",
+      "en": "A Merchant's Principles"
+    },
+    {
+      "entry_id": "bac1fc1f4bb69a8f3550c7a1b365b3a95f1534aca9ce175d8bb49659eac6b1bb",
+      "en": "A Lost Cat and a Lost Dragon"
+    },
+    {
+      "entry_id": "b08bcf0ff08ec74aeb6ae8ee86cb8118c69c401f0cf9c45d9bbff5d866a934bb",
+      "en": "An Invitation from [[G_F_1104]]"
+    },
+    {
+      "entry_id": "ec1e210e27d389c0d2aa9c5b36c71a3214cad9ca35c7b1d277e686d37e1a0993",
+      "en": "Go, [[G_F_1072]]!"
+    },
+    {
+      "entry_id": "b48151ab511be3a77e819843445ad4392678e416c72bba510c1adca8d674375f",
+      "en": "Landosol's Great Eating Contest!"
+    },
+    {
+      "entry_id": "0f837e16c93a85b07d23ac3e0165fd466b4cb7ce63102bbb411994b7521ff853",
+      "en": "The Art of Appraisal"
+    },
+    {
+      "entry_id": "4c31fea331cdfd418c1bdfd6261ae87ac95ac14df14ad8ed7b3b1cb7b0a10a64",
+      "en": "Closing Up Shop"
+    },
+    {
+      "entry_id": "a258dfafec129773770335411442241f48b0fcf47fe81a36652d7fb4d80f7430",
+      "en": "Beyond the Curse"
+    },
+    {
+      "entry_id": "57b02a31ae9d6f7fbe6295e7708ee2d6aac9126007a5857f2612c61b1c60a88f",
+      "en": "The Outcome of the Melee"
+    },
+    {
+      "entry_id": "ca9326f2588775ee54eddf766009e633c5e1dce08c8745cabd9d6cbf8c7572a8",
+      "en": "The Price of Power...?"
+    },
+    {
+      "entry_id": "babafa3998746da546032371f77aba3fe5a93c2c7169302471050e7fcd04619a",
+      "en": "To Oedo"
+    },
+    {
+      "entry_id": "372b4e8318d8088fe37136c0f090f9542b401c70e0568b5896b6138a607f7144",
+      "en": "A Trap Laid in Advance"
+    },
+    {
+      "entry_id": "c5dd3c8599036aa0f9a069a62bb976c107e7203326fb7f400eb99a1efa791605",
+      "en": "The Famous Street Performer"
+    },
+    {
+      "entry_id": "aa495f4d2b784e7973145ef7f83bb6f1724f8ef5bd0fd32b2b6d446aaf107d8f",
+      "en": "The Enchanting Song"
+    },
+    {
+      "entry_id": "973515ab431eca94029815b7105348c7a6cbf06250db28796c1468838b8a5ffc",
+      "en": "Beyond the Steam"
+    },
+    {
+      "entry_id": "aa7e4d73e41e092aeffa1a400735df4adb366979da418ae3e0a65fdf5a194646",
+      "en": "[[G_F_1036]] Does Her Best"
+    },
+    {
+      "entry_id": "594265aed623f334f76bdf098987f361f6bab56b51ab3b1ae110eebd02ce3806",
+      "en": "A Dream Within a Dream"
+    },
+    {
+      "entry_id": "6218e9d531825fcf5f3921f5b9311c7ed205f4d74cee53cb5b628d0b14dbaea7",
+      "en": "To You, Still Far Away"
+    },
+    {
+      "entry_id": "5d9debd1677c697a668df77ca33569e931bcbcf06c1dd158e58e908f52a900c8",
+      "en": "The End"
+    },
+    {
+      "entry_id": "14d65fc055d366a91b8b3586cd8bd7fb259d5755557e6bbe0bea3dcba268b922",
+      "en": "The Return of [[G_F_2014]]"
+    },
+    {
+      "entry_id": "e4a40238233549981b5178671d97a24a70caaa5cc0b711e056f8b1c55a0f3150",
+      "en": "Rebellion"
+    },
+    {
+      "entry_id": "bd402486a39683c6a204020be3942e48892d2eeca0c09c2081b2a10c268dd0af",
+      "en": "The Way of a King"
+    },
+    {
+      "entry_id": "5429b71ee1f6a3dfeffd6bb4be8dd4c7301d74cd479f49e872e17ef0b7511c62",
+      "en": "[[G_F_1100]] and [[G_F_2014]]"
+    },
+    {
+      "entry_id": "bec695af3d093b7c6c2adb11e60e7565062fdcee443c9db08b07ab5bbcfd8b5e",
+      "en": "The Transformed Queen Dowager's Aim"
+    },
+    {
+      "entry_id": "6e1cf8a71e1f113ead8ebc35c26def902d5aec9d5962ea627039b0e23c283a83",
+      "en": "The Big Sister's Discipline"
+    },
+    {
+      "entry_id": "963845b50bb78897a75272f04d1cbb4c332afd7f59828aa2e72e5a0005f1b0e6",
+      "en": "Chat Object"
+    },
+    {
+      "entry_id": "b79a553762b3629cb4fdb21f5888ae822cf4829234a47f14b1c3a74ec64f1a0e",
+      "en": "[[G_M_1087]]'s Wish"
+    },
+    {
+      "entry_id": "faf0a3baae5cc4b84eb5be3ebbde4a0906fbbe2fc046551895b27a99510fce47",
+      "en": "The Whereabouts of [[G_M_1177]]"
+    },
+    {
+      "entry_id": "2502072186dc7b8ad90e4abcf29a0a6847178f0c0c2cf3d735897560d278ae09",
+      "en": "A Gentle Night"
+    },
+    {
+      "entry_id": "5ae49e8866c31cf6fd13824274e65848accac9b00bc72770dec0b35f8868654a",
+      "en": "A Sudden Turn"
+    },
+    {
+      "entry_id": "97fa2531a74cd3cd780434b98c37367a1ebc12d18cff3be3904275db68f647db",
+      "en": "Seven Crowns Rescue Operation"
+    },
+    {
+      "entry_id": "d9a3e3d1a7e8714c8a1511209aaeebb38eaddbe7d14f7c9e0259c5a11ebcdf9b",
+      "en": "Ambition and Concealment"
+    },
+    {
+      "entry_id": "3aa835351dbe79bb5a61896978fa2427787a7fc676276492a0621fabf1000e46",
+      "en": "Beneath the Dawn Sky"
+    },
+    {
+      "entry_id": "ec985c890c8aee0c57361776d60d1a765b3384171491046106761ee977d5b2ff",
+      "en": "The Outbreak of War"
+    },
+    {
+      "entry_id": "82ffd07ef6b1f32975a574fc9470476d63a165358e8bfd54418e121bb3619eda",
+      "en": "Strike First, Win!"
+    },
+    {
+      "entry_id": "2c10104a8114f3193798511458efb60e63684eed34f27557499c00b2e3e75242",
+      "en": "When the Rook Becomes a Dragon"
+    },
+    {
+      "entry_id": "d58590754bc7bcaaf89539a783e16a9223a4166561cc3f4ddcf723fe5a88a3db",
+      "en": "The Battle Intensifies"
+    },
+    {
+      "entry_id": "970143260259a8883b090c422bcdfc22ccf7834e70645df6edcc1110183e92c9",
+      "en": "Those Who Return"
+    },
+    {
+      "entry_id": "36ebeec0ac6040162b820039124f7289b2af74f59fc770b721467ac4e101d9b4",
+      "en": "Bring Down the Dragon"
+    },
+    {
+      "entry_id": "7ab8f5c9605293d96571f130cbc678d4ffad78415eac94e9c0c9d72472698e99",
+      "en": "The Relief Clinic Is Targeted Again"
+    },
+    {
+      "entry_id": "459f6c522dbd2be070cc4acfb9f4c7ed6c92485af0d2732616d2aa4084b18e5d",
+      "en": "The Live Show Is Targeted Again"
+    },
+    {
+      "entry_id": "85ed5e2dccbb80f46a7da4ae5f3fc0fa65ff377ccce6fae755789a7b41da21fc",
+      "en": "Guardians of the Royal Capital"
+    },
+    {
+      "entry_id": "1003546b16409b97c472113653491a0bffc4e89da9acda4e36520e635a2f9e3c",
+      "en": "Searching for the Base"
+    },
+    {
+      "entry_id": "5e4d0bea5674c9dabf5e0f5a75bd67b7b0d292ce6b9ffc9c498af7a183ec4d35",
+      "en": "A Welcome Reinforcement"
+    },
+    {
+      "entry_id": "502ab4e2e3fab97343e9bd5fa41ea60cdea002efb9036e5401291481ce7b5568",
+      "en": "Rescuing Rajinikanth"
+    },
+    {
+      "entry_id": "2f8428b4ae5f010896f0a38f12a8d6c1f97a762e3e7d8b6cdf200bea12ce2b30",
+      "en": "Part 2 Chapter 9 Episode 6.9"
+    },
+    {
+      "entry_id": "fe872cba7f6d276320d6fb777161af6b351c3d6cbd00eca1a3bd0763a10938a7",
+      "en": "The War Ends: Legion War"
+    }
+  ]
+}
