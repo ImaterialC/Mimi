@@ -1,0 +1,206 @@
+{
+  "workpack_id": "minigames_Minigames_p09_g0003_76040bd29ec9",
+  "binding_sha256": "76040bd29ec909bf4eeb0a31d3b258533398cc7e5504e6e9e2d2c17c161cafd6",
+  "translations": [
+    {
+      "entry_id": "13cbc9f6884cca17d903f052823741d6e6eb61cc0a9267eec98ac3d9c936644f",
+      "en": "Let's get every item in the \"Standard Collection\"!"
+    },
+    {
+      "entry_id": "f64c31d78511a5cd450129c9bd82e6f48fd23a665bc4fb2766ccf9f3982e9352",
+      "en": "You've collected every item in the Standard Collection!"
+    },
+    {
+      "entry_id": "e4714362ae19b645a8474fb5b5d6692e210fab864ab254b110f886fc128c0074",
+      "en": "I swept aside those loathsome nuisances blocking my way and crossed the finish line in triumph...! It was just like the path that symbolizes my life with that dear one..."
+    },
+    {
+      "entry_id": "7fd468c95cf98eaf2d3fdbb04492673077fdbe3e113f7f8d3e0b2f870be2de7b",
+      "en": "[[G_F_1001]]'s Pudding"
+    },
+    {
+      "entry_id": "5bd3566f362b0ddbab70b48e73b4d3f0c73c174c38fd48aa852a9fc69664d06e",
+      "en": "It's pudding made for someone who's all tsun and dere! I mixed sugar and spice to capture that personality. I wonder how it'll taste, nano."
+    },
+    {
+      "entry_id": "b956186eb81aaec03e3a944ec7c31c01de969693cdcef6ed0577a27cd3688722",
+      "en": "It's pudding that lets you enjoy all sorts of flavors at once! Tsundere makes for delicious pudding. Maybe [[G_F_1118]] should try being tsundere too, nano."
+    },
+    {
+      "entry_id": "b32fdcd8fa7a7fab03874143211536f0603bc583474bd1167f557467b1d09841",
+      "en": "I'll kill you! Nano! ...Where's the sweet side?"
+    },
+    {
+      "entry_id": "65675b9541ee9ed4be0003129baa8a1ae18f6e6536604811772ee89affb76011",
+      "en": "Supersonic"
+    },
+    {
+      "entry_id": "90497b87158523101ef3af7c59567538214e129a7911fed40a4f1e61ad8703a2",
+      "en": "Moderately boosts speed and jump for a medium duration (TP Gain Rate: Small)."
+    },
+    {
+      "entry_id": "2188253e4cb0f451e99ee7e785d61ccd044b551bfb09664796736ae5269f0787",
+      "en": "Moderately boosts speed and jump!"
+    },
+    {
+      "entry_id": "48477b268753714f510dd7a5cba308e69ad7ec651205b16023d07a216f65cc13",
+      "en": "Let's get every item in the \"Fes Collection\"!"
+    },
+    {
+      "entry_id": "1e9cbf186924714901a5ca7bd710007fd7f0dff5f907120c9aa6ea35fe7693b1",
+      "en": "You've collected every item in the Fes Collection!"
+    },
+    {
+      "entry_id": "c4a47ca5ef64d5547d513e36f8e6443bb56b6f97a07aefe3a4f427cd47bf21f5",
+      "en": "That was a thoroughly disappointing result. But there's still a chance to redeem yourselves. Give it everything you've got so you can rise above the rank of worthless maggot. Understood?"
+    },
+    {
+      "entry_id": "6e9e58509bede7b3106d4e1adbb56dabea7f3f95b00e3014bb987cb58fc40028",
+      "en": "[[G_F_1023]]'s Pudding"
+    },
+    {
+      "entry_id": "f38ec68456dae6cc390d5c68e43e67a55818079bb7d7b19f848c98885e9f3af1",
+      "en": "It's pudding made by someone who, like you, once turned into a baby. I made it into a chilled pudding ice cream, nano."
+    },
+    {
+      "entry_id": "51cb0bcf75d190157e28790f38d90462340635a9b7a343062eea204ff94e1631",
+      "en": "Pudding ice cream is the best when eaten somewhere warm~♪ Even [[G_F_1118]], who has no memories of the past because she's so at ease, feels like a child again~"
+    },
+    {
+      "entry_id": "fd3b420774b79491a9c345b40d46c886655d380612374e6872e605cd8c1ef9be",
+      "en": "Onii-tan♪, nano!"
+    },
+    {
+      "entry_id": "88caa5b644d60e70cf8dcc2bc72ea47bf541a64adfc3d373d5291a8b0dd00c57",
+      "en": "Ultra"
+    },
+    {
+      "entry_id": "2b2603dfbcd9da343664e0440194ff262bf8207b0a523c24afcb47674fc036c4",
+      "en": "Moderately boosts speed for a short time (TP Gain Rate: Medium)."
+    },
+    {
+      "entry_id": "3af1cf03c48e6de236fe23c59408bfd931d494623cc75d4fb6fc959166d7e3f7",
+      "en": "Moderately boosts speed for a short time!"
+    },
+    {
+      "entry_id": "7cd1be91948c0facc7960be40e9172f3b16129ecd7e845eb6ff6e47b780ca545",
+      "en": "Hehehe... Ah, please don't worry. I'm merely considering what punishment would suit those who achieve such shameful results... Hehehehe."
+    },
+    {
+      "entry_id": "10b9479be4a1c19be2806099678851c4a9932defe2df68bbf18ba24926b984cb",
+      "en": "[[G_F_1012]]'s Pudding"
+    },
+    {
+      "entry_id": "5694b5768d05c6128d44600d075b34ad055d73ce3fa71d5d8fd3fb7954cf7a55",
+      "en": "I got the idea while looking at [[G_F_1012]]. It's pudding with tomato juice as a secret ingredient. Packed with nutrients, nano."
+    },
+    {
+      "entry_id": "4c8ef9ad91b1c0fc421322b558ebe093e5162a12a54ab68a607443b81b06e22b",
+      "en": "Tomatoes are perfect for restoring energy, nano! I can feel my strength surging more and more. Maybe a comeback isn't out of reach! If [[G_F_1118]] makes a comeback..."
+    },
+    {
+      "entry_id": "784eb65feb1efd10cd8abf12c2d30179478750486ebc899097cdaf5e7a20dead",
+      "en": "Ha-ha-ha! World domination, I say! Nano-ja, nano!"
+    },
+    {
+      "entry_id": "d089fc238119f65f2d55d955d9b6b8037305fbb76f8c8d9101f8a9e684d39f15",
+      "en": "MVP"
+    },
+    {
+      "entry_id": "fcb190ecbd97939ef352ea221de04b2622d6eaf7167b5546b1a737c13863967e",
+      "en": "Deploys a barrier against obstacles for a medium duration (TP Gain Rate: Small)."
+    },
+    {
+      "entry_id": "eae0c89fe6a0b6348f2368e0c271360953a2dd4fc117b26aeb6ae433b04dce7a",
+      "en": "Deploys a barrier against obstacles for a medium duration!"
+    },
+    {
+      "entry_id": "62314f6e35d6d48e2f9dd71de56d0ccd7b58975b5ea17c45f0f224e4b977e03a",
+      "en": "If I fail to earn recognition as an instructor, I'll disappoint that beloved one... I can't let that happen. You understand, don't you?"
+    },
+    {
+      "entry_id": "225b32e68ff221e4cf9f701e784025e8d192a8786cbfcd083f9f3e2518dc5697",
+      "en": "[[G_F_1044]]'s Pudding"
+    },
+    {
+      "entry_id": "eb47ada65bb092315b32162503eab0b906b31de3a1484ab265aaf5ddc15d12d7",
+      "en": "It's [[G_F_1044]]'s pudding, nano. I made it just as cute as [[G_F_1126]]! Honestly, [[G_F_1118]] will eat anything as long as it tastes good, nano."
+    },
+    {
+      "entry_id": "ff77c0172ab3174cd1b38cd71c2c53ec0eb021209a531049c08f87ded5ebd164",
+      "en": "Even if it looks cute, [[G_F_1118]] is strict about taste, nano. *Nom*... Th-this is...! Why am I feeling so strange...?"
+    },
+    {
+      "entry_id": "8c334a436222e682ba4af07364267a0f6f7cd1f2430cf29fe6082662aefde030",
+      "en": "Onii-chan, you're such a pervert! Nano!"
+    },
+    {
+      "entry_id": "d0aaec59dffc253163b6374797fc77dc8db53bebc83a81cf14d215be9d1a9b25",
+      "en": "General"
+    },
+    {
+      "entry_id": "c06f9e3424dad57cae2be324bb1003be188c891f676baa7e35f9e075253aacda",
+      "en": "Moderately boosts speed for a medium duration (TP Gain Rate: Small)."
+    },
+    {
+      "entry_id": "5b6faa46c9cce03bc294eb6c628fb03ab3ec8f82507450d791b802d900d3a3e8",
+      "en": "Moderately boosts speed for a medium duration!"
+    },
+    {
+      "entry_id": "b6b835b534469f0420add71689700ebb2f80da8d4ac388e8735b3ce9dfc7f550",
+      "en": "That's a decent result, but don't go thinking this is enough. As a member of Eriko's squad, you're expected to aim even higher."
+    },
+    {
+      "entry_id": "015e32e9077161d7c0b3934276782551bf3e241e19f48db6265a97629d536b05",
+      "en": "[[G_F_1126]]'s Pudding"
+    },
+    {
+      "entry_id": "15b5544e55eccdcf293f4226ba8b5aee88c5e6b50e3ab7ed0fe3f07ff48df6f8",
+      "en": "I made [[G_F_1126]]'s pudding cute because I thought [[G_F_1044]] would get mad otherwise. I'm pretty proud of it, nano."
+    },
+    {
+      "entry_id": "0908c6a356d8a68e8891f56c88e8bc700b13c8f656e047f7a6fabfa9f0e90ea9",
+      "en": "Mm... This pudding is surprisingly hard to describe... Part of me wants to say exactly what I think... and part of me wants to keep it to myself..."
+    },
+    {
+      "entry_id": "0d86bff9c5719b121b246117e3ece6a63f2e4d34dda7fcbd9fc46db7be5759e5",
+      "en": "Um... well... I... I really... r-really hate you!!"
+    },
+    {
+      "entry_id": "c700391628c56ee8851643bd71e72cdcf8c4f4f12c92ef67e1cf860b2dae25c9",
+      "en": "All-Rounder"
+    },
+    {
+      "entry_id": "91b8d8e701e9ad264a1c29830aab02a6bd6d42e0230ccab420304c7c70811e16",
+      "en": "Moderately reduces the opposing racers' speed for a medium duration (TP Gain Rate: Large)."
+    },
+    {
+      "entry_id": "7044ea0432bc20243a69d795bd28108c55ad002f1b8a6d68264384871dbd5e8a",
+      "en": "Moderately slows the opposing racers!"
+    },
+    {
+      "entry_id": "c708bba53c1bbdee6c5dc224313b543e2e59b181473c4b5a89ec2afe805e6197",
+      "en": "Even with my guidance, this is the result...? I must give more thought to what sort of discipline is needed to keep you from slacking off... Hehehe."
+    },
+    {
+      "entry_id": "641269621288b5c8c99e9933e641a3c87207b7f4c91c49d8b28502059cda70bd",
+      "en": "[[G_F_1082]]'s Pudding"
+    },
+    {
+      "entry_id": "16465c1d16007e87b763bc128d24519dcb457dc7477d561454d308837c49a8dc",
+      "en": "I made this carefully because [[G_F_1082]] is always so kind to [[G_F_1118]], nano. I didn't make any for [[G_M_1139]]—I don't need him, nano."
+    },
+    {
+      "entry_id": "0d87b709374384a405ed3a380298eb0ec4509a94d6181b07a4a50c98824999a4",
+      "en": "When I eat this pudding, it feels like [[G_F_1082]] is inside [[G_F_1118]]! With [[G_F_1082]]'s power, I can watch all the pudding futures I want, nano!"
+    },
+    {
+      "entry_id": "f80ba964bc8549669d41d67fc670b3e5a6b6777ebdf272b0d8da773ee084742f",
+      "en": "Dad... Enough already, nano! Hm? I couldn't see the future of pudding..."
+    },
+    {
+      "entry_id": "cdae75cda60c57fff822f38f08bd6f0aa6ea896bc94edf9fce5ad5d94c6852bc",
+      "en": "Silver Medal"
+    }
+  ]
+}
