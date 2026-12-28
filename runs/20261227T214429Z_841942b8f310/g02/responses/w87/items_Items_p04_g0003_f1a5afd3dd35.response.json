@@ -1,0 +1,202 @@
+{
+  "workpack_id": "items_Items_p04_g0003_f1a5afd3dd35",
+  "binding_sha256": "f1a5afd3dd356c214d75148a3e79d81e8e85b6716fe72dd5c8f9df3df7f66ec1",
+  "translations": [
+    {
+      "entry_id": "4ab8e293e877b2dda855a1b434b63b975519296df3cb20cf60de5b45f67f5df1",
+      "en": "[[G_PL_1140]] Exclusive Ring"
+    },
+    {
+      "entry_id": "a486fb66e973961df34d6b95ffefa1251291abf5fe7bc08996ca7f9d6cdf0768",
+      "en": "A ring said to raise [[G_PL_1140]]'s power beyond its limits. Equipping it lets the character exceed the player's level cap."
+    },
+    {
+      "entry_id": "b5561c24da24903f35b3f423fc8b915050f28f2fe20334dde26d2062fac429fe",
+      "en": "[[G_PL_1141]] Exclusive Ring"
+    },
+    {
+      "entry_id": "ee8e87dda49267b2f761125cbfe5abb7f4b39b3d9def5aa682f96cd2f871c38e",
+      "en": "A ring said to raise [[G_PL_1141]]'s power beyond its limits. Equipping it lets the character exceed the player's level cap."
+    },
+    {
+      "entry_id": "66ed92935480329aad9ca16793a5c3d8c1cc8d17479030f7a9348d07bf6bda54",
+      "en": "[[G_PL_1142]] Exclusive Ring"
+    },
+    {
+      "entry_id": "3cf50403da3ffc39981d8564d7f60e718a1ea33d187ccf12aa1f8bbf485e8844",
+      "en": "A ring said to raise [[G_PL_1142]]'s power beyond its limits. Equipping it lets the character exceed the player's level cap."
+    },
+    {
+      "entry_id": "8dd271bf4c2f9cdcdd3b2ce293d06056c86a27464947babefe48553e034199a0",
+      "en": "Using this in the Guildhouse or on a character enhancement screen grants the character 10 Bond Points."
+    },
+    {
+      "entry_id": "870eef8965e1ed86a8a24217f7293c8f73dbed4fdf1a304f0d763f94420f15df",
+      "en": "Using this in the Guildhouse or on a character enhancement screen grants the character 20 Bond Points."
+    },
+    {
+      "entry_id": "d9f313a8599c362d5b6e8a15c37255b0e0e626af1922df0103946081f7938353",
+      "en": "Using this in the Guildhouse or on a character enhancement screen grants the character 30 Bond Points."
+    },
+    {
+      "entry_id": "478d31fc873b2c7c1a4d1750d93b62643d334554d089e84015209665deb09238",
+      "en": "Landosol Royal-Approved \"Saga Beef\""
+    },
+    {
+      "entry_id": "cca666629c4afec855764dfb9d425536a15bf637a348a1e5bda488f9072ee55a",
+      "en": "Using this in the Guildhouse or on a character enhancement screen grants the character 50 Bond Points."
+    },
+    {
+      "entry_id": "500205ebdb0428e0a26f8d18ad0dbaafd7209d53353e490e8b817a7fca4ab2cc",
+      "en": "Premium Onigiri Made with Saga Biyori Rice and Saga Nori"
+    },
+    {
+      "entry_id": "b25dad1c4983218082cef49f6c86ee1603bec616faa603f0fa064dcf67891a3c",
+      "en": "Pecorine's Hearty Twin Onigiri Recipe"
+    },
+    {
+      "entry_id": "dbf435d0e3b4c13e28318d7d06e19cbaa01e0077935bdd1dee39ec004622b43c",
+      "en": "A recipe for \"Pecorine's Hearty Twin Onigiri.\" It makes the dish available in the Mile Shop."
+    },
+    {
+      "entry_id": "c786ac0e2abc1de995d6ab1c6e48b721ae1ba5e74100ea4047b68894f4963115",
+      "en": "Kokkoro's Relaxing Break Salad Recipe"
+    },
+    {
+      "entry_id": "22b0bea232501213b1a3668146d4572f713f7ebba08a479be03b55b73615b8b6",
+      "en": "A recipe for \"Kokkoro's Relaxing Break Salad.\" It makes the dish available in the Mile Shop."
+    },
+    {
+      "entry_id": "2bad9f9ed77763f886ab1a92d983193b293cf3b6f42cb9d8d43f2dbebc9f4578",
+      "en": "Kyaru's Exquisite Five-Star Burger Recipe"
+    },
+    {
+      "entry_id": "6e0b711257eec3c42085b40972a29b35f1cbe8430919598656b0978d1301cc18",
+      "en": "A recipe for \"Kyaru's Exquisite Five-Star Burger.\" It makes the dish available in the Mile Shop."
+    },
+    {
+      "entry_id": "e8f59edad17d79f884532b707168375f0945b0475ec6b7704b6940e9607199e3",
+      "en": "Lily's Steady-Progress Kashiwa Mochi Recipe"
+    },
+    {
+      "entry_id": "0067a998aca80dc35176fff8ab3ad1137a5fbe5782612c351206ad8d773ffcf4",
+      "en": "A recipe for \"Lily's Steady-Progress Kashiwa Mochi.\" It makes the dish available in the Mile Shop."
+    },
+    {
+      "entry_id": "a9053d46fadcc400f66f2d17816c214b8b5eae73e39927834f3b7e76ebcc3a4e",
+      "en": "Quria's Colorful Variety Bento Recipe"
+    },
+    {
+      "entry_id": "71f0a4e175e72a849563d7341bb0b7d233c33e368a1ab9c097259eb0fcfd448a",
+      "en": "A recipe for \"Quria's Colorful Variety Bento.\" It makes the dish available in the Mile Shop."
+    },
+    {
+      "entry_id": "534b56dc37130ff2ea27ed11072362bd17b6cce685e49f99f7265d32b285c1e8",
+      "en": "Precia's Hungry Piggy-Piggy Meat Bun Recipe"
+    },
+    {
+      "entry_id": "d256e821d1f2e2f4c00fcb495ecbc9127179fce09d51e357466a1aa465cb1775",
+      "en": "A recipe for \"Precia's Hungry Piggy-Piggy Meat Buns.\" It makes the dish available in the Mile Shop."
+    },
+    {
+      "entry_id": "872803ec3a107abf61a8b5baa08016258d78e3b940bc96302c49b3c5d3cbfef9",
+      "en": "Kaya and Inori's Appetite-Boosting Kebab Sandwich Recipe"
+    },
+    {
+      "entry_id": "5d4a2b697569a85a4b4e662de84c70688203a283f39c75c102e0ed83d020c650",
+      "en": "A recipe for \"Kaya and Inori's Appetite-Boosting Kebab Sandwich.\" It makes the dish available in the Mile Shop."
+    },
+    {
+      "entry_id": "0586f3396ff69e1db0a7c848fa6930b04155117e441f1feee08e425929593acb",
+      "en": "Tamaki's Fortune-Bringing Rainbow Taiyaki Recipe"
+    },
+    {
+      "entry_id": "165872719d994bee5dedd3dd38d101e12164f9b9a29a92f546963ddc3808aa3d",
+      "en": "A recipe for \"Tamaki's Fortune-Bringing Rainbow Taiyaki.\" It makes the dish available in the Mile Shop."
+    },
+    {
+      "entry_id": "04d4bf4868c0e7ee413cc16b22f11876f5e9cbd2004f4d612523a4db6e09817a",
+      "en": "Croce's Full-Power Potato Salad Recipe"
+    },
+    {
+      "entry_id": "9a482dd1a756ec425e237b3db670731aec34cf3e75bc1b0702fb867d7aa8a344",
+      "en": "A recipe for \"Croce's Full-Power Potato Salad.\" It makes the dish available in the Mile Shop."
+    },
+    {
+      "entry_id": "1db8868fe938d4ba0fe90d3058e392b64704fb328985b23bc8bb0a3849f11350",
+      "en": "Ayane and Kurumi's Blue-Sky Picnic Set Recipe"
+    },
+    {
+      "entry_id": "907caa8d6788703ebe111152d108c1dd6646c80da719f2c3c3f4a255f71cc064",
+      "en": "A recipe for \"Ayane and Kurumi's Blue-Sky Picnic Set.\" It makes the dish available in the Mile Shop."
+    },
+    {
+      "entry_id": "9ce76dd9ba291a1813fd388769f152e5b38845b17534dc4b8b096ed1d749b780",
+      "en": "Lima's Mysterious Sweet Apple Recipe"
+    },
+    {
+      "entry_id": "380857c5312677bedd8103b53371e0d328fb01c431a4d127f8af63a175df3747",
+      "en": "A recipe for \"Lima's Mysterious Sweet Apple.\" It makes the dish available in the Mile Shop."
+    },
+    {
+      "entry_id": "349ba85187c6b376ff046598771433823af0115314aa9997844b519c18bf2d1c",
+      "en": "Ninon's Original Hifumi Sushi Recipe"
+    },
+    {
+      "entry_id": "e1ad1f13f4e2f64338eccc2b36600ad0784000f75baaf89abe6159f12e8d6f8c",
+      "en": "A recipe for \"Ninon's Original Hifumi Sushi.\" It makes the dish available in the Mile Shop."
+    },
+    {
+      "entry_id": "30382c2a44543788c3507501a7d1f279cf7449afc2e19bf2dae7e16a4a342a10",
+      "en": "Creditta's Good-Fortune Sweets Assortment Recipe"
+    },
+    {
+      "entry_id": "1e73dd15a19779ca89acd8c91ab69621dc5a965f4db37cf1b67c9458faf6d71f",
+      "en": "A recipe for \"Creditta's Good-Fortune Sweets Assortment.\" It makes the dish available in the Mile Shop."
+    },
+    {
+      "entry_id": "29e9d17f0648bfffa528bb6654d16146c3bf44711d686129432b528ac25f18de",
+      "en": "Rino's \"Time Is Kintoki\" Shaved Ice Recipe"
+    },
+    {
+      "entry_id": "3b0076dfe16aa96919aa5ab6ceec159d2774d49bc934cd333df98e7b79ad8bf0",
+      "en": "A recipe for \"Rino's 'Time Is Kintoki' Shaved Ice.\" It makes the dish available in the Mile Shop."
+    },
+    {
+      "entry_id": "7546280dc248940f533dddf10f4de2936762ec2d2ed587a001ce726f5c9aa4e2",
+      "en": "Shizuru's Love-Packed Hamburg Steak Recipe"
+    },
+    {
+      "entry_id": "465f82c7b8f7fbb62ed80dde9bc1d9bd533d897d7b80c5cd9a49344cb0ff791b",
+      "en": "A recipe for \"Shizuru's Love-Packed Hamburg Steak.\" It makes the dish available in the Mile Shop."
+    },
+    {
+      "entry_id": "57cdbc096c40e338f783f504f684adee7e795a16966446e548d122c9dc340971",
+      "en": "Aoi's Speedy Sandwich Recipe"
+    },
+    {
+      "entry_id": "4bed76e5cb3fa1ed813ff84c080193db240c1a409a0cefc9623bc83415085762",
+      "en": "A recipe for \"Aoi's Speedy Sandwich.\" It makes the dish available in the Mile Shop."
+    },
+    {
+      "entry_id": "3d7bcb73300478c827c5820a75334841029bc7c40fe208707b6db46d837bec4e",
+      "en": "Kuuka's Bound Tentacle Sashimi Recipe"
+    },
+    {
+      "entry_id": "b354bafdb289ee63c97818100f2da35e2e2fceac3e5a04aae0d07ee79a5cc095",
+      "en": "A recipe for \"Kuuka's Bound Tentacle Sashimi.\" It makes the dish available in the Mile Shop."
+    },
+    {
+      "entry_id": "e12e66caee245789a95ccaddaf66c7c270626fb2928c4f1178676c62cf313a57",
+      "en": "Ranpha's Caretaker's Delight Nikujaga Recipe"
+    },
+    {
+      "entry_id": "52c8902aae9766d76bb8c61b611d8d239fbefae9b10128f8591e19e7de973168",
+      "en": "Kasumi's Truth-Revealing Bonbon Chocolates Recipe"
+    },
+    {
+      "entry_id": "f538164e915a2a8ece3c393674b5467a859c535b832186b2dc6ad21c2959e2c6",
+      "en": "A recipe for \"Kasumi's Truth-Revealing Bonbon Chocolates.\" It makes the dish available in the Mile Shop."
+    }
+  ]
+}
