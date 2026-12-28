@@ -1,0 +1,202 @@
+{
+  "workpack_id": "music_Music_p02_g0003_8a913d23df9c",
+  "binding_sha256": "8a913d23df9ce5a2c06ba567fc44c89f582fe03e074ef23dac6a4978ce1916c4",
+  "translations": [
+    {
+      "entry_id": "ca7e2f005e7620b65f25ac15a248c9cdfe8dad036605916dbeee396fa83cd57a",
+      "en": "Story Event Theme\n- \"Holy Passion Roses\" Arrangement -\n\nLength / 01:20\nMusic / Takamitsu Ono\nArrangement / Rina Tayama"
+    },
+    {
+      "entry_id": "c7c9d472c45535e060cfbfeceb124f32ee44871070c15ac3b1deb9c25989b993",
+      "en": "Story Event Boss Battle\n\nLength / 02:30\nMusic / Takaaki Nakagawa\nArrangement / Takaaki Nakagawa"
+    },
+    {
+      "entry_id": "96fa9d47414c4eadc145472c4e6c5a9b83efac613b4117c7c856c51af6574ab7",
+      "en": "Character Song\n\nLength / 01:31\nVocals / [[G_F_1078]] (Yui Horie)\n         [[G_F_1045]] (Rei Matsuzaki)\nLyrics / Yoshie Isogai\nMusic / Takamitsu Ono\nArrangement / Chihiro Tamaki"
+    },
+    {
+      "entry_id": "4f9917d6445720b52e652640801f4a278269eb2f79440cb49516f7b066b0a461",
+      "en": "Story Event Theme\n- \"Brand New Sunrise\" Arrangement -\n\nLength / 01:06\nMusic / Takehito Ikeda (Cygames)\nArrangement / Akifumi Tada"
+    },
+    {
+      "entry_id": "109ad6ef10096c23968b8b1f75f491c781f0a48b80f357bc12b9c8d48b8733ec",
+      "en": "Story Event Boss Battle\n\nLength / 02:34\nMusic / Hiroshi Nakamura\nArrangement / Hiroshi Nakamura"
+    },
+    {
+      "entry_id": "f3b3fc753621049469b45c518d8059b1b2359d20759bb3bcebadc9ea24a0feb9",
+      "en": "Character Song\n\nLength / 01:27\nVocals / [[G_F_1119]] (Megumi Han)\n         [[G_F_1097]] (Yukari Iguchi)\nLyrics / Ikumi Nomura (Cygames)\nMusic / Takehito Ikeda (Cygames)\nArrangement / Takehito Ikeda (Cygames)"
+    },
+    {
+      "entry_id": "a62f6ab2f149503025a3e49c7290ebe0849e507ec631a838a479314cd086761c",
+      "en": "Irreplaceable Everyday Life"
+    },
+    {
+      "entry_id": "cc595d21009d67c4ca71edb8f55ad5beba2c23648bf0dedf8a60a8983b5e70f1",
+      "en": "Story Event Theme\n- \"Heartfelt Thoughts ~Kokoro Omoi~\" Arrangement -\n\nLength / 01:16\nMusic / Takaaki Utsumi (TRYTONELABO)\nArrangement / Sho Hasebe (Cygames)"
+    },
+    {
+      "entry_id": "cc84d16927c032c5bcf17cad4f3d7c570dbf9483fd86bf96d402052fee25eda5",
+      "en": "Parting and Resolve"
+    },
+    {
+      "entry_id": "b0844ebf12300920506b68f2c8a764feffd8e16dc08031d8be6b88040cfdb001",
+      "en": "Heartfelt Feelings ~Kokoro Omoi~"
+    },
+    {
+      "entry_id": "8979dc422bf424748ccd45ee24044442e49df830227415a79900e152dc54727d",
+      "en": "Character Song\n\nLength / 01:25\nVocals / [[G_F_1029]] (Miku Itou)\nLyrics / Hiroyuki Kamei\nMusic / Takaaki Utsumi (TRYTONELABO)\nArrangement / Takaaki Utsumi (TRYTONELABO)"
+    },
+    {
+      "entry_id": "e8280750fa67196d0f54e42fca786197d3465470f0886233bf2f8e9dad56b565",
+      "en": "Story Event Theme\n- \"Love's Sparkling Magic☆彡\" Arrangement -\n\nLength / 00:58\nMusic / Ryo Aoyagi, Mashiro Uchida\nArrangement / Shuhei Sekine (Cygames)"
+    },
+    {
+      "entry_id": "c03b66712c6deed7dbafc1db87276f5268cd075ca11403c30cdce6de65f2a7f6",
+      "en": "Story Event Boss Battle\n\nLength / 01:47\nMusic / Kan Irei (Cygames)\nArrangement / Kan Irei (Cygames)"
+    },
+    {
+      "entry_id": "ab8c5b44e44327c4438060f4f073b6a784a34aa26dea409d540ef3f2c6ba34d6",
+      "en": "Love's Sparkling Magic☆彡"
+    },
+    {
+      "entry_id": "36b8e789e8ec324613047e836ef9a518ef2130f1b17be65cbd93176c22bb6def",
+      "en": "Character Song\n\nLength / 01:29\nVocals / [[G_F_1024]] (Sora Tokui)\nLyrics / Ryo Aoyagi, Mashiro Uchida\nMusic / Ryo Aoyagi, Mashiro Uchida\nArrangement / Ryo Aoyagi"
+    },
+    {
+      "entry_id": "f2ee20e327cf17af1a3ce89a8a863471cd17cdec9ad0f525831c8d9ce7388f79",
+      "en": "Story Event Theme\n- \"Muteki Dreaming\" Arrangement -\n\nLength / 01:01\nMusic / Yusuke Shiroto (Dream Monster)\nArrangement / Aoi Sawashita"
+    },
+    {
+      "entry_id": "2ef08cb64712dc8592033b059beaf299b0451b3cc8e4eab4b3ab445dea5910a6",
+      "en": "Story Event Boss Battle\n\nLength / 02:05\nMusic / Hiroshi Nakamura\nArrangement / Hiroshi Nakamura"
+    },
+    {
+      "entry_id": "2be5809f42401288ac1419e47051eae6027299faa5356b32753fc08ef2deef7e",
+      "en": "Invincible Dreaming"
+    },
+    {
+      "entry_id": "a9c3ae54da7d77b79bbc0a27ed943166d59f79378350a97c2d76cd281bb69275",
+      "en": "Character Song\n\nLength / 01:32\nVocals / [[G_F_1034]] (Ayane Sakura)\n         [[G_F_1035]] (Atsumi Tanezaki)\n         [[G_F_1033]] (Konomi Kohara)\nLyrics / Miyu Shirayuki\nMusic / Yusuke Shiroto (Dream Monster)\nArrangement / Yusuke Shiroto (Dream Monster)\n             Atsuhito Sato (Dream Monster)"
+    },
+    {
+      "entry_id": "6932ca8c0503141c7b103105e428c5994d9f7b8751cb5a11a5fb73186e6a35c4",
+      "en": "Story Event Theme\n- \"Seize The Day!\" Arrangement -\n\nLength / 01:10\nMusic / Yuki Honda (Arte Refact)\nArrangement / Takaaki Nakagawa"
+    },
+    {
+      "entry_id": "c4d4551b7d87eedd26dfd213c5b472fb437f7b7758eb3d2ce8d83b3f9a220e68",
+      "en": "Story Event Boss Battle\n\nLength / 02:12\nMusic / Shuhei Sekine (Cygames)\nArrangement / Shuhei Sekine (Cygames)"
+    },
+    {
+      "entry_id": "e2ce40af76d7513eb748a232042b3c41c158bf365273096c1e6775ec745cbcef",
+      "en": "Character Song\n\nLength / 01:34\nVocals / [[G_F_1068]] (Makoto Koichi)\n         [[G_F_1104]] (Saori Oonishi)\n         [[G_F_1058]] (Akane Fujita)\nLyrics / Ikumi Nomura (Cygames)\nMusic / Yuki Honda (Arte Refact)\nArrangement / Yasushi Kawai (Arte Refact)"
+    },
+    {
+      "entry_id": "ab6c9e15309f2a0d2f304cb077ac9a43b49beb0f68ae87b4176cb927dddfba22",
+      "en": "Story Event Theme\n- \"Friendship March for the Lonely\" Arrangement -\n\nLength / 01:46\nMusic / Masaki Yamamoto (TRYTONELABO)\nArrangement / Tomoko Shimo"
+    },
+    {
+      "entry_id": "6124dae94235f82beb62aeace8e74e3114b54ec899d1be52650a1b989549bd05",
+      "en": "Story Event Boss Battle\n\nLength / 02:35\nMusic / Akifumi Tada\nArrangement / Akifumi Tada"
+    },
+    {
+      "entry_id": "2638388d9b285deb3b0caf011b37ad6b35571c5d373f1ff332d2182e2d2eaaa4",
+      "en": "A Friendship March for the Lonely"
+    },
+    {
+      "entry_id": "9e2e946b9eb42ebebf773eb6829e0f60fb7178c97c56ef09d4e9ab73c9d44099",
+      "en": "Character Song\n\nLength / 01:34\nVocals / [[G_F_1043]] (Kana Hanazawa)\nLyrics / Masaki Yamamoto (TRYTONELABO)\nMusic / Masaki Yamamoto (TRYTONELABO)\nArrangement / Masaki Yamamoto (TRYTONELABO)"
+    },
+    {
+      "entry_id": "07ec0e67437b59e08bc88cd3df4a50143e3be84beb9e3eda401530f0d9ae46d0",
+      "en": "Amid the Swirling Sand"
+    },
+    {
+      "entry_id": "09caf71639bab805f18a5e9a4c79653f788754133cdfacba85edfb9aed03013a",
+      "en": "Main Quest\n\nLength / 01:07\nMusic / Hiroshi Nakamura\nArrangement / Hiroshi Nakamura"
+    },
+    {
+      "entry_id": "d0879cbaec524f7128294b42709c6dd3dc730664c649f6103f1786853b5c872c",
+      "en": "Story Event Theme\n- \"Only Only You\" Arrangement -\n\nLength / 01:57\nMusic / ARM (IOSYS)\nArrangement / Tomoko Shimo"
+    },
+    {
+      "entry_id": "87d4f4f6e93c162caaf22592777a5edcc287fcf3079ef588ef7fd83126dce21f",
+      "en": "Summer Vacation Homework"
+    },
+    {
+      "entry_id": "cf436144d5d64a755cab907a9cb3c4bf0c2d2a6b67a50c0c73b6dc9f39a02baa",
+      "en": "Story Event Boss Battle\n\nLength / 02:29\nMusic / Ren Tsukagoshi\nArrangement / Ren Tsukagoshi"
+    },
+    {
+      "entry_id": "9948248822877c657197ff5d7eadb7d5b75b690c22db8da88daddd41b6a7867c",
+      "en": "Character Song\n\nLength / 01:28\nVocals / [[G_F_1063]] (Chinami Hashimoto)\nLyrics / Yoshimi Yuno (IOSYS)\nMusic / ARM (IOSYS)\nArrangement / ARM (IOSYS)"
+    },
+    {
+      "entry_id": "923073c294a0d09a797131f6867746abae92069ba9c393cbb9199ca1b717d298",
+      "en": "Carmina Summer Live: Just a Moment!"
+    },
+    {
+      "entry_id": "eed2224a0b2203a803814fb2140294b03bc8263b95678a2fe261c95f1a0bc338",
+      "en": "Story Event Theme\n- \"Just a Moment!\" Arrangement -\n\nLength / 01:09\nMusic / Akihiko Yamaguchi\nArrangement / Shuhei Sekine (Cygames)"
+    },
+    {
+      "entry_id": "c5d6c53ebb7e53c5a71916eaa0e13143f82a8051817f205b3f5b9d88ef32ba72",
+      "en": "Story Event Boss Battle\n\nLength / 01:30\nMusic / Shiro Takeki\nArrangement / Shuhei Tsubota (TRYTONELABO)"
+    },
+    {
+      "entry_id": "34484913219960aa53076e578f295c95f8fc2261243c0a6eb6e86a645edbb4fd",
+      "en": "Just a Moment!"
+    },
+    {
+      "entry_id": "44a9520a5c9e9b11dbcf15730a3fe5865ffcbfa18646d498c220522c1a118766",
+      "en": "Character Song\n\nLength / 01:39\nVocals / [[G_F_1098]] (Yoko Hikasa)\n         [[G_F_1090]] (Ayaka Fukuhara)\n         [[G_F_1091]] (Ibuki Kido)\nLyrics / Ikumi Nomura (Cygames)\nMusic / Akihiko Yamaguchi\nArrangement / Akihiko Yamaguchi"
+    },
+    {
+      "entry_id": "80c51dc86495c5c51c16c0bedbea58f2b49e5c2e1f05a25be8f9127e93edcfac",
+      "en": "Shining Future (Battle Arrange Ver.)"
+    },
+    {
+      "entry_id": "6123f5fcf82ad65f396163709859a6251d4c21b400134e261065ed78c66a3a89",
+      "en": "Character Song\n- \"Shining Future\" Arrangement -\n\nLength / 01:55\nVocals / [[G_F_1098]] (Yoko Hikasa)\n         [[G_F_1090]] (Ayaka Fukuhara)\n         [[G_F_1091]] (Ibuki Kido)\nLyrics / Juri Shono\nMusic / Shiro Takeki\nArrangement / Shuhei Tsubota (TRYTONELABO)"
+    },
+    {
+      "entry_id": "b1694b355b05206e52b615ba6ac85f4bfe4fedf8a65987970b2f0b3576a9f9ed",
+      "en": "Shining Future (Battle Arrange Ver.)"
+    },
+    {
+      "entry_id": "31df6a0acd417e13e87e24d4c2155138a717a12f8ef316c2aeb7ef950d9ad089",
+      "en": "Story Event Theme\n- \"Narcistration♡\" Arrangement -\n\nLength / 01:55\nMusic / Takahiro Nishikiori\nArrangement / Hiroshi Nakamura"
+    },
+    {
+      "entry_id": "06bfe0302f72a0218bc04b683f8c455c731be309a541d6fe048b763a2ee5be26",
+      "en": "Story Event Boss Battle\n\nLength / 01:44\nMusic / Hayato Matsuo\nArrangement / Hayato Matsuo"
+    },
+    {
+      "entry_id": "8b43d994b35fe3d1891d63bf30a7aead9bef04af0919af406fb16b5e6153b0c5",
+      "en": "Character Song\n\nLength / 01:32\nVocals / [[G_M_1027]] (Naomi Oozora)\nLyrics / Manami (TRYTONELABO)\nMusic / Takahiro Nishikiori\nArrangement / Takahiro Nishikiori"
+    },
+    {
+      "entry_id": "218b0eb40e81bbac9cb6831a83dc913a25eb97e0068b7945461f2934067d45b0",
+      "en": "Legion War"
+    },
+    {
+      "entry_id": "d3e60e0257954e5d87453cb24c64c3579924b3bc9dbd5dba8f31a651d772ece2",
+      "en": "Legion War\n\nLength / 01:00\nMusic / Chiharu Nagato (Cygames)\nArrangement / Rina Tayama"
+    },
+    {
+      "entry_id": "67399f3c6cfbe4ff953b3d7af5609756c1fee1f6e479f3ecfdf1957483697106",
+      "en": "VS Rage Legion: Battle with [[G_M_1047]]"
+    },
+    {
+      "entry_id": "c360a04b6f6a7ba7d03438dc25939989d2370fd4788fed6c625fceb9d577a1da",
+      "en": "Legion War Boss Battle\n\nLength / 02:19\nMusic / Takaaki Nakagawa, Kan Irei (Cygames)\n         Chiharu Nagato (Cygames)\nArrangement / Takaaki Nakagawa"
+    },
+    {
+      "entry_id": "17a0526242d4fa457ce9577888b2a466fdd1c4ef7c39313eb76cc39cd493e180",
+      "en": "VS Rage Legion: Battle with [[G_M_1037]]"
+    },
+    {
+      "entry_id": "25360f69f3464e085536c0b04cf2b7304e155b8c135bfca1d3ff8aa8a1856740",
+      "en": "Legion War Boss Battle\n\nLength / 01:23\nMusic / Ren Tsukagoshi, Kan Irei (Cygames)\n         Chiharu Nagato (Cygames)\nArrangement / Ren Tsukagoshi"
+    }
+  ]
+}
