@@ -1,0 +1,194 @@
+{
+  "workpack_id": "minigames_Minigames_p11_g0003_5b8a224905af",
+  "binding_sha256": "5b8a224905af632066996acbf0d1284599443bc8c2b09d5e5697868ad87ab500",
+  "translations": [
+    {
+      "entry_id": "19f0f7f8b14e447abbf2e0df6ec971a6496a878bdd2b82b35434e8db8294c5f3",
+      "en": "[[G_F_1078]]'s Pudding"
+    },
+    {
+      "entry_id": "2d057ab1c717e88b045d3addffa262b59003f6293b09dae0a0db61185108f393",
+      "en": "I put in all the nostalgic flavors you told me about. But if you don't have any memories, how can you possibly know what nostalgia tastes like, nano?"
+    },
+    {
+      "entry_id": "5a4d82b9cbb5ec5611df45895e5264a3eaddcc5bb00ff6ac9851141968edd846",
+      "en": "Even [[G_F_1118]] has no memories from before becoming a ghost, but somehow this brings back a nostalgic feeling..."
+    },
+    {
+      "entry_id": "a9c2915ddac58807f13a58f913bece67777839aa1ebedb532222acb8d09ea33b",
+      "en": "Is your childhood friend... me?"
+    },
+    {
+      "entry_id": "4f82c35c76fe867fab53e85e808578aa81bcd950d6dc160a8d619d2bc020fb33",
+      "en": "Great"
+    },
+    {
+      "entry_id": "fcf05fd6cdffdc30b9a76f3acd3a52791ff445f45639baec457b30f06aecb284",
+      "en": "Slightly boosts jump for a medium duration (TP Gain Rate: Large)."
+    },
+    {
+      "entry_id": "24176668e9b372c6ce801084eb81135078ffd115bb9b7db9a2812d2cd38ae5c0",
+      "en": "Slightly boosts jump for a medium duration!"
+    },
+    {
+      "entry_id": "2a56f331029828d8dab63660f88e2544b9865885ce5fd311d6aa94c034b0c134",
+      "en": "[[G_F_1086]]'s Pudding"
+    },
+    {
+      "entry_id": "c20f283f23ddfafe9bcb55cfe24d71546aaae8aaabba64cb27112dd626ca9b08",
+      "en": "I got the recipe from a maid I happened to meet. Maids should know how to make pudding, right? So why do I have this uneasy feeling...?"
+    },
+    {
+      "entry_id": "b4e4ed0b6ecfadad12d883d2c73f1d3febdf6618c71a6aaac77e41ebdbc933ad",
+      "en": "Something's wrong. I've tripped three times since eating this pudding. [[G_F_1118]] is a ghost, so she shouldn't trip. Why is this happening...?"
+    },
+    {
+      "entry_id": "8db6d955377b1d66f45dbfd595daf12e5fc25198bdfe3330ca7bedcd89190853",
+      "en": "Eeeeeek! Nano~!"
+    },
+    {
+      "entry_id": "2b9257e98bfe27f67b550ab995079d05b6533c29863e9cbc616240a32d7e92ee",
+      "en": "Unstoppable"
+    },
+    {
+      "entry_id": "1393532db782c32fcfdce5afefdb2e574d7143aae54df5b6f3091f4e7589a346",
+      "en": "Deploys a barrier that prevents stat reductions for a long duration (TP Gain Rate: Extra Large)."
+    },
+    {
+      "entry_id": "a1a29a01fcd69ee98d84b96d499f6b7d0a5b4e14367cf838b3edb03c7ec66025",
+      "en": "Deploys a barrier that prevents stat reductions for a long duration!"
+    },
+    {
+      "entry_id": "b4205c02b891237ec221202cc116434f9d55744d0e0e621051e69f833223d037",
+      "en": "[[G_F_1073]]'s Pudding"
+    },
+    {
+      "entry_id": "eccdaf1e61f90a02e7b8a71c545ac995ceee57dcc0b6d452e7b96891add90f5f",
+      "en": "A timid child told me about it. It's a tiny, cute pudding that wobbles even when no one's touching it. It's unbelievably soft, nano."
+    },
+    {
+      "entry_id": "ff9ae3c0264f6c9075c8c434b3dc3faa63847c6e950da9c35a8603d2de43b618",
+      "en": "A little saltiness in the sweetness makes it addictive. If this pudding works hard, maybe it can become all sorts of delicious things, nano."
+    },
+    {
+      "entry_id": "edd1a7c9601c82c92d9900725d555553aa4f1190740285ac535fe124445e2068",
+      "en": "Saru ki de bare ya! Nano!"
+    },
+    {
+      "entry_id": "4dd852925aeb5ac3471101223ce2892e6904a5009cabdd4ffc3d2bfecd4c1613",
+      "en": "Charisma"
+    },
+    {
+      "entry_id": "a1625222fda59fa25efafad08ee9faf07517d0073623c3b812dfd95e236a8da8",
+      "en": "With each stack, slightly increases speed (TP Gain Rate: Extra Large)."
+    },
+    {
+      "entry_id": "023fb07704f59bf7f48b3f68402cc3904404e023fb3c3cc19fe58659fddc667a",
+      "en": "With each stack, slightly increases speed!"
+    },
+    {
+      "entry_id": "2143be3ce46cfa2d84f6abd814a20b2ddeb8b64f8a0469619f65f3b70e4fc68b",
+      "en": "[[G_F_1049]]'s Pudding"
+    },
+    {
+      "entry_id": "67c8b2fa1a7b0b7a756c12f89ac60a60aa53e5631e0ac9681aa51373f6a6970f",
+      "en": "I got the idea after looking at a teddy bear. It's small, but packed with sweetness—the kind of pudding that cheers you up, nano!"
+    },
+    {
+      "entry_id": "8b21fb50a7e490c0cfcc010ab0664e2701235998f570d7712d0aa1324780d995",
+      "en": "Having this pudding makes me feel like Onee-chan. If the pudding is in trouble, [[G_F_1118]] will protect it, nano!"
+    },
+    {
+      "entry_id": "2faa43f7627554f7f55b7d47f97e63b539d443a4c9beb4127862ab7da11ee1d6",
+      "en": "Pudding Full Swing! Nano~!"
+    },
+    {
+      "entry_id": "6fc6f86b9f0c431bd00257549d82eba7e56a5cefad5ebbcfbbccff31833301db",
+      "en": "All-Purpose"
+    },
+    {
+      "entry_id": "005b18296df2bcfd8a1ce662a3b4e0f88a33edb5a79b8e15033c6f8866697fdf",
+      "en": "With each stack, slightly reduces the opposing racers' speed (TP Gain Rate: Extra Large)."
+    },
+    {
+      "entry_id": "efdb6f501ff8a2d40e5e251408e861a9b3284ddf1cf53229c3be1ca43a2d207e",
+      "en": "With each stack, slightly slows the opposing racers!"
+    },
+    {
+      "entry_id": "0b5c70adfb60cae74902561691eb99e370ff6d7e70377ea2c8e48a8af4e4277f",
+      "en": "Maho's Pudding"
+    },
+    {
+      "entry_id": "f2b9dd19d09f545c7fa52a0274fcc180487bef4fbca835b6ad8509335222161c",
+      "en": "It's pudding fit for a princess from the Maho Maho Kingdom. Even monsters will fall head over heels for it, nano!"
+    },
+    {
+      "entry_id": "0de5f42b1dcc4f518973c7228791895285e691a7c7949ff32bf1ac038255f995",
+      "en": "Fairy-tale power is overflowing! I feel like I could even use magic on [[G_F_1118]] right now! Well then, let's go~ nano!"
+    },
+    {
+      "entry_id": "223d7a3487fc41accd36e01dda13026835090470885fbe73e3e6bf573b29e444",
+      "en": "Miracle Miyarin, Kururinpa~☆! Nano!"
+    },
+    {
+      "entry_id": "cdc2adc19201c0a62dc676433d34ce07f2b1b1890f18b19ad924fff4cd71eb0f",
+      "en": "New Generation"
+    },
+    {
+      "entry_id": "0d7e6cb62c550be02875d1efc938e7aa7361b88c14a5e07692d0af97767190a2",
+      "en": "Greatly boosts speed and jump for a long duration (TP Gain Rate: Medium)."
+    },
+    {
+      "entry_id": "019f85748960db248759cb2244144d82035227afe16481b3e54e6e1cf87ed7fe",
+      "en": "Greatly boosts speed and jump for a long duration!"
+    },
+    {
+      "entry_id": "8e6721fd51bfef46cd38bb9a1a1a028f3b6d51817257a7b56a1b9f9b77c5402e",
+      "en": "[[G_F_1105]]'s Pudding"
+    },
+    {
+      "entry_id": "a728875c401af84ccbd742231268c916c8ccdd9d94a5b9d58fc0a73660ce1d0d",
+      "en": "I wanted to make a cool pudding, so I went all out with wild ingredients. This is gonna be one hot pudding, nano!"
+    },
+    {
+      "entry_id": "36f5619d75eb621d3e9ae40c50aaa843202220827a1a56268e482aa66dada85b",
+      "en": "Uwooon! I feel like [[G_F_1118]] has gotten stronger! If there's ever a problem, [[G_F_1118]] will take care of everything, nano!"
+    },
+    {
+      "entry_id": "661778ac1b5cced38ac5ed99b42e38dcd44c38879696c6093b171c4dd069c841",
+      "en": "Wolfen Bite! Nano!"
+    },
+    {
+      "entry_id": "83d7b0f354671246edecd2a96ae0a7aad204875c2848e1a22992405ebde6b1d9",
+      "en": "Honorable"
+    },
+    {
+      "entry_id": "638cdd3dcda22df45c9fc53cae21d2888047c30b8581c547553423ef402617dc",
+      "en": "Briefly greatly reduces the leading opponent's speed (TP Gain Rate: Medium)."
+    },
+    {
+      "entry_id": "54b7e8032ad03dc497c398189990ffe9dc347f8f6354854021adb5ab112613f1",
+      "en": "[[G_F_1065]]'s Pudding"
+    },
+    {
+      "entry_id": "5854bc64ee94d3736c825c876e91953a4933f9eac66f463cfc0b503ddbffa01c",
+      "en": "I put in something like a bitter melon that grows abundantly in some country. Apparently it's a little bitter..."
+    },
+    {
+      "entry_id": "c1a1774720590ad413404ff6fe67d1110520a8c03aaa864f65e425c123b506ae",
+      "en": "One bite fills me with so much energy I can't stop! I'm in such a good mood, I'll even perform a dance for you, nano!"
+    },
+    {
+      "entry_id": "24a674d8d128331d7f998705f6bb5b94eb535c0a0361d9e4ae6f59bc0fa6b8bc",
+      "en": "Nankurunaisa~! Nano!"
+    },
+    {
+      "entry_id": "0e965408a14d28ddcffa943704d0f1d7cddb4a85d3c6710df6f88da66c513c62",
+      "en": "Standout"
+    },
+    {
+      "entry_id": "35a45f70625dcbeb3fcc812432b41b2b9e87aaca1a859b05ef891df537a1e53f",
+      "en": "Deploys a barrier that prevents stat reductions for a long duration (TP Gain Rate: Large)."
+    }
+  ]
+}
