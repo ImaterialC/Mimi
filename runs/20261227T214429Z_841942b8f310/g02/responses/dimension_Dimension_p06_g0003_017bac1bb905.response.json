@@ -1,0 +1,206 @@
+{
+  "workpack_id": "dimension_Dimension_p06_g0003_017bac1bb905",
+  "binding_sha256": "017bac1bb9050097715577ba47baeccd860aa0a2e85401730118af22475b6ee6",
+  "translations": [
+    {
+      "entry_id": "0f5ca59a5ba4f77230fc785ab4f53b506ecd491b0a63bcd37b00bac52cc3c6a8",
+      "en": "Clear Stormy Landosol H-3."
+    },
+    {
+      "entry_id": "933da1c7562914a35998578343290ab2d173da768819849c6568a6f26944f967",
+      "en": "Clear Stormy Landosol H-4."
+    },
+    {
+      "entry_id": "987ea5c6b2f412417b13b211674fbd7edeb8a6ac49eb09f9ed76697956684a91",
+      "en": "Clear Stormy Landosol H-5."
+    },
+    {
+      "entry_id": "2899ceb356e2617e55aa8a49b94c73ca508a122e05bf892ceca4f409695dc697",
+      "en": "Clear Stormy Landosol H-6."
+    },
+    {
+      "entry_id": "8004edb2754b446b41fe74e37514c20be2649e6e73bb9621bbc267e5acf1bfed",
+      "en": "Clear the Stormy Landosol Boss Battle (H)."
+    },
+    {
+      "entry_id": "72051707bcb6339cb012a71f37b4fce33053d77d7b0d8ba4af58d437ad7354ef",
+      "en": "Clear Stormy Landosol VH-1."
+    },
+    {
+      "entry_id": "ed9ba963b574b80b7894741dc8c325d6e046062966e7c5c865a877e48f0a76d1",
+      "en": "Clear Stormy Landosol VH-2."
+    },
+    {
+      "entry_id": "a78a2a44b4f3802dbe1b709e1c78cee24a43da06ce0bc61ca49a3ed127d82913",
+      "en": "Clear Stormy Landosol VH-3."
+    },
+    {
+      "entry_id": "0d7a283df1f34c6cf468ebf3c3a61da1d609decb57acb1036d33d1a455156c27",
+      "en": "Clear Stormy Landosol VH-4."
+    },
+    {
+      "entry_id": "94a8c81d784e372687489c5307cfc6e2fe4c2205807c65490ab96dcfab9ef41a",
+      "en": "Clear Stormy Landosol VH-5."
+    },
+    {
+      "entry_id": "fd3d1a0d56f7a6841dfcbd2f330672db12c2be4f24eca0427789317161532b01",
+      "en": "Clear Stormy Landosol VH-6."
+    },
+    {
+      "entry_id": "f3066d5a31c4019fdabf499366c0524fad32a9ec698a6e0d7991729f72121052",
+      "en": "Clear the Stormy Landosol Boss Battle (VH)."
+    },
+    {
+      "entry_id": "7c77e6bf7f8cd524f9d15c7fdbcda6204df32ab5d4126853d02f5696865e2265",
+      "en": "Clear the Stormy Landosol Boss Battle (HELL-1)."
+    },
+    {
+      "entry_id": "201a0ed463b59defc708fd80f8a8b9e0006971a4f453f2673193b94a2f24751f",
+      "en": "Clear the Stormy Landosol Boss Battle (HELL-2)."
+    },
+    {
+      "entry_id": "d2bac9f3a002a9bedfd51576ea474851db158105416f9d541afdac5705adc237",
+      "en": "Clear the Stormy Landosol Boss Battle (HELL-3)."
+    },
+    {
+      "entry_id": "4f02dcb85eb6f04ef6860179e53ec87735454c33b77662df2d5a5634f5783d93",
+      "en": "Craft 1 Sagittarius Bow Kaus Media (R)."
+    },
+    {
+      "entry_id": "123c3c92bba8e4d1e9357b1c4da4fea43e10c7e037887bd68b1bee28e5e1fa10",
+      "en": "Craft 1 Sagittarius Garb Alkarb (R)."
+    },
+    {
+      "entry_id": "dc8d57924e63bea9210c18a280494257372834ed5ffc70b122338e725a5cd038",
+      "en": "Craft 1 Sagittarius Ring Alnasl (R)."
+    },
+    {
+      "entry_id": "2b2c0681997ca51b7c808cdf4d755e6fa13c4c380abd706912bdf2bbf77fbfbf",
+      "en": "Craft 1 Sagittarius Bow Kaus Media."
+    },
+    {
+      "entry_id": "a26ff8f8a2703de1d680b5c736d7fa0466c9e22d59c4f12950a0ea0707d55ce0",
+      "en": "Craft 1 Sagittarius Garb Alkarb."
+    },
+    {
+      "entry_id": "219e083233dad156f81e9df4c5c976df3cd9a01b6228ec38d57030d83cd07231",
+      "en": "Craft 1 Sagittarius Ring Alnasl."
+    },
+    {
+      "entry_id": "bf2e5abad168fe6b6737cd624c87304061089cec8515bf29451b7dba766b57b3",
+      "en": "Equip at least 1 piece of Sagittarius EX Gear and clear a quest in Stormy Landosol."
+    },
+    {
+      "entry_id": "826b379741b17f161b68ff3da37f7b7292a76d61aa2d8e556a5dbc0cf0ee3282",
+      "en": "Equip at least 3 pieces of Sagittarius EX Gear and clear a quest in Stormy Landosol."
+    },
+    {
+      "entry_id": "f51eb2bc538cd28fe2ff91f319686e128da12e64dc1ca5ba118e982d57c0a6a8",
+      "en": "Equip at least 5 pieces of Sagittarius EX Gear and clear a quest in Stormy Landosol."
+    },
+    {
+      "entry_id": "f18ddc262e32677d11b2896f8cde62f8289cc3ecca09f190f7933d956ca5f16f",
+      "en": "Equip at least 10 pieces of Sagittarius EX Gear and clear a quest in Stormy Landosol."
+    },
+    {
+      "entry_id": "ebc818bb6475228dc8561dd2490ac616ca302b8f2f5180874c03e351416ea5bd",
+      "en": "Equip 15 pieces of Sagittarius EX Gear and clear a quest in Stormy Landosol."
+    },
+    {
+      "entry_id": "d7dee7fac920bbda4cc84d5b59a6379fe254eef46efcca0d64f6fd78938cb4d1",
+      "en": "Clear a quest in Stormy Landosol 1 time."
+    },
+    {
+      "entry_id": "f06add3dcff5997245438ac430295d4e6f6b977c779ebb29f7e76274c04e7da7",
+      "en": "Clear a quest in Stormy Landosol 5 times."
+    },
+    {
+      "entry_id": "a26bbf1c01c630e4452c33574d315c87450d0d201697ce106e16f412f48cdc1d",
+      "en": "Clear a quest in Stormy Landosol 10 times."
+    },
+    {
+      "entry_id": "10458bd3a0f2f242acfc103a6e33e29810ad64650f04884c07db5877ad4dfde7",
+      "en": "Clear a quest in Stormy Landosol 20 times."
+    },
+    {
+      "entry_id": "a99812c16b0b95a1f9db3c5c119f220d4437bf47b64478d624cdf5a208699229",
+      "en": "Clear a quest in Stormy Landosol 30 times."
+    },
+    {
+      "entry_id": "40c9e4a702b14e3dded82ec47857d81e18910bf09fd6dd002335530755ad1783",
+      "en": "Clear a quest in Stormy Landosol 40 times."
+    },
+    {
+      "entry_id": "363a9f0bacbfaf3c86c71860f9833d90dc30114171586ec5f9b528da5b51a1a5",
+      "en": "Clear a quest in Stormy Landosol 50 times."
+    },
+    {
+      "entry_id": "30cdf37fdaef54822c852152e94462b9cadc847ddb521d5104117a74f05087d9",
+      "en": "Clear a quest in Stormy Landosol 100 times."
+    },
+    {
+      "entry_id": "9606cf5dcf384ae6f86baae882bfd088cbf93ca0ecdccb58ab6d35454c94d662",
+      "en": "Clear a quest in Stormy Landosol 150 times."
+    },
+    {
+      "entry_id": "53992187b162967134cb63bd69c4a48329665515e345d3672f73e59383fc2093",
+      "en": "Clear a quest in Stormy Landosol 300 times."
+    },
+    {
+      "entry_id": "08d1f24f405681b1be34ff1c0658fea3faa790164ae64383942fc671eec4d9ed",
+      "en": "Clear a quest in Stormy Landosol 500 times."
+    },
+    {
+      "entry_id": "2d3c0aa697853b5d33e0cb28eba67a427787da5937b7ec4eceacabee3ba54dfd",
+      "en": "Skip a quest in Stormy Landosol 10 times."
+    },
+    {
+      "entry_id": "a03d8ae3787dd56f37c2049681cb959069e17a86e21eb233f7133705fbdcfdf7",
+      "en": "Skip a quest in Stormy Landosol 20 times."
+    },
+    {
+      "entry_id": "89d04fd17e58567ba98ac719ed9fef5d53bdf92d92651655cef5573fa672d407",
+      "en": "Skip a quest in Stormy Landosol 30 times."
+    },
+    {
+      "entry_id": "ee49f5bf314935dcaaed395eb2e7e7a4ab9bbefaec71cf7263b6a73d6efcacce",
+      "en": "Skip a quest in Stormy Landosol 40 times."
+    },
+    {
+      "entry_id": "891405ed501d5d48f13d0e4ceac00ec40a8e47ed5cc8ca6cd8db3921f372349f",
+      "en": "Skip a quest in Stormy Landosol 50 times."
+    },
+    {
+      "entry_id": "2de4720d830b26eb4f2bb8601423d995a1f2b3e9782062fc8c0f15157fbc99e7",
+      "en": "Skip a quest in Stormy Landosol 60 times."
+    },
+    {
+      "entry_id": "b5d7a48871286e8ad7c24d62fb536efca5668369d8301b4605b3e4a21a582ea8",
+      "en": "Skip a quest in Stormy Landosol 70 times."
+    },
+    {
+      "entry_id": "82126c0d8a52c0f1de08ed33fd5cbf72e561bd81e9d7a44a9b45b13397dcc7c8",
+      "en": "Skip a quest in Stormy Landosol 80 times."
+    },
+    {
+      "entry_id": "2c04a00683ec420173e8240db4191f365fa7b69885ea0a2cb5a7d6d159a3526c",
+      "en": "Skip a quest in Stormy Landosol 90 times."
+    },
+    {
+      "entry_id": "a71934a6f56c1c5bae20bf3097bd58ff7b1a64f954af06a0ed8d15493b270002",
+      "en": "Skip a quest in Stormy Landosol 100 times."
+    },
+    {
+      "entry_id": "f5b13cbf7a3b462c55d15702c8834328c96f10d6d8c741fbfae274445c3a2082",
+      "en": "Clear the Stormy Landosol Boss Battle (N) with a five-member Fire-element party."
+    },
+    {
+      "entry_id": "95fa01bf6a4223b0067154b14f1b099ef7e33d335af4606c12e81491db8244cc",
+      "en": "Clear the Stormy Landosol Boss Battle (N) with a five-member Water-element party."
+    },
+    {
+      "entry_id": "92f2bf09c3070267ae7b3b983f4e71d5eedd30e0ce0c701948ce22516e6b44fa",
+      "en": "Clear the Stormy Landosol Boss Battle (N) with a five-member Wind-element party."
+    }
+  ]
+}
