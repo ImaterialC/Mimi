@@ -1,0 +1,206 @@
+{
+  "workpack_id": "equipment_Equipment_p10_g0003_a6b7814f7fc4",
+  "binding_sha256": "a6b7814f7fc4c3322c364ff3eb9beb0d99a5733649c6cdb0e11ccaf84e52ca69",
+  "translations": [
+    {
+      "entry_id": "d31dc27b9e4c64360619d20bd641318baad20ad25acbb8ba6249b443c85c4bda",
+      "en": "Tsurube-Otoshi Warhammer"
+    },
+    {
+      "entry_id": "a15983478188c24418f20c88d5aed151168f2671f1289c631d455ce4213964f9",
+      "en": "A massive hammer crafted by a Togoku artisan who encountered Landosol's culture. Its head, carved from a sacred tree, becomes light when swung upward and heavy when brought down."
+    },
+    {
+      "entry_id": "cb91596723cb6124abbe438bb816b6a7648753423ff69b97c9b69ad68a1e56b7",
+      "en": "Demon's Core Wand"
+    },
+    {
+      "entry_id": "b68a1d2e6bc6751601e1dd1ea929a12f9224135362441aebd04937bc355e04fc",
+      "en": "A cursed wand washed ashore from another world known as the Demon Realm. Crystallized magical energy, impossible to refine in this world, pours into it without regard for the wielder's capacity."
+    },
+    {
+      "entry_id": "cdb10a05446c2dff08f47665288be0e5d6ef29c444afba81efde622359a7373e",
+      "en": "Pelle à Tarte"
+    },
+    {
+      "entry_id": "a8484c23f4b54fbe446e5252ad0bc7617274dcff4f0eb9a06c2848b3309a6a23",
+      "en": "A cake server once used by the famed culinary brigade. It has excellent magical conductivity and was said to deliver destruction or sweets unfailingly to its intended target."
+    },
+    {
+      "entry_id": "4657d9d14abf3ad13e37835dfee54f43ad0fe71f8fb5b83600af088ce3a84f8d",
+      "en": "Steering Wheel Staff"
+    },
+    {
+      "entry_id": "312ebe06142ff9a8b33c6bde0d9d08f239f2611e45d27c35c8f8ff86f235f9e6",
+      "en": "A staff carried by the artillery crew of an expedition fleet bound for an unknown continent. By using magic to share senses with the ship, its wielder can execute precise naval bombardments."
+    },
+    {
+      "entry_id": "3cd8dde59b725c8db670e68117a2ceb5dc1134869efe5ed173d30c3771ac24df",
+      "en": "Ginkgo Staff: Silver Heaven"
+    },
+    {
+      "entry_id": "289b7a9ea2b3287e8017b294c5ce744f0b32337201a06d0f892d08343cf9e3c4",
+      "en": "A priest's staff crafted by a Togoku artisan who encountered Landosol's culture. Carved from an ancient ginkgo tree over a thousand years old, it conceals powerful purifying and demon-banishing power."
+    },
+    {
+      "entry_id": "0066681c68892130176d93faadbd04b783eadb131ecf45a34c28a63bee1bf982",
+      "en": "Rod of the Demon's Heart"
+    },
+    {
+      "entry_id": "f11cd4f61aa145d1c11b4cac12678f910b6f68f109a6c37c802202e11da76228",
+      "en": "A staff washed ashore from another world known as the Demon Realm. It is engraved with what seems to be the name of a higher being, impossible to decipher in this world, and imbued with unidentified sorcery."
+    },
+    {
+      "entry_id": "ade671f964ecb9f765f6a8edabd72a5591ddad7e291f654fde41c7a89a84934c",
+      "en": "Magical Ladle Staff"
+    },
+    {
+      "entry_id": "549f986da9593e69a3b3524cc643acb4939b627f09db50581a09d10e1897aa01",
+      "en": "A ladle once used by the famed culinary brigade. Its power to scoop up anything brought healing even to the battlefield, saving countless customers and comrades."
+    },
+    {
+      "entry_id": "e9a0fe4f8fd1b4c735fb9e10151ad70620e24e57373941ab807f00b5877beca0",
+      "en": "Seabird Floater"
+    },
+    {
+      "entry_id": "b4c4c2fe7cc4f4f95b6b11b845087592759069f973e769b83492de48527c98b7",
+      "en": "A lifebuoy carried by the rescue crew of an expedition fleet bound for an unknown continent. As though guided by its own will, it reaches those in need and protects them from danger."
+    },
+    {
+      "entry_id": "88cfad52cf1410b2363898785c18e5b7d8f2ff63b676e173cc1f06e5cc8e274f",
+      "en": "Maple Shrine Maiden's Hanging Branch"
+    },
+    {
+      "entry_id": "968f8ef6c0300f976c70ab8c850fc3182ee7b25d584dc2461f4f866e21e8f437",
+      "en": "A sacred offering wand crafted by a Togoku artisan who encountered Landosol's culture. Its rows of paper streamers are living weeping maple leaves, part of a sacred tree overflowing with vitality."
+    },
+    {
+      "entry_id": "bb4f4c3bdbc1d9e5ec7965b6e82bf50e37b61823d57c09afb4bbe2b98f55f851",
+      "en": "Apron Light Mail"
+    },
+    {
+      "entry_id": "0707d647e3d5815bc86bd88e74e0ae36f5adece6f028924b92002bde2f2ec463",
+      "en": "Standard-issue light armor of the famed culinary brigade. It has been precisely tailored so that its wearer can deliver the best cooking performance anytime, anywhere."
+    },
+    {
+      "entry_id": "b636a76d93fe532fce346325b7f945b518fb23d64c2ba0a12e0fe86d350ad93e",
+      "en": "Light Sailor Cloth"
+    },
+    {
+      "entry_id": "bc0ab2e9faf40a32b2cc1a6d9d518b6611104bf306ce185f209b341aa08cb1c0",
+      "en": "The uniform of brave sailors in an expedition fleet bound for an unknown continent. Made with the latest technology and finest materials so they can move freely even in harsh conditions."
+    },
+    {
+      "entry_id": "630870f9a3b5703af9fdc315e3053ae82b5f849e9193c48ea3e848a732928763",
+      "en": "Love-Tinted Autumn Maple"
+    },
+    {
+      "entry_id": "5dbe3e05d735bfa7cc45cb69b60cea9847edeadd3f6b171a6f27f858b15e5ffc",
+      "en": "A furisode crafted by a Togoku artisan who encountered Landosol's culture. Designed to maximize ease of movement, its dyed maple leaves dance and confound enemies like swirling autumn foliage."
+    },
+    {
+      "entry_id": "4a8ccdee826e563b16af8c1745eeecb450639e7d98b4fbd2a24694b4bbe8c74e",
+      "en": "Armor of Power"
+    },
+    {
+      "entry_id": "9e2dea5f69cc9ac4ec17a8aada0fe11e0b038079896e852bd3bb524e401f80b4",
+      "en": "Armor once worn by warriors sent from the heavens. The blessing of its dazzling light draws out the wearer's latent abilities and grants them the power of a hero celebrated in myth."
+    },
+    {
+      "entry_id": "90c0dd08b183ecd2680e39ad5467cad65b5e6da5ba59b28c0fbc85e605d9adc0",
+      "en": "Armor de Tablier"
+    },
+    {
+      "entry_id": "96d71cd03c0b33e666ba4f30bb393315b4232ec4df7996cce0149037eb7a082b",
+      "en": "Standard-issue heavy armor of the famed culinary brigade. Its defense and stability let the wearer cook anywhere, anytime, as comfortably as if they were in a kitchen."
+    },
+    {
+      "entry_id": "9a4de33ec7d51245e35243b7fe4b9213add8d4fea53406a9ffeb42f97efec0db",
+      "en": "Heavy Mariner Cloth"
+    },
+    {
+      "entry_id": "7bf24d34749a84a9418b406f75d690dd8e9de9cd44f6a591e6348435c26aaacc",
+      "en": "The uniform of the valiant deckhands of an expedition fleet bound for an unknown continent. Though heavily armored to protect their ship and comrades, it still allows them to swim while fully dressed."
+    },
+    {
+      "entry_id": "05aeba3fac86ceea7f6ced89ad845136a1929fac18e55507652044e2258df351",
+      "en": "Karakurenai Princess-Generals' Heavy Armor"
+    },
+    {
+      "entry_id": "1da57f165a411018d0328292b4a65725339a7d4c4d66895248fc2d6b3649a659",
+      "en": "A samurai armor suit crafted by a Togoku artisan who encountered Landosol's culture. Its imposing design balances ruggedness with splendor, making even its foes bow their heads like falling leaves."
+    },
+    {
+      "entry_id": "11a6744f72ac397f3ef33bc614748ef6e73cbbbc5a91d77acca105fcb4750d68",
+      "en": "Mail of Virtue"
+    },
+    {
+      "entry_id": "cf8f86408d8a15abd22f09f7de5dc6b8f465cef741d62b982e702eefc636efd6",
+      "en": "Heavy armor once worn by warriors sent from the heavens. It bears a powerful blessing of light, and those with evil hearts are said to be unable even to approach it."
+    },
+    {
+      "entry_id": "3e6ca8de871a5ce473efcb84073c43a4e45d275c54338650ea90a1c158420301",
+      "en": "Veteran Chef Cloth"
+    },
+    {
+      "entry_id": "b264dd3041d8a72b18bfffb4786c39fb9b6d3a2b788147b13463520c58f8f70f",
+      "en": "The uniform of the famed culinary brigade. Its artisan-crafted functionality allows for delicate cooking anywhere, anytime, as though the wearer were in a kitchen."
+    },
+    {
+      "entry_id": "90b812c5e70dd6495c8af2203cc72712425e6afd010f35773b9914813fcfb278",
+      "en": "Autumn Wind Rending Attire: Crimson"
+    },
+    {
+      "entry_id": "44f64c461120c2419fb69c77d454b7785acede36ffe53fa27a7714bcb72b159a",
+      "en": "An outfit crafted by a Togoku artisan who encountered Landosol's culture. Specially designed to enhance agility, it leaves enemies seeing only afterimages like swirling autumn leaves."
+    },
+    {
+      "entry_id": "2cdc2b9a0cb72214564d4514eef6bfa528b5910b70915cc7161baba19aed1c61",
+      "en": "Professional Waitress Apron"
+    },
+    {
+      "entry_id": "7eea0d6d6e750ece78cb749b76c6b0494db751f0d6bf95cf3b513f0146553a06",
+      "en": "A uniform of the famed culinary brigade. Its charming, elegant appearance is said to instill in its wearer a spirit of hospitality that never falters, anytime, anywhere."
+    },
+    {
+      "entry_id": "fd59a704764c085c34b1a92e9142a130a4286e09749a5e546810cb4839926c82",
+      "en": "Sea Navigator Cloth"
+    },
+    {
+      "entry_id": "dafe941314ef56f50dfd377faa8505adc0fbb4f25de8ceade637960ff64c307c",
+      "en": "The uniform of the officers who serve as the brains of an expedition fleet bound for an unknown continent. It does not greatly improve mobility, but its vivid colors let them inspire comrades even from the rear."
+    },
+    {
+      "entry_id": "67c01df9db39fb52b6d3c80d95d24248e2dbc362460de8543dbb8d351d919ab3",
+      "en": "Princess Sorcerer's Autumn Grass Attire"
+    },
+    {
+      "entry_id": "1f70ccfcbc27bd4341b26a11ace79e76cdf7502ee77502bdd8d4c63274012cf2",
+      "en": "A ceremonial robe crafted by a Togoku artisan who encountered Landosol's culture. Based on formal attire and adapted in the Togoku style, it combines elegance with practicality."
+    },
+    {
+      "entry_id": "cf0763c46e5e3d025d180acdd04bc335990236f5ed9bdafec794beaf9e9d513f",
+      "en": "Robe of Dominion"
+    },
+    {
+      "entry_id": "cf792218344113085ca954b6c7bb8a069137d33e6ac446bdb6f9c86c789695ef",
+      "en": "A robe once worn by warriors sent from the heavens. The wings on its back absorb the surrounding magic and grant its wearer infinite power as an agent of the gods."
+    },
+    {
+      "entry_id": "ee05301a90e93eaa80b06cb23c3bdf4fcab92590cf8795bff6df5799a4002f61",
+      "en": "High Shield Saucer"
+    },
+    {
+      "entry_id": "ea5589b589d72af066e849047ec91f6ffd23e75774f711fb4192becc2e03166c",
+      "en": "Standard-issue light serving-tray shield of the famed culinary brigade. Its unwavering, elegant white sheen deflects every attack and handles every order, anytime, anywhere."
+    },
+    {
+      "entry_id": "8901b588444655f9eca7a7dfb7d344f4c70b3a7266c61bee619b92574b7b82c6",
+      "en": "Escudo de Volante"
+    },
+    {
+      "entry_id": "91c30e3f15b3565faf3ef96d6cbcd7092976384ca355683544c60e43e245d1a0",
+      "en": "A massive shield used by the masterful helmsmen of an expedition fleet bound for an unknown continent. Its extraordinary strength makes it a fine substitute if the ship's steering wheel is damaged."
+    }
+  ]
+}
