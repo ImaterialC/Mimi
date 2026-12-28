@@ -1,0 +1,206 @@
+{
+  "workpack_id": "exequipment_ExEquipment_p04_g0003_a25d2f5b597f",
+  "binding_sha256": "a25d2f5b597f65066a45fbd6ebfb822b210aa6225c4bfaa840a7376dbf808849",
+  "translations": [
+    {
+      "entry_id": "ae6268f03e1096729f5be7266e38ff0f97a38c3b56f7a3f5bdab47abc4d0c119",
+      "en": "Lunin Surp"
+    },
+    {
+      "entry_id": "107edbfdef632c37c3f1cdede4f62135747ad24acac4cec116592124bcf5a41c",
+      "en": "An axe worthy of a true hero who continued bold\nattacks on every battlefield. Its assault, imbued with\nunshakable courage, inspires wavering allies and leads\nthem to unparalleled victories."
+    },
+    {
+      "entry_id": "b941ef3b9d15e6e8a70cb2020f2111032ba1469c800ca1c1f372065e0738b169",
+      "en": "Wood Bow"
+    },
+    {
+      "entry_id": "ba29066dffcefa6cedd909bb6abee75c0ccd17d82611ca653adc653e0033274e",
+      "en": "A simple bow carved from wood. Lightweight and easy\nto draw, it is ideal for those just starting to learn\narchery."
+    },
+    {
+      "entry_id": "7b895ffb1043b19761d8b884e2bbf09e81a1dbd8f63bc453b76a57e1f39df241",
+      "en": "Composite Bow"
+    },
+    {
+      "entry_id": "4db133570a415c37d1bba8e260535b581750131768392ff278b5402f038fb68b",
+      "en": "A composite bow made from animal bone and iron.\nIts strength and elasticity are ideally balanced for\na bow, ensuring stable performance for any wielder."
+    },
+    {
+      "entry_id": "0ca1a9b3da63775e7c231b07cfbc06626ffca0aacd8c2cf9521c0b29576b2658",
+      "en": "Iron Crossbow"
+    },
+    {
+      "entry_id": "aec1dc33cfdc0b3ad372f98d385d33d9d92a1b1b57c8603f90b3c6194cc62b8b",
+      "en": "An iron crossbow mass-produced for the army. Its aim\nis steady and reliable, making it popular with everyone\nfrom new recruits to seasoned veterans."
+    },
+    {
+      "entry_id": "7b43985f6c2e1dfdaa30349a28af997c9efaca7eb97d037af25014481ce907f2",
+      "en": "Harp Bow"
+    },
+    {
+      "entry_id": "be2bc4a3c205b0eab66ff21624955f8a67ade86e2c001a5424e08ee1b046b499",
+      "en": "A special bow with multiple strings. It can not only\nloose arrows but also play music, and its melodies\nstir the fighting spirit of those who hear them."
+    },
+    {
+      "entry_id": "f4c95828140a06e17f8b81794bf6cd2c62042bb033fef78415b6b4dd153f974e",
+      "en": "[Clan] Wish of the Archer"
+    },
+    {
+      "entry_id": "ea6fa1293c177494c4f2286dfeb31075a95fa9c7d00765d77f51d8c9c1ee4afd",
+      "en": "A bow crafted with care from iridescent ore.\nThe more deeply its wielder cares for others, the more\npower the ore gains, allowing them to loose a more\naccurate arrow."
+    },
+    {
+      "entry_id": "adc67574e75b19063e609e764784dcebcae46bf46d9bd86db5d5e0c9848d1f6a",
+      "en": "White Steed War Bow"
+    },
+    {
+      "entry_id": "eeed4a01d3cd7781cafcfe53c87c0efea751641bde69ef46febfb61c94a78bbf",
+      "en": "A war bow reminiscent of a valiant white steed.\nCustom-made for knights skilled in mounted combat, it\nis designed for drawing the bowstring swiftly."
+    },
+    {
+      "entry_id": "fa82572f979712ba245c9f52d7df0876ea044611db71d0d313b9afdbc1e94fe6",
+      "en": "Greenwood"
+    },
+    {
+      "entry_id": "69ed29cc57691b61993dd431499d765ae7a3c9bee382e3631a953773ecad5be3",
+      "en": "A crossbow once wielded by a righteous bandit who made\na forest their hideout. Its arrows never lose sight of\ntheir mark, no matter how deep the forest."
+    },
+    {
+      "entry_id": "e1f8c585f7bbee1114ad24ff79867159fd42ea2bf309e30d56b1b056ee20ddbc",
+      "en": "Golden Sound"
+    },
+    {
+      "entry_id": "04acf344819fb558a4a2527d98df3eff5a7f09fc9ec6ba260a6d64d9b1f6f502",
+      "en": "A multi-stringed bow made lavishly with pure gold.\nIts melodies are praised as being worth their weight\nin gold, inspiring every soldier on the battlefield."
+    },
+    {
+      "entry_id": "a8fc88769efd1d82274d4d21d26124afe8bb86171995eac970bae721c9e13965",
+      "en": "[Clan] Hope of the Archer"
+    },
+    {
+      "entry_id": "9f7ecca9ab440dd40eb21fb07fb1f0915b2bc0e1ac0ef6337633fa195eaf4bda",
+      "en": "A bow crafted with painstaking care from iridescent\nore by a master artisan. It imbues the bowstring with\nthe power of bonds, letting it loose a deadly arrow\nthat pierces any armor."
+    },
+    {
+      "entry_id": "b36dc816b90259218563b54fb40c5b8210c35d78188d34631434cd5a97e93aa7",
+      "en": "Gale Bow Whirlwind"
+    },
+    {
+      "entry_id": "e4bb0f813167ffea1edcb9d42eb389f74b3e5d2ac041162c133dbc331a4ead82",
+      "en": "A magical bow crafted from the finest of ancient\nelven magic. Borrowing the power of wind spirits, it\nfires arrows that mow down trees and gouge the earth."
+    },
+    {
+      "entry_id": "a74ff8bb879e4be88c57d588d7142f4c83128a815a2168516cda2900f85d4234",
+      "en": "World Tree Vine Bow Magna"
+    },
+    {
+      "entry_id": "d980e09fdd522d3f9cfca7a89d1e9003eb58a2fe6995e61b6382454885436772",
+      "en": "A bow entrusted by the World Tree of Genesis to a\nsingle skyfarer. It devours the prey it pierces as\nnourishment, and its flower blooms quietly even beneath\nan unfamiliar sky."
+    },
+    {
+      "entry_id": "c927dba820bf9bd8f5e33b699ba0c0123c3ca54fbf37876ec9fe6dc95308aaf6",
+      "en": "Overlord's Divine Bow Amanomakakoyumi"
+    },
+    {
+      "entry_id": "0331a8452b5343426707814bcbd9317296ef7a4e0f87a7fa0ca5d1a5d1f961f2",
+      "en": "A bow bestowed upon a hero who shattered the echoes\nof [[G_M_1041]]. Imprisoned in hell, the divine fox\ncontinues meditating until it recognizes the boundary\nbetween its swelling ego and the world."
+    },
+    {
+      "entry_id": "a1db08150861bfe62144d5180e57476279468542b3dc371b789063ebbf04baf9",
+      "en": "Centaur Bow Caus Media 《R》"
+    },
+    {
+      "entry_id": "c1c370c8d92fe8b04391ae16526383bbd4bf681a4f69a86c37f4b423640734d0",
+      "en": "A [Replica] greatbow that faintly bears the authority\nof the Star-Beast Princess. It holds power rooted in\nthe far reaches of outer space and reveals its true\npotential within Sagittarius's domain."
+    },
+    {
+      "entry_id": "b0c72e66f6194bec8c6c003ca081d70b0365f4593e2d42ebda50024afce555ce",
+      "en": "Centaur Bow Caus Media"
+    },
+    {
+      "entry_id": "b8c26ed4721ed0b7e14debdfd5813009c9231650913ad1f53efccc01e2febee6",
+      "en": "An [Origin] greatbow that bears part of the authority\nof the Star-Beast Princess. It holds power rooted in\nthe far reaches of outer space and reveals its true\npotential within Sagittarius's domain."
+    },
+    {
+      "entry_id": "48ecd3424ebe2f40f7c9ecea816fafe5a673faf9a45a13fea58c515df18e5016",
+      "en": "Mia Imicerinos"
+    },
+    {
+      "entry_id": "a9c26d84a2115b3ddb57185c2e56220c00409b3a9cd3b3652f2bdc0de3533d0c",
+      "en": "A bow worthy of a true hero with keen insight who sees\nthrough the truth of all things. Its arrows, wrapped\nin an overwhelming gale, pierce every scheme aimed at\nbringing harm to allies."
+    },
+    {
+      "entry_id": "76ef6e2bec6792996c07f800d9d6aed7b964468105288dbea439079711faafc7",
+      "en": "Stone Knuckles"
+    },
+    {
+      "entry_id": "b31baf5665782edae26f36a51cd45b25d8e2ba26e2ec2e3e5368e3614618486e",
+      "en": "Gloves fitted with several sharp stones for brawling.\nOriginally used by ruffians in fights, they pack a\nsurprisingly formidable punch."
+    },
+    {
+      "entry_id": "e23009eeae00f4e04d3148b944795c006ffdf573ceb9cfd5b5c9347e53b67fff",
+      "en": "Hand Guards"
+    },
+    {
+      "entry_id": "ff90dd82ef53e8b8ea8a7a9b59fdaf0f6849fa2e0af8b416f4d8abae56fca257",
+      "en": "A gauntlet worn mainly by soldiers and knights.\nCarefully crafted to preserve finger mobility, it\nallows the wearer to swing weapons without hindrance."
+    },
+    {
+      "entry_id": "e041e960c7753af8071a55c6a60a2cbf86f4db806e9a7ba9d711a93c5b53985b",
+      "en": "Iron Claws"
+    },
+    {
+      "entry_id": "c0fe32882377a3fa78a77e94ee8c2694d289dea4aae653fd6dd994dd0c66de30",
+      "en": "An iron claw designed to inflict lacerations.\nBy combining fist and blade, it lets the wielder strike\nwith slashing attacks as naturally as throwing punches."
+    },
+    {
+      "entry_id": "7f6d17ad5243b3270664b7197ee105f790048d084ad9327afff2b2698a15af40",
+      "en": "Bronze Gauntlets"
+    },
+    {
+      "entry_id": "b112cf5f585b4fa95e4548629f85549a5fb572e56c40bdaccf79dfe87d063af4",
+      "en": "A gauntlet made mainly of copper. Its resistance to\ncorrosion makes it more useful than iron ones in\ndamp environments."
+    },
+    {
+      "entry_id": "097992787f6eebd79aba68843987fac41a526676ac77c8b48fa901c47886291b",
+      "en": "[Clan] Will of the Grappler"
+    },
+    {
+      "entry_id": "e8aa7422e254ea3390fd23b11820ea7e4b984b96e4ef27a087888e10e50cb702",
+      "en": "A gauntlet crafted with care from iridescent ore.\nThe more deeply its wielder cares for others, the more\npower the ore gains, empowering punches that overcome\nany hardship."
+    },
+    {
+      "entry_id": "1597572b69b183016dbd5b9e40f35d7e789efa019f3256f71f0c1cc29b58afa2",
+      "en": "Cruel Knuckles"
+    },
+    {
+      "entry_id": "7d4c66c5fe994d54b5b84edd92a7546b8469dabd5e976b4ffc8b385ff2e7af13",
+      "en": "A gauntlet once worn by a general who committed\ncountless atrocities. Its studs increase the force\nof a punch and can easily shatter lesser armor."
+    },
+    {
+      "entry_id": "ec47d7156b6e39ccf1c942693e9b848a67374aebbf483d56ae170f8dd77fd309",
+      "en": "Demon Hand"
+    },
+    {
+      "entry_id": "0bd382280f7f0b4738ad553d79a81e745f8984607cfa8cb51fa5a6442a38f152",
+      "en": "A wickedly enchanted iron claw. It slices through\narmor with ease and inflicts certain death, earning\nit the name 'the devil's beckoning hand.'"
+    },
+    {
+      "entry_id": "ad4f54a432775283a5e7a4d67fbfe0088e09e65e87c36836102491407a3e8881",
+      "en": "Superior Gauntlets"
+    },
+    {
+      "entry_id": "f7b5732545c047561f367aecf958d113d31605f33037d5a834596dab09ec410f",
+      "en": "A custom-made gauntlet commissioned by a nobleman\nfor war. It specializes in parrying slashes and is\nsturdy enough to snap a blade brought down upon it."
+    },
+    {
+      "entry_id": "dc261f4bd8c3c31926e6dd45c7b09a118426654718e8bcc69af0fe9d0ffda705",
+      "en": "[Clan] Brave of the Grappler"
+    },
+    {
+      "entry_id": "f8080f169edf9d582a1dfcd3511a6b72f8f49c6d3252b2b86c73d9df0743e485",
+      "en": "A gauntlet crafted with painstaking care from\niridescent ore by a master artisan. The bonds between\npeople empower its punches to fly faster than sound\nand smash their foes."
+    }
+  ]
+}
