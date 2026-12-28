@@ -1,0 +1,206 @@
+{
+  "workpack_id": "equipment_Equipment_p04_g0003_f8196a1cfd9d",
+  "binding_sha256": "f8196a1cfd9d202073cd7fdaa72001e12827378029489ac417f9b6153be37285",
+  "translations": [
+    {
+      "entry_id": "d9ffedc8467efee7a5b25a4778480846efed8bdf6c6d46a817b74d727f84fcce",
+      "en": "Twilight Cherry Shadowblade"
+    },
+    {
+      "entry_id": "c6bfc257ccc9c9bf8430f2ee49348b44a4ff80c841b31401bad930f99ed13412",
+      "en": "A sword inlaid with special cherry-blossom petals said to have been offered to the spirit of dusk. Its light-absorbing blade conceals the path of each slash, delivering a deadly strike."
+    },
+    {
+      "entry_id": "b1cd7b2bb015fc3f4d2c9637e55c0a9de2595a217bf5c6fc14cd1f1f3e54857c",
+      "en": "Orca Sword"
+    },
+    {
+      "entry_id": "c4c27b71d9eb9fbb7489fc89f293b2b49c510ae5117ece41bd1fe025eb3f144a",
+      "en": "A sword modeled after the sharp dorsal fin of the orca, known as the gangster of the sea. Its strokes slice through foes in every direction like an orca darting across the ocean's surface."
+    },
+    {
+      "entry_id": "890e3221b0887e1bea02bfeb05d6553e0ad1763252266ffb664d9609ea32c7e6",
+      "en": "Chain Fury Sword"
+    },
+    {
+      "entry_id": "0b37a12488c1cf567b45cc9ffd685e67105aecd941944962fa87086705fa8c67",
+      "en": "A blade once wielded by a mad swordsman renowned among countless warriors on ancient battlefields. The chains writhing alongside its blade double the pain of every slash, engraving untold agony into the enemy."
+    },
+    {
+      "entry_id": "f501b60f32d54944534c73d8fd2cab2a088a258911240bd1190fa740b2c46c52",
+      "en": "Cherry Petal Dagger"
+    },
+    {
+      "entry_id": "856bda32346df54d0b9bc580ee76a31bb88832e69e0a5ac4c444a7068b422b8e",
+      "en": "A dagger with an impossibly keen edge, made by using secret arts to bind cherry-blossom petals just before they fall to its blade. Its point is so thin that it can cut through any gap."
+    },
+    {
+      "entry_id": "37f5840321aa6f5c4d8ad2012fc3a851239da2a4e8e1329c2ac3dbb9d9a4010f",
+      "en": "Shark Dagger"
+    },
+    {
+      "entry_id": "186bd9ea6c24c8667b062b0ef71ad5ef43d2ffd2f2a7405d1e6b3d09dab55357",
+      "en": "A dagger shaped like the teeth of a shark, the bloodthirsty hunter of the open sea. Its blade is said never to come free once it bites in, steadily cornering its prey."
+    },
+    {
+      "entry_id": "7e141972c373ea452e5d801281a078eee33a07ddb9c4fc4f3635ea806e02dd34",
+      "en": "Thunder Punk Dagger"
+    },
+    {
+      "entry_id": "ce077bbff9730d407862c8871a4428284a3e652bbadcd2fc99baa39b4b143ec3",
+      "en": "A dagger deftly wielded by a warrior once called the fastest on ancient battlefields. Lightning surging along its blade greatly sharpens its edge, giving it enough power to sever an enemy with a single flash."
+    },
+    {
+      "entry_id": "cd2d6acf10fc9042301311b3526866804cd202b7c1703a4d5b73348609b57d76",
+      "en": "Cherry Blossom Piercing Fist"
+    },
+    {
+      "entry_id": "01cab490da3b2cdcf71ad97880250ccd518c3d55616cdf25c9558a82d66cdc8f",
+      "en": "Gauntlets carved from a legendary cherry tree over a thousand years old by a master artisan of their age. The quiet vitality dwelling in the ancient wood gives rise to a deadly strike."
+    },
+    {
+      "entry_id": "b884f4d33819bd0a7a9afc7a979548b024c49ad0c5e14a075503e51edf7f37e1",
+      "en": "Turtle Gauntlets"
+    },
+    {
+      "entry_id": "2f44375fd3fac63bf68c303832242210a65e468583fb68e71f72614acd8e363a",
+      "en": "Gauntlets modeled after the shell of a sea turtle swimming beneath the waves. They boast a clear emerald-like sheen and overwhelming hardness capable of crushing any target."
+    },
+    {
+      "entry_id": "48350bacd2586cc2bd2126337f024b65eac161b2a386824b9ad1bdbc3ba17ac5",
+      "en": "Kitty Knuckles"
+    },
+    {
+      "entry_id": "429df5270896c6713273add462338caeab41b7caa1c56ba85c88e3c8c6a7776d",
+      "en": "Knuckle weapons once favored by a beastfolk warrior said to have rampaged across ancient battlefields. Their brawling-focused design brings out both feline agility and the raw strength of a predator."
+    },
+    {
+      "entry_id": "8dcd5828a0f359979ad1ff108d9f9a94b7e2715302a6cf4738b96cb81752e658",
+      "en": "Weeping Cherry Bow"
+    },
+    {
+      "entry_id": "b00f3c85aa7026d98dc556376002a8e63270ab051b5393435bf5f881f5b412fb",
+      "en": "A bow made from the branch of an ancient cherry tree blooming in a secluded land. Its curve is shaped entirely by nature, allowing the wearer to become one with the natural world and receive its many blessings."
+    },
+    {
+      "entry_id": "0085fde975649aec0fe6f8bf0909133c9fd13213fd1908637fe3eb38e841e409",
+      "en": "Clownfish Bow"
+    },
+    {
+      "entry_id": "f7d1a16e2515be5d69183d3d0457ee9c7f30467d727cef376cf8436e8603ae06",
+      "en": "A bow modeled after clownfish that live in schools in tropical seas. By using the terrain and hiding with elusive archery, the wielder can catch enemies off guard."
+    },
+    {
+      "entry_id": "58116c9016413098ec106ae5a2d928298e61f23e2bba02dd9691934ade293a8e",
+      "en": "Climb Hunt Bow"
+    },
+    {
+      "entry_id": "5c70ee19ea29f639dce514ec7b4341fa70929a24dd1dada1ef4b34426dfb8445",
+      "en": "A powerful bow mastered by an archer feared for their immense strength on ancient battlefields. Arrows loosed from its string, which ordinary people can scarcely draw, always pierce their prey's vital point in a single shot."
+    },
+    {
+      "entry_id": "8c85c73659f4f320caeaa156110d5e5ca5872b2b012560350f0ea4cf7ac21df1",
+      "en": "Falling Cherry Gale Spear"
+    },
+    {
+      "entry_id": "d310c52be529e9c58e4b64b6721adbc9f714e5cce7e4065d8f813ca0e251a961",
+      "en": "A spear that captures the wind scattering cherry blossoms, petals and all. The petals constantly swirling around the wielder form a magical barrier that repels malicious spells."
+    },
+    {
+      "entry_id": "1cf5c63a004518c01ef3a075f025ad6088c42500bc08f6d9064cee730ac80148",
+      "en": "Crab Scissor Spear"
+    },
+    {
+      "entry_id": "7b1df94cb2ac08cf64a00d7f718ac582dbe857f0eb120a2e42a0ab4fc2a00a6d",
+      "en": "A spear modeled after a crab's pincers, combining sharpness with sturdiness. Its special forked shape catches an opponent's attacks, providing an ironclad defense in addition to its strength."
+    },
+    {
+      "entry_id": "fc4bc8ec43c384c36fd726594734f3f839ddb04941a471bef9b9203665445d5b",
+      "en": "Skull Gothic Lance"
+    },
+    {
+      "entry_id": "8437e3a4f1104038389f952c97c8722da146b0e89a8c1886d86bb92524f90c55",
+      "en": "A spear always carried by a warrior rumored to be immortal on ancient battlefields. Magic surges from the ornament on its head and envelops the wielder's entire body to protect them."
+    },
+    {
+      "entry_id": "e6abcd4375ba7787152f71d63eddf01f228f9f06c89b0f684c1a7d2609ad273a",
+      "en": "Cherry Feller"
+    },
+    {
+      "entry_id": "55cbdb409d710efc9460ef0764f80c9e0a308dc6f6f4e51a7f457929aab86e9b",
+      "en": "A legendary axe wielded by a figure hailed as a great champion. The spirit of a cherry tree felled by this axe was so impressed by its sharpness that it bestowed a blessing instead of punishment."
+    },
+    {
+      "entry_id": "55d2ec3ae25778008d83d4d72a52b6d46b4b8fddd52122646d6f2e4071fbe55a",
+      "en": "Whale Axe"
+    },
+    {
+      "entry_id": "e5f3d38e4a71925b6ab57ae50953f4fadb5e596c3ba1d8359b5495dfb6f3bfc8",
+      "en": "An axe shaped like a whale spouting water as it swims freely across the open sea. Its surging water blades grant the wielder astonishing vitality to cross the ocean and tremendous strength."
+    },
+    {
+      "entry_id": "cbad7b392dfadad8d6c6c5dda80f12309c4e06cab09d4d7d49b541c5bb24e053",
+      "en": "Rocking Groove Axe"
+    },
+    {
+      "entry_id": "c7885fe126c69fd56f050ed4a719b6a637e249362fdd28de30982dda4c36f5a1",
+      "en": "An axe carried by a warrior who always charged at the front lines of ancient battlefields. Its instrument-like shape produces a deafening sound with every swing, inspiring the wielder's body and mind."
+    },
+    {
+      "entry_id": "cee476be5cc9e6729b1b3f1995973417cd0d6d29d14362c3607e3e035a90d3ba",
+      "en": "Cherish Rod"
+    },
+    {
+      "entry_id": "4f3ffe32a7412ca17fee1b3b302cc74cf0afa5dd4f0e9e317a734e946a577452",
+      "en": "A staff built around a special cherry tree, one in ten thousand, that holds magic within it. It is said to refine the wielder's spells into a single, perfectly sharpened strike."
+    },
+    {
+      "entry_id": "e8edfeefc657a7318cdb1a7a38ad5d2a3841a459a324fa0e642cc77ec49c0d0e",
+      "en": "Jewel Shell Rod"
+    },
+    {
+      "entry_id": "8282dcd74380bee994f21c83f56b864e1c5c8c5e239602d4f2a6af2d2e93ae78",
+      "en": "A staff shaped like a conch shell resting quietly on the ocean floor. It stores the water magic accumulated in the deep sea, enhancing both the quality and quantity of the wielder's magic."
+    },
+    {
+      "entry_id": "db4b52ddd789be28504336e5f4f6b3d3df3a2a58485a709011307da5c78f8ec9",
+      "en": "Padlock Scepter"
+    },
+    {
+      "entry_id": "66e4fb26612776df14e6e259472ba4bf0ef64182cb39cd89cf20e002d8ff9f71",
+      "en": "A staff belonging to a mage reviled as a destroyer on ancient battlefields. The immense magic sealed inside would consume the entire battlefield if ever unleashed."
+    },
+    {
+      "entry_id": "fe190d0b33ff18571e1cfd209b15d542034af2a7ace4a85281636e5eab6999dd",
+      "en": "Cherry Blossom Dance Staff"
+    },
+    {
+      "entry_id": "f415c1656ecb21d65f62fb2eb22f936e761e2b7efaf05c1df9cd5b5d8e597c5c",
+      "en": "A sacred staff made from a special cherry tree that never sheds its blossoms throughout the year. The vitality of its branches, harvested without harm through a magical ritual, protects the wielder."
+    },
+    {
+      "entry_id": "e95b88565094ee645cc96a31b8d4019fe3a678453063829ffa084e85250695c9",
+      "en": "Jellyfish Rod"
+    },
+    {
+      "entry_id": "696398e8fa71a9576a0074544545c8b6224c2e767436953431412e6d18115503",
+      "en": "A staff shaped like a jellyfish drifting gracefully beneath the sea. Its many overlapping transparent frills unfold around the wearer, granting them mysterious vitality."
+    },
+    {
+      "entry_id": "3ba71f73e95b724dfdd3df782479f7981e3545fc10608ca3bb2b6232149eb6a5",
+      "en": "Punk Princess Rod"
+    },
+    {
+      "entry_id": "5e758270ae34cbe41b665482b11f6780279a6fed3dc81ea43826d1c7805e1aa8",
+      "en": "A staff once held by an empress known as a ruler on ancient battlefields. Its blessing strengthens the wielder's courage, allowing them to remain calm and composed even in the direst situation."
+    },
+    {
+      "entry_id": "0e3ae9f5b70806aaefcb1a18202e70e8aaea0ec4f856114abee27b9e5a3c4003",
+      "en": "Summer Light Bikini Armor"
+    },
+    {
+      "entry_id": "b3dc3615934b375dde8d2f195ec404ee7738d1ea20c228b44d3c8adf26202e60",
+      "en": "Light armor designed to take advantage of agility near the water. Far more suited to combat than it appears, its daring design and swift movement combine to unleash a series of lethal strikes."
+    }
+  ]
+}
