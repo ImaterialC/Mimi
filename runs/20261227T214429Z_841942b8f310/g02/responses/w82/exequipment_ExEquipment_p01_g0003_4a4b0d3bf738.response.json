@@ -1,0 +1,206 @@
+{
+  "workpack_id": "exequipment_ExEquipment_p01_g0003_4a4b0d3bf738",
+  "binding_sha256": "4a4b0d3bf738b0488151e3220ae85151741b12e072a4eb3db1b3edd47a3441ad",
+  "translations": [
+    {
+      "entry_id": "f7836bb38339d9af0538fb35997bfc1490e165118fb298a764760ac2a91a538d",
+      "en": "One-Handed Swords"
+    },
+    {
+      "entry_id": "c7d7b9feb8d640253d4762fb69f1bd3c49c113ff334edc592a8b354e41585578",
+      "en": "Two-Handed Swords"
+    },
+    {
+      "entry_id": "87a2033559d8503d0bac63b9925eafdbf9cc9a0fbc80dcacf61f9af118a6b9c7",
+      "en": "Daggers"
+    },
+    {
+      "entry_id": "3cb67a5461c08647db6427f36006ef197aa1cd31bb800a53b112b227013ecd82",
+      "en": "Spears"
+    },
+    {
+      "entry_id": "7d44c5f4c8857a91d64c5c86cc351d53e29dfc69f75c501c80a7fa367d6d54ba",
+      "en": "Axes"
+    },
+    {
+      "entry_id": "3deaf48216d63471fff98e7929b419a29606dec1d8bf0a73d5f3a1a77dce3e17",
+      "en": "Bows"
+    },
+    {
+      "entry_id": "d375b1d8734224f3e3db0cdee603fd1d0783df02d38f2c5250e26648c81390c1",
+      "en": "Fist Weapons"
+    },
+    {
+      "entry_id": "53aa7778936e5afa1c53c1f07f78f973b02f2d11e8cc4ad5c3f58d3910fb749b",
+      "en": "Staves"
+    },
+    {
+      "entry_id": "2c55ea81ccf9846206e4faabf409890e97a4024f6a9da1a4effb2da26ad0e875",
+      "en": "Tomes"
+    },
+    {
+      "entry_id": "ae0c8839ef874cef63f7366663501fc0e0201d21c66ff70c1c01241e149c31d6",
+      "en": "Outfits"
+    },
+    {
+      "entry_id": "b3fd780bc0b958f4721a354d973b5406b9a2cfeb6e7bee24d6c305f8a74b8bbd",
+      "en": "Armor"
+    },
+    {
+      "entry_id": "934b4d404922b587500bae84aa7d74c7ed423cdc69a0b3019fc1986afd37879f",
+      "en": "White Robes"
+    },
+    {
+      "entry_id": "37961fb227e1cbf2b861d47df77419a3332bb17e2751f5c52ec1ac5eaece967b",
+      "en": "Black Robes"
+    },
+    {
+      "entry_id": "7c94fd139a229e8c28f5449e7348252e09f3cb03a0b2e729373697a888922201",
+      "en": "Rings"
+    },
+    {
+      "entry_id": "8bd8a20142fb6c2430e3baf94c988ee67514b0b85e475b151b55ea584b48b318",
+      "en": "Bracelets"
+    },
+    {
+      "entry_id": "30203cdf11bbb18ea803d9682edfb463e5f40e4a46c36abeaadbc0448941d35e",
+      "en": "Necklaces"
+    },
+    {
+      "entry_id": "9614eeb249f5ae2edecadcce4f7c5491dd151d72b23fe18326d2db82f2555b93",
+      "en": "Orbs"
+    },
+    {
+      "entry_id": "ee172955c914c04141f8181e31e8e4e93df4f9442a82d2e23d3347473a0b5491",
+      "en": "Earrings"
+    },
+    {
+      "entry_id": "f09f8a4cde2e8c5fbd029b6016f12c8ca65bfea8e6b29769e1f335743b5baf25",
+      "en": "Wood Sword"
+    },
+    {
+      "entry_id": "3a84bb1cc06def37c6c28ca68d5e2f535f2af9329684672a6f813a7f00626141",
+      "en": "A wooden sword used by apprentice knights in training.\nThey begin with this weapon to learn the basics\nof combat."
+    },
+    {
+      "entry_id": "c55b284886153973dee53e3c5a3b3b1d5197ab7223b7d912843e944d32a993ea",
+      "en": "Steel Sword"
+    },
+    {
+      "entry_id": "bff384e53bbd043f00fc6a2ffbe0e5393a84ac3e3b927a222e84630477100e84",
+      "en": "A widely used iron sword. Though inexpensive,\nit is sturdy and well-made, making it popular\namong travelers as a means of self-defense."
+    },
+    {
+      "entry_id": "129bc516997dd50d9c80c771c0fd4962bf0f0aba522d008d5298ceedd814d621",
+      "en": "Pirate Cutlass"
+    },
+    {
+      "entry_id": "b6ac7c3b0abbd32c93434ea7dddf352534de207555ee0ea651cf0c6def00413f",
+      "en": "A somewhat short sword with a curved blade.\nIt can be swung freely even in confined spaces,\nso pirates who fight aboard ships often carry it."
+    },
+    {
+      "entry_id": "bd17e5d01e6b2afecf3319c50f3242853a89f174b5b3e36d78251ab027a359cd",
+      "en": "Iron Rapier"
+    },
+    {
+      "entry_id": "0a2372eb2895fa079e266612705df8dd7d749c2a92905ece292a44a5d18399f1",
+      "en": "An iron sword designed for thrusting. Favored\nmore by nobles than soldiers, it is often used\nin duels."
+    },
+    {
+      "entry_id": "2d4c9702eff164c5be65130ef300a9de6a729154159b9f7d105b6f88c337145e",
+      "en": "[Clan] Knight's Wish"
+    },
+    {
+      "entry_id": "617a77b36c20eaf105fee05ee11e70ebda8a38914d6914766468aa6edd22cd60",
+      "en": "A sword carefully forged by a craftsman from\niridescent ore. The more its wielder cares for\nothers, the more power the ore gains, making\nthe blade stronger."
+    },
+    {
+      "entry_id": "09a0dd41d7c3515091212def3a01329ea01288fbfbaefa13325919f103c4a355",
+      "en": "Noble Flash"
+    },
+    {
+      "entry_id": "2d1420941586004604a8dba35826c194f704c29315329e792ca18d0aa06b208a",
+      "en": "A longsword made for a certain noble. Its lavish\nyet refined decorations express the wish that\nits wielder be a noble of both strength\nand elegance."
+    },
+    {
+      "entry_id": "fb9a86c7857cee5e16bed84edd3aea732f308f5a4ffbaa893fd46efaf731e9a2",
+      "en": "Assassin's Ornate Sword"
+    },
+    {
+      "entry_id": "b456384ad95ce80f5b1db52bb6e9cc8020ce6510671edbff589a0b40050715e3",
+      "en": "A beautifully ornamented curved sword unearthed\nfrom ruins. Legend says an assassin approached\na king under the pretense of offering it as a gift,\nthen killed him with a single stroke."
+    },
+    {
+      "entry_id": "2a8a89f00f4bd80caf4b8ec41f75276d2a9aece9989bffabdbeb767a789f1b98",
+      "en": "Golden Thorn"
+    },
+    {
+      "entry_id": "c936037cdc332d2cfbab9a5871a676145c6a8ccfcbaae54583d01bd9f104e1ae",
+      "en": "A rapier fitted with golden thorns along its blade.\nSaid to be made from a rose blessed by a saint,\nit grants its wielder the faith to endure\nany hardship."
+    },
+    {
+      "entry_id": "6b981410d5c22cfae337a396d2419df34338d0b9f8687c2a0d2b5fee7d188029",
+      "en": "[Clan] Knight's Hope"
+    },
+    {
+      "entry_id": "248d91e0f0dc8fcac5dcf10b96e47a5da431d37db171c798f6962af4c2952ada",
+      "en": "A sword painstakingly forged by a master craftsman\nfrom iridescent ore. It turns the bonds between\npeople into a keen edge, cutting down all who\nwould threaten them."
+    },
+    {
+      "entry_id": "d9e5d6253f0ed7a07d243fd98baa1aa891ddbef9d283a8d51f7b170b78e3d34b",
+      "en": "Sword of Elements"
+    },
+    {
+      "entry_id": "b068a54075dc46c7ac20174f2bb55325361682c8b3025dc1d15d5f63a04cd4b3",
+      "en": "A sacred sword bearing the blessing of spirits\nfrom legend. Clad in the element of wind, its blade\ncan cleave through any armor and is said to have\nbrought victory to its wielder."
+    },
+    {
+      "entry_id": "3ba7cdccdf67a4f996104e9fa5d897ac5d03f9396cb246f8cdf6361ea0fceb7f",
+      "en": "Skofnung"
+    },
+    {
+      "entry_id": "d458404cd23bff987515bce9bc331de19253b39378bc7eda3422a38879426d13",
+      "en": "A sword that resonated with the resolve to cut down\nevil for the sake of those who suffer, revealing\nits true form. It lifts the hearts of the despairing,\ndestroys the wicked, and brings peace."
+    },
+    {
+      "entry_id": "0d842986156e99db7a5cfbf857c744099c34bd4cb9d560d87f03820a84055366",
+      "en": "Mass-Produced Segmented Sword of [[G_F_1122]]"
+    },
+    {
+      "entry_id": "1b85d2aae91bd5e3f2a7e567639d3ac4729d527f377d50a1a901eb77d08afbd4",
+      "en": "A replica of the snake sword favored by [[G_F_1122]].\nWhile repairing a broken blade, [[G_F_1102]] added\na telescoping mechanism. It can be wielded like a\nwhip, but beware of injuring yourself."
+    },
+    {
+      "entry_id": "76c2cf08b4e81fdc3710057f464d8c136b93b67401460c23d350e8d94085378b",
+      "en": "A Certain Knight's Beloved Bat"
+    },
+    {
+      "entry_id": "ee164bccbdff06f2f3355b835bf3c0a77210cadbc9409a3b4590bff7e9861a1c",
+      "en": "A bat from that summer spent playing beach baseball.\nThe days of grueling practice, steeped in sweat\nand tears, became its power, sending a miraculous\nhome run soaring into the summer sky."
+    },
+    {
+      "entry_id": "7d19bc4b9fc8bec5e77d48c24232ccaa47ee273716142df6b860ce2ccc8db775",
+      "en": "Dying Flame Blade: Rigir Legion"
+    },
+    {
+      "entry_id": "0f383d02071594095c79b6a6df77af47ee5a215a82c3bcd66da8c10f1d271219",
+      "en": "A sword entrusted to a hero who surpassed the\nlast embers of a noble dragon warrior. Its undying\npride becomes wings that dispel evil and the\nfoundation of a true hero who inherits the azure soul."
+    },
+    {
+      "entry_id": "8f570563e0f7adb6099bfd9bef50c832d912afa41c2ca8fa10277d4887d1b6f0",
+      "en": "Sword of Albedo"
+    },
+    {
+      "entry_id": "63d81ac3bfca9e910ac92c12bfeac66d1c16e4d23221d2726fe2771d6db75b09",
+      "en": "A pure sword created by [[G_F_1132]] using the\nfinest secrets of Alces Atelier. It holds limitless\npotential, capable of transforming into any\nsubstance."
+    },
+    {
+      "entry_id": "8ea8fa7340c1d79325089dc65d97cdcc70d8895555f2bebcfb8c8dce779e19a9",
+      "en": "Over the Moon"
+    },
+    {
+      "entry_id": "0ec3a27898e87c64d3b114a8349544588b73d0300221b357db82dd9241be8d4d",
+      "en": "A sword befitting a true hero who surpassed their limits\nand conquered the magic-filled Tower of the Moon.\nIts overwhelming slash proves the bonds with\ncompanions and carves a path to the future."
+    }
+  ]
+}
