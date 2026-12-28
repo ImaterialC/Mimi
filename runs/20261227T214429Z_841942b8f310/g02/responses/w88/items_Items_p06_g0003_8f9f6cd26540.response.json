@@ -1,0 +1,198 @@
+{
+  "workpack_id": "items_Items_p06_g0003_8f9f6cd26540",
+  "binding_sha256": "8f9f6cd2654053857c3d106724a05f0eb3ef71b8e1b2274e107638026bbe8eb5",
+  "translations": [
+    {
+      "entry_id": "1960136c91b099831847c7209bb6b233926a58587c0b6d757aa65889182cdb01",
+      "en": "[[G_F_1081]]'s Supreme Unadon: Idaten Style"
+    },
+    {
+      "entry_id": "26d184d83e08c3dd4f57c99ecedecae6fba1082a1d64cd79168f87a8f75937cb",
+      "en": "Great Angel's Tears"
+    },
+    {
+      "entry_id": "a02d6ccfa10f4643cf4dc456c25dfd6115c1aa2f59455d4fb00f37200a6200fa",
+      "en": "A candy that looks ordinary at first glance, but is actually a sacred relic with miraculous powers. Counterfeits and fakes circulate among the public, making it an extremely rare item."
+    },
+    {
+      "entry_id": "e68b9f6f8d3bc26aa50717feffc00cb3641733c50edea92a5d05f3e04777b495",
+      "en": "Carmina Medal"
+    },
+    {
+      "entry_id": "d76597eb3f2f1721ba0171d464371a3e9ed9ddb942809882eb513a3d5a553d1b",
+      "en": "Medals required to obtain Carmina Summer Live merchandise."
+    },
+    {
+      "entry_id": "044f7d74b7fa39f3c36d058b5d021fc21ee3c0210586ca219ed67c1a5e4e666e",
+      "en": "Elizabeth Park Fresh Milk & Eggs"
+    },
+    {
+      "entry_id": "5e6870f0316319e33a907a4b3819c9ee86e7f71f00f025839f9a3a3ab2d4393d",
+      "en": "Boss Ticket (First Half Only)"
+    },
+    {
+      "entry_id": "56571b0a4f2771e41753d9a0e30d10101b8dcf5629ccb4faf60e526c81e74216",
+      "en": "Subjugation Proof (First Half Only)"
+    },
+    {
+      "entry_id": "ae0386fd514d2bfaad5bb806a9e3c75d0c92c613d2badf511804aef918aa6756",
+      "en": "Boss Ticket (Second Half Only)"
+    },
+    {
+      "entry_id": "d6237306c38a3cdc4096bb17dcada9609f91fa1bfdf9e2bc709c67eeb72b42c0",
+      "en": "Subjugation Proof (Second Half Only)"
+    },
+    {
+      "entry_id": "ec6704c1215172e066cc665e149661523d1df3a50facf56f65d2f92480f77ce8",
+      "en": "Event Reward Ticket"
+    },
+    {
+      "entry_id": "e5f572fed912e28c7dd47e4096654d5b9a898c5c8ced1214ed024b543a0001dd",
+      "en": "A ticket issued by the Guild Management Association for exchanging rewards. It can be obtained by playing Story Events."
+    },
+    {
+      "entry_id": "cfbc28ca5d14b3f560d214ba3fad0eecac51692006632090a8cfa4848246b924",
+      "en": "Subjugation Request Token"
+    },
+    {
+      "entry_id": "f206f74085c76e18ea2a9aa31549876ecdbbec8be44034e6d83ccac0a349c876",
+      "en": "A token obtainable during Abyssal Subjugation Battle. Consume it to challenge boss battles."
+    },
+    {
+      "entry_id": "8bfc730be2ff70d237a654ba5dfdbe0f8c7c6616db1ea29c213fb449d011b1d2",
+      "en": "Subjugation Reward Ticket"
+    },
+    {
+      "entry_id": "2a7ac0a4030851269de5e1a7809ca4fd1d89b214be835b0bb19aa3aef08ed457",
+      "en": "A ticket issued by the Guild Management Association for exchanging rewards. It can be obtained by contributing to boss subjugation."
+    },
+    {
+      "entry_id": "bf4ac9d308d7ecc8e74f66e93f79c621245625e8c270f477c449354271200f09",
+      "en": "Subjugation Ticket"
+    },
+    {
+      "entry_id": "67a70f97f2a90c74b63fd89ee08ab64978d2882666fc19797b98d8ac77164079",
+      "en": "Demon Spider Golden Thread"
+    },
+    {
+      "entry_id": "3db279a423565636e8f6c3fa2337b01f1772b3f8eca84f0eaa4177cda62948a9",
+      "en": "The Demon Spider's golden thread, obtainable from Purgatory Rebellion. Consume it to challenge boss battles."
+    },
+    {
+      "entry_id": "a5fc30987964ea032622a5ca48e546187c2e8e8257b44e71ebb4bb97231b9923",
+      "en": "A material for Mastery upgrades. It can be used to upgrade every role."
+    },
+    {
+      "entry_id": "64f58592cafaf2cfe629fd904f973636ec35b07c21f86f6ba336020501208178",
+      "en": "EX Weapon Coins"
+    },
+    {
+      "entry_id": "92fb32790e5d1334cfd08422f15634b46c1359517c6120b7dd9962fab84e1ab7",
+      "en": "A special currency obtained by dismantling EX Equipment (weapons). It can be used to shop at the EX Equipment Shop."
+    },
+    {
+      "entry_id": "f8a1b70715e92070ceab570a659865d310868706b0630fc377f3a80d07220508",
+      "en": "EX Armor Coins"
+    },
+    {
+      "entry_id": "7b0452fac9ea71c522f5c93caeca47bc1f1ce0f9f5ce972b9ac05d56688a732e",
+      "en": "A special currency obtained by dismantling EX Equipment (armor). It can be used to shop at the EX Equipment Shop."
+    },
+    {
+      "entry_id": "b28ce62bd8543cdba1a77bdf5279dab9c37b285d43bc44105f221eae0dfd5306",
+      "en": "EX Accessory Coins"
+    },
+    {
+      "entry_id": "a4affc554b05e36b95058252788f1316224dc446c4f30f6d8680446edc674253",
+      "en": "A special currency obtained by dismantling EX Equipment (accessories). It can be used to shop at the EX Equipment Shop."
+    },
+    {
+      "entry_id": "3f060a51b6c968b8a1fba44a25e8d5541749238da1fae107fd601bea02c5c949",
+      "en": "Connect Coins"
+    },
+    {
+      "entry_id": "ea6a50f62339b455eb6a1182f8a9e9f1db8455ff9546b1b7bc69816f6717db30",
+      "en": "A special currency obtained from gacha draws. It can be used to shop at the Connect Shop."
+    },
+    {
+      "entry_id": "158d8eb99bfc3485fa561bd5329e6be932b260b04b93c28c7b14df50cfeffaa3",
+      "en": "Arkes Coins"
+    },
+    {
+      "entry_id": "425c6b1cf3ff8190632d767dec5ba24d99c93e0263bd2b641a5a6aa48513da9c",
+      "en": "A special currency obtained by dismantling EX★5 Equipment. It can be exchanged for EX★5 Equipment at the EX Equipment Shop."
+    },
+    {
+      "entry_id": "7e01342e1422e1d6d2787121508a59be6c24e81a3d3894233d0d8701b43d5689",
+      "en": "Caravan Coins"
+    },
+    {
+      "entry_id": "405fea35c240069a50b8cca56b51453dda753acbf4da8ec8f72b48f785fa9fb2",
+      "en": "A special currency obtained by cashing in Treasure. It can be used to shop at the Caravan Shop."
+    },
+    {
+      "entry_id": "95ec3427eef7e53641a1c582639df87ced431f3041bf7833040909b904f82dd6",
+      "en": "Caravan Coins (Season 2)"
+    },
+    {
+      "entry_id": "ad0f89f6978c1f41aacbcf35f38160c6808c9ba335e32af9aef78906300bf36b",
+      "en": "A special currency obtained by cashing in Treasure. It can be used in the Season 2 tab of the Caravan Shop."
+    },
+    {
+      "entry_id": "d005f0e0ff8bcb659c627cb82e4af21bb681de94077b040de36b9f54d6ddde5e",
+      "en": "Caravan Coins (Season 3)"
+    },
+    {
+      "entry_id": "90b547474f967ede491dea1734ef705f4407fb61e4c7629b5757bccef9dc37e6",
+      "en": "A special currency obtained by cashing in Treasure. It can be used in the Season 3 tab of the Caravan Shop."
+    },
+    {
+      "entry_id": "531776f820db099fcce6ffbcf11fdf8f0d5004a608b64e07c814d11abfe178c7",
+      "en": "Caravan Coins (Season 4)"
+    },
+    {
+      "entry_id": "97f9a226ea858dc9f03aa63fb80ca2ae9a7bad459c2f984562af9794cec5e1a3",
+      "en": "A special currency obtained by cashing in Treasure. It can be used in the Season 4 tab of the Caravan Shop."
+    },
+    {
+      "entry_id": "7bef7ab8e9e219176d1a99064113672df40b30717603923befbdb6fb074d9163",
+      "en": "Caravan Coins (Season 5)"
+    },
+    {
+      "entry_id": "f774050467c752dd67e443629281ecea7d896f2705b6959214b1b45e94225865",
+      "en": "A special currency obtained by cashing in Treasure. It can be used in the Season 5 tab of the Caravan Shop."
+    },
+    {
+      "entry_id": "e1faa21e38e578d4d86986f5b0ee436ba76edcc7072a8d70588af005c24f91ca",
+      "en": "Caravan Coins (Season 6)"
+    },
+    {
+      "entry_id": "27a5d56f4a4da3183b70814ca5d356449a87778e9fda086a783a33d108777df3",
+      "en": "A special currency obtained by cashing in Treasure. It can be used in the Season 6 tab of the Caravan Shop."
+    },
+    {
+      "entry_id": "f40e51627fc7add71cb66ff7e815936ad50977d94714ca145026e4180362e127",
+      "en": "Caravan Coins (Season 7)"
+    },
+    {
+      "entry_id": "b02756942e3041ddcec3ab6d3001ef969b9ce11183e8288a94d029aa0b05ee82",
+      "en": "A special currency obtained by cashing in Treasure. It can be used in the Season 7 tab of the Caravan Shop."
+    },
+    {
+      "entry_id": "4c2ade7fa7d6600790102e31efbc37b2bb30b8d4412d8b1f076dcb724132f0b3",
+      "en": "Caravan Coins (Season 8)"
+    },
+    {
+      "entry_id": "96b33a06ff93d814bbfe15fae312a4fa27d3091a6e56f726e35a4fdb0ab91553",
+      "en": "A special currency obtained by cashing in Treasure. It can be used in the Season 8 tab of the Caravan Shop."
+    },
+    {
+      "entry_id": "bc7424fe91aa2f38a20d57062c2ac7aac3314edae676134f47b2b4184ce5f73f",
+      "en": "Caravan Coins (Season 9)"
+    },
+    {
+      "entry_id": "7d203919ce650645500914151317272a275f044b7a0d196ac9ea3fd8ef26c359",
+      "en": "A special currency obtained by cashing in Treasure. It can be used in the Season 9 tab of the Caravan Shop."
+    }
+  ]
+}
