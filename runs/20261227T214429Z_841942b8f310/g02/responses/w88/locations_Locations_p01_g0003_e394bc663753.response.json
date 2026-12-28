@@ -1,0 +1,22 @@
+{
+  "workpack_id": "locations_Locations_p01_g0003_e394bc663753",
+  "binding_sha256": "e394bc6637534a8a7ae999fb44ab178a2714826cb570531439072935c614481a",
+  "translations": [
+    {
+      "entry_id": "6a9e731caac61737f75b3d9cf24f142af0b86b41d9c9f3cf0ddcf9b71066430a",
+      "en": "Sacred Site Investigation Lv. 3"
+    },
+    {
+      "entry_id": "e8180813d602c903719d328deda5efbe2b0feefd42930b21c783e5ab4814e66d",
+      "en": "Event Map"
+    },
+    {
+      "entry_id": "737e1dc277e2571a98bf405c56d045d5bcea4c0495d2dcfd699d40486f6a4f0f",
+      "en": "Geo-Gehenna"
+    },
+    {
+      "entry_id": "00337dd00e764dff3a4b479d93220e94cb224bd65342b6b78dbe9ecae06834ae",
+      "en": "Geo-Niflhel"
+    }
+  ]
+}
