@@ -1,0 +1,62 @@
+{
+  "workpack_id": "enemies_Enemies_p65_g0003_bac1eb118d2b",
+  "binding_sha256": "bac1eb118d2b8dc28c26f987842cd06f3377887c554edc167e9b53c6d907ca36",
+  "translations": [
+    {
+      "entry_id": "7d7ec702ffd5700ac15c077c8c01e28fc611efda9feccfc01b0bfb3158da4ee4",
+      "en": "【Physical】A vicious serpent lurking deep inside a cave. It spits paralyzing venom from its fearsome jaws, stealing the freedom of prey that wander into its lair before devouring them.\n\n• At battle start, greatly boosts own physical and magic defense. The defense gained from this boost is unaffected by defense-reducing skills used during battle.\n• Moderately reduces the TP recovery party characters receive from all damage dealt by Venom Hydra.\n• Union Burst deals major physical damage to all enemies. If an enemy is incapacitated, deals massive physical damage instead. Damage from this skill greatly reduces TP recovery.\n• Deals minor physical damage to all enemies and greatly reduces their action speed. Also deals minor physical damage to enemies in an area centered on self and inflicts Paralysis.\n• Deals major physical damage to the closest enemy and inflicts Paralysis.\n• When the target on the left (from the boss's perspective) is broken, slightly reduces own physical and magic defense.\n• When the center target is broken, slightly reduces own physical and magic defense.\n• When the target on the right (from the boss's perspective) is broken, slightly reduces own physical and magic defense."
+    },
+    {
+      "entry_id": "5aed48027490e2f73e49e30ca10326c2aa4e4cd5c33445f9484df3aa0d34c192",
+      "en": "【Physical】A vicious serpent lurking deep inside a cave. It spits paralyzing venom from its fearsome jaws, stealing the freedom of prey that wander into its lair before devouring them.\n\n• At battle start, moderately boosts own physical and magic defense. The defense gained from this boost is unaffected by defense-reducing skills used during battle.\n• Moderately reduces the TP recovery party characters receive from all damage dealt by Venom Hydra.\n• Venom Hydra does not take damage from environment effects.\n• Deals massive physical damage to the closest enemy.\n• When the target on the left (from the boss's perspective) is broken, slightly reduces own physical and magic defense.\n• When the center target is broken, slightly reduces own physical and magic defense.\n• When the target on the right (from the boss's perspective) is broken, slightly reduces own physical and magic defense."
+    },
+    {
+      "entry_id": "74ae924579efcd9e7e4654bc9488c1a3e3d455df09c6c00948b48597ab4b3282",
+      "en": "【Physical】A vicious serpent lurking deep inside a cave. It spits paralyzing venom from its fearsome jaws, stealing the freedom of prey that wander into its lair before devouring them.\n\n• At battle start, moderately boosts own physical and magic defense. The defense gained from this boost is unaffected by defense-reducing skills used during battle.\n• Moderately reduces the TP recovery party characters receive from all damage dealt by Venom Hydra.\n• Union Burst deals major physical damage to all enemies. Then, if an enemy's action speed is reduced, deals another instance of major physical damage. If an enemy is incapacitated, deals a further instance of major physical damage. Damage from this skill greatly reduces TP recovery.\n• Deals minor physical damage to all enemies and greatly reduces their action speed. If an enemy's HP is below 80%, also inflicts Paralysis. This status effect is applied even if the damage is nullified.\n• Deals massive physical damage to the closest enemy.\n• When the target on the left (from the boss's perspective) is broken, slightly reduces own physical and magic defense.\n• When the center target is broken, slightly reduces own physical and magic defense.\n• When the target on the right (from the boss's perspective) is broken, slightly reduces own physical and magic defense."
+    },
+    {
+      "entry_id": "0fdf6b5093738cd4090316302675367217abec0e4afe514315a2b9c0912be3d6",
+      "en": "【Magic】A giant mutated subspecies of basilisk. It beats its bizarre, enormous body against the air and plunges its prey into despair.\n\n• Moderately reduces the TP recovery party characters receive from all damage dealt by Basilisk Aros, Snow Goat, Ice Chick, Ice Fish, and Ice Mole.\n• Deals moderate magic damage to the closest enemy."
+    },
+    {
+      "entry_id": "851fe37c57489c903d009185b951e8771bfa79bc64ecb973da4c24b2af6eae6b",
+      "en": "【Magic】A giant mutated subspecies of basilisk. It beats its bizarre, enormous body against the air and plunges its prey into despair.\n\n• Charges power for a set time, then leaps into the sky. While airborne, grants self invincibility. It then dives and deals physical percentage damage to the closest enemy based on that character's max HP. Afterward, deals massive physical damage to self based on the damage this skill dealt, and greatly reduces own physical and magic defense."
+    },
+    {
+      "entry_id": "bf5fd60d890792f11b87ef9fef8bbfe6153b22ab061e404590d1eff50bc18a6c",
+      "en": "【Magic】A giant mutated subspecies of basilisk. It beats its bizarre, enormous body against the air and plunges its prey into despair.\n\n• Moderately reduces the TP recovery party characters receive from all damage dealt by Basilisk Aros.\n• Union Burst deals massive magic damage to the closest enemy, then moderate magic damage to all enemies and inflicts Petrify. This status effect is applied even if the damage is nullified.\n• Deals moderate magic damage to all enemies and inflicts Petrify. This status effect is applied even if the damage is nullified.\n• Deals massive magic damage to the closest enemy.\n• When own HP falls below 35%, changes its action pattern and moderately boosts own magic attack.\n• Deals moderate magic damage to the closest enemy."
+    },
+    {
+      "entry_id": "fbf44223464465011451811791cf113e5dcbb4b9bdaed4dbdffc2962de0f1abd",
+      "en": "【Magic】A gigantic monstrous bird that flies across Gio Gehenna. It brandishes a petrifying magic sword and unilaterally annihilates its helpless prey.\n\n• At battle start, slightly boosts all allies' physical and magic defense. The defense gained from this boost is unaffected by defense-reducing skills used during battle.\n• Union Burst deals major magic damage to the closest enemy, then moderate magic damage to all enemies and inflicts Petrify. This status effect is applied even if the damage is nullified.\n• Deals moderate magic damage to all enemies and inflicts Petrify. This status effect is applied even if the damage is nullified.\n• Deals massive magic damage to the closest enemy."
+    },
+    {
+      "entry_id": "30343f6a05ac8662425158f8f109e5abe0391b1184281bc0b2c91a0195ef42e5",
+      "en": "【Magic】A giant mutated subspecies of basilisk. It beats its bizarre, enormous body against the air and plunges its prey into despair.\n\n【Special Effects】\n• Ignores airborne status\n• Boosts own physical and magic defense (cannot be reduced)\n\n【Union Burst】\n• Deals magic damage to one enemy at the front\n• Deals magic damage to all enemies\n• Inflicts Petrify on all enemies\n\n【Skill 1】\n• Deals magic damage to all enemies\n• Inflicts Petrify on all enemies\n• Reduces all enemies' physical and magic critical damage (sure hit)\n\n【Skill 2】\n• Deals magic damage to one enemy at the front"
+    },
+    {
+      "entry_id": "29ba79f4e072c4b3dfa3d9dc85f3f4879b4377303526f55645cc518d9c11fb07",
+      "en": "【Magic】A giant mutated subspecies of basilisk. It beats its bizarre, enormous body against the air and plunges its prey into despair.\n\n【Special Effects】\n• Ignores airborne status\n• Boosts own physical and magic defense (cannot be reduced)\n• Immune to TP reduction\n• Reduces all enemies' TP gain\n• Reduces all enemies' HP Drain\n\n【Union Burst】\n• Deals magic damage to one enemy at the front\n• Deals magic damage to all enemies\n• Inflicts Petrify on all enemies\n\n【Skill 1】\n• Deals magic damage to all enemies\n• Inflicts Petrify on all enemies\n• Reduces all enemies' physical and magic critical damage (sure hit)\n\n【Skill 2】\n• Deals magic damage to one enemy at the front"
+    },
+    {
+      "entry_id": "8e8e472a3ae9533b1bc1c3942fb5933cb1edd091147f008b4de3d42c9973f1e7",
+      "en": "【Magic】A giant mutated subspecies of basilisk. It beats its bizarre, enormous body against the air and plunges its prey into despair.\n\n【Special Effects】\n• Damage from all skills does not restore TP\n\n【Union Burst】\n• Deals magic damage to one enemy at the front\n• Deals magic damage to all enemies based on the damage dealt by this skill\n• Inflicts Petrify on all enemies\n\n【Skill 1】\n• Deals magic damage to all enemies\n• Inflicts Petrify on all enemies\n\n【Skill 2】\n• Deals magic damage to one enemy at the front\n• Reduces that enemy's magic defense (sure hit)\n\n【Skill 3】\n• Deals magic damage to one enemy at the front"
+    },
+    {
+      "entry_id": "216324c271a404c217876e7875535c3710efc616d78dd05623e010f89f19bae9",
+      "en": "【Physical】A unicorn of unmatched strength, with lightning wrapped around its horn. Its mighty, muscular arms split the earth, while its thunderous horn pierces the heavens.\n\n• Moderately reduces the TP recovery party characters receive from all damage dealt by the Savage Thunder Beast, Raigahorn.\n• Union Burst deals massive physical and magic damage to all enemies. It also advances the countdown until 【Annihilating Thunder】 is used. When the countdown reaches zero, uses 【Annihilating Thunder】.\n• Deals major physical damage to the three closest enemies.\n• Deals massive physical damage to the closest enemy and inflicts Stun. This status effect is applied even if the damage is nullified.\n\n【Annihilating Thunder】\n• Deals 999,999 × 5 hits of fixed magic damage to all enemies, including airborne characters. Damage from this skill does not restore enemy TP."
+    },
+    {
+      "entry_id": "a525ecd920e6e4a45e0499bad6253d80e12f0e065c8a940b08aada1da7f68f91",
+      "en": "【Physical】A unicorn of unmatched strength, with lightning wrapped around its horn. Its mighty, muscular arms split the earth, while its thunderous horn pierces the heavens.\n\n• Moderately reduces the TP recovery party characters receive from all damage dealt by the Savage Thunder Beast, Raigahorn.\n• The Savage Thunder Beast, Raigahorn, does not take damage from environment effects.\n• Deals massive physical damage to the closest enemy and inflicts Stun. This status effect is applied even if the damage is nullified."
+    },
+    {
+      "entry_id": "1e801977bcb2c468201e49aa1ceeea25c18d72a87051ecfb16d8b461b3bc74f9",
+      "en": "【Physical】A unicorn of unmatched strength, with lightning wrapped around its horn. Its mighty, muscular arms split the earth, while its thunderous horn pierces the heavens.\n\n• Moderately reduces the TP recovery party characters receive from all damage dealt by the Savage Thunder Beast, Raigahorn.\n• Union Burst deals major physical damage to all enemies based on own physical defense and major magic damage based on own magic defense.\n• Deals major physical damage to the three closest enemies.\n• Deals massive physical damage to the closest enemy and inflicts Stun. This status effect is applied even if the damage is nullified.\n• When own HP falls below 38%, greatly boosts own physical and magic defense and greatly boosts own action speed."
+    },
+    {
+      "entry_id": "3e92c26b9ea5a07db89625337e7af12e822fcc7ba03f5d86a696ea68bb8051bf",
+      "en": "【Physical】The leader of the Grogo Gang, a notorious band of thieves whose name echoes throughout Gio Gehenna. Fused with a state-of-the-art combat vehicle, he delivers divine punishment to traitors with incredible mobility.\n\n• Union Burst deals major magic and physical damage to all enemies.\n• Deals massive magic damage to the closest enemy, then major magic damage to all enemies and inflicts Burn. Burn damage inflicted by this skill does not restore TP.\n• Deals major physical damage to all enemies and slightly reduces their TP.\n• Deals massive physical damage to the closest enemy."
+    }
+  ]
+}
