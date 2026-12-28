@@ -1,0 +1,206 @@
+{
+  "workpack_id": "exequipment_ExEquipment_p03_g0003_017ebf8de071",
+  "binding_sha256": "017ebf8de071ac8420366f7c71d7f6f1c5ba73275663753e9bb883f45fbf80ab",
+  "translations": [
+    {
+      "entry_id": "668326cc01cb9a5891048dca3b82fd21646fe2f42de5d9397ac06bc63c105ebb",
+      "en": "Stone Spear"
+    },
+    {
+      "entry_id": "ddb3b3495d45e94cd7db470d102ba06b7cd19606938833d0e299fb1e6f07f2e0",
+      "en": "A spear with a pointed stone lashed to its tip.\nHardly a reliable weapon, but easy to make and quite\ncapable of hunting wild animals."
+    },
+    {
+      "entry_id": "8e26b8dccb85523966cb1452ff86886de9608438c42fb08e2c58fc8bb6212670",
+      "en": "Mercenary Halberd"
+    },
+    {
+      "entry_id": "bdbcec96b1c6f1e2edd778b34a8d2dba418b8804b4fc4eb122c4a7de75b435ca",
+      "en": "A poleaxe used mainly by mercenaries. Its shape allows\nfor a variety of fighting styles, though wielding it\nrequires a fair amount of training."
+    },
+    {
+      "entry_id": "332ae1b5fede1b879f390dd16d3b2debf57367a40d1ce78f76746badf93879b4",
+      "en": "Soldier's Lance"
+    },
+    {
+      "entry_id": "c63d77fde19ea7fc7cf80b695a9cee808970f3012c21e301ce7c7ba7d90bbc26",
+      "en": "A lance officially adopted by the army. Used in ranks\nalongside shields, it lets soldiers break enemy lines\nwithout disrupting their own formation."
+    },
+    {
+      "entry_id": "8636e51d502925bb66433e93f52340972b55cd66fa39929413790be691060ac4",
+      "en": "Prayer Iron Spear"
+    },
+    {
+      "entry_id": "2ff7b8ea70ee7e4c346d014bde5c31e58b4df25f851374ee70b38c62ac234be0",
+      "en": "An iron spear carried by warrior monks for self-defense.\nIt is also used in rituals to offer prayers to the gods,\nnot merely as a weapon."
+    },
+    {
+      "entry_id": "71f2ef4f67870c9e9482d0301b68a76a672689c012d67fce2cd9200a8807a7a6",
+      "en": "[Clan] Will of the Trooper"
+    },
+    {
+      "entry_id": "008d0004f9f8f3f0a0e6a648b13f63b5dcc03b58344f8b6ef2a775590bc07ee1",
+      "en": "A spear crafted with care from iridescent ore.\nThe more deeply its wielder cares for others, the more\npower the ore gains, enabling more devastating thrusts."
+    },
+    {
+      "entry_id": "b4c7e2fea4e1abab21054219753451d7a14e4c7373da43fb422bf0e15000f8cf",
+      "en": "Monk's Poleaxe"
+    },
+    {
+      "entry_id": "7e7ca8e2db06cefdfd47696ce1cafc50fdf695b91ac0785a432786056d4fcd90",
+      "en": "A poleaxe used by clergy when battling evil beings.\nIts blade is honed with holy water and imbued with\nexorcising power, said to repel even gigantic monsters."
+    },
+    {
+      "entry_id": "e0f6cb2898b28ea7d17033fecab29b382be4095ee758b22fc056ef5b9449bee4",
+      "en": "Elder Knight Lance"
+    },
+    {
+      "entry_id": "05707b2ac8926b4f960b551cf4927a6b1c53bf0dd0b713ad98fd11811162c933",
+      "en": "A lance reserved for only the most outstanding knights.\nPossessing one is proof of peerless valor, enough to\nsap an enemy's will to fight."
+    },
+    {
+      "entry_id": "2eb5b2d4130ec22f35a22d819411cb0867705c7126cc057a984982d2d960c1e9",
+      "en": "Commander Lance"
+    },
+    {
+      "entry_id": "8567bdc67bdb27852b48a39bd100b6709e251a2c60ffe13b0b98aaa77589ebb4",
+      "en": "A lance carried by army commanders. It denotes rank,\nand even on a chaotic battlefield, soldiers rally behind\nthe one who bears it."
+    },
+    {
+      "entry_id": "69e6dde094768981866ac0849188c83a782ff7ac8583c542805608c5bd17516a",
+      "en": "[Clan] Brave of the Trooper"
+    },
+    {
+      "entry_id": "bd4aad59a53ea6836d2e64bc4c9abb2297d52774c7d171550c6ad36c35bcf6fd",
+      "en": "A spear crafted with painstaking care from iridescent\nore by a master artisan. It channels the bonds between\npeople into its tip, allowing it to pierce and purge any evil."
+    },
+    {
+      "entry_id": "b2be1cfa57895d272bf7b39cf4d5bac9029ff84bdd847a25f8efc643758c403f",
+      "en": "Dragoon Fang"
+    },
+    {
+      "entry_id": "2c6fddb2f4c385b5c40913fedbfa3fb38a8651bd16653682830ccc362198d826",
+      "en": "A great spear forged from the fang of a dragon wreathed\nin hellfire. Merely tracing the ground with its tip\ncauses flames to erupt and turn the surroundings into\nan instant inferno."
+    },
+    {
+      "entry_id": "98b10c5db46d363035b6338a3b0a5903d06f3d4fedb46a43594ce4ee0c2f19cc",
+      "en": "Demon Spider's Cursed Spear"
+    },
+    {
+      "entry_id": "594ed7145190fc2991cf5e1c2cc240295d43ba743610dca8e0c9db7150b1b824",
+      "en": "A cursed spear forged by a blacksmith in Gio Gehenna\nfrom fragments left by the Demon Spider [[G_F_1051]], one of\nthe Six Calamities. Its claws, gem, and spider-silk cloth\nare all materials steeped in the highest ill omen."
+    },
+    {
+      "entry_id": "20b32092992509fd83c9b358b144a8e6eeafa15ebdab3767792baa8f4ebd269f",
+      "en": "Overlord's Divine Spear Amanonuboko"
+    },
+    {
+      "entry_id": "a4609d927c9a10efcf727c78e8dc5d3f2a2bc3b51c8a041382a21b89b37bfce1",
+      "en": "A spear bestowed upon a hero who shattered the echoes\nof [[G_M_1041]]. Defying fate, the divine fox climbs the\ntower in search of the possibility sleeping beyond the\nheavenly palace, and comes to learn the world's secrets."
+    },
+    {
+      "entry_id": "d510e419d3c000f1ace9e6329f76f03a5de09d163adad01a27c12ee8c524f0bf",
+      "en": "Novilnio Eterno"
+    },
+    {
+      "entry_id": "e566f15a4f42357342609168566d0a24bfc740c80cdc9ebfbdd88b4746c5e8c1",
+      "en": "A spear worthy of a true hero who severed spreading\nresentment and brought stillness. Its piercing strike,\nimbued with extraordinary vigor, becomes a banner for\nallies' resolve and pierces the source of calamity."
+    },
+    {
+      "entry_id": "eb6c567c0a2d156dcaff1241b2603066542e62bd8c308e6431887c59e5042169",
+      "en": "Rock Axe"
+    },
+    {
+      "entry_id": "93f83ca8716b8be153644c99e8c44ccb828b40bfd8b16aabf8f429ff5dc2ba94",
+      "en": "An axe made by attaching a shaped stone to a handle.\nIt breaks more easily than an iron axe, but is simple\nto make. Some carry several as throwing axes."
+    },
+    {
+      "entry_id": "8ba7d0b06891ed93542619458dd679c694aed0d623f0d8913f45eeca8c0ba768",
+      "en": "Warrior Axe"
+    },
+    {
+      "entry_id": "07b8e7ce834c23c9dc91f96301841048bb40b33c9257cb52c718414c3f13deeb",
+      "en": "A battle axe used on the battlefield. Its simple\ndesign makes it easy to wield, while its sturdy blade\ncan sweep enemies aside."
+    },
+    {
+      "entry_id": "a5c856d8da48d176bd9b254dc2d1bd9a44a8501bd85958771529ba3bd6f0848a",
+      "en": "Heavy Axe"
+    },
+    {
+      "entry_id": "018dac25985e5cb3d7cbd08adf2a0efff0ab499e6bd79d15a8cecac798f8c20a",
+      "en": "A massive, extremely heavy iron axe. It is unwieldy,\nbut excels at cleaving foes along with their armor."
+    },
+    {
+      "entry_id": "aac07ea7f15beabe249da4e096b7989bb5b3d7f7bd32ccaa2b3ec166f7bfe38e",
+      "en": "Alloy Hand Axe"
+    },
+    {
+      "entry_id": "003ee27ab8b5142b05e16d07cc99393e340910d35716edce8729549fe7c9f976",
+      "en": "A one-handed axe made from a special alloy that\nbalances light weight and strength. It can also be\nthrown at enemies, making it useful in any situation."
+    },
+    {
+      "entry_id": "796719e74f00f8e6a193f1ab99127604dbdc5c18ee140f205bc6c435363856ab",
+      "en": "[Clan] Will of the Warrior"
+    },
+    {
+      "entry_id": "1d130b865d6c4090ef895f54be55ef887a8243182c4f150120a5adbe0e1e2083",
+      "en": "A great axe crafted with care from iridescent ore.\nThe more deeply its wielder cares for others, the more\npower the ore gains, allowing a strike that cleaves\nthrough both foe and armor."
+    },
+    {
+      "entry_id": "f56475678610d74d982d678a30c068b427536eb668065e5dbb738d64838ed6c9",
+      "en": "Endless Burn"
+    },
+    {
+      "entry_id": "2a523b1d4976f9047f52c03d29f3118639a2ec78bc462657903cb70fe355b3d4",
+      "en": "A great axe imbued with fiery magic, enabling a\nraging assault. It stokes the wielder's fighting spirit,\nand once swung, its relentless blows continue until\nthe enemy falls."
+    },
+    {
+      "entry_id": "f6c708831e5d84ceada6186b803616748ee08385b615938a4af779d84563c10a",
+      "en": "King's Pride"
+    },
+    {
+      "entry_id": "05e8dea27465cbcfdf020bf2a621be5e9f64d8f7f3e3be539aca744fc4de0225",
+      "en": "A great axe bestowed only upon knights recognized by\nthe king. Its bearer is forbidden to flee from battle\nand must be prepared to fight to the death."
+    },
+    {
+      "entry_id": "e60f29d87eba474f27033acbb73b514fd81f569a8df251bdd194e81ed78312ec",
+      "en": "Evil Horn"
+    },
+    {
+      "entry_id": "356fb07e636e170621aa3a162acf178a17e1c6572656590fb89ab64c85dfd895",
+      "en": "A one-handed axe fashioned from a demon's severed horn.\nIts black blade, wreathed in sinister energy, strips\nmercy from its wielder and deals a fatal blow to foes."
+    },
+    {
+      "entry_id": "cc774a9098eb27f8d58347430353c8ef3f324d0a3edd4f336a97cde225d9a141",
+      "en": "[Clan] Brave of the Warrior"
+    },
+    {
+      "entry_id": "f7f42b97a50d34d937bae245a42c2e48a18e0711a88885f58d8b12f844503fb7",
+      "en": "A great axe crafted with painstaking care from\niridescent ore by a master artisan. The bonds between\npeople empower its brutal strikes, crushing all who\nharbor malice."
+    },
+    {
+      "entry_id": "646ae3433b74a585c198f6de2c8d76db3a65aee0aaf79564a92572627cde789d",
+      "en": "Giant's Earth"
+    },
+    {
+      "entry_id": "281a6b173c079be831704758a5dde05198c33e95449252b21dac1e3c8f36b4d1",
+      "en": "A great axe said in legend to have been forged by a\ngiant of the earth. Its blow can split the ground,\nlike the wrath of the giant itself."
+    },
+    {
+      "entry_id": "03d8f8fb714d847229cac977cfa6c8de63119faac04a7b5d5d38f65bf3396402",
+      "en": "Mass-Produced [[G_F_1135]] Frying Pan"
+    },
+    {
+      "entry_id": "754794c3af89755394f093fb40f06ebbcd3ec2efe97775ff40e77f7e2ccc3748",
+      "en": "A mass-produced copy of [[G_F_1135]]'s beloved frying pan...\n[[G_F_1102]] forcibly modified it, giving it a fearsome\nappearance, yet somehow even the food cooked in it\nhas become delicious."
+    },
+    {
+      "entry_id": "d5a0c2b977898070fd538c35de2a79154a76b6742b26c9beda9fd69706687407",
+      "en": "Ruinous Axe Schrein"
+    },
+    {
+      "entry_id": "1645538e97cd3f88f6e2deffc5262c233e1f14923be5cd015512612265971773",
+      "en": "A battle axe entrusted to a hero who surpassed the\nremnant flame of a noble dragon warrior. Its hidden\nwrath becomes a blade that shatters the earth and the\nhero's fighting spirit that protects rusting prayers."
+    }
+  ]
+}
