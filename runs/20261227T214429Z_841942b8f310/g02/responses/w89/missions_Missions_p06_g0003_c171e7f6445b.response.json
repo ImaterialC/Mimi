@@ -1,0 +1,34 @@
+{
+  "workpack_id": "missions_Missions_p06_g0003_c171e7f6445b",
+  "binding_sha256": "c171e7f6445b6e79c90caa7ca4acdcc29169251f91f389f7d3bb3772e3c34508",
+  "translations": [
+    {
+      "entry_id": "b6e7e8ba85b07e205269f1802e8da7052e1f3104244dafb5b7a7de05823f83c0",
+      "en": "Recruit [[G_F_1101]]."
+    },
+    {
+      "entry_id": "41567f7de5d4a3cdd66d99160663727536cdb6b64f552873e4b2cd15ccd1f439",
+      "en": "Raise the total Bond Rank of the Dragon's Nest to 10."
+    },
+    {
+      "entry_id": "4106ca518c431c9973d338bc9dd4132f92a5d11ba01606d5f81219d5a19542f4",
+      "en": "Raise the total Bond Rank of the Rage Legion to 10."
+    },
+    {
+      "entry_id": "80f9216187d34484155aebef31f68b93c0774d2bdaf050068f72c55acb2c631c",
+      "en": "Raise the total Bond Rank of Alkes Alchemy Workshop to 8."
+    },
+    {
+      "entry_id": "93ff0fd1b99bc6d763447b12b3d58e2552b51884678ead3051d294025391c2b6",
+      "en": "Unlock 30% of the archive in \"Landosol Quiz Connect!\""
+    },
+    {
+      "entry_id": "79a3ecdf2add9299e274032d7e746cea3e1d2171691b3bc26864e0f887ed49d9",
+      "en": "Unlock 60% of the archive in \"Landosol Quiz Connect!\""
+    },
+    {
+      "entry_id": "ce39d74f9091137c513c251584531c81dcbc15d976cc7f227bc1b2fd7f929dea",
+      "en": "Unlock 100% of the archive in \"Landosol Quiz Connect!\""
+    }
+  ]
+}
