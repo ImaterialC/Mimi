@@ -1,0 +1,206 @@
+{
+  "workpack_id": "equipment_Equipment_p02_g0003_ac81efe4c2bf",
+  "binding_sha256": "ac81efe4c2bf8f3c51b158b62c558a59cfe56b72bd9592836b3c3da425b5d07e",
+  "translations": [
+    {
+      "entry_id": "ba6dd54bcd1efd5802f513a137163cd130698047a2c51a8d488a37d5d904c938",
+      "en": "Chocolate Banana Dagger"
+    },
+    {
+      "entry_id": "5b056f7b1ef4a7a1bf59356f85343bd1c18c28f7b47a9dceea2a7ec9cd7e2d61",
+      "en": "A secret dagger from the Land of Sweets, made from chocolate bananas. The hardened chocolate shell and the sticky banana blade combine to create an infinitely keen edge."
+    },
+    {
+      "entry_id": "95014e155a728bf9432c3eda1dbe8dfded85233063d535359a7bf102deb19fb6",
+      "en": "Purple Mist Dagger"
+    },
+    {
+      "entry_id": "fc24d48d90acc8ebf2758b3b1f31da2748a8be6cb7e3533f9dad676e281b38bb",
+      "en": "A dagger that seals away an all-bewitching deep fog through forbidden sorcery. When swung, the mist seeping from its blade conceals the wielder and beguiles their foes."
+    },
+    {
+      "entry_id": "2becb79213cb7e85ede734c67b3264fa61f183b425504176e73c0b1fd1e7a7f7",
+      "en": "Opal Purge Fist"
+    },
+    {
+      "entry_id": "a6743b7a235346568af4a6091acdb454c3e1d378e49c08309ea877b74259dcef",
+      "en": "Gauntlets adorned with opal, the gemstone of hope said to hold divine power. The fists radiate the light of hope, vanquishing every demon and rescuing people from despair."
+    },
+    {
+      "entry_id": "0781a165e25a8b1f1062bc6abf38ab3050380babae4a909fca642145198f1910",
+      "en": "Chou Knuckles"
+    },
+    {
+      "entry_id": "0a86dc0cc5cc9010d6cc9f04baedf4ff6e7968bdfb8ad6ea834cf0a0ee716616",
+      "en": "Cream-puff knuckle guards once favored by a legendary pugilist from the Land of Sweets. They cushion the impact dealt to the wearer while transferring all of the rebound force to the opponent."
+    },
+    {
+      "entry_id": "dd39752cfa0f3b6f8c45b1135d5d34d1dc6dc900ce3faec85e09e6b442811649",
+      "en": "Sandfall Gauntlets"
+    },
+    {
+      "entry_id": "d14babddf08a95ea609eee0d19a3063e341259b3c3f80c2d1e5331953eda473a",
+      "en": "Gauntlets made by compressing a sandstorm that once covered the heavens like a wall. They grant the wearer the solidity of a boulder and the lightness to dance through the sky, allowing them to endure even against an army of thousands."
+    },
+    {
+      "entry_id": "395227130f5abe4dde6680d41b64a2cf2d1384a3068b0926a96b602828ee003d",
+      "en": "Azure Divine Bow Mercy Sapphiros"
+    },
+    {
+      "entry_id": "0c1519429bf959ae90e093b94de64fcd27167847523e3cbeb21b2f3b8270133c",
+      "en": "A divine bow crafted from sapphire, a sacred stone bestowed upon humanity by the gods. Said to embody compassion, its blue-radiant arrows repel even demons who would corrupt people with evil."
+    },
+    {
+      "entry_id": "61240eb44038ff16f9a047eb0b42ca226fbeb4281eb5eb00673e11f166adb314",
+      "en": "Candy Sugar Bow"
+    },
+    {
+      "entry_id": "2bcf0b251ccc974c744c453acf2e7c62cee91ae513841f5d5c08ced278ce2ee7",
+      "en": "A bow made of colorful, translucent spun sugar in the Land of Sweets. Each time an arrow is fired, a sweet fragrance accumulated in its material over many years envelops the surroundings."
+    },
+    {
+      "entry_id": "5aeb003f3c65ade103c3efe21b91d7bd88136ce0c09e1a458ec96434c9bc2f0d",
+      "en": "White Rain Recurve Bow"
+    },
+    {
+      "entry_id": "31ad835e514aa6bc08a0d136e19850bdc6ca8b41b863b81eaa68dd7fc1fc2fe9",
+      "en": "A bow crafted by gathering the driving rain that falls in piercing sheets on the wind. Each arrow unleashes an endless downpour that shields the wielder, restrains foes, and pierces their vital points."
+    },
+    {
+      "entry_id": "3d4471d951e86c1898d3e57eec11fb57f4cbe3a201f56116cde0fb77fd622a68",
+      "en": "Crystallos Spike"
+    },
+    {
+      "entry_id": "c8e5a0f9538ca91860b376eb9406716629780523e9b8f9f47729ea2bf738b998",
+      "en": "A crystal spear in which divine power has crystallized. Imbued with sacred force, its holy-light strike once annihilated even an immortal king, earning it the name Spear of Purification."
+    },
+    {
+      "entry_id": "e19cdb7811978b0fa6c6d768989d598a27aff643bf099e0ea794e4d9d2043f41",
+      "en": "Chocolat Trance"
+    },
+    {
+      "entry_id": "5bf7e88d1d21a94d21ef516f9cd7206732cdd5d06c922191e213d9a8523de35a",
+      "en": "A mighty spear made by enlarging a chocolate parasol said to have been discovered in the Land of Sweets. Its meticulously calculated center of gravity gives it excellent performance."
+    },
+    {
+      "entry_id": "b1a205139d890b316ce0a71c5442450c0117cf40b95b1fbe26b0630a8be99f13",
+      "en": "Lightning Flash Spear"
+    },
+    {
+      "entry_id": "7c1798f0045ace21aeaa5e6f93b0f0f2b2449d780b2b76b6d4f5b12c3e52bfb8",
+      "en": "A mighty spear imbued with lightning that races across the heavens and pierces the earth. Its immense power makes it choosy about its wielder, but the strike it unleashes boasts peerless destructive force."
+    },
+    {
+      "entry_id": "0bd9143050a0415b6c981c67fa1c3dd384b67e1d7620958487d4b40fc0662d4e",
+      "en": "Brass Cleaving Battleaxe"
+    },
+    {
+      "entry_id": "05d7e86831e33f4f51299a52844d4a4900d6e8fdd033783193f537dc9c54b5ca",
+      "en": "A great battleaxe wielded throughout his life by a bold war god whose name is etched in heroic legends. Its lightning gleam, resembling but not quite gold, made it a symbol of dread that resounded across the battlefield."
+    },
+    {
+      "entry_id": "b719fb030b3645920e76f3cbc47911a1fdbf902e73a0296f1657c1f2faca17ca",
+      "en": "Crepe Axe"
+    },
+    {
+      "entry_id": "f37f2f5459896c9def975bde844080cba049002940ae50789f26eb3c11f2e49f",
+      "en": "A generously filled crepe axe once wielded by the greatest warrior in the Land of Sweets. Its complex blade, shaped like layers of varied textures, boasts tremendous destructive power."
+    },
+    {
+      "entry_id": "1be308fc4edaceb20c09ef6fbc2e8271bba3ee59fa7c097ee0a8babcee301f54",
+      "en": "Polar Aurora Axe"
+    },
+    {
+      "entry_id": "b58f018a160fff412b60a7170505112160735402003074899a3e4bcf1fd93305",
+      "en": "An axe woven from countless bands of aurora, each one a ribbon of light coloring the polar night. Its radiance invigorates the wielder, allowing them to unleash their full potential."
+    },
+    {
+      "entry_id": "186d0c4dcc015306576aaf95ecfb97ce23b72fc6097c42740452394988ebbbb6",
+      "en": "Black Pearl Abyssal Staff"
+    },
+    {
+      "entry_id": "182696a53b7cc8e26a3e7d8ac76a36d383513201937bcad1838b9f383f1f92f7",
+      "en": "A staff said to have been used by the black queen of the netherworld to guide the souls of the dead. The netherworld winds raging from its dark orb return even forbidden spells and divine miracles alike to nothingness."
+    },
+    {
+      "entry_id": "66511357182ae3cee9cb4e4f65714630196cb8356179e1f4143af55147271fc9",
+      "en": "Lollipop Stick"
+    },
+    {
+      "entry_id": "6f095ed748f40379a98c81778e8b4e83a711403eb676ccf0d8d3e7255cbdbd67",
+      "en": "A magic staff in the shape of a lollipop, forbidden in the Land of Sweets. The magic kneaded into its spiral pattern explosively increases the user's magical power."
+    },
+    {
+      "entry_id": "947010c0e4ea817a07fe2ae304d032fee513d51424ae6870d9596507cba02530",
+      "en": "Moonlit Crescent Staff"
+    },
+    {
+      "entry_id": "6c82318f35409c3564a99c5d244f1d245ef0528d1ce98b8749bbb857d6712a88",
+      "en": "A magic staff crafted in the image of the faint moon shadow floating in the deep night. The crescent moon atop it becomes a rift connecting this world to another, granting the wielder dark magic."
+    },
+    {
+      "entry_id": "c6f553eb146b5f42f5bbeeec168fa3d3eced45e7bc6d00f93b4c2d98aaf46592",
+      "en": "White Pearl Heavenly Light Staff"
+    },
+    {
+      "entry_id": "b5ab017d29fdb67e85839de9993daaae2f5c919e6d3f4170679e478225a7cbbd",
+      "en": "A staff said to have been bestowed by a white goddess of the heavens to celebrate the beginning of life. The holy light filling its orb heals every illness and dispels even the curses of evil spirits and wicked gods."
+    },
+    {
+      "entry_id": "b7a015b7dbfe6c85ebb0c765f5fbbfb56300a83f0116792ae533733c9bb0ad58",
+      "en": "Triple Ice Rod"
+    },
+    {
+      "entry_id": "125e6cc22c8cd6d680f65f108597473605ea07d042ce9ceea0b7d1d48cb841bb",
+      "en": "A three-scoop ice cream staff developed in the Land of Sweets. Each of its three scoops is said to conceal the ultimate power of healing."
+    },
+    {
+      "entry_id": "1761541d8c43443b7f3fbff65e6f54e8bbea694f68a1b3d4f2a65cff6eb8dd7a",
+      "en": "Snowflake Crystal Staff"
+    },
+    {
+      "entry_id": "0c1bd53008225a023cb324e8702dad89b6dfc941132403ff4d8c665da437e815",
+      "en": "A magic staff built around a snowflake that danced through the ages and became a giant crystal. The unchanging blessing stored within grants the wielder toughness like that of permafrost."
+    },
+    {
+      "entry_id": "41c2f02ab3bcfd933339e1ccb3bb40828a9a2b0189ea8e2d213d6cf2eb9177fd",
+      "en": "Platinum Gleaming Scale Armor"
+    },
+    {
+      "entry_id": "0190d096fac5e8aad9b74f9b4f29bf7b641d61fc5f2538f7d282f5b68e34b2f8",
+      "en": "Ceremonial armor forged from exceptionally pure platinum with sacred flame and pure water from a holy peak. Its joined platinum plates shine like the scales of a white dragon, protecting whoever wears it."
+    },
+    {
+      "entry_id": "d567c9f2cf1eca3a4c5bc265ae0c5b246d3620a2fc88279369ca0b29a9b9f2ea",
+      "en": "Chocolate Mail"
+    },
+    {
+      "entry_id": "b2d2de594d44fef878a5183b755857a2618267abb6313a27786dd589af0b2504",
+      "en": "Chocolate armor woven using the Land of Sweets' most advanced techniques. It is made by layering a legendary chocolate said to be harder than diamond."
+    },
+    {
+      "entry_id": "61aa537453ceb80e4774544b0125fd23cc0f5f36c3fc7ac80aaec523c7145d7d",
+      "en": "Twilight Cherry Blossom Purple Armor"
+    },
+    {
+      "entry_id": "e750c8aa4cf8b077b8328b88e1a1d8c1dc631af4cfbd5c72c1fd9b69e3511501",
+      "en": "An eastern suit of armor adorned with cherry-blossom mother-of-pearl inlays on the finest lacquered panels. Its secret craftsmanship combines sturdiness with elegance and is said to aid the wearer's movements in battle."
+    },
+    {
+      "entry_id": "a76a9d4f127f98bac9120f6ab3af8221ec8442cf93744317c29cb82af035200c",
+      "en": "Solid Gold Sacred Engraved Heavy Armor"
+    },
+    {
+      "entry_id": "8872f19e77cfa2e91848035e808a7eb32e0d2ad54609b1fd5a9f608cea517893",
+      "en": "A golden suit of heavy armor adorned with intricate details. The sacred patterns decorating its plates form three-dimensional magic circles, granting the wearer protection without the burden of its weight."
+    },
+    {
+      "entry_id": "d483a9fb3d670413f002b569378886789dd9a6bc8fa26cb8bd82077275b35c45",
+      "en": "Rose Strawberry Armor"
+    },
+    {
+      "entry_id": "a5a656b1a53df0ba9adb912cee316a965b943d0d9e9dce265f222500b47a7b03",
+      "en": "Armor studded with magical strawberries, once worn by the finest knight in the Land of Sweets. Its noble fragrance stirs the fighting spirit not only of the wearer but of everyone nearby."
+    }
+  ]
+}
