@@ -1,0 +1,206 @@
+{
+  "workpack_id": "equipment_Equipment_p24_g0003_fcadbd35c5e8",
+  "binding_sha256": "fcadbd35c5e8d585520e221de35ae5c7bbd0837ed3b22f3e079db576ff3c988c",
+  "translations": [
+    {
+      "entry_id": "373db847f5ce241b3717a49c16f92a9228549b46f013b68b774fe568e91f86b7",
+      "en": "Fairy Dream Blade Daidamia"
+    },
+    {
+      "entry_id": "d74217d124c1283174e9270ce8b3a2e9fc08c16742b6e7d09aef1931484fca10",
+      "en": "A dagger belonging to a princess of the Fairy Realm, a dimension separate from the mortal world. Its edge is far too sharp to be called a mere self-defense weapon, and it is also highly valued as a work of art."
+    },
+    {
+      "entry_id": "5b1b23e80ffc62a79ad4bd2ec0eee5601dafb087cea50696c5eb76ffd5b5a877",
+      "en": "Unfinished Blade: Cloud Sorrow"
+    },
+    {
+      "entry_id": "a8a3aa3ed89dfb7f421c0486329a0397356913b0cc17c19018b633cc8acadec2",
+      "en": "A dagger made from a gigantic fruit native to Gio Teogonia. Its blade, crystallized from exceptionally pure sugar, continues to grow harder and sharper even now."
+    },
+    {
+      "entry_id": "e8e1b5011af1395d92c3921e64d11fc0ede06e78ff616cb8c71bd3fc00961d36",
+      "en": "Automaton EX Dagger"
+    },
+    {
+      "entry_id": "8b7493ebc506df9dfc03e267c0e287c87062610da0c325ebf3aa7c4a9835f3b5",
+      "en": "A dagger made to bring out the full potential of the Machinefolk. It has been adapted for use by other races, and its tracking system helps the wielder strike enemy weak points."
+    },
+    {
+      "entry_id": "a2279be9294b359c763a669362128236b40b63479e4e13ece2094dfbbc23981b",
+      "en": "Black Emperor Fang Sword Chinochita"
+    },
+    {
+      "entry_id": "38e2c434ba37ce95ca2d1a80b96ee1d9efad627af9444b42b8f8b466b033397c",
+      "en": "A dagger made from the fangs of a mysterious monster living in Gio Gehenna. The starving dragon's fangs cannot be worked by any means and instinctively pursue their prey."
+    },
+    {
+      "entry_id": "68b58e235e6daf77ae2b1501754f1ff5df28d023d9640f141b715020b1594cd6",
+      "en": "Dark Matter Edge R"
+    },
+    {
+      "entry_id": "331ddb8493c89935664d39e01eab3c76ddc6030a154ebe6bbcec75d87ea55c78",
+      "en": "The Dark Matter Edge, further strengthened with an immense amount of Mana. Its transcendent sharpness can slice through any foe."
+    },
+    {
+      "entry_id": "cfbbf1dfd211da8fb20bcb26ebd236e4156e8c276eeb939e3b6f3ca1639272ce",
+      "en": "Unicorn Knife R"
+    },
+    {
+      "entry_id": "87293bc6d087416a2f41af9b627b02e755d0bc571ade45697831028f7cecf6c4",
+      "en": "The Unicorn Knife, further strengthened with an immense amount of Mana. Its transcendent sharpness can slice through any foe."
+    },
+    {
+      "entry_id": "1805b5117481195e53c294d83faf240202125616364967338fe17d549b6d836e",
+      "en": "Emerald Dagger R"
+    },
+    {
+      "entry_id": "742e55d76ff425025bbd911259a635a09987a14490844ceceb00368a57abb7c8",
+      "en": "The Emerald Dagger, further strengthened with an immense amount of Mana. Its transcendent sharpness can slice through any foe."
+    },
+    {
+      "entry_id": "d5c7f9ad347c47cf2dab60e5ac8fa7e87aea2fd4d56b727bf9b8e45b227d291b",
+      "en": "Lava Edge R"
+    },
+    {
+      "entry_id": "c19f471270c721379b58cc39cb49b04aa23d2d10a8b39c99a1d75d5d3440da23",
+      "en": "The Lava Edge, further strengthened with an immense amount of Mana. Its transcendent sharpness can slice through any foe."
+    },
+    {
+      "entry_id": "74b371e1f8d98b93566dcc9457dd0e4e0d5324aac12ae43539a123ac0cea2d01",
+      "en": "Tir na nOg Dagger R"
+    },
+    {
+      "entry_id": "bb09d76eb6adc9548a7167cf9d6d0b6bd1e1fc0bde449e320788253e2676e67a",
+      "en": "The Tir na nOg Dagger, further strengthened with an immense amount of Mana. Its transcendent sharpness can slice through any foe."
+    },
+    {
+      "entry_id": "2595eee22c2d2630b34c69c72d3b9b9bb38e8fe801bc782b3ab00daeeae8a130",
+      "en": "Heavenly Thunder Twin Divine Swords R"
+    },
+    {
+      "entry_id": "f9cb88ed7372fdbf7150d39549553d7dc2428e16ff11efb85e500715da9f1c59",
+      "en": "The Heavenly Thunder Twin Divine Swords, further strengthened with an immense amount of Mana. Their transcendent sharpness can slice through any foe."
+    },
+    {
+      "entry_id": "393667ec47fc2e479c7f6792d8e81033f9623fd677f8b775bfaf0fa72295fa61",
+      "en": "Heavenly Black Sword Obsius R"
+    },
+    {
+      "entry_id": "c80d4b9bb8b7e5ca799e618aa8bdc8ffc2b4e43198903b70307281d61c1aac01",
+      "en": "The Heavenly Black Sword Obsius, further strengthened with an immense amount of Mana. Its transcendent sharpness can slice through any foe."
+    },
+    {
+      "entry_id": "8c7ff81f94ae3a7fa2240c34dfac7b450437339665dc3fdea13796f2766d26bd",
+      "en": "Fist of Uriel"
+    },
+    {
+      "entry_id": "aa9083610c384a518a379e84285fc0c3dd6bc9fa1e3b94da3001631bc36a62e9",
+      "en": "Holy arm guards once worn by warriors dispatched from the heavens. Sacred flame aura envelops the wearer, dramatically enhancing physical abilities and allowing them to crush evil."
+    },
+    {
+      "entry_id": "2930c6c44d3ec254749cb59aa77e09da75f8149992fb4af0f40b4c0b1de8f386",
+      "en": "Fairy Phantom Hand Kashikamo"
+    },
+    {
+      "entry_id": "684fc7ed706485714cb8e43a018bb3b4c0c1b5b990266fc25a6b0a58a32703a2",
+      "en": "A bracelet signifying the clan chief of the Fairy Realm, a dimension separate from the mortal world. Though it looks like an elegant bracelet, it can create an invisible second hand and control it freely."
+    },
+    {
+      "entry_id": "ed38f114b0e3b9b0f0c54b131b7ea4eaed25b75f692b5e7a76877e032fdcdd9c",
+      "en": "Amra Gauntlet"
+    },
+    {
+      "entry_id": "ab761cd6e7a0af0d7e5db0ebed4a0cf94c6f0dfb8af55bc622c502973b942e69",
+      "en": "A gauntlet made from a gigantic fruit native to Gio Teogonia. Those drawn in by its rich, sweet fragrance are in for a devastating blow."
+    },
+    {
+      "entry_id": "e85542e33e3ca26ceef7cf133d3f04ea336462bcb10472c41eb4a7b45196ad2e",
+      "en": "Automaton EX Edge"
+    },
+    {
+      "entry_id": "cec31d49c12fca70870d39426540824f3fbb09b030f98db248f3aec49db6f813",
+      "en": "Fist guards made to bring out the full potential of the Machinefolk. Adapted for use by other races, they can be wielded freely as if they were an extension of the wearer's own body."
+    },
+    {
+      "entry_id": "bb62a393c1ee6815d4436e08fffa3e87e2ae3bcda73f88a115f43102db665c04",
+      "en": "Three-Horn Fist Sanjiaolong"
+    },
+    {
+      "entry_id": "644723bab3bd4d66126e674756a13270ea60ad9595024a57ac1fd29b0fd29dca",
+      "en": "Gauntlets modeled after the head of a mysterious monster living in Gio Gehenna. Their relentless forward charge sweeps aside every obstacle and carries the wearer straight to the foe ahead."
+    },
+    {
+      "entry_id": "06571a9afb5a0d9e8080237fcb1bac3adfcd2d95b10ebe4704ca789b7162fc4c",
+      "en": "Blizzard Claw R"
+    },
+    {
+      "entry_id": "73f74b3144fd426c037b038c652caba03e03a22614c517dde957d260ca5766dd",
+      "en": "The Blizzard Claw, further strengthened with an immense amount of Mana. Its transcendent, crushing blows can shatter any enemy."
+    },
+    {
+      "entry_id": "762130d12487c671fd4060e856782c639a856dec525d865a2efa7d7bc20d24d5",
+      "en": "Azure Thunder Fist R"
+    },
+    {
+      "entry_id": "f374fa920fa7f9c6e737b3959e3701229a043bdaf74fef59cd24c8231e007b96",
+      "en": "The Azure Thunder Fist, further strengthened with an immense amount of Mana. Its transcendent, crushing blows can shatter any enemy."
+    },
+    {
+      "entry_id": "be7cb155020a234c508348b1f1d3ca133d98b4137fe21c42219f36f482bbde73",
+      "en": "Moon Cestus R"
+    },
+    {
+      "entry_id": "36277014fa0a291ef308a8ccf7e6d8aae6b5bb23bedbb7efe6b7fcc230e52a12",
+      "en": "The Moon Cestus, further strengthened with an immense amount of Mana. Its transcendent, crushing blows can shatter any enemy."
+    },
+    {
+      "entry_id": "0a94b89fb82400098d33048ebf8242fc53f6550b5d3cf80250d4e765a91cb29c",
+      "en": "Crimson Claw R"
+    },
+    {
+      "entry_id": "d4ba72ee54a25364d11cc9a82b2e79a6ab8eacf178ee1f24137c8266138649de",
+      "en": "The Crimson Claw, further strengthened with an immense amount of Mana. Its transcendent, crushing blows can shatter any enemy."
+    },
+    {
+      "entry_id": "23fe70afbeb1324fde0ac6f79a62ed0cc22e10826af7e5017793ab20dce82d96",
+      "en": "Cocytus Nail R"
+    },
+    {
+      "entry_id": "3078df3ddde7d242244f429142de4662a50fe1484800e8b9a79b482d458b6cbc",
+      "en": "The Cocytus Nail, further strengthened with an immense amount of Mana. Its transcendent, crushing blows can shatter any enemy."
+    },
+    {
+      "entry_id": "4a38c01370c5244079a0e8d683d7941daae8d7dd1bd7457e34456ef985dd71ba",
+      "en": "Storm God Tempest Gear R"
+    },
+    {
+      "entry_id": "2e17b60f6ca0f5c81df9d50e448eeb0bd098773dc0a662e0b969fa1982ae61ac",
+      "en": "The Storm God Tempest Gear, further strengthened with an immense amount of Mana. Its transcendent, crushing blows can shatter any enemy."
+    },
+    {
+      "entry_id": "98aef081db0fed4413d03a9f5d700987a68a845b6a68a8a9792438f2e3671934",
+      "en": "Extreme Darkness Claw Bloody Howl R"
+    },
+    {
+      "entry_id": "d1df99126cbaae70083ada5f5c5b67f3e320675dd19c92da9d61ac32eea676da",
+      "en": "The Extreme Darkness Claw Bloody Howl, further strengthened with an immense amount of Mana. Its transcendent, crushing blows can shatter any enemy."
+    },
+    {
+      "entry_id": "955dfebb43d4caac22d3414bd84f3b4ce6ae0473082d8ca3e3476b318d21d723",
+      "en": "Bow of Raphael"
+    },
+    {
+      "entry_id": "122288481ea1251f967e7dd42409839cdcd35bade0e2c0232a2a742e92fbf92c",
+      "en": "A holy bow once wielded by warriors dispatched from the heavens. The sacred barrier created by its resonating string breathes life into each nocked arrow, guiding it like the wind to strike its target's vital point without fail."
+    },
+    {
+      "entry_id": "7066d9099f7b6e097be5d35fd99b4ea0630f5f6219843455b59f365ba245420c",
+      "en": "Fairy Catalpa Bow Tamyuris"
+    },
+    {
+      "entry_id": "c80024666c4f54bef4767141b45e800e5e3b90eb74310ea463456a821b5c53d2",
+      "en": "A bow beloved by a bard of the Fairy Realm, a dimension separate from the mortal world. It fires magical arrows that pursue their chosen prey, and when they hit, the bowstring rings out a beautiful melody."
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "workpack_id": "equipment_Equipment_p25_g0003_2feeb43323d5",
+  "binding_sha256": "2feeb43323d53eb4cab497d356c83115710b7d17025506abc4b3240eb445544c",
+  "translations": [
+    {
+      "entry_id": "9b9889384fb6cf09bf5c5c00a47c0a506612f23579779c9f6c417b1f401c4e65",
+      "en": "Cherry Branch Bow"
+    },
+    {
+      "entry_id": "56595d3ddbac04b8dd6a57616c21ff8fe8a97c3c3e659b70a2210e70e637c798",
+      "en": "A bow crafted from the branch of a gigantic fruit native to Gio Teogonia. The abundant vitality within its fruit infuses each arrow, letting it pierce foes without a shred of remorse."
+    },
+    {
+      "entry_id": "161053e2410684a98159c97caef7c9a814b949eb7d639a278879d59956d7b5ec",
+      "en": "Automaton EX Bow"
+    },
+    {
+      "entry_id": "606cd9b6897b4452f89fc893d773795872c45b274e3b85a757bd3f2fa13962dc",
+      "en": "A crossbow made to bring out the full potential of the Machinefolk. Adapted for use by other races, it automatically tracks enemies so its bolts strike their mark."
+    },
+    {
+      "entry_id": "7429d831ed9b5c51cf7a39d00288f87173cef3dedc18f1fdc7fbc6a9777da43f",
+      "en": "Gliding Funeral Bow Pteroda"
+    },
+    {
+      "entry_id": "d9d9879d4bb37960f063b4aca6d7a8fdd032078776952bb298de5e575d5ea922",
+      "en": "A bow made using the wing membrane of a mysterious monster living in Gio Gehenna. Its bowstring sings like the shriek of a winged dragon, and the arrows it releases can pierce prey even at great distances."
+    },
+    {
+      "entry_id": "f702d5ec138496ab9bc61dc554956854164ad76dcb1abe46871d289fa5577dcd",
+      "en": "Artemis Bow R"
+    },
+    {
+      "entry_id": "a5e4fc42cd12c1fdaa4bee634ac9c4113d73220f206ae552790999bf5bcb4dbf",
+      "en": "The Artemis Bow, further strengthened with an immense amount of Mana. Its limit-breaking bowstring launches mighty arrows that pierce any foe."
+    },
+    {
+      "entry_id": "eaf79b00fa26bdac1898501cc9e7d2f8ca8132488f49a35fcc26be06531056fb",
+      "en": "Spirit Tree Bow R"
+    },
+    {
+      "entry_id": "5bfbb44e70e2cf936edb1635d14e943b64c15cec6f29eae62cf4fe7053ab2bd1",
+      "en": "The Spirit Tree Bow, further strengthened with an immense amount of Mana. Its limit-breaking bowstring launches mighty arrows that pierce any foe."
+    },
+    {
+      "entry_id": "d3238ec369ee14cea8f140951bac3ad2dc3a4705a1099237ce378ce6353ba41a",
+      "en": "Silver Greatwing Bow R"
+    },
+    {
+      "entry_id": "9ac48e5a53ed3e036b4e636d319e116ce49e432cd56c51c6994e554742eea437",
+      "en": "The Silver Greatwing Bow, further strengthened with an immense amount of Mana. Its limit-breaking bowstring launches mighty arrows that pierce any foe."
+    },
+    {
+      "entry_id": "6c1e73f3172932a0d04ba427c0a73bfcf43a5e78d702e6607a14164215e673aa",
+      "en": "Abyss Bow R"
+    },
+    {
+      "entry_id": "a21dfb931606dfbe86576e4833f4cb4ddc6aa119ee43da89b990ca0cb882370f",
+      "en": "The Abyss Bow, further strengthened with an immense amount of Mana. Its limit-breaking bowstring launches mighty arrows that pierce any foe."
+    },
+    {
+      "entry_id": "eb73fa5224679775649b6a5166be919645659ecb8b9a39223450c47a8118008b",
+      "en": "Crimson Heaven Bow R"
+    },
+    {
+      "entry_id": "da294fc863a528d30a31d56308d3ef7c546b7c692ceb5590e487d8270a045db1",
+      "en": "The Crimson Heaven Bow, further strengthened with an immense amount of Mana. Its limit-breaking bowstring launches mighty arrows that pierce any foe."
+    },
+    {
+      "entry_id": "df73c0471cdf3efff1848f1de7de48c87523d92d1cf6eec699375c8cc7e477cc",
+      "en": "Deusfall Armored Bow R"
+    },
+    {
+      "entry_id": "865ecd78c0a8f7c3309e23b0da6aeba2c39047e3c07173ac7151f5ea79aa9888",
+      "en": "The Deusfall Armored Bow, further strengthened with an immense amount of Mana. Its limit-breaking bowstring launches mighty arrows that pierce any foe."
+    },
+    {
+      "entry_id": "b82765b064acba74fac01529ac141eed2461634f23ed418a63448b192e12be45",
+      "en": "Freezing Tear Ice Bow R"
+    },
+    {
+      "entry_id": "1f031fb312d0749a15d8e27105f15dcc6bd6d7b265d57eae65a35d40b4928eaf",
+      "en": "The Freezing Tear Ice Bow, further strengthened with an immense amount of Mana. Its limit-breaking bowstring launches mighty arrows that pierce any foe."
+    },
+    {
+      "entry_id": "fe65479d569065934bc2ba1b275bac33dea9ab96eb8c47400bf5d392ef792697",
+      "en": "Lance of the Dokiel"
+    },
+    {
+      "entry_id": "8003c7b5e5ade5b41174400907296ab14cc1d804bb7e8b2c1ba7c03b607726e6",
+      "en": "A holy lance once wielded by warriors dispatched from the heavens. It grants the wearer the resilience of the Tree of Life and an indomitable spirit, never allowing them to remain fallen."
+    },
+    {
+      "entry_id": "4a9bdf994605f646ad57bcfaf939ec71a7a617f7af6ec41ff9be257f0f07d873",
+      "en": "Fairy Winged Spear Menelaus"
+    },
+    {
+      "entry_id": "c5e59c985356586abceadfa8d18aeef292e60aa141fab06598f6beada599d1cb",
+      "en": "A spear devised by a scholar of the Fairy Realm, a dimension separate from the mortal world. Its spearhead is designed according to fairy geometry and scatters scales, making it a defensive weapon capable of both attack and defense."
+    },
+    {
+      "entry_id": "cc287098a0156a29f0783a213cd0ba7971189ac081d6cbbf38e114a1a0821017",
+      "en": "Raspberry Crystal Spear"
+    },
+    {
+      "entry_id": "4e4a3aa5a35638c72f6f1fd36bf7a35444e268fb7672ab937ab727b8ef77af8b",
+      "en": "A spear made from a gigantic fruit native to Gio Teogonia. Respecting the potential sleeping within the great fruit, its maker lovingly crystallized it into a splendid spearhead."
+    },
+    {
+      "entry_id": "ee8c9093031f2941236fda1b2c92dd5b46464230869de630fdf78bb2f4816b5b",
+      "en": "Automaton EX Lance"
+    },
+    {
+      "entry_id": "1e1557bf4ad8d684eb195cc78175b13d8aa68e1ffd28f9d005e51992bec5ceb0",
+      "en": "A mighty lance made to bring out the full potential of the Machinefolk. Adapted for use by other races, its boost-powered charge is unmatched."
+    },
+    {
+      "entry_id": "28c77cff84d41759640b33fe970677e2f9c65c15e98ac672967d224f8245e38a",
+      "en": "Piercing Horn Spear Monoclonius"
+    },
+    {
+      "entry_id": "5f568ff79307239dfa15a40dd23f55a67448ba2f245e66197b4969f5d90874c5",
+      "en": "A spear made from the mighty horn of a mysterious monster living in Gio Gehenna. It never breaks, no matter the impact, and its charge will not stop until it pierces its target."
+    },
+    {
+      "entry_id": "545663023506f524e9f5adc222c1fd20fee39c8329da8dac5f96e98007645d54",
+      "en": "Stormbringer R"
+    },
+    {
+      "entry_id": "1d88f24fa1f7c39ab5aa8f23ca2423d69a7b59d5f4e7c9f99c340eb02066f426",
+      "en": "Stormbringer, further strengthened with an immense amount of Mana. Its transcendent spearhead can pierce any foe."
+    },
+    {
+      "entry_id": "8005f7c3540c58319ef92cff1892786922dab31501079d1a1557830e66ad3554",
+      "en": "Gaia Bardiche R"
+    },
+    {
+      "entry_id": "f6866a7592a5c4e4e2a9d13859239e9a246fcfbaa848c8c9beacd407b9279415",
+      "en": "The Gaia Bardiche, further strengthened with an immense amount of Mana. Its transcendent spearhead can pierce any foe."
+    },
+    {
+      "entry_id": "6fca7c7294c30155cd0e0afaaf0998f06057657795d00ad8967d1f61a921fe39",
+      "en": "Zero Frost Lance R"
+    },
+    {
+      "entry_id": "471a6f46f6c1b1d128c62ca07bdcd7d85316f9a11bf847879e4094d5b0d1f31c",
+      "en": "The Zero Frost Lance, further strengthened with an immense amount of Mana. Its transcendent spearhead can pierce any foe."
+    },
+    {
+      "entry_id": "dc3ca9cc57ecec9a39de88e581629c3d237d2be317afd0a17b04e39318212a8b",
+      "en": "Gale Stinger R"
+    },
+    {
+      "entry_id": "e083a01591e2bb089db1037d9f5911e421e8cdae05d49acb99c9a35b181c935f",
+      "en": "The Gale Stinger, further strengthened with an immense amount of Mana. Its transcendent spearhead can pierce any foe."
+    },
+    {
+      "entry_id": "bc4e203e3ba538334309babd37ec8de0541f62901db0af99d617bb1bfc15fe03",
+      "en": "Holy Spear of Heavenly Guardian R"
+    },
+    {
+      "entry_id": "e0e15eebb07e70003536ddf5cde06daabf689e9a2988eef2822b1a8ad795fe2f",
+      "en": "The Holy Spear of Heavenly Guardian, further strengthened with an immense amount of Mana. Its transcendent spearhead can pierce any foe."
+    },
+    {
+      "entry_id": "d0efe7cd7ce936c9d623190a0a5bd2b1bb6df3a96fafdbd90896f8c6216008ed",
+      "en": "Underworld God Spear Doom Pain R"
+    },
+    {
+      "entry_id": "1015e0b489a8b8c356b0ddedd7eadd0cb31fca4869e1089eea72b2aeee639ec4",
+      "en": "The Underworld God Spear Doom Pain, further strengthened with an immense amount of Mana. Its transcendent spearhead can pierce any foe."
+    },
+    {
+      "entry_id": "b68d326b07326258a4c791be624aa2664ab9be5ff2c5922dabaa874e2f231378",
+      "en": "Blazing Flame Spear Prominence R"
+    },
+    {
+      "entry_id": "96511bdf5dcdfb992b536854a883dd4630718b26a030b34fd03feca099e936d7",
+      "en": "The Blazing Flame Spear Prominence, further strengthened with an immense amount of Mana. Its transcendent spearhead can pierce any foe."
+    },
+    {
+      "entry_id": "472a5db24023898a2776b6a1c5d2a0397c10bae6bff171b14c49c933caef35fc",
+      "en": "Axe of Camael"
+    },
+    {
+      "entry_id": "ed663d0f148addba16591e9a31a826693877e8d3c051e755654d2532d4bf8f57",
+      "en": "A holy axe once wielded by warriors dispatched from the heavens. It grants the wearer the blessings of destruction and war, transforming them into a warrior who shows no mercy to the enemies of Heaven."
+    },
+    {
+      "entry_id": "09e3f389264d96f5a10990a225ee6a2e7c790f0ff979fa0217260240e686b4b3",
+      "en": "Fairy Ascending Axe Montezuma"
+    },
+    {
+      "entry_id": "785584c74d0c48f08224b665cd12192ddeb89955f6c2e37ecd5afd8e4b5128b9",
+      "en": "An axe beloved on the battlefield by the brave royalty of the Fairy Realm, a dimension separate from the mortal world. Quiet as a butterfly's flutter, its deadly great blade traces an azure arc."
+    },
+    {
+      "entry_id": "62ae2749b39a85ecb0a65a8e213abcc1c442ab9e5822bdd6a23732c51b504d65",
+      "en": "Civet Fruit War Hammer"
+    },
+    {
+      "entry_id": "3bef49cac0b1f755a1140218e4f4b532a308fc1d269a40b18dcfa7b51b2e41cd",
+      "en": "A hammer made from a gigantic fruit native to Gio Teogonia. Its tremendous destructive power comes at a price: only those with the courage to lose something precious can wield it."
+    }
+  ]
+}
