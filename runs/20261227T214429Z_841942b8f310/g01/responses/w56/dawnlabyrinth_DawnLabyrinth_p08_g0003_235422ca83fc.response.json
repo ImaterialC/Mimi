@@ -1,0 +1,198 @@
+{
+  "workpack_id": "dawnlabyrinth_DawnLabyrinth_p08_g0003_235422ca83fc",
+  "binding_sha256": "235422ca83fc3325cca0828ce6fe8569e42c2a27642a5d80654719b346cf132d",
+  "translations": [
+    {
+      "entry_id": "0009cb466f2867700029b189351570f60d76315cf383af57f129bebbd7f2391b",
+      "en": "Verdant Guardian Bracelet"
+    },
+    {
+      "entry_id": "e50f02bf50c7ecc899a4683ea8cfc159b58b4846afb82a226000e782313a5d2d",
+      "en": "A bracelet relic found within the Labyrinth.\nIts overflowing natural power breathes life into the wearer."
+    },
+    {
+      "entry_id": "bed2abd5bb1a5cb126a454fdde91b911289330675f97e1bea3c5ea6f449d6a9f",
+      "en": "Continuous HP Recovery (restores 1,000 HP per second per Guard stack)"
+    },
+    {
+      "entry_id": "a820e9fc52558279a5e8cd372559d41841fd0e905152cb34e139e6a30c3a383f",
+      "en": "Element Surge Orb"
+    },
+    {
+      "entry_id": "7f9905412c963c616038dc5c31788703eadbcbe9a6cc29cc45acc10c08196715",
+      "en": "A secret treasure of dawn hidden in the Labyrinth's central chamber.\nFragments of elemental power are sealed within, greatly increasing inner Astral power."
+    },
+    {
+      "entry_id": "8afb3bf7d5e05726f9a485dec7df024255ac7602abf36c7820d6d4c7baa5545c",
+      "en": "Element Bonus +100%"
+    },
+    {
+      "entry_id": "47a343efd2b4c3ae5e7ed0a4d12fbd929e1cacde08a03331f700e88bee2abc59",
+      "en": "Moon Ornament of the Flashing Butterfly"
+    },
+    {
+      "entry_id": "3f23f0a1dac0c00e23e03479f0d7bc7c169064df4bafe8ea7bcdcac2c1bc6062",
+      "en": "An earring shaped like a moon that slumbered deep within the Labyrinth.\nIts magic grants the wearer butterfly-like agility and greatly increases TP gain."
+    },
+    {
+      "entry_id": "0911375de8188e6664b483ae92490605271a4c84b8337cc365eb2176b1dc862b",
+      "en": "TP Gain +15"
+    },
+    {
+      "entry_id": "3ae4f208f57c3e96a6b31089824312337262530f3d6e519e094e2f73145b90a5",
+      "en": "Radiant Sea-Jewel Shield"
+    },
+    {
+      "entry_id": "7d430b3c121d93624c133bdfc8459249ac42d62c607657e442bde4a4438fbc97",
+      "en": "A jeweled round shield sleeping deep within the Labyrinth.\nIts ocean-blue magic protects the wearer and turns oncoming threats into energy."
+    },
+    {
+      "entry_id": "47432bcd8289cdc08521379fd0ea2aa48839fe2c1d1459816fbc83843baee953",
+      "en": "Restores 100 TP each time damage is taken (up to 3 times)"
+    },
+    {
+      "entry_id": "e3a6313d8ba3a2debcf6046cc437f66d274925191a425b009ea5d223fa808135",
+      "en": "Sacred Azure Jewel Bracelet"
+    },
+    {
+      "entry_id": "eaf492d0907f4822044787d0186a5a6e62d7b892cee9fff1166dffba502413cf",
+      "en": "A sacred bracelet sleeping deep within the Labyrinth.\nIts jewel, adorned with lost technology, grants the wearer protection and immense power when danger looms."
+    },
+    {
+      "entry_id": "c804e2b9a934362e0bc9bb06f9f9e5fe5928711e2c7fa4004784be772efd1aeb",
+      "en": "Recovers 300 TP at the start of battle"
+    },
+    {
+      "entry_id": "7cfe9d3f22d79a25fae9eaf78fd94e590cfddc41d11fc371784bccf20c676904",
+      "en": "Scepter of the Eternal Sky Mirror"
+    },
+    {
+      "entry_id": "d93237ca2d0f8f6cb4ccbf222a10c922148b6e9b97389fd6b893c30772423292",
+      "en": "A staff sleeping deep within the Labyrinth, once passed down in the heavens.\nWhen raised to the sky, the prayers sealed in its mirror orb overflow and grant limitless power."
+    },
+    {
+      "entry_id": "b9bb6e18db5778a7cc9b92a076fc3fd4b6b13644a01258f49bdece2698d6e897",
+      "en": "TP Cost Reduction +6"
+    },
+    {
+      "entry_id": "e8d2b9f5cd16af76b0027d0cd5602e1abd966706de23af621e86f21db0a6d620",
+      "en": "Seraphic Winged Boots"
+    },
+    {
+      "entry_id": "5c5e9d0d512b2a319b651805707c88009244c0154787b3a59313401e5ee02e38",
+      "en": "War boots sleeping deep within the Labyrinth, imbued with an angel's blessing.\nSimply equipping them grants divinity and the freedom to soar through the sky like an angel."
+    },
+    {
+      "entry_id": "dd303127999f2c07d2f9fb93115c1e0364a4d55c110c7746120ca8d5172a6d02",
+      "en": "Stackable Action Speed +30%"
+    },
+    {
+      "entry_id": "ae68e09887d0507c53aefd179a567d40864148242552bb00e6a1852235729978",
+      "en": "Wind God's Protective Grace"
+    },
+    {
+      "entry_id": "54187fbe49fadea534bb29ef81a5e1d8a6ca829da3c6d1116c08baea402568e2",
+      "en": "A divine relic enshrined in the Labyrinth's deepest reaches.\nBlessed by the gods of wind, it sends inexhaustible vitality coursing through the wearer at gale-like speed."
+    },
+    {
+      "entry_id": "843a0f8d7facefcccce0faf9b8363898478eb6dd34fba0c28edd299911f3a0c1",
+      "en": "TP Gain +100"
+    },
+    {
+      "entry_id": "3c11bbd61ecdfca4a3021d4a728fa406330cbf9c1c1503d560e5a5251ef382a5",
+      "en": "Phantasmal Beast Ornament Tentacion"
+    },
+    {
+      "entry_id": "f3331b1d77287477d9dc631fa114c4930790fcd6667b8dd1c6c8f020ae6213a1",
+      "en": "A necklace shaped like a phantasmal beast, sleeping deep within the Labyrinth.\nThose captivated by the jewel's mystery become unable to resist any anomaly or threat."
+    },
+    {
+      "entry_id": "4ae64d44f3551737577d92dc8c74a63ef5ecdcb00264d3ccd0f12b5f2aa1599a",
+      "en": "Status Ailment Accuracy +60"
+    },
+    {
+      "entry_id": "bc95e0af947b25a313b42a40ea6160fa47a7a703d1aa41a32179bc5b7b808eaa",
+      "en": "Abyssal Corruption Staff Maledict"
+    },
+    {
+      "entry_id": "a049f4742a910bff15703ea56b1e184a5c3addfa21c4f2de733696692273e3a1",
+      "en": "A staff sleeping deep within the Labyrinth, said to eclipse the moon.\nIts mere presence unleashes an endless torrent of cursed energy that corrupts all nearby enemies with Curse."
+    },
+    {
+      "entry_id": "930990fdaab285c7ec1be42613f4b821ba159df824b80a0ed0c78b7babca4a69",
+      "en": "Inflicts Curse on all enemies (1,500 damage per second per Debuff stack)"
+    },
+    {
+      "entry_id": "05c911af7462e402dbfb35444421919860f67d7be8a742090d0cc529160724ac",
+      "en": "Ruinous Venom Blade Venomas"
+    },
+    {
+      "entry_id": "5f382f2134686d23daebd31f9170f8e04d6eb3b9bab3554ba30171094cb290ef",
+      "en": "A black rapier sleeping deep within the Labyrinth.\nThe jewel embedded in its blade constantly spews deadly poison, counting down the moments to destruction."
+    },
+    {
+      "entry_id": "9d331b866b24e9333f4c571de435b48701f01bfa16900d5d0bc270335bf3800d",
+      "en": "Inflicts Poison on all enemies (1,500 damage per second per Debuff stack)"
+    },
+    {
+      "entry_id": "fdc76040066aa9e724bcd6b7327e463bdae9600ade67bc21ec003df5203b85cb",
+      "en": "Radiant Veil Anora Beira"
+    },
+    {
+      "entry_id": "eff07e6a7a3f766f078bf78e37f3f5aad38a1931891d1264452ec3a4cd4ca3fd",
+      "en": "A jeweled veil sleeping deep within the Labyrinth.\nThe aura seeping from beneath it dissolves enemies' hostility and renders them powerless."
+    },
+    {
+      "entry_id": "b792038b7a4112158b03f45ff223e4bfb448cced407f8e994089d7aea2624240",
+      "en": "Enemy Physical/Magical ATK -30%"
+    },
+    {
+      "entry_id": "2fd0086b3e3df638988d3e2e90b887fad67eeece0c510a4c6ca43531c0b67103",
+      "en": "Wallbreaker Chainblade Fragment"
+    },
+    {
+      "entry_id": "cdea934b97239bb298c0108839a2ae01e0b8ed6ece87fbcadffb8347b44ba97d",
+      "en": "A cursed sword with chains wrapped around its blade, sleeping deep within the Labyrinth.\nThe unruly chains shatter the defenses of sworn enemies, while its purple-black blade cuts them all down."
+    },
+    {
+      "entry_id": "e5ec9dc1c2b21cd0c24245f8b551ee7b368b849d13192da056e94ed6aecec249",
+      "en": "Enemy Physical/Magical DEF -30%"
+    },
+    {
+      "entry_id": "b3ca538d29905544c342a37ae654ae31fcfcfb81e090aa55dc8001c3bce08830",
+      "en": "Frostshadow Void Garb Abyss Monarch"
+    },
+    {
+      "entry_id": "cd9c799e402238440249bd26b713170a0765cbf06c254276b646375137565e85",
+      "en": "A shadowy garment slumbering in the depths of the Labyrinth.\nIts abyss-born darkness freezes all like falling snow and shatters the swords, shields, and wings of enemies who resist."
+    },
+    {
+      "entry_id": "de78bc85ce7fba3aea50cc87e804b34edd0d26144715fcdc5d26f30a8ff86a31",
+      "en": "Enemy Physical/Magical Damage Dealt -25%\nEnemy Physical/Magical Damage Taken +25%"
+    },
+    {
+      "entry_id": "755302fa72277e616a0002b478712a9e36600cc61d09f5181948521570557b84",
+      "en": "Lethal Halberd"
+    },
+    {
+      "entry_id": "297425fd82eaa4ebf6cc30a140b55c63858c5164cdf962476d2a1514d3930be3",
+      "en": "A fierce spear imbued with the power of the earth god, sleeping deep within the Labyrinth.\nIts peerless flash, fueled by the earth, deals tremendous damage to all grounded enemies."
+    },
+    {
+      "entry_id": "4b3e48d643335384377b4e51bddaee76a7770faee3487255ed9e67bd45a23d33",
+      "en": "Enemy Physical/Magical Crit Damage Taken +30%"
+    },
+    {
+      "entry_id": "2d513da2799cfd34577e30845354ab2495bc874d40fe9639fb074300efd93868",
+      "en": "Ootori Katana"
+    },
+    {
+      "entry_id": "4d7904ea2aff1fc2662659eb7b6d73b86cc29b9dbbbc6ae8c1da1bcf8f3badd9",
+      "en": "A legendary ultimate blade sleeping deep within the Labyrinth.\nThe crimson sword imbued with the phoenix's power unleashes a fierce, flame-like strike."
+    },
+    {
+      "entry_id": "902e98686be659ef5e5f92208edf7f23c97123fb7ffdb7aca0f369673b1429db",
+      "en": "Physical/Magical Crit Damage +30%"
+    }
+  ]
+}
