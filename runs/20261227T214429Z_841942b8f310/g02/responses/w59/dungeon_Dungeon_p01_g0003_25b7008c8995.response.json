@@ -1,0 +1,66 @@
+{
+  "workpack_id": "dungeon_Dungeon_p01_g0003_25b7008c8995",
+  "binding_sha256": "25b7008c8995cef0376d39cf698711e66ada9631d21325e79835f2ec3d2979de",
+  "translations": [
+    {
+      "entry_id": "d73cdcd20aa840e34ba46acade442359300c4b0bcd30edb87aefe9de693cc2d2",
+      "en": "Celestial Floating Castle"
+    },
+    {
+      "entry_id": "ea86169f18d520649d9eba27694eeed8035c01d5144f64d15a4df1e86590b826",
+      "en": "The sacred castle where the guardians of the heavens sleep in peace."
+    },
+    {
+      "entry_id": "e5d186285146e5a941841464465eb5c95a5ecc9662509f78fd7dba264d64fe7b",
+      "en": "City Beneath the Sandfall"
+    },
+    {
+      "entry_id": "dcabf32674093d48b661d51e342b7be12f116d0ca19d59f42461cbfcd9519300",
+      "en": "A city at the end of a great waterfall of sand."
+    },
+    {
+      "entry_id": "6423ac60acd9ba5fcd4fbd4adfd35ded1a633c11d653c93aea82c865802092d3",
+      "en": "Azure King's Fortress"
+    },
+    {
+      "entry_id": "3582b47bcf8b19cc68ee9fda7793463e0fb4b69e1ca24712dbfd310833e97170",
+      "en": "The fortress of the sea king who reigns in the depths of azure waters."
+    },
+    {
+      "entry_id": "80ac339014b8efadbf482a398b42cd4ed0c8500860f4f55c821b58f097348f1f",
+      "en": "Four-Season Spirit Peak"
+    },
+    {
+      "entry_id": "744fba2480ec5fdf8e98bb4a877182642b52fecc8c1e11e5d798912a98a7853e",
+      "en": "A mystical paradise of spirit foxes adorned with the four seasons."
+    },
+    {
+      "entry_id": "f24d1d00414239b4443402d8cd60087efc388cf8b0ef9f75cf2e97302f380450",
+      "en": "Special Dungeon"
+    },
+    {
+      "entry_id": "84bc3b4e872eaaedb87a1cc290488a3edf87ecf13f96c01d14822f15c817adb4",
+      "en": "Challenge yourself to conquer a limited-time dungeon."
+    },
+    {
+      "entry_id": "68f3ef89c4a78c5eae55ab17137d040b23f0734cb7d1fda1da0f36038696ded7",
+      "en": "Climb the Special Dungeon to the summit 1 time."
+    },
+    {
+      "entry_id": "08aab44289f0c72045cb52b91796c880232433e1ea6550c968ae9e879d688a5a",
+      "en": "Climb the Special Dungeon to the summit 2 times."
+    },
+    {
+      "entry_id": "706d988ff57d674a6e1a411a6eb18324c7e0e0c713aea470f6f8aa44763b1b61",
+      "en": "Climb the Special Dungeon to the summit 3 times."
+    },
+    {
+      "entry_id": "5d9b793678d8395acf69597f4eb5acfa4e88007372aa0c297175e748d4cc897e",
+      "en": "Climb the Special Dungeon to the summit 4 times."
+    },
+    {
+      "entry_id": "ef52134c3da382826b4aefbdcad2f37b212850fd31bdb994cf06c0fc9c77c9bf",
+      "en": "Climb the Special Dungeon to the summit 5 times."
+    }
+  ]
+}
