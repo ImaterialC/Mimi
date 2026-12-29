@@ -32,15 +32,15 @@
     },
     {
       "entry_id": "4e0d68a39d3d3c06c95d9802be9911dc9ef7c0c92c2c8f3cb71a17784e2a569d",
-      "en": "Defeat General Horn within 5 attempts in Special or Exhibition battles."
+      "en": "Defeat General Horn in a SPECIAL or EXHIBITION battle within 5 attempts."
     },
     {
       "entry_id": "5049e1db11789adc71a3c265787594070fe0d026c337107a0aa587071ff3856b",
-      "en": "Clear Mode 1 of the Black Wind Spirit."
+      "en": "Clear MODE 1 of the Black Wind Spirit."
     },
     {
       "entry_id": "7bd598923a9841c5eaddd53a7d00101295ac8effc99ced5682d3a60abdf2e614",
-      "en": "Defeat the Shadows of [[G_F_1029]] and [[G_F_1123]], along with their support monsters."
+      "en": "Defeat the Shadows of [[G_F_1029]] and [[G_F_1123]], along with their accompanying monsters."
     },
     {
       "entry_id": "7b39a3473157d5ed3683ca7c81c1f60c49847cd621d87705d4ccf8ab354b7864",
@@ -48,11 +48,11 @@
     },
     {
       "entry_id": "e38c0de3b09966e1d5d5fc7bd2ce4868826e2dbcc22f85a0162514e638914085",
-      "en": "Defeat the Black Wind Spirit within 5 attempts in Special or Exhibition battles."
+      "en": "Defeat the Black Wind Spirit in a SPECIAL or EXHIBITION battle within 5 attempts."
     },
     {
       "entry_id": "272e46f6bd68ee1bbd11d980c6c6bcd9a90e36f582ace014ad56a421e04ac805",
-      "en": "Defeat all support monsters in Mode 1."
+      "en": "Defeat all monsters accompanying the boss in MODE 1."
     },
     {
       "entry_id": "a1d11a7427339682cf3b212b1fb9de1a66f2a31694cbace797ff2a0e9b18353f",
@@ -64,23 +64,23 @@
     },
     {
       "entry_id": "1eed88c99ae00d09f9559b1527588125954a5842ace25000bed3b3a962332fb3",
-      "en": "Complete 40% of the remaining Summer Vacation Homework."
+      "en": "Make 40% progress on the summer vacation homework that remains."
     },
     {
       "entry_id": "1723bbd2bef0c8cb651ce4c530ce5f513bb796ad935e91ec35627e33b19a7ef8",
-      "en": "Complete 70% of the remaining Summer Vacation Homework."
+      "en": "Make 70% progress on the summer vacation homework that remains."
     },
     {
       "entry_id": "aec81eabdf75f77fe51cf90058b8411e19a6e01def6b931248d99644b95e6dc2",
-      "en": "Complete all remaining Summer Vacation Homework."
+      "en": "Finish the remaining summer vacation homework."
     },
     {
       "entry_id": "17c37b8c67b1251c50811fcdf95d4cfebd81a2dbeca0b825aa555ebf2ec249a2",
-      "en": "Clear a Special or Exhibition battle within 5 attempts."
+      "en": "Clear a SPECIAL or EXHIBITION battle within 5 attempts."
     },
     {
       "entry_id": "ab35f1a7575b5f9de5598f88c7381faf6305d9c6e0b24977f67e49f86ea2d0d5",
-      "en": "Defeat 30 Song Jellyfish."
+      "en": "Defeat 30 Uta Jellyfish."
     },
     {
       "entry_id": "7109d409d9fca0330b8756e2caec84dc97cad2285e4faeb9da7a2cfdac3cc5fa",
@@ -88,7 +88,7 @@
     },
     {
       "entry_id": "4a2cc6797efeba91304654f14fe6ac1b6fe4af2d5f2a8ea5ab3818015fee6adf",
-      "en": "Defeat the Shadows of [[G_F_1114]] and [[G_M_1027]], along with their support monsters."
+      "en": "Defeat the Shadows of [[G_F_1114]] and [[G_M_1027]], along with their accompanying monsters."
     },
     {
       "entry_id": "da11953057e3ff78b2ed8faa70684ec3c4e3831055989d8de08c8be7ef0ea426",
@@ -112,7 +112,7 @@
     },
     {
       "entry_id": "186d028a1d4fd991f13a4b8bb4169dda1a49230ca266e1b45b78b7ef9d47c567",
-      "en": "Defeat the Golem and Blue Golem."
+      "en": "Defeat the Golems and Blue Golems."
     },
     {
       "entry_id": "51a6c7df44a2a030da5bdda54307d07114cacd779b08add2bf6fa48dd2b2ce43",
@@ -128,7 +128,7 @@
     },
     {
       "entry_id": "abacbd97972ff3f3f73fec91aaef1b2846262e01bc7f7b642d46179523ede0ec",
-      "en": "Clear Mode 2 of Overload Force."
+      "en": "Clear MODE 2 of Overload Force."
     }
   ]
 }

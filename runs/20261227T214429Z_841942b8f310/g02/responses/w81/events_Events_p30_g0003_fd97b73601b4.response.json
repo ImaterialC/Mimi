@@ -4,55 +4,55 @@
   "translations": [
     {
       "entry_id": "fe881d322363e223547887e11ab5a67c189b446af5834063cd1b9d123938923a",
-      "en": "Defeat the Obsidian Golem once (Very Hard only)."
+      "en": "Defeat 1 Obsidian Golem (VERY HARD only)."
     },
     {
       "entry_id": "f35b86094ead89f20cee0cb7d27643206d0e3ace9e24688aa404b1d0f729eda3",
-      "en": "Defeat the Unhappy Treant once (Very Hard only)."
+      "en": "Defeat 1 Unhappy Treant (VERY HARD only)."
     },
     {
       "entry_id": "66df9edff3d42a419f806da2558365125992f2372add98fdca9506f565e0c5a2",
-      "en": "Defeat Evil Bull God Moomon once (Normal only)."
+      "en": "Defeat 1 Evil Bull God Moomon (NORMAL only)."
     },
     {
       "entry_id": "0cf62a10a835f2dafc9ced00f309066a97a5e21c54cfa3eb56cc383d1739077e",
-      "en": "Reset the first-part Boss Ticket Exchange reward lineup once."
+      "en": "Reset the first-half Boss Ticket Exchange reward lineup once."
     },
     {
       "entry_id": "9f573f937cebe4227bd653ccdcf2d879a0fdc9cc6003bb45eeb9bbaf85bc141e",
-      "en": "Reset the first-part Boss Ticket Exchange reward lineup twice."
+      "en": "Reset the first-half Boss Ticket Exchange reward lineup twice."
     },
     {
       "entry_id": "c9f6c00d7f21667988aedf727b0f62686e8c9e8fad2c7c17cb5fc98753d976e0",
-      "en": "Reset the first-part Boss Ticket Exchange reward lineup 3 times."
+      "en": "Reset the first-half Boss Ticket Exchange reward lineup 3 times."
     },
     {
       "entry_id": "82014581febb7df0392b3950f91d46bef50915dedc781605a328e485aa712727",
-      "en": "Reset the first-part Boss Ticket Exchange reward lineup 4 times."
+      "en": "Reset the first-half Boss Ticket Exchange reward lineup 4 times."
     },
     {
       "entry_id": "49fecffafdfebd8bf7d3e9705309935f63b70faa9e1ffe97bde4560119486496",
-      "en": "Reset the first-part Boss Ticket Exchange reward lineup 5 times."
+      "en": "Reset the first-half Boss Ticket Exchange reward lineup 5 times."
     },
     {
       "entry_id": "140b3d2012a54aade2c545fd31f7ef810e698bebcc524724fe50920111d2d577",
-      "en": "Reset the second-part Boss Ticket Exchange reward lineup once."
+      "en": "Reset the second-half Boss Ticket Exchange reward lineup once."
     },
     {
       "entry_id": "bb19414e66d4489598c87dfa5a23c1e2ca3dc13d6e9aca83fc52e7fe434ca1a5",
-      "en": "Reset the second-part Boss Ticket Exchange reward lineup twice."
+      "en": "Reset the second-half Boss Ticket Exchange reward lineup twice."
     },
     {
       "entry_id": "2c4aee3395b22bd1f48ea58677acd97e36b4e14045ce485e4fa779c216c3baf1",
-      "en": "Reset the second-part Boss Ticket Exchange reward lineup 3 times."
+      "en": "Reset the second-half Boss Ticket Exchange reward lineup 3 times."
     },
     {
       "entry_id": "e1a93ccc64603ba1cd14f5fd1894bf513940cb8bc50929748bc409e395ce3db0",
-      "en": "Reset the second-part Boss Ticket Exchange reward lineup 4 times."
+      "en": "Reset the second-half Boss Ticket Exchange reward lineup 4 times."
     },
     {
       "entry_id": "3ca01d9fcd3b4c1e392e1aeba662aeb96beb5cff833ce075b74b3b6871070f00",
-      "en": "Reset the second-part Boss Ticket Exchange reward lineup 5 times."
+      "en": "Reset the second-half Boss Ticket Exchange reward lineup 5 times."
     }
   ]
 }
