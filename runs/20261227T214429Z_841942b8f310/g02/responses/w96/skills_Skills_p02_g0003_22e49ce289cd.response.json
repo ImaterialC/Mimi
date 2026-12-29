@@ -1,0 +1,206 @@
+{
+  "workpack_id": "skills_Skills_p02_g0003_22e49ce289cd",
+  "binding_sha256": "22e49ce289cdee8570df33d3f8dedeba52c096ec4937304307e3be4013b612f8",
+  "translations": [
+    {
+      "entry_id": "9b968efc26036aa1c8d126c2e0593cb093fa5b37e1e4fbe242e8f1eff801e3ba",
+      "en": "【Skill{0}】\n・Deals physical damage to 1 enemy in front (ignores summoned units)."
+    },
+    {
+      "entry_id": "75d6512a43f529fec28ffa90cd8863c660508ac2728c581e4d1bdd1628047a2d",
+      "en": "【Skill{0}】\n・Removes barriers from all enemies (ignores flight effects, Sure Hit).\n・Deals magic damage to all enemies (ignores flight effects).\n・Deals magic damage to all nearby enemies (ignores flight effects).\n・Grants self a physical nullification barrier.\n・Grants self a magic nullification barrier.\n・The more 【Black Stars】 self has, the greater the barrier's durability."
+    },
+    {
+      "entry_id": "90ddb836ca5a51f6b6245acb3f4aedc163433f9eb3076c64c8f3409ae1f4d3ee",
+      "en": "【Union Burst】\n・Deals magic damage to the front 5 enemies.\n・Knocks back the front 5 enemies (Sure Hit).\n・Inflicts Stun on the front 5 enemies (Sure Hit)."
+    },
+    {
+      "entry_id": "57f06588c59683e4a67dd662a4cda98e19faa486aa196743c6b38c3bfa5e91f5",
+      "en": "【Skill{0}】\n・Deals magic damage to the front 5 enemies.\n・Reduces the Magic DEF of the front 5 enemies (Sure Hit).\n・Reduces physical/magic critical damage of the front 5 enemies (Sure Hit)."
+    },
+    {
+      "entry_id": "95322eb5a6fd1df65ff6c99879d600b799ec3cfea08e24c49b34c1d66e514a17",
+      "en": "【Union Burst】\n・Deals magic damage to all enemies that are not incapacitated.\n・Inflicts Petrify on all enemies that are not incapacitated (Sure Hit).\n・Deals magic percentage-based damage to all incapacitated enemies."
+    },
+    {
+      "entry_id": "4dfdd449595360d156084e711693a35bcd2a4b61c5deb04da14100065c537303",
+      "en": "【Skill{0}】\n・Deals physical damage to all enemies.\n・Inflicts Petrify on all enemies.\n・Inflicts Petrify on all nearby enemies (Sure Hit)."
+    },
+    {
+      "entry_id": "c616940f99626ea7ed344efdcbfd65bf90decd35ff8c1cfcd635661ac52b5d16",
+      "en": "【Skill{0}】\n・Deals magic damage to all enemies.\n・Inflicts Poison on all enemies."
+    },
+    {
+      "entry_id": "c55af0f541c43fa34740df70c997bd3178f46309b84cf00922c86beae52c1cce",
+      "en": "【Skill{0}】\n・Deals magic damage to 1 enemy in front."
+    },
+    {
+      "entry_id": "13f53aa8d56f8a992fce45d0116653518e09b3dfaca82b4a062e4a994e019d55",
+      "en": "【Union Burst】\n・Deals magic damage to all enemies that are not incapacitated (ignores flight effects).\n・Inflicts Petrify on all enemies that are not incapacitated (ignores flight effects, Sure Hit).\n・Deals magic percentage-based damage to all incapacitated enemies (ignores flight effects).\n・Reduces physical/magic critical damage of all enemies (ignores flight effects, Sure Hit)."
+    },
+    {
+      "entry_id": "2abc83f10e80da63b072d405489beaacca0ec35a736f906f85e1822b16ef87c5",
+      "en": "【Skill{0}】\n・Deals magic damage to all enemies.\n・Inflicts Poison on all enemies (Sure Hit)."
+    },
+    {
+      "entry_id": "ac8a7a837d5e40665d51be3bcf828f6d89333feabdf6475ce4187ee16d3f45fe",
+      "en": "【Union Burst】\n・Deals magic damage to all enemies that are not incapacitated.\n・Inflicts Petrify on all enemies that are not incapacitated (Sure Hit).\n・Deals magic percentage-based damage to all incapacitated enemies.\n・Reduces physical/magic critical damage of all enemies (Sure Hit)."
+    },
+    {
+      "entry_id": "7143bdd7473e6757a37874918c77761b72f8804995cadf4c0a780c380a2fc0ff",
+      "en": "【Skill{0}】\n・Deals magic damage to all nearby enemies.\n・Inflicts Petrify on all nearby enemies (Sure Hit)."
+    },
+    {
+      "entry_id": "9c807fb9abaaf380fa821f7b138ff7f698fec6dff5eeab874193b5b440017376",
+      "en": "【Union Burst】\n・Deals physical damage to the back 3 enemies.\n・Inflicts Stun on the back 3 enemies (Sure Hit)."
+    },
+    {
+      "entry_id": "cbcb84f0e2e91faff08799c98f2a9f195ff5d9132f19cc3aeab3b9f6a00e3396",
+      "en": "【Skill{0}】\n・Deals physical damage to the back 2 enemies.\n・Reduces the Physical DEF of the back 2 enemies (Sure Hit)."
+    },
+    {
+      "entry_id": "3a24bec58a660777263326e0ecd5536597fcf772494878bfa0cc3b4c03d372fc",
+      "en": "【Skill{0}】\n・Deals physical damage to 1 enemy at the back (ignores Taunt)."
+    },
+    {
+      "entry_id": "fe389b86a156b61c12369e68f30b7e418928c56de7d7266a402711943bf26e81",
+      "en": "【Union Burst】\n・Deals physical damage to the back 3 enemies.\n・Inflicts Stun on the back 3 enemies (Sure Hit).\n・Reduces physical/magic attack of the back 3 enemies (Sure Hit)."
+    },
+    {
+      "entry_id": "410f2a34489f9b2e69150bb6261d676fe954a6983a391f9ff1c7c3585a6457ae",
+      "en": "【Skill{0}】\n・Deals physical damage to the back 2 enemies.\n・Reduces the Physical DEF of the back 2 enemies (Sure Hit).\n・Reduces TP of the back 2 enemies (Sure Hit).\n・Reduces TP Gain of the back 2 enemies (Sure Hit)."
+    },
+    {
+      "entry_id": "a3f547a46b7a2ff0d51527236644feee9607782a547f1a22a23f25778cf3958b",
+      "en": "【Union Burst】\n・Deals magic damage to all enemies.\n・Reduces physical/magic damage dealt by all enemies (Sure Hit)."
+    },
+    {
+      "entry_id": "50da778dcb9883e795501dad668298ea503b4107f2da9a578b1f98c376ea2828",
+      "en": "【Skill{0}】\n・Deals physical damage to all enemies.\n・Inflicts a stackable Action Speed Down on all enemies (Sure Hit)."
+    },
+    {
+      "entry_id": "d0436aa5f7b367e2488c25e9e6cc27faaaf848966b85d105bc2eca65b10e41c0",
+      "en": "【Union Burst】\n・Deals magic damage to all enemies.\n・Reduces physical/magic damage dealt by all enemies (Sure Hit).\n・If a target is Frozen, the amount of reduction increases."
+    },
+    {
+      "entry_id": "1acabfba567fbf9001dc89644fe6ca8e710ad8f845684938fe4ac8e522f8cce9",
+      "en": "Throws a rock to damage nearby enemies."
+    },
+    {
+      "entry_id": "62dd14bcf55fcfc3c73205fbdf5d5a340b3bfc6f2938890372a990e88b114c90",
+      "en": "Restores allies' TP."
+    },
+    {
+      "entry_id": "adf9a31944db462ed523217e5dd3267e6ee227de3b6d886f1cb9518c3aa8471d",
+      "en": "Restores allies' HP."
+    },
+    {
+      "entry_id": "fe3632eda0233368cddd9767739b470fba3ba199fb8fa1d4e62a4d633e1b9866",
+      "en": "Deals massive magic damage to all enemies in the forward range. While the field is deployed, additionally deals massive magic damage."
+    },
+    {
+      "entry_id": "ee9076a5b9987d1326f074ac00a8cfbf9e0a6419b67180c82dda6ce392e3071a",
+      "en": "Dragon Inferno++"
+    },
+    {
+      "entry_id": "fe323a6dc897ea1935e5fb415bf7bd1f0166642f29804d700591c166b485fd08",
+      "en": "【Summon】Charges toward the enemy with the lowest Magic DEF while invincible, deals massive magic damage to that enemy and all enemies nearby, then moderately restores own TP."
+    },
+    {
+      "entry_id": "99a6948cfaea13b9deb572c668ddcd2e9c20bf7045c89f1681a65bcb0c2ff0fc",
+      "en": "Deploys a magic damage field centered on the enemy with the highest physical attack."
+    },
+    {
+      "entry_id": "5f1182bd09e27f61595f9a40adcec47a2a9b1d3df8419793a6ba16d4de4b8c43",
+      "en": "Deals massive magic damage to all enemies in range centered on the frontmost enemy, and greatly increases the magic attack of all allies."
+    },
+    {
+      "entry_id": "f404168b9cf27ce75ec13e6d0330fb687a2e9906fb8b14b0e819bee58f99020d",
+      "en": "Collision Spell++"
+    },
+    {
+      "entry_id": "5743f8c4c2a4b36edc450be1ec5aa5c5a8a84b547969d081d8ad10ac2ac12ec9",
+      "en": "【Summon】Deals massive magic damage to all enemies in range centered on the frontmost enemy. If self has the Blessing of Heroic Spirits, slightly restores the TP of all allies."
+    },
+    {
+      "entry_id": "393cb93048350e29e1086ea7e4a5fc949ad2ef669e9b395dc10ee96833d42699",
+      "en": "Grants all allies 3 stacks of 【Blessing of Heroic Spirits】, greatly increases their magic attack, and slightly increases their action speed. Additionally, greatly increases the magic attack and action speed of allies who already had 【Blessing of Heroic Spirits】 when this skill was activated. Each time an ally takes damage, 1 stack of 【Blessing of Heroic Spirits】 is removed. Up to 3 stacks of 【Blessing of Heroic Spirits】 can be added."
+    },
+    {
+      "entry_id": "a04fc235e5a47d5be3bcba1b7bdc33032285dbae4952d8c28551d06f4002b9e7",
+      "en": "In-Battle Physical ATK Slightly Up"
+    },
+    {
+      "entry_id": "e6caa3228f88aaa3655f0570d88f1debc5ba16e3a0390f5b81783ef051fb3402",
+      "en": "Increases own physical attack by 3% for 90 seconds after battle starts."
+    },
+    {
+      "entry_id": "4847e0a384a1e4e83e617428b1f197b17fe9f26e7a34c45a6d162ddfb6304759",
+      "en": "Initial Physical ATK Moderately Up"
+    },
+    {
+      "entry_id": "cfba1852befb8e14241f0ecf073fb135fb2a85d6d8dc83b8d5faccd85bd672bb",
+      "en": "Increases own physical attack by 5% for 24 seconds after battle starts."
+    },
+    {
+      "entry_id": "bc71e550af520256788dd3f8d6cc0c255fd52e5ded5da92f4fdb9f8d2278b9ba",
+      "en": "Initial Physical DEF Moderately Up"
+    },
+    {
+      "entry_id": "b229d5d257735a5712804065c8c2bd412d47637a8d3d1edef3ffa7b36d434d3f",
+      "en": "Increases own physical defense by 5% for 24 seconds after battle starts."
+    },
+    {
+      "entry_id": "4e63339d74fc5324e7bca37143f5d22d4bff0750394abf750e6da98840b4ad24",
+      "en": "Initial Critical Damage Moderately Up"
+    },
+    {
+      "entry_id": "bbf2ce7ded35e33ac48b709ba53914f70f03c58d6ad28c07419f98118b2c26ee",
+      "en": "Increases damage dealt by own physical critical hits by 5% for 24 seconds after battle starts."
+    },
+    {
+      "entry_id": "974b525c8b3a7e2317be4aa2d2f6566dbdd220d6502b07f13baba20a7e304eb6",
+      "en": "Mid-Battle Critical Moderately Up"
+    },
+    {
+      "entry_id": "469eca19f24c4edcb9943d0a991d42d69a5ad9d8be4870d48ec73045e3664e2c",
+      "en": "Increases own physical critical rate by 5% when less than 45 seconds remain in battle."
+    },
+    {
+      "entry_id": "621e51c6769d3d54122b4c0f33ea9da0d3ad4c305c66ac1201a638bf8ba7974b",
+      "en": "In-Battle Physical Enhancement"
+    },
+    {
+      "entry_id": "8fb01d539a356d2e957818a47e0371db33fa23c6ad7db834df306517b30fa730",
+      "en": "Increases own physical attack and physical critical rate by 3% for 90 seconds after battle starts."
+    },
+    {
+      "entry_id": "30b1216eb2e9744902817d910156b0a8011812fe43db1ed3dd7f2a295695371f",
+      "en": "Increases all allies' physical attack by 10% for 90 seconds after battle starts."
+    },
+    {
+      "entry_id": "05a0a3c91b87bd73f250fd2a280907d5a7aa808844d0a63d27aa726d7378744d",
+      "en": "Initial Critical Moderately Up"
+    },
+    {
+      "entry_id": "9888b2868582ecb0df7d3c9eb17935c166fda7b3b689bb2805bd78101473a3a2",
+      "en": "Increases own physical critical rate by 5% for 24 seconds after battle starts."
+    },
+    {
+      "entry_id": "71ec9f417670311697bd822147a50e6a477e6ad094f5a0232e67f238b1e8ad86",
+      "en": "Initial Physical/Magic Damage Reduction"
+    },
+    {
+      "entry_id": "89f61da8c19f560b3d57259e0ff67c8e33be2b308d1e291e043001c2644ac7c3",
+      "en": "Grants self a 5% physical/magic damage reduction effect for 24 seconds after battle starts."
+    },
+    {
+      "entry_id": "d942ba0d9ddbbc2a224589ae5df3c4ee60e5509ddc31ef50a972f70e06621654",
+      "en": "In-Battle Enemy Physical DEF Moderately Down"
+    },
+    {
+      "entry_id": "df984b424f45395547a8574dc8afb9683cdfd231d190f1fc796643525a674c51",
+      "en": "Reduces the physical defense of all enemies by 5% for 90 seconds after battle starts."
+    }
+  ]
+}
