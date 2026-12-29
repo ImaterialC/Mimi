@@ -1,0 +1,206 @@
+{
+  "workpack_id": "equipment_Equipment_p27_g0003_089f61530cce",
+  "binding_sha256": "089f61530ccedfcc0b19cbfd5c80e0dc699b638d265afe3bc4a9e99eac65d52a",
+  "translations": [
+    {
+      "entry_id": "8e114f510fa6fc37622e3f9433d42df2d92bb35f593c8b3e9b17d217b27f15fd",
+      "en": "Secret-Sealing Staff: Amber Coffin"
+    },
+    {
+      "entry_id": "7a8e78478220ab928cf10b2de9b5f2ff196e4c4348ef91d6d49a9774250445bb",
+      "en": "A staff made from amber containing prehistoric lifeforms\nthat once inhabited Gio Gehenna. Though sealed away for\nhundreds of millions of years, they still live, yielding\nan inexhaustible supply of vitality."
+    },
+    {
+      "entry_id": "04e017413081662a157d68b0e21d5f93736c1d11fefae05af386cd4d3d37b878",
+      "en": "Phoenix Rod R"
+    },
+    {
+      "entry_id": "814afa7180677d53a68f6a11e0b9e02ca529a042aa9aaa867129e954fec394fd",
+      "en": "Further enhanced with an immense amount of Mana,\nthis Phoenix Rod possesses mystical healing power\nthat transcends all limits, able to heal\nand cleanse any wound."
+    },
+    {
+      "entry_id": "aba7c076c4ca6c358b6d94a6e9bcd6133fd30a4a8e9a3c3c7a16515da507b8db",
+      "en": "High Angel Rod R"
+    },
+    {
+      "entry_id": "a369930f0913d696164cbd0f63272160c2c55f44f7826ab4bbd9a10a4b7915b2",
+      "en": "Further enhanced with an immense amount of Mana,\nthis High Angel Rod possesses mystical healing power\nthat transcends all limits, able to heal\nand cleanse any wound."
+    },
+    {
+      "entry_id": "984c9290b25f191940492dd6413a357200e8a65a4defcec5c55a6274d5fcb897",
+      "en": "Freiamur Rod R"
+    },
+    {
+      "entry_id": "5b7e8140f8787380fd9e459976f7eb865f9d2b8b50de11772761ec6cecd20ca4",
+      "en": "Further enhanced with an immense amount of Mana,\nthis Freiamur Rod possesses mystical healing power\nthat transcends all limits, able to heal\nand cleanse any wound."
+    },
+    {
+      "entry_id": "65adf2810dbfde3ae90929652513d163d5d65f27608772d170a70c3a1a4ee122",
+      "en": "Sacred Staff of Divine Blossoms R"
+    },
+    {
+      "entry_id": "ff2adca67e94311724a0223cebaed7e12187fb5691be339f1dbba2ce6eada50b",
+      "en": "Further enhanced with an immense amount of Mana,\nthis Sacred Staff of Divine Blossoms possesses mystical\nhealing power that transcends all limits, able to heal\nand cleanse any wound."
+    },
+    {
+      "entry_id": "bc45c9e90ec4136cda0333760d387ea818a0e670f4d4d6b31b9f917d9b6fe74e",
+      "en": "Atlantis Rod R"
+    },
+    {
+      "entry_id": "57b4994ae28493bcc73764406fd9917554252f2de1d924582dc3fc91865bc443",
+      "en": "Further enhanced with an immense amount of Mana,\nthis Atlantis Rod possesses mystical healing power\nthat transcends all limits, able to heal\nand cleanse any wound."
+    },
+    {
+      "entry_id": "8d891813bfbb569a594f1bbde63ee55898a123e99ad468e4f5975c3008540808",
+      "en": "Celestial Staff: Stella Sphere R"
+    },
+    {
+      "entry_id": "1f4d54659047db1cc436e47e1227b7102b5db5a286ba1c008bd76848dc06228a",
+      "en": "Further enhanced with an immense amount of Mana,\nthis Celestial Staff: Stella Sphere possesses mystical\nhealing power that transcends all limits, able to heal\nand cleanse any wound."
+    },
+    {
+      "entry_id": "b7bd9c340a58031881964b38e37b7830a842bdde4c97350ff398f4aab35afbef",
+      "en": "World Tree Branch Staff R"
+    },
+    {
+      "entry_id": "8aac998779a7dc00b2791b2b0e4d29cf18f9386a4afca4c834aaa7c32e2330bc",
+      "en": "Further enhanced with an immense amount of Mana,\nthis World Tree Branch Staff possesses mystical healing\npower that transcends all limits, able to heal\nand cleanse any wound."
+    },
+    {
+      "entry_id": "e3834f50ce2fee9d92cf1e4de74ab97bd52c3eec4f5d2809618af340ec516c3c",
+      "en": "Fairy Radiant Armor: Cú Chulainn"
+    },
+    {
+      "entry_id": "ba13dfb0b18da0fd08bdf1c9fb854cf5a7de33a12cc312736bc25272f5a6c7ca",
+      "en": "Armor made for knights of the fairy realm, which lies\nin a dimension separate from this world. The masterful\ncraftsmanship of fairy smiths expands the wearer's\nabilities as though it were part of their body."
+    },
+    {
+      "entry_id": "0d0e69ab69427ecca98dee4ad85239a5bf96c773627bfda97d2a13105546ad1a",
+      "en": "White Lotus Pavilion Scale Armor"
+    },
+    {
+      "entry_id": "8311c2d8deb06356e3a752aa1423044d5545cf83f4ba809384e658d84b1ae82c",
+      "en": "Armor made from a giant fruit native to Gio Teogonia.\nIts tough rind envelops the wearer like genuine dragon\nscales, drawing out the fire within their heart."
+    },
+    {
+      "entry_id": "b5fd58d846ad87331eddb54ad647e03cd145629d60b63cdb2883cc83c2bb4b46",
+      "en": "Automaton Exoskeleton"
+    },
+    {
+      "entry_id": "d4b2aa3e55d29ebe238863ca9beb5b60168d0943a81a3d7f57466ad0c6181f12",
+      "en": "A specialized frame designed to enhance the capabilities\nof the Machinefolk. Modified so members of other races\ncan wear it as well, it assists with body movement and\ndramatically improves physical performance."
+    },
+    {
+      "entry_id": "10591d7ef719df8ccd8b27ee1df9f762fb21247ed078d7c9550bc9470e50831a",
+      "en": "Extinction Bone Armor: Tyrant"
+    },
+    {
+      "entry_id": "7642313343f5cf61069c7529fda3aa84350fecce0a48c299f955759e4468e04e",
+      "en": "Armor crafted from the bones of a mysterious monster\nthat inhabits Gio Gehenna. Even after decay, its\nimmense vitality awakens the wearer's primordial\nhunting instincts."
+    },
+    {
+      "entry_id": "fef41ce524dbdf1062416e99e84f95a58a86dbb12c0b0bb9ad60a85174143b95",
+      "en": "Crusader Plate R"
+    },
+    {
+      "entry_id": "690c4a7263590684416defa7539fa3bc7e6343800f923a324aac80ffad7dbe82",
+      "en": "Further enhanced with an immense amount of Mana,\nthis Crusader Plate combines high defense with agility,\nwhile drawing out the wearer's latent potential."
+    },
+    {
+      "entry_id": "cda05ac34fd5fcc529f061477d382a824cadac5f13abed50859fb996b7a2cd32",
+      "en": "Scarlet Mail R"
+    },
+    {
+      "entry_id": "71ab8e033453ab8157e1ad16c75b5dcdd94ce5d952daa01d1ab9ab4452fe7a87",
+      "en": "Further enhanced with an immense amount of Mana,\nthis Scarlet Mail combines high defense with agility,\nwhile drawing out the wearer's latent potential."
+    },
+    {
+      "entry_id": "1f3cc137fc0b0c4ee6f6b5bae5f5a611a519e2e2ed308724561ed1e228fb81b2",
+      "en": "Phantasm Mail R"
+    },
+    {
+      "entry_id": "831488257b1795334113d03a28537aff97aaee1fb01900315abaf599ce5d032c",
+      "en": "Further enhanced with an immense amount of Mana,\nthis Phantasm Mail combines high defense with agility,\nwhile drawing out the wearer's latent potential."
+    },
+    {
+      "entry_id": "d9bad1bb62b108586b1c8d7c523e0a4bdae860ecb1f1f1e7100bedc3cd96bcd7",
+      "en": "Nine Heavens Armor R"
+    },
+    {
+      "entry_id": "7f2a2567389444851e1e99840e983cc155b0cee3c807d6bb5b45dd8da770c64f",
+      "en": "Further enhanced with an immense amount of Mana,\nthis Nine Heavens Armor combines high defense with\nagility, while drawing out the wearer's latent potential."
+    },
+    {
+      "entry_id": "ab698f500a961ab138bf1cb9f6babf185cc70e5d8e622ad6575764b16635b435",
+      "en": "Rage Queen Dress R"
+    },
+    {
+      "entry_id": "63d352fcb3df08345b8dbdb12dfa21c72e9c57b248b93fac08754d52e147df56",
+      "en": "Further enhanced with an immense amount of Mana,\nthis Rage Queen Dress combines high defense with agility,\nwhile drawing out the wearer's latent potential."
+    },
+    {
+      "entry_id": "9fa322acd4f494b66e26be9e8995ab316ef7382974560e00f19fe943d4576110",
+      "en": "Flashblossom Dance Armor R"
+    },
+    {
+      "entry_id": "c5b7dd2ec82fee4c49c7d59825e0068f0d1ef1a47e472f852a58f7ad2384631c",
+      "en": "Further enhanced with an immense amount of Mana,\nthis Flashblossom Dance Armor combines high defense\nwith agility, while drawing out the wearer's potential."
+    },
+    {
+      "entry_id": "edfb8ff18c3f1f864de2076b8220cdf0479d310ae0670ca4d67a043aec92d71d",
+      "en": "Elegant Soul Roses Garb R"
+    },
+    {
+      "entry_id": "694645b9dbc50fbc60b5142944e6ebe1d8055ac19a828e8073b3d9c79234841a",
+      "en": "Further enhanced with an immense amount of Mana,\nthis Soul Roses Garb combines high defense with agility,\nwhile drawing out the wearer's latent potential."
+    },
+    {
+      "entry_id": "b4d0b6c40da9114238bf1734e3a82ac72a74257fdeb325f6c660d96f9862bb29",
+      "en": "Fairy Armor: Oberon"
+    },
+    {
+      "entry_id": "0e7d7d8cabc5902cdc4b993e5eecf29b3e4d3bb7e4dce7b3fec62c7393d12a63",
+      "en": "Heavy armor made for the heir to the throne of the\nfairy realm, which exists in a separate dimension.\nThe absolute-protection pact engraved with the Spirit\nKing can even twist the fate of certain death."
+    },
+    {
+      "entry_id": "d12aae9717963e9fa6191e20bd39ee73ab82029ab7e7cc241127677067472250",
+      "en": "Pineapple Heavy-Shell Armor"
+    },
+    {
+      "entry_id": "f754a645830cedcfe14325dd3327a706219fc26c9af1e738926eb8fb5bbdb080",
+      "en": "Heavy armor made from a giant fruit native to Gio\nTeogonia. Its thick rind gently envelops the wearer\nand unfolds a flawless defensive field."
+    },
+    {
+      "entry_id": "f96db8385a96bf04ea75d8bcb501fb1075997e2b6bdf1eefd0d2c339f5b7fdf6",
+      "en": "Automaton Exoshell"
+    },
+    {
+      "entry_id": "376639b8febba207a5dcfbc4368d634803e8f945f9b2df5989bd5f69fafe0864",
+      "en": "Specialized armor designed to enhance the capabilities\nof the Machinefolk. Modified for use by other races,\nit generates a special force field that dramatically\nreduces the impact of incoming blows."
+    },
+    {
+      "entry_id": "f37bc356d51d8819265eddb7e0853c9fef9abba3b2de39c6d92238c558b7f252",
+      "en": "Annihilation Scale Armor: Gigant"
+    },
+    {
+      "entry_id": "186e7adce021a53c11712342ae69599b2fcac11fbb66eb5203f9d57c692039ba",
+      "en": "Armor made from the scales of a mysterious monster\nthat inhabits Gio Gehenna. Harder than metal, the scales\ncan withstand any calamity and embody a powerful\ninstinct to resist destruction."
+    },
+    {
+      "entry_id": "ea7133d129cef91d9c384b284834bfa5f13ae112644618db45743afd9b3f3424",
+      "en": "Violet Armor R"
+    },
+    {
+      "entry_id": "09dd25defcf8f0b077d60379868c88b8234ae47ff80a7c27ee5deb8b9db05395",
+      "en": "Further enhanced with an immense amount of Mana,\nthis Violet Armor's magic bolsters its durability\nand draws out the wearer's latent potential."
+    },
+    {
+      "entry_id": "81d5ff971d75bba1fbea06129db9291074c61ca21a44f8c95109baca6e5d8874",
+      "en": "Draconic Armor R"
+    },
+    {
+      "entry_id": "7b7510f606535cc4d03fa8ffed6c4c9a0327a11a5f04e9596c43c256ae4e2976",
+      "en": "Further enhanced with an immense amount of Mana,\nthis Draconic Armor's magic bolsters its durability\nand draws out the wearer's latent potential."
+    }
+  ]
+}
