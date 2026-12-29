@@ -1,0 +1,206 @@
+{
+  "workpack_id": "skills_Skills_p01_g0003_c223556ad169",
+  "binding_sha256": "c223556ad1698af1b6984c4861f237acf4f0d94d2fa17305c1786b66e39cc6bc",
+  "translations": [
+    {
+      "entry_id": "0585c6f25f5745ce273d7e8461c95b38ae4025bf78102675141be9dcaf2d5d05",
+      "en": "Deals massive physical damage to the frontmost enemy. If the target already has 【CHAIN】 when this skill is activated, consumes all 【CHAIN】 stacks and additionally deals medium physical damage to all enemies. The damage multiplier of this additional attack increases based on the number of 【CHAIN】 stacks consumed."
+    },
+    {
+      "entry_id": "9cf5251e055771c3b7acb9a79475aca8fa80aea3e823b4b828f1fd1b8ec48803",
+      "en": "Deals medium physical damage to the frontmost enemy. After the first activation, each time an ally uses a Union Burst, grants self 1 stack of 【CHAIN】 (up to 5)."
+    },
+    {
+      "entry_id": "2ca98e4e9fe521d60a20dd1ec48cc9b3b39a84da5ba7fc4042679d344eef4308",
+      "en": "Daifuku Time+"
+    },
+    {
+      "entry_id": "983d1b703e36911ab1a2fdcf93dea9ac9fa7ba5a7ed387f157df64d06691af1e",
+      "en": "Moderately increases own physical attack. If own HP is at least 80%, additionally moderately increases the physical attack of all allies. If own HP is at least 90%, additionally moderately restores own TP. The higher own HP, the greater the physical attack increase."
+    },
+    {
+      "entry_id": "b0d3fd94c0709ad618bff1ff349d0853003fb73e3991bf7023e127ec9ff45126",
+      "en": "Spirit Wall+"
+    },
+    {
+      "entry_id": "43a62b8b96f1dcf82b1d70c7530c776c0588c571819c0271e50b13261cfffbee",
+      "en": "【Taunt】Deploys a physical/magic absorption barrier on self, greatly increases the physical attack of all allies, and taunts all enemies."
+    },
+    {
+      "entry_id": "86609fd823a41b3ea41260583248207052fb058a229812b96192af3f77aafa77",
+      "en": "Tiny Ale+"
+    },
+    {
+      "entry_id": "ae7d4a9725e2300526b89b55ecf357a40427c550eb77db2aab5c933f55d7c86c",
+      "en": "Moderately increases the physical critical rate of allies who deal physical damage and grants them continuous HP recovery and continuous TP recovery. The higher own HP, the greater the continuous HP recovery amount, and the continuous TP recovery amount increases up to 1.4 times. Moderately restores own TP."
+    },
+    {
+      "entry_id": "0a60a741f0ba559370b74d9700c0167423cce5ae9ec61c53b3985f7211560898",
+      "en": "New Year's Vow"
+    },
+    {
+      "entry_id": "98b5aebf48af35af73565ae5a2c20d15eba01e6e12346ef81ceb90762704afd3",
+      "en": "【Always Active】Combines physical and magic attack for the damage and HP recovery of own Union Burst and skills. Combines physical and magic critical values for own critical hits."
+    },
+    {
+      "entry_id": "fb7a28c8873e9d67e249237d3900b2e1a14889f5ff04747a4cd23bb29b0490a0",
+      "en": "A Sky Full of Stars"
+    },
+    {
+      "entry_id": "88b3b17406134698579cb3531c0c4c2306c9436a8cd4e16fd2cd82f58f41553f",
+      "en": "Deals massive physical damage to the frontmost enemy and greatly increases own physical attack."
+    },
+    {
+      "entry_id": "b152178f555b528ebdd7d968d822260aba6d5ce405352a84545405000c8a132a",
+      "en": "Aurea"
+    },
+    {
+      "entry_id": "9f4b39881c72c5478bd1f31919890b0278f2d49f16e7d6668dbec35e909148cf",
+      "en": "Deals massive physical damage to the frontmost enemy. Moderately restores own TP and slightly restores the TP of all allies other than self."
+    },
+    {
+      "entry_id": "e4a3cb7b203f185f9828c40ede4aebb8081bcc0619ef18cb2828791630602a4b",
+      "en": "Deals massive physical damage to the frontmost enemy and greatly increases the physical attack of all allies. If the target already has 【CHAIN】 when this skill is activated, consumes all 【CHAIN】 stacks and additionally deals medium physical damage to all enemies. The damage multiplier of this additional attack increases based on the number of 【CHAIN】 stacks consumed."
+    },
+    {
+      "entry_id": "1914857eb0b1dd05a41479faf0c93d27e712e5de96256a33c0ea6586df7b6210",
+      "en": "This character does not use a Union Burst."
+    },
+    {
+      "entry_id": "ffbddade8fbc9f3a053f768cf6ba2b4dc86730d640b4ef806070042a39424197",
+      "en": "This character cannot be targeted by enemies."
+    },
+    {
+      "entry_id": "23ab827637f1e5ec28fd585c2fd5e4e05f3fab44e8cf55b7e240e459158615c1",
+      "en": "Princess Silver Ice Dragon: Whirling Dance"
+    },
+    {
+      "entry_id": "dc3c5f350bb35dd89b4d5feb720161b3687b8cf1ca8a11f4003a8c23136e2117",
+      "en": "※Exclusive skill for Purgatory Rebellion. Deals colossal physical damage twice to the frontmost enemy, ignoring a set amount of physical defense."
+    },
+    {
+      "entry_id": "c7826011f61b056ea80b86d3ca569af996deb586de666058afb0400f553043a6",
+      "en": "※Exclusive skill for Purgatory Rebellion. Greatly increases own physical attack, physical defense, magic defense, and physical critical rate. Additionally, moderately increases damage dealt by physical critical hits and slightly restores TP every second."
+    },
+    {
+      "entry_id": "334a8e335e8c80eab9155c5c83874e227a1ec377100010cefa877823b52f961a",
+      "en": "Shadow Split: Hidden Thorn"
+    },
+    {
+      "entry_id": "05e578860520b0cfe28bb2d4bc54b499782ec8d245a098e2a6a8579bfaf1b4ac",
+      "en": "Thorn Maiden"
+    },
+    {
+      "entry_id": "27f6a72540fb9ca65c0b256c9c546db2857efe61207df0a19344d30fece58f76",
+      "en": "Thorn Maiden+"
+    },
+    {
+      "entry_id": "7eed84f056da35182bc721c8b434fc1ea43e7afdfde6a2809976bc144630910a",
+      "en": "Rice Ball Time+"
+    },
+    {
+      "entry_id": "8269ab46dacb9e1091cb309e323d493c651a1c9faea781aaf27a0e7995e5630c",
+      "en": "Bright Attention"
+    },
+    {
+      "entry_id": "1c1b4b1a0ed6ffdbc6234e969f428ac1dc4e3c2b59a0421cced489448cebce1c",
+      "en": "Aero Healing+"
+    },
+    {
+      "entry_id": "19165717be53e73107c0bbed813ee0990f359b2b6fc65f8c907ced0300b01a5c",
+      "en": "Abyss Call Aid"
+    },
+    {
+      "entry_id": "c642ba50b0164b2f27f89d596decff19c487215a2773078c5e05aa8f6fc1fd0d",
+      "en": "Calamity Thunder+"
+    },
+    {
+      "entry_id": "2f7aa5302a9a665179a339087aedeae22a25ac0ebb7c9cb0d88608349c8efdce",
+      "en": "Swordstep"
+    },
+    {
+      "entry_id": "af3b04c50721bf19bb3972bf509e3f82a1d278054a8269c9db0fdd60fd5ec2d1",
+      "en": "Dance of Silver Snow"
+    },
+    {
+      "entry_id": "e3f48dd291852b5dc788cfada71bb8aab1618350fdc2e20ccb538d295fc163ac",
+      "en": "Frozen World"
+    },
+    {
+      "entry_id": "e405fbca6cfce65b7d30c046d3ccfc53f0b8062cf45446b2489c2b2be86c4afc",
+      "en": "I Met You, Then Kicked You"
+    },
+    {
+      "entry_id": "7ce03b88d206f48d83d138b3393bf4a692f376e6a1a4941e327b63889306806b",
+      "en": "Unsinkable Battleship, Weigh Anchor: LoA Course"
+    },
+    {
+      "entry_id": "ac0ddaa2082f1e3644bd0440cd19b66fcb6db86befa11e471147c1de87677936",
+      "en": "Mack-chan's Thing"
+    },
+    {
+      "entry_id": "4ae428352162fb5577784eb25ec58636bcf732736228b0cbaed3e257ad167712",
+      "en": "Minimum Physical/Magic DEF"
+    },
+    {
+      "entry_id": "5150bbe9cb2072d1b5cd257bc0693b200cee22fdbc95366c1677d9723dd92b57",
+      "en": "Critical Debuff"
+    },
+    {
+      "entry_id": "dd1fa63941b20ef0e450625af97ac3a889c54f5021dab86474110d75d5d0357b",
+      "en": "Damage-over-Time Cap Down"
+    },
+    {
+      "entry_id": "fa55c481b472326a63c4f1d052cd31e23be042d4764b952cb0f6b9d828555738",
+      "en": "TP Gain Up/Down Cut"
+    },
+    {
+      "entry_id": "bc7b498ef85a101c74dc79c9914873574fb890c8069b587f731d0d4fa24cc74a",
+      "en": "HP Drain Down / Healing Amount Down"
+    },
+    {
+      "entry_id": "85aad256fc2a66104594b24c06126d92d0247d895ad881df6c282d499f4e0e9a",
+      "en": "Physical Critical Debuff"
+    },
+    {
+      "entry_id": "d5e78bd3a63a3197ab0e2c4d5df3ae0fff21a5aedad3731becce106852dee9f3",
+      "en": "Magic Critical Debuff"
+    },
+    {
+      "entry_id": "b23e21b31038a6267db54825cae5819b552c0df3c06c80e9badd94732d3513cc",
+      "en": "【Union Burst】\n・Deals physical damage to the frontmost enemy and nearby enemies.\n・Inflicts Stun (Sure Hit) on the frontmost enemy and nearby enemies."
+    },
+    {
+      "entry_id": "b04ae845c9a84ef9448120f70dda67f0cd5dfa1011b89d1a553bd7a581eb211d",
+      "en": "【Skill{0}】\n・Deals physical damage to the frontmost enemy and nearby enemies.\n・Increases physical damage taken by the frontmost enemy and nearby enemies (Sure Hit)."
+    },
+    {
+      "entry_id": "59db1e2bccb34ea2cabd71edcb7b9e6a54a2377747209c15c4596ecb33bec9b1",
+      "en": "【Skill{0}】\n・Deals physical damage to the frontmost enemy."
+    },
+    {
+      "entry_id": "04faf7f89304a47b4d4cf9582c05767bcf0d8352b14fb7d34f876759c0f9ea38",
+      "en": "【Union Burst】\n・Deals physical damage to the frontmost enemy and nearby enemies.\n・Inflicts Stun (Sure Hit) on the frontmost enemy and nearby enemies.\n・Grants self damage reduction against all damage.\n・The lower the frontmost enemy's HP, the greater the damage reduction."
+    },
+    {
+      "entry_id": "f328b7dd8dc837bd57e934a2906983d8fc38d6c241972936616cc47aaf7abe83",
+      "en": "【Union Burst】\n・Deals magic damage to all enemies (ignores flight effects).\n・Deals magic percentage-based damage to all enemies (ignores flight effects).\n・The more 【Black Stars】 self has, the greater the damage."
+    },
+    {
+      "entry_id": "3f9d16c823d151a054f11cbb77e5d269505c86293be1d43663bbdd474b6f54a4",
+      "en": "【Skill{0}】\n・Deals magic damage to the frontmost enemy and nearby enemies (ignores flight effects).\n・Adds 1 【Black Star】 to self.\n・The more enemies in range, the more 【Black Stars】 added."
+    },
+    {
+      "entry_id": "22853455df70be3a4e5aa408228d79474bfa8c3b2570144bc3ec204c5c115f4a",
+      "en": "【Skill{0}】\n・Deals physical damage to the front 2 enemies (ignores summoned units).\n・Reduces the Physical DEF of the front 2 enemies (ignores summoned units, Sure Hit)."
+    },
+    {
+      "entry_id": "7c00fc9bb82cbb5950516a656e8c3a32135a3a148c4c41ec296cce6b773a2325",
+      "en": "【Union Burst】\n・Removes barriers from all enemies (ignores flight effects, Sure Hit).\n・Deals magic damage to all enemies (ignores flight effects).\n・If self has a barrier, damage increases.\n・Increases critical damage taken by all enemies (ignores flight effects, Sure Hit).\n・The more 【Black Stars】 self has, the greater the increase."
+    },
+    {
+      "entry_id": "96ece25878ec8ba669d5f21802ce6d4bb43b4d72f98842943ae0234e4d698880",
+      "en": "【Skill{0}】\n・Deals physical damage to the front 2 enemies.\n・Inflicts Stun on the front 2 enemies (Sure Hit).\n・Removes all summoned units and clones from all enemies.\n・If a target is removed, grants self damage reduction against all damage.\n・Restores own TP."
+    }
+  ]
+}
