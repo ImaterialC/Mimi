@@ -1,1 +1,126 @@
-{"workpack_id":"storytitles_StoryTitles_p76_g0003_f6b96fa4737b","binding_sha256":"f6b96fa4737b2b460b650e9058b1ab25fa467f5eda5eba1369359dc9009fb039","translations":[{"entry_id":"f0784ac4977d9048128139ae0ba0b8e32dd12ce561cf01cd057d650b97e76562","en":"Street-Corner Fisherman"},{"entry_id":"61dd60a0dfa8a3170547f6c9a4d5b33d7804ef159cc18b31cc239eb197a9a24a","en":"Mischief Auction"},{"entry_id":"0d3dc03ec57783ee53237db68f686029946350bc9515eec210efc7ad28a5a311","en":"Deadline: Lethal Weapon"},{"entry_id":"9ba94aea98fa9049b24193a0edc09dacd206ede5193ec821f6c1c2391c609f30","en":"Confession Recollection"},{"entry_id":"b541aa3740a1bb5bdb07bbfaa09e5d635502c74a6532028039dcd787b4f2defe","en":"Runaway Generator"},{"entry_id":"4e83d077de15c9beb1aeaa69ae4d7b3abdfa5180c8e572ccf7012c5ccc5f2ab8","en":"Bewitching Fairies: Shadows Dancing in the Midsummer Garden — Ending"},{"entry_id":"6a3bb6bf807b308134d814d54f36774b939ccf9275a795d9b4d8cd5b6da8e6e5","en":"Guiding Fairy Sisters"},{"entry_id":"5b9e12e5e4cee57d811b52c73ef85e8a618e72fd8751d6c6b84a200c51a6e106","en":"Re:Zero: Enjoying Summer in Another World — Opening"},{"entry_id":"f0bded7ce899fa4ff57c70036923325e207a3d1da23bbd30487de616a935c166","en":"United Against the White Whale!"},{"entry_id":"341244c2122707496ccd089510a0ee4695d8f74d36d9ddf13a18c3f3961254cc","en":"Otherworldly Things That Happen All the Time"},{"entry_id":"d951e88be417b0083eefad018557e63a7f2e79583d78069a8354e3ffa87fef84","en":"With Three Moms, Each Unique in Her Own Way"},{"entry_id":"bd365d331ee6f512bdf07bbf20b4959431f3c431596d4cabf015d16d99ab9a6a","en":"The Witch's Shadow Creeps Closer"},{"entry_id":"f320b27f689d922c13999fb9158b8ff6324bb841a3395ca675e6778357625c81","en":"A Mix of Otherworlders"},{"entry_id":"dd68cde5856536d421f303cc6b54f9fbb829249a667636400490cc946d91c22d","en":"The White Whale Subjugation Battle"},{"entry_id":"b10d0dc5441d24e5cc3454631df428ac02feec3131422f97152fb582e64cdf61","en":"Re:Zero: Enjoying Summer in Another World — Ending"},{"entry_id":"5017038ac4e303ee83d11e67a1a5d85ee4461379eb3d55aa3156861f189ce130","en":"An Otherworldly Summer Vacation"},{"entry_id":"18e9dedbcc2d1ff85d7e07f006d46cd9b0cbb3c52fe8edc17faf8e716e98d18e","en":"[[G_F_1098]]'s Day as Shop Manager: Welcome to Alces Atelier — Opening"},{"entry_id":"898ea1300334642769f08efc78bdce6a158da17539aa8b9dd11c55f1d4e8d84b","en":"The Back-Alley Alchemist"},{"entry_id":"5a929a388d085c525cfefaad4ec50233a4d95feb9adb57eb75fb571301a6be64","en":"[[G_F_1098]]'s Secret"},{"entry_id":"4e485c3ed66d1b50d685cabdb5d9e8248748ff7b1887f9c868235586dcc826b6","en":"A Shop That Has Everything"},{"entry_id":"a0ee6dae72e9a6059e285a2131364f26f386b9bfab07be4e24a97fe8bfaaf082","en":"Idols and Alchemy"},{"entry_id":"4d6bb09d28f0e41c373f25f38ea8e6f78e0492cb560aae080470010e92edc3b5","en":"A Secret Between Two"},{"entry_id":"7da7a86f500a2b992a34f72f0fa7b3446e511d16c6594a6e90037b60168e3187","en":"Someone Who Doesn't Belong Here"},{"entry_id":"f89241b7cf417e57e51be06c82141ca17cc8ec45fcb5a5666e34ace84e714f02","en":"The Final Alchemy"},{"entry_id":"9525903c6a80d50cdad3fa6c804a7874a6b9bcdb6bdc11b4425ec190d4413ddd","en":"[[G_F_1098]]'s Day as Shop Manager: Welcome to Alces Atelier — Ending"},{"entry_id":"745da2e5a61407d45c6e29bc4b890dda62d4413e4b6b3927a2d50552a62f6f4b","en":"Your Scent"},{"entry_id":"dcf5b699b7e214a0cdf536fe14edad351d5274de8dbb3246f8cbdb3384914cad","en":"Bandit Returns: The Lawless Sisters of the Flame Nation — Opening"},{"entry_id":"0fa95cc7a0edca68e17bc5fc18655bb4143daddda53b6636b02fd6c72a33bd31","en":"Moe Moe Kyun Kyun"},{"entry_id":"d8060fb7dae7c6933dab46ef649cdf06c9c85d30dd087c0295f822ef0d962e2a","en":"The Flame Nation's Rampaging Gang"},{"entry_id":"2b4948867f6ad5580d6d67795594f9175d6687273777a49aab5923eeeda97260","en":"A Blueprint with a Heart ♡"}]}
+{
+  "workpack_id": "storytitles_StoryTitles_p76_g0003_f6b96fa4737b",
+  "binding_sha256": "f6b96fa4737b2b460b650e9058b1ab25fa467f5eda5eba1369359dc9009fb039",
+  "translations": [
+    {
+      "entry_id": "f0784ac4977d9048128139ae0ba0b8e32dd12ce561cf01cd057d650b97e76562",
+      "en": "Street-Corner Fisherman"
+    },
+    {
+      "entry_id": "61dd60a0dfa8a3170547f6c9a4d5b33d7804ef159cc18b31cc239eb197a9a24a",
+      "en": "The Mischief Auction"
+    },
+    {
+      "entry_id": "0d3dc03ec57783ee53237db68f686029946350bc9515eec210efc7ad28a5a311",
+      "en": "The Deadline: A Lethal Weapon"
+    },
+    {
+      "entry_id": "9ba94aea98fa9049b24193a0edc09dacd206ede5193ec821f6c1c2391c609f30",
+      "en": "Confession Collection"
+    },
+    {
+      "entry_id": "b541aa3740a1bb5bdb07bbfaa09e5d635502c74a6532028039dcd787b4f2defe",
+      "en": "The Runaway Generator"
+    },
+    {
+      "entry_id": "4e83d077de15c9beb1aeaa69ae4d7b3abdfa5180c8e572ccf7012c5ccc5f2ab8",
+      "en": "Bewitching Fairies\nShadows Dancing in the Midsummer Garden — Ending"
+    },
+    {
+      "entry_id": "6a3bb6bf807b308134d814d54f36774b939ccf9275a795d9b4d8cd5b6da8e6e5",
+      "en": "The Guiding Fairy Sisters"
+    },
+    {
+      "entry_id": "5b9e12e5e4cee57d811b52c73ef85e8a618e72fd8751d6c6b84a200c51a6e106",
+      "en": "Re:Zero: Enjoying an Otherworldly Summer — Opening"
+    },
+    {
+      "entry_id": "f0bded7ce899fa4ff57c70036923325e207a3d1da23bbd30487de616a935c166",
+      "en": "Team Up, White Whale!"
+    },
+    {
+      "entry_id": "341244c2122707496ccd089510a0ee4695d8f74d36d9ddf13a18c3f3961254cc",
+      "en": "Otherworldly Tropes"
+    },
+    {
+      "entry_id": "d951e88be417b0083eefad018557e63a7f2e79583d78069a8354e3ffa87fef84",
+      "en": "Three Mothers, Three Ways"
+    },
+    {
+      "entry_id": "bd365d331ee6f512bdf07bbf20b4959431f3c431596d4cabf015d16d99ab9a6a",
+      "en": "The Witch's Shadow Draws Near"
+    },
+    {
+      "entry_id": "f320b27f689d922c13999fb9158b8ff6324bb841a3395ca675e6778357625c81",
+      "en": "A Blend of Worlds"
+    },
+    {
+      "entry_id": "dd68cde5856536d421f303cc6b54f9fbb829249a667636400490cc946d91c22d",
+      "en": "The White Whale Showdown"
+    },
+    {
+      "entry_id": "b10d0dc5441d24e5cc3454631df428ac02feec3131422f97152fb582e64cdf61",
+      "en": "Re:Zero: Enjoying an Otherworldly Summer — Ending"
+    },
+    {
+      "entry_id": "5017038ac4e303ee83d11e67a1a5d85ee4461379eb3d55aa3156861f189ce130",
+      "en": "An Otherworldly Summer Vacation"
+    },
+    {
+      "entry_id": "18e9dedbcc2d1ff85d7e07f006d46cd9b0cbb3c52fe8edc17faf8e716e98d18e",
+      "en": "[[G_F_1098]]'s One-Day Shopkeeper Diary: Welcome to Alces Atelier — Opening"
+    },
+    {
+      "entry_id": "898ea1300334642769f08efc78bdce6a158da17539aa8b9dd11c55f1d4e8d84b",
+      "en": "The Back-Alley Alchemist"
+    },
+    {
+      "entry_id": "5a929a388d085c525cfefaad4ec50233a4d95feb9adb57eb75fb571301a6be64",
+      "en": "[[G_F_1098]]'s Little Secret"
+    },
+    {
+      "entry_id": "4e485c3ed66d1b50d685cabdb5d9e8248748ff7b1887f9c868235586dcc826b6",
+      "en": "If They Don't Have It, Nobody Does"
+    },
+    {
+      "entry_id": "a0ee6dae72e9a6059e285a2131364f26f386b9bfab07be4e24a97fe8bfaaf082",
+      "en": "Idols and Alchemy"
+    },
+    {
+      "entry_id": "4d6bb09d28f0e41c373f25f38ea8e6f78e0492cb560aae080470010e92edc3b5",
+      "en": "A Secret Between Two"
+    },
+    {
+      "entry_id": "7da7a86f500a2b992a34f72f0fa7b3446e511d16c6594a6e90037b60168e3187",
+      "en": "Someone Who Doesn't Belong Here"
+    },
+    {
+      "entry_id": "f89241b7cf417e57e51be06c82141ca17cc8ec45fcb5a5666e34ace84e714f02",
+      "en": "The Final Alchemy"
+    },
+    {
+      "entry_id": "9525903c6a80d50cdad3fa6c804a7874a6b9bcdb6bdc11b4425ec190d4413ddd",
+      "en": "[[G_F_1098]]'s One-Day Shopkeeper Diary: Welcome to Alces Atelier — Ending"
+    },
+    {
+      "entry_id": "745da2e5a61407d45c6e29bc4b890dda62d4413e4b6b3927a2d50552a62f6f4b",
+      "en": "Your Scent"
+    },
+    {
+      "entry_id": "dcf5b699b7e214a0cdf536fe14edad351d5274de8dbb3246f8cbdb3384914cad",
+      "en": "Bandit Returns\nThe Lawless Sisters of the Flame Nation — Opening"
+    },
+    {
+      "entry_id": "0fa95cc7a0edca68e17bc5fc18655bb4143daddda53b6636b02fd6c72a33bd31",
+      "en": "Moe-Moe Kyun-Kyun"
+    },
+    {
+      "entry_id": "d8060fb7dae7c6933dab46ef649cdf06c9c85d30dd087c0295f822ef0d962e2a",
+      "en": "The Rampaging Gang of the Flame Nation"
+    },
+    {
+      "entry_id": "2b4948867f6ad5580d6d67795594f9175d6687273777a49aab5923eeeda97260",
+      "en": "A Heart-Stamped Blueprint ♡"
+    }
+  ]
+}
