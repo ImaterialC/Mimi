@@ -1,0 +1,206 @@
+{
+  "workpack_id": "storytitles_StoryTitles_p05_g0007_bf90e9b6a322",
+  "binding_sha256": "bf90e9b6a3228fc93f1b8f826a0aa3711939ffe468d3e7bd8145a3666c95c9a7",
+  "translations": [
+    {
+      "entry_id": "e9b138436b55bd60631cf3281f63b8d359bfe34a4a39a8bf8fee685340f60148",
+      "en": "Cinderella Lessons: Glamorous Days Taste Like Apples Episode 4"
+    },
+    {
+      "entry_id": "8dc27036b515470f79b5a2942cc118c8704ba8385a4e5f18cb502e78971b779c",
+      "en": "Cinderella Lessons: Glamorous Days Taste Like Apples Episode 5"
+    },
+    {
+      "entry_id": "20e9091749058123e9d3d7ed56c0999d54d97b19f68458a578d0c3a7a2103dfc",
+      "en": "Cinderella Lessons: Glamorous Days Taste Like Apples Episode 6"
+    },
+    {
+      "entry_id": "07fb77017f723b89a1eca04760ea7674dd70749ca3fd2e85d24192b0d7bf1e53",
+      "en": "The Steel Saint and the Misfits of the Sacred Academy Episode 1"
+    },
+    {
+      "entry_id": "9bfc1e0fdd467b0f194b290e4e76a932409f6ef0d9cd6f15970673a9f5337d16",
+      "en": "The Steel Saint and the Misfits of the Sacred Academy Episode 2"
+    },
+    {
+      "entry_id": "88a88c7a35f47a720ed51530da6a4ed5a9db236e9282ebdcbfd5353e07ad378e",
+      "en": "The Steel Saint and the Misfits of the Sacred Academy Episode 3"
+    },
+    {
+      "entry_id": "14f2acb6323a006aa457a75d86a4384a0e38bd3c0b44b9371c87abeb56a5dc8f",
+      "en": "The Steel Saint and the Misfits of the Sacred Academy Episode 4"
+    },
+    {
+      "entry_id": "7428690367df7fb6a577e82ea8b73473c45a6504af17141d20afa47d19f69a1d",
+      "en": "The Steel Saint and the Misfits of the Sacred Academy Episode 5"
+    },
+    {
+      "entry_id": "16a4955eed73e4fdcb95af4a20080f0cad42f8ddad4a803a078730fc2b1d5798",
+      "en": "The Steel Saint and the Misfits of the Sacred Academy Episode 6"
+    },
+    {
+      "entry_id": "f26234bcc28339263545f507208ac72ac413994f7d218a5b4b25739ab881fee1",
+      "en": "[[G_F_1058]] SOS!! Time-Traveling Dragons Episode 1"
+    },
+    {
+      "entry_id": "2a6d1f5922938e032a2afdfaf357f3b5b21e38d2cceaaf6c3d25bde4614819e0",
+      "en": "[[G_F_1058]] SOS!! Time-Traveling Dragons Episode 2"
+    },
+    {
+      "entry_id": "6b576bacd91f04d1f6d40baff30ec912667022f8af4508b6ffed730db2e2a2cb",
+      "en": "[[G_F_1058]] SOS!! Time-Traveling Dragons Episode 3"
+    },
+    {
+      "entry_id": "b4d453fd8340216b79b7c1b7da548b0969d8ff6b7494c72c2b3e8201902375a4",
+      "en": "[[G_F_1058]] SOS!! Time-Traveling Dragons Episode 4"
+    },
+    {
+      "entry_id": "0ef6dacccb5d316509d693cd65d620aab2f1900ae87da300ee8b0bcc0965eda6",
+      "en": "[[G_F_1058]] SOS!! Time-Traveling Dragons Episode 5"
+    },
+    {
+      "entry_id": "b93d36c70b0f2d5e31da709ae854143759b34a17e1277f8dca635352bd668511",
+      "en": "[[G_F_1058]] SOS!! Time-Traveling Dragons Episode 6"
+    },
+    {
+      "entry_id": "d3187ad8e084fd104e45e2d78c1b28b60c5be0fb25740039c98b60fcdac5b857",
+      "en": "Illegal Oedo Casebook: Dr. [[G_F_1114]]'s Examination Room Episode 1"
+    },
+    {
+      "entry_id": "3efa78f5a3a7dcce51eeb8658ff747b20d2ae0a29e69785c01935b14b1d484cb",
+      "en": "Illegal Oedo Casebook: Dr. [[G_F_1114]]'s Examination Room Episode 2"
+    },
+    {
+      "entry_id": "618092adabfa774e947bb99a736cb1bda9b054ff467d042d7e072916b826a21a",
+      "en": "Illegal Oedo Casebook: Dr. [[G_F_1114]]'s Examination Room Episode 3"
+    },
+    {
+      "entry_id": "6bb55a2c12f4ceb63bb0da4af0005e3695e3719bc86f38e77faf0c517c572f02",
+      "en": "Illegal Oedo Casebook: Dr. [[G_F_1114]]'s Examination Room Episode 4"
+    },
+    {
+      "entry_id": "1e467005c7c06ab0db372ff72caada64cf1a2c8c4d432475e39389c30f92fc23",
+      "en": "Illegal Oedo Casebook: Dr. [[G_F_1114]]'s Examination Room Episode 5"
+    },
+    {
+      "entry_id": "64937c0f9895870dc5461a5472202e9274029cda223c34b380580334daee5e96",
+      "en": "Illegal Oedo Casebook: Dr. [[G_F_1114]]'s Examination Room Episode 6"
+    },
+    {
+      "entry_id": "c3e951f543145d100d45efcc58c11bff07cd3cf086c050f66b1ace75854b4563",
+      "en": "Magical Girl Side Story: Magical ★ Noirs! Episode 1"
+    },
+    {
+      "entry_id": "9dc850606a054bf0eeed2d147423e15fdccb83ed2b069585b941cd178602304b",
+      "en": "Magical Girl Side Story: Magical ★ Noirs! Episode 2"
+    },
+    {
+      "entry_id": "bb89c7ba8c53c636fba1702dc25a7531b86dce1863538a769ad6d95894e86455",
+      "en": "Magical Girl Side Story: Magical ★ Noirs! Episode 3"
+    },
+    {
+      "entry_id": "e82877b5fc3250970bdbc7f3b989ca322b9374a03ab507780721c31fbf941e84",
+      "en": "Magical Girl Side Story: Magical ★ Noirs! Episode 4"
+    },
+    {
+      "entry_id": "15d2590477d301a1d7ab7ec4e67581529d200d76eb45f60b6636af404f6aa2f3",
+      "en": "Magical Girl Side Story: Magical ★ Noirs! Episode 5"
+    },
+    {
+      "entry_id": "2355daa550c0d6177a991fdfc26b1fc6e0ce9f6f8fff0a1ea96b6c52c650802f",
+      "en": "Magical Girl Side Story: Magical ★ Noirs! Episode 6"
+    },
+    {
+      "entry_id": "dae774ac6e391d5e7ba20fba428ebf9e93927807ef44a9de31614c512d8b4f11",
+      "en": "Hot Springs Year-End Tale: A Toast to the First Sunrise Episode 1"
+    },
+    {
+      "entry_id": "ddb5c52213276924b05c9ef46a810a280b329a31d73c928a257a5bdc87050ee2",
+      "en": "Hot Springs Year-End Tale: A Toast to the First Sunrise Episode 2"
+    },
+    {
+      "entry_id": "06d4daf156efdb274fd7f9aeaedc37a9d3af477e8049a18472eb2c0c12c9b98d",
+      "en": "Hot Springs Year-End Tale: A Toast to the First Sunrise Episode 3"
+    },
+    {
+      "entry_id": "2056e7643661d146d8c648572fcbc08ab5ebb1d0d9184e6f2071f9d86182bc85",
+      "en": "Hot Springs Year-End Tale: A Toast to the First Sunrise Episode 4"
+    },
+    {
+      "entry_id": "2c3c1ad65cda1bb9d775fa8f87e90cb9bd1faa55dbb0b97be97977437d19b7ad",
+      "en": "Hot Springs Year-End Tale: A Toast to the First Sunrise Episode 5"
+    },
+    {
+      "entry_id": "ba59e8bc91a477481ee4706211e7ef806401265dde2ef553fafad692c5f90459",
+      "en": "Hot Springs Year-End Tale: A Toast to the First Sunrise Episode 6"
+    },
+    {
+      "entry_id": "cfaf675e2451a06257adaaf12df96ac109940d4280cf39dded9b2982bf32ed61",
+      "en": "Dears: A Promise of 'Welcome Home' and 'I'm Home' Episode 1"
+    },
+    {
+      "entry_id": "d78ea31c6af4b4a981806753007ba899e09b3fa34d35a37fabfe77fd5711420e",
+      "en": "Dears: A Promise of 'Welcome Home' and 'I'm Home' Episode 2"
+    },
+    {
+      "entry_id": "604e58f17d7b371b45321c45aceb925c076214ca1c328253226bfffbae92cd80",
+      "en": "Dears: A Promise of 'Welcome Home' and 'I'm Home' Episode 3"
+    },
+    {
+      "entry_id": "1bbae5c50586d08d77cdbaca688332588247b7a649b6a9d46c9ebe2a9f6cf00a",
+      "en": "Dears: A Promise of 'Welcome Home' and 'I'm Home' Episode 4"
+    },
+    {
+      "entry_id": "9399628589954cf6829b3b843d56f20e366c1e1111d3073b022ff121a9b84e5d",
+      "en": "Dears: A Promise of 'Welcome Home' and 'I'm Home' Episode 5"
+    },
+    {
+      "entry_id": "950b24df5dbd90fd5f650057caac435670c2722d8ef44dc49721a002f80af007",
+      "en": "Dears: A Promise of 'Welcome Home' and 'I'm Home' Episode 6"
+    },
+    {
+      "entry_id": "e65e473e64abe78c1ca1872a608293ea8327e5f4a8c1e357da492da8ebbead2b",
+      "en": "Connect with Blue: The Girl's Journey to the Sky Episode 1"
+    },
+    {
+      "entry_id": "5720f9103f1f95804f7fd6d3aed6b723af5de3116eb0e13c0b4e9a6398f62659",
+      "en": "Connect with Blue: The Girl's Journey to the Sky Episode 2"
+    },
+    {
+      "entry_id": "1f89bb80bd3a6b4444f10444eb3acc0288331d4b91215dec10d276445dd18995",
+      "en": "Connect with Blue: The Girl's Journey to the Sky Episode 3"
+    },
+    {
+      "entry_id": "6c77d823fc896562f8a8b5ac66871d5899aa2db623d2229e32517892bc99c2f9",
+      "en": "Connect with Blue: The Girl's Journey to the Sky Episode 4"
+    },
+    {
+      "entry_id": "c713a033a9c99e4bf6e64bee07b4294a2995476951106b6752c638d3ac025954",
+      "en": "Connect with Blue: The Girl's Journey to the Sky Episode 5"
+    },
+    {
+      "entry_id": "07d999fc6b606752f396a0b4ce443cf226584f505628b0ee330054e8c42b16b9",
+      "en": "Connect with Blue: The Girl's Journey to the Sky Episode 6"
+    },
+    {
+      "entry_id": "8f0afb154cd3c6f606521bbd0d77fda1abe2f0f79f1f20c700ea5d533e9771e3",
+      "en": "Vampire Folklore: A Feast of Night and Beauty Episode 1"
+    },
+    {
+      "entry_id": "b2e25df85488037736588e3ba76641e6924724c1de6ea5a47bda532cb3be9b2e",
+      "en": "Vampire Folklore: A Feast of Night and Beauty Episode 2"
+    },
+    {
+      "entry_id": "9fb3b3886cb3961cb61c0073f9c3664ef7b4a62ef63631692f7000879a9a1b0d",
+      "en": "Vampire Folklore: A Feast of Night and Beauty Episode 3"
+    },
+    {
+      "entry_id": "0b79d2a451992f92693d4d5a1ce2b7e208337a1ec23a938da5f8db93138e231f",
+      "en": "Vampire Folklore: A Feast of Night and Beauty Episode 4"
+    },
+    {
+      "entry_id": "746ff302a1885495a9b95ae50214115830bbb37e7713e50d2aa5a794bbc138dd",
+      "en": "Vampire Folklore: A Feast of Night and Beauty Episode 5"
+    }
+  ]
+}
